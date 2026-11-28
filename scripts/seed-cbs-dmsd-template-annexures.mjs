@@ -36,8 +36,8 @@ const env = Object.fromEntries(
     .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim().replace(/^"|"$/g, '')]),
 )
 const URL_BASE = env.VITE_SUPABASE_URL
-const KEY = env.VITE_SUPABASE_SERVICE_ROLE_KEY
-if (!URL_BASE || !KEY) throw new Error('VITE_SUPABASE_URL and VITE_SUPABASE_SERVICE_ROLE_KEY are required in .env')
+const KEY = env.SUPABASE_SERVICE_ROLE_KEY || env.VITE_SUPABASE_SERVICE_ROLE_KEY
+if (!URL_BASE || !KEY) throw new Error('VITE_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or the old VITE_SUPABASE_SERVICE_ROLE_KEY) are required in .env')
 const auth = { apikey: KEY, Authorization: `Bearer ${KEY}` }
 
 async function rest(path, init = {}) {

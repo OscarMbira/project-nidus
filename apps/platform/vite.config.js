@@ -28,6 +28,11 @@ export default mergeConfig(
   }),
   defineConfig({
     envDir: repoRoot,
+    // Only the module addresses reach the browser. Reading import.meta.env as a whole object (as moduleConfig.js
+    // did) makes Vite copy EVERY VITE_ setting into the bundle — that leaked the service key (v1360 finding).
+    define: {
+      __NIDUS_MODULE_URLS__: JSON.stringify(Object.fromEntries(PLATFORM_MODULES.map((m) => [m.federationName, env[m.envKey] || null]))),
+    },
     plugins: federationPlugin ? [federationPlugin] : [],
     resolve: {
       alias: {

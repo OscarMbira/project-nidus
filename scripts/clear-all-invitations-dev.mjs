@@ -34,10 +34,10 @@ loadEnvFile('.env')
 loadEnvFile('.env.development')
 
 const url = process.env.VITE_SUPABASE_URL
-const serviceKey = process.env.VITE_SUPABASE_SERVICE_ROLE_KEY
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_SERVICE_ROLE_KEY
 
 if (!url || !serviceKey) {
-  console.error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_SERVICE_ROLE_KEY in .env')
+  console.error('Missing VITE_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY (or the old VITE_SUPABASE_SERVICE_ROLE_KEY) in .env')
   process.exit(1)
 }
 

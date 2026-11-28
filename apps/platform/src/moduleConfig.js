@@ -1,10 +1,13 @@
 import { PLATFORM_MODULES } from '../../../packages/modules/registry.js'
 
-const env = import.meta.env
+// Module addresses come from the build (vite.config.js `define`). Never read import.meta.env as a whole object
+// here: Vite then copies every VITE_ setting, secrets included, into the browser bundle.
+/* global __NIDUS_MODULE_URLS__ */
+const urls = typeof __NIDUS_MODULE_URLS__ !== 'undefined' ? __NIDUS_MODULE_URLS__ : {}
 
 /** @type {Record<string, string | undefined>} */
 const moduleConfig = Object.fromEntries(
-  PLATFORM_MODULES.map((m) => [m.federationName, env[m.envKey]]),
+  PLATFORM_MODULES.map((m) => [m.federationName, urls[m.federationName] || undefined]),
 )
 
 export default moduleConfig

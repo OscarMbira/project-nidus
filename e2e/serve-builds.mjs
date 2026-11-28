@@ -51,6 +51,8 @@ const run = (cmd) => new Promise((resolve, reject) => {
 export async function buildApps(names) {
   const filters = names.map((n) => `--filter=${APPS[n].pkg}`).join(' ')
   await run(`pnpm exec turbo build ${filters} --concurrency=1`)
+  // A secret in a browser bundle stops the gate before any test runs (v1360 finding).
+  await run('node scripts/check-bundle-secrets.mjs')
 }
 
 async function waitForUrl(url, timeoutMs = 120_000) {
