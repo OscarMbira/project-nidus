@@ -49,6 +49,11 @@ export const test = base.extend({
     const testDir = path.join(evidenceRoot, slug(`${testInfo.project.name}-${testInfo.title}`, 100))
     fs.mkdirSync(testDir, { recursive: true })
     await page.addInitScript(VITALS_INIT_SCRIPT)
+    // The "install this app" prompt (PWAInstallPrompt) appears after 3 s over the bottom-right corner and covers
+    // buttons there; tests start with it dismissed, as the app records a dismissal.
+    await page.addInitScript(() => {
+      try { localStorage.setItem('pwa-install-dismissed', new Date().toISOString()) } catch { /* storage blocked */ }
+    })
     const collectors = attachCollectors(page)
     const steps = []
 

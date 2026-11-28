@@ -68,16 +68,31 @@ before each file (rule 18.0). Suites run one at a time.
       organisation owned by a test address (reserved domains), and signed-in users can never change it.
       Suppression: `send-email` asks `public.email_send_suppressed` and records suppressed emails (full body, so a
       test can read an invitation link) with `delivery_status = 'suppressed'` (`supabase/functions/_shared/email`).
-- [~] `e2e/setup/provision-lib.mjs` / `provision.mjs`: test sign-ins (admin API), profiles (`get_or_create_user` as
+- [x] `e2e/setup/provision-lib.mjs` / `provision.mjs`: test sign-ins (admin API), profiles (`get_or_create_user` as
       the person), members through a real organisation invitation + `accept-invitation`, flag, reset — idempotent.
       Personas in `e2e/setup/personas.js` (Account Owner, PMO, PM, Sponsor, Member, Finance, Portfolio, learner,
       Planner owner); passwords generated once into the git-ignored `e2e/.auth/personas.json`. Regional settings,
       tax code and industries are set by the case studies themselves (PS-05 step 01, PS-01 start). Planner and
-      Simulator workspaces: S2 (their first sign-in). **Not yet run** — waits for SQL v1613 and the `send-email`
-      deployment.
-- [~] Global setup: Playwright project `setup-provision` (`e2e/setup/provision.setup.js`) runs first; on the first
+      Simulator workspaces: S2 (their first sign-in). **Run 2026-11-28:** the owner created *Example Consulting Ltd*
+      in the real registration wizard; flagged; six members joined through real invitations; reset ran; email
+      suppression checked end to end (send-email → `suppressed`, logged with its body).
+- [x] Global setup: Playwright project `setup-provision` (`e2e/setup/provision.setup.js`) runs first; on the first
       run the owner creates the organisation in the real registration wizard; every sign-in setup depends on it
       and falls back to the provisioned users (`credentials()` in `e2e/helpers/env.js`).
+
+**Run 2026-11-28:** `setup-provision` → `setup-platform` (PM) and `setup-approver` (Sponsor) pass.
+
+**Findings from the S1 runs (for the fix loop, D9):**
+- F1 *defect, fixed by redeploy:* the deployed `accept-invitation` was older than the source (organisation
+  invitations added 2026-06-17) and refused every organisation invitation — invited PMO Admins could not join.
+  Owner redeployed 2026-11-28; provisioning confirmed it.
+- F2 *deploy note:* `send-email` needs a CLI deploy (`tools/supabase.exe functions deploy`) so the shared
+  `_shared/email/suppression.js` is uploaded; a Dashboard paste of index.ts alone fails to block test email.
+- F3 *accessibility:* Create Your Organisation — zoom disabled by the viewport meta (critical, app-wide),
+  Organisation Size select has no name (critical), 6 low-contrast elements, labels not linked to fields.
+- F4 *UX:* the PWA install prompt (bottom-right, after 3 s) covered "Confirm & Create Workspace"; tests start
+  with it dismissed. Owner decision whether to move it.
+- F5 *UX, minor:* a signed-in owner sees "Sign in" in the onboarding header.
 
 **Finding (S1, security, fixed):** the service key was in the built Platform app and in the built Admin shell and
 two Admin modules. Code read `import.meta.env` as a whole object, so Vite copied every `VITE_` setting into the

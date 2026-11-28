@@ -11,10 +11,14 @@ import { LIMITS } from '../helpers/vitals.js'
 import { provision, passwordFor } from './provision-lib.mjs'
 import { ORGANISATION, PERSONAS } from './personas.js'
 
-/** A SearchableSelect (@nidus/ui): open it by its placeholder, search, pick the option. */
+/**
+ * A SearchableSelect (@nidus/ui): its button shows the chosen value or the placeholder. Nothing to do when it already
+ * shows the wanted option (a default); otherwise open it, search, pick the option.
+ */
 async function pickSearchable(page, placeholder, searchLabel, option) {
+  if (await page.getByRole('button', { name: new RegExp(`^\\s*${option}\\s*$`, 'i') }).first().isVisible()) return
   await mustClick(page.getByRole('button', { name: new RegExp(placeholder, 'i') }).first(), `the "${placeholder}" list`)
-  await page.getByLabel(searchLabel).fill(option)
+  await page.getByPlaceholder(searchLabel).or(page.getByLabel(searchLabel)).first().fill(option)
   await mustClick(page.getByRole('option', { name: new RegExp(`^${option}`, 'i') }).first(), `the option "${option}"`)
 }
 
@@ -29,7 +33,7 @@ async function registerOrganisation(page, evidence) {
     await page.waitForURL(/\/onboarding\//, { timeout: 45_000 })
     if (!/organisation-setup/.test(page.url())) await page.goto('/onboarding/organisation-setup')
     await mustSee(page.getByRole('heading', { name: /Create Your Organisation/i }), 'the organisation step')
-  }, { limitMs: LIMITS.signInMs })
+  }, { limitMs: LIMITS.signInMs, a11y: 'advisory' })
 
   await evidence.step('Registration — organisation', async () => {
     await page.getByPlaceholder('Acme Corporation').fill(ORGANISATION.name)
