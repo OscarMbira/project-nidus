@@ -352,6 +352,7 @@ function AssignRolesToProjectsBody() {
                   </span>
                 </FieldLabelWithHelp>
                 <select
+                  aria-label="Project"
                   value={selectedProject}
                   onChange={handleProjectChange}
                   required

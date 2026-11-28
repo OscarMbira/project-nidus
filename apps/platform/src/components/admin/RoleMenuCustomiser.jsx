@@ -217,6 +217,7 @@ function MenuRows({
                     <Eye className="h-4 w-4 text-gray-500" />
                     <input
                       type="checkbox"
+                      aria-label={`Can see ${node.menu_label || node.label || "this menu"}`}
                       className="rounded border-gray-300 dark:border-gray-600"
                       checked={cur.can_view}
                       disabled={locked}
@@ -227,6 +228,7 @@ function MenuRows({
                     <MousePointer2 className="h-4 w-4 text-gray-500" />
                     <input
                       type="checkbox"
+                      aria-label={`Can use ${node.menu_label || node.label || "this menu"}`}
                       className="rounded border-gray-300 dark:border-gray-600"
                       checked={cur.can_use}
                       disabled={locked || !cur.can_view}
@@ -527,6 +529,7 @@ export default function RoleMenuCustomiser({ variant }) {
             Role
           </label>
           <select
+            aria-label="Role"
             value={roleId}
             onChange={(e) => setRoleId(e.target.value)}
             className="min-w-[220px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
@@ -566,7 +569,7 @@ export default function RoleMenuCustomiser({ variant }) {
             </span>
           </div>
         </div>
-        <div className="max-h-[calc(100vh-16rem)] overflow-y-auto px-2 py-1">
+        <div className="max-h-[calc(100vh-16rem)] overflow-y-auto px-2 py-1" tabIndex={0} role="region" aria-label="Menu items">
           {filter.trim() && displayFlat.length === 0 ? (
             <div className="px-3 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
               No menu items match your search.

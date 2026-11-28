@@ -194,7 +194,7 @@ function ProgrammeCreatePageBody() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Header */}
       <div className="flex items-center gap-4">
-        <button
+        <button aria-label="Back"
           onClick={() => navigate(-1)}
           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
         >

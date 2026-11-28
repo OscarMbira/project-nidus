@@ -347,7 +347,7 @@ function EmailSettingsBody() {
                     placeholder={existingId && provider === 'resend' ? 'Leave blank to keep current key' : 're_xxxxxxxx'}
                     autoComplete="off" disabled={formDisabled}
                     className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 pr-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 font-mono disabled:opacity-60" />
-                  <button type="button" onClick={() => setShowApiKey(v => !v)} disabled={formDisabled}
+                  <button type="button" onClick={() => setShowApiKey(v => !v)} disabled={formDisabled} aria-label={showApiKey ? "Hide API key" : "Show API key"}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200">
                     {showApiKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -414,7 +414,7 @@ function EmailSettingsBody() {
                       onChange={(e) => handleSmtpChange('password', e.target.value)}
                       placeholder={existingId && provider === 'smtp' ? 'Leave blank to keep current' : 'API key or password'}
                       className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 pr-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 disabled:opacity-60" />
-                    <button type="button" onClick={() => setShowPassword((v) => !v)} disabled={formDisabled}
+                    <button type="button" onClick={() => setShowPassword((v) => !v)} disabled={formDisabled} aria-label={showPassword ? "Hide password" : "Show password"}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200">
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>

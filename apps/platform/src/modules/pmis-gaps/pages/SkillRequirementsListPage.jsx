@@ -67,7 +67,7 @@ export default function SkillRequirementsListPage({ basePath = '/pm/resources/sk
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-4">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate(-1)} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+        <button aria-label="Back" onClick={() => navigate(-1)} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
           <ArrowLeft className="h-5 w-5" />
         </button>
         <BookMarked className="h-6 w-6 text-blue-600 dark:text-blue-400" />

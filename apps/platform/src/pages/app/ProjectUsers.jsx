@@ -672,7 +672,7 @@ export default function ProjectUsers() {
           <button
             type="button"
             onClick={scrollToBulkInviteForm}
-            className="inline-flex justify-center px-4 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700 min-h-[44px]"
+            className="inline-flex justify-center px-4 py-2 rounded-lg bg-amber-700 text-white text-sm font-medium hover:bg-amber-800 min-h-[44px]"
           >
             Resume draft
           </button>
@@ -983,7 +983,7 @@ export default function ProjectUsers() {
                     onClick={() => {
                       setInvitePanel('bulk')
                     }}
-                    className="inline-flex justify-center px-4 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700 min-h-[44px]"
+                    className="inline-flex justify-center px-4 py-2 rounded-lg bg-amber-700 text-white text-sm font-medium hover:bg-amber-800 min-h-[44px]"
                   >
                     Resume draft
                   </button>

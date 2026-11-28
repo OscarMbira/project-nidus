@@ -8,7 +8,7 @@ export default function PracticeStakeholdersAssessmentMatrixOnHold() {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <button
+          <button aria-label="Back"
             type="button"
             onClick={() => navigate(-1)}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"

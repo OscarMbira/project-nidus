@@ -264,7 +264,7 @@ export default function InvitationTemplatesPage() {
               type="button"
               onClick={handleResetAll}
               disabled={resettingAll}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-700 text-white text-sm font-medium hover:bg-amber-800 disabled:opacity-50"
             >
               <RotateCcw className="h-4 w-4" />
               {resettingAll ? 'Resetting…' : 'Reset all to defaults'}

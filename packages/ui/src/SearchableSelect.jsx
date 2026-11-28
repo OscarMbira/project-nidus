@@ -435,7 +435,7 @@ const SearchableSelect = ({
             <Icon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-400 flex-shrink-0 pointer-events-none" />
           )}
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <span className={`${selectedLabel ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'} truncate text-sm`}>
+            <span className={`${selectedLabel ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-300'} truncate text-sm`}>
               {selectedLabel || placeholder}
             </span>
           </div>

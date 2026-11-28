@@ -6,6 +6,7 @@
  * at runtime without rebuilding Tailwind.
  */
 import { useState, useEffect, useCallback } from 'react'
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 import { BrandingContext, useBranding } from '@nidus/shared/hooks/useBranding'
 import { getBranding, getDefaultBranding } from '../services/brandingService'
 import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
@@ -109,8 +110,11 @@ function applyBrandingToDOM(branding) {
  * Using !important ensures it wins over compiled Tailwind styles.
  */
 function injectBrandOverrides(branding) {
-  const btn     = branding.button_color        || branding.primary_color || '#3B82F6'
+  // v1360: filled backgrounds carry white text, so a light brand colour is darkened just enough to stay readable
+  // (4.5:1, WCAG AA); borders and focus rings keep the exact brand colour.
+  const btn     = readableBackground(branding.button_color || branding.primary_color || '#3B82F6')
   const primary = branding.primary_color       || '#3B82F6'
+  const primaryFill = readableBackground(primary)
   const secondary = branding.secondary_color   || '#1E40AF'
 
   // Produce a slightly darker shade for hover states (10% opacity overlay)
@@ -137,8 +141,8 @@ function injectBrandOverrides(branding) {
 .hover\\:bg-violet-600:hover,
 .hover\\:bg-violet-700:hover { background-color: ${btn} !important; filter: brightness(0.92); }
 
-.bg-blue-500 { background-color: ${primary} !important; }
-.hover\\:bg-blue-500:hover { background-color: ${primary} !important; filter: brightness(0.92); }
+.bg-blue-500 { background-color: ${primaryFill} !important; }
+.hover\\:bg-blue-500:hover { background-color: ${primaryFill} !important; filter: brightness(0.92); }
 
 /* Indigo variants used in some components */
 .bg-indigo-600,

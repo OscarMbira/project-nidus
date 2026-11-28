@@ -121,7 +121,7 @@ function SkillCatalogDetailPageBody({ basePath = '/pm/resources/skills', forceEd
   return (
     <div className="max-w-3xl mx-auto p-6 space-y-6">
       <div className="flex items-center gap-3">
-        <button onClick={handleBack} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+        <button onClick={handleBack} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Back">
           <ArrowLeft className="h-5 w-5" />
         </button>
         <BookMarked className="h-6 w-6 text-blue-600 dark:text-blue-400" />

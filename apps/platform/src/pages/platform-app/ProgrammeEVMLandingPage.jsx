@@ -60,7 +60,7 @@ export default function ProgrammeEVMLandingPage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-6">
       <div className="max-w-6xl mx-auto space-y-4">
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => navigate(-1)} className="p-2 rounded-lg border border-gray-200 dark:border-gray-700">
+          <button aria-label="Back" type="button" onClick={() => navigate(-1)} className="p-2 rounded-lg border border-gray-200 dark:border-gray-700">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <h1 className="text-xl font-bold">Programme EVM</h1>

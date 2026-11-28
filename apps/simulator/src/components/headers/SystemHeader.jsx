@@ -412,7 +412,7 @@ export default function SystemHeader({
               <button
                 type="button"
                 onClick={() => setGlobalSearchOpen(true)}
-                className="w-full flex items-center gap-2 pl-9 pr-2 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-blue-500 transition-all text-left"
+                className="w-full flex items-center gap-2 pl-9 pr-2 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-300 hover:border-blue-500 transition-all text-left"
                 aria-label="Open global search (Ctrl+K)"
               >
                 <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />

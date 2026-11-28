@@ -52,13 +52,13 @@ export default function OPABulkUpload() {
         effective_date, expiry_date, notes, tags (semicolon-separated), is_on_hold, on_hold_reason
       </p>
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 space-y-4">
-        <input type="file" accept=".csv,text/csv" className="block w-full text-sm text-gray-700 dark:text-gray-300" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+        <input type="file" aria-label="CSV file to upload" accept=".csv,text/csv" className="block w-full text-sm text-gray-700 dark:text-gray-300" onChange={(e) => setFile(e.target.files?.[0] || null)} />
         {err && (
           <p className="text-red-600 dark:text-red-400" role="alert">
             {err}
           </p>
         )}
-        <button type="button" disabled={busy} onClick={run} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white disabled:opacity-50">
+        <button type="button" disabled={busy} onClick={run} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white disabled:opacity-50">
           <Upload className="h-4 w-4" /> {busy ? 'Importing…' : 'Import'}
         </button>
         {result && (

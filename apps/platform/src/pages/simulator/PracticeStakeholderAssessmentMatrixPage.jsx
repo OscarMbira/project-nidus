@@ -129,7 +129,7 @@ export default function PracticeStakeholderAssessmentMatrixPage() {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-6 flex flex-wrap items-center gap-4">
-        <button
+        <button aria-label="Back"
           type="button"
           onClick={() => navigate('/simulator/practice-stakeholders/register')}
           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"

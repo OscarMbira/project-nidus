@@ -13,7 +13,7 @@ export default function StakeholdersAssessmentMatrixOnHold() {
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <button
+            <button aria-label="Back"
               type="button"
               onClick={() => navigate(-1)}
               className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg"

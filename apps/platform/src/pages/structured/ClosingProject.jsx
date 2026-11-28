@@ -509,8 +509,7 @@ export default function ClosingProject() {
             <div className="flex items-center gap-4">
               <button
                 onClick={handleBack}
-                className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
-              >
+                className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" aria-label="Back">
                 <ArrowLeft className="h-5 w-5" />
               </button>
               <div>

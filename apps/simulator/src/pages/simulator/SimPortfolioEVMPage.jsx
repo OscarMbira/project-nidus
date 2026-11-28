@@ -90,7 +90,7 @@ export default function SimPortfolioEVMPage() {
       <div className="max-w-6xl mx-auto space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <button
+            <button aria-label="Back"
               type="button"
               onClick={() => navigate(-1)}
               className="p-2 rounded-lg border border-gray-700"

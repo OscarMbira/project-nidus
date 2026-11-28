@@ -146,6 +146,7 @@ export default function RFPList({ readOnly = false, basePath = '/pmo', rfpServic
             </div>
           </div>
           <select
+            aria-label="Filter by status"
             value={filters.status}
             onChange={(e) => setFilters(p => ({ ...p, status: e.target.value }))}
             className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"

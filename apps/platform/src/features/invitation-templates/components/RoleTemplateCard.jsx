@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { FieldHelpScope } from '@nidus/shared/context/FieldHelpContext'
 import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { Save, RotateCcw, Shield } from 'lucide-react'
@@ -36,6 +36,8 @@ function RoleTemplateCardBody({
   const roleName = roleMeta?.role_name || ''
   const displayName = roleMeta?.role_display_name || roleName
 
+  // v1360: visible labels linked to their inputs (screen readers named none of them)
+  const fieldId = useId()
   const [label, setLabel] = useState('')
   const [subject, setSubject] = useState('')
   const [body, setBody] = useState('')
@@ -158,8 +160,9 @@ function RoleTemplateCardBody({
       ) : (
       <>
       <div>
-        <FieldLabelWithHelp helpKey="public.invitation_message_templates.label" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Label</FieldLabelWithHelp>
+        <FieldLabelWithHelp helpKey="public.invitation_message_templates.label" htmlFor={`${fieldId}-label`} className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Label</FieldLabelWithHelp>
         <input
+          id={`${fieldId}-label`}
           type="text"
           value={label}
           onChange={(e) => setLabel(e.target.value)}
@@ -169,10 +172,11 @@ function RoleTemplateCardBody({
       </div>
 
       <div>
-        <FieldLabelWithHelp helpKey="public.invitation_message_templates.subject" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
+        <FieldLabelWithHelp helpKey="public.invitation_message_templates.subject" htmlFor={`${fieldId}-subject`} className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
           Subject line (reserved for future email integration)
         </FieldLabelWithHelp>
         <input
+          id={`${fieldId}-subject`}
           type="text"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
@@ -183,8 +187,9 @@ function RoleTemplateCardBody({
       </div>
 
       <div>
-        <FieldLabelWithHelp helpKey="public.invitation_message_templates.body" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Message body</FieldLabelWithHelp>
+        <FieldLabelWithHelp helpKey="public.invitation_message_templates.body" htmlFor={`${fieldId}-body`} className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Message body</FieldLabelWithHelp>
         <textarea
+          id={`${fieldId}-body`}
           value={body}
           onChange={(e) => setBody(e.target.value)}
           disabled={readOnly}

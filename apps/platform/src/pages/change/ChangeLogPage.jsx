@@ -9,7 +9,7 @@ export default function ChangeLogPage() {
     <div className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-6">
         <div className="flex items-center gap-4 mb-2">
-          <button
+          <button aria-label="Back"
             onClick={() => navigate(-1)}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >

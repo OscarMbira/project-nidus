@@ -247,7 +247,7 @@ export default function OrganisationIndustrySettings() {
   return (
     <div className="max-w-5xl mx-auto p-6 space-y-6">
       <div className="flex items-center gap-3">
-        <button
+        <button aria-label="Back"
           onClick={() => navigate(-1)}
           className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
         >
@@ -332,6 +332,7 @@ export default function OrganisationIndustrySettings() {
 
                           {segments.length > 0 && (
                             <select
+                              aria-label="Sub-industry"
                               value={segmentIdByIndustry[industry.id] || ''}
                               onChange={(e) =>
                                 setSegmentIdByIndustry((prev) => ({ ...prev, [industry.id]: e.target.value || null }))

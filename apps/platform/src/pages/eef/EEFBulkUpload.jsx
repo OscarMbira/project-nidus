@@ -54,6 +54,7 @@ export default function EEFBulkUpload() {
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 space-y-4">
         <input
           type="file"
+          aria-label="CSV file to upload"
           accept=".csv,text/csv"
           className="block w-full text-sm text-gray-700 dark:text-gray-300"
           onChange={(e) => setFile(e.target.files?.[0] || null)}
@@ -67,7 +68,7 @@ export default function EEFBulkUpload() {
           type="button"
           disabled={busy}
           onClick={run}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white disabled:opacity-50"
         >
           <Upload className="h-4 w-4" /> {busy ? 'Importing…' : 'Import'}
         </button>

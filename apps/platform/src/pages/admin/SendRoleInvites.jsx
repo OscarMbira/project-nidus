@@ -1044,6 +1044,7 @@ function SendRoleInvitesBody() {
                         Invitation expires after
                       </FieldLabelWithHelp>
                       <select
+                        aria-label="Invitation expiry"
                         value={inviteExpirySelect}
                         onChange={(e) => setInviteExpirySelect(e.target.value)}
                         disabled={formDisabled}

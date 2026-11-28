@@ -157,7 +157,7 @@ export default function PracticeStakeholderCreatePage() {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 max-w-2xl mx-auto">
       <div className="mb-6 flex items-center gap-4">
-        <button
+        <button aria-label="Back"
           type="button"
           onClick={() => navigate('/simulator/practice-stakeholders/register' + (projectId ? `?projectId=${projectId}` : ''))}
           className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
