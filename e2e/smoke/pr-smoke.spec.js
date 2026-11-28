@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/evidence.js'
-import { LOGIN_PATHS, hasCredentials, skipWithoutCredentials } from '../helpers/env.js'
+import { LOGIN_PATHS, credentials, hasCredentials, skipWithoutCredentials } from '../helpers/env.js'
 import { fillLogin, submitPlatformLogin, expectValidationOrNoSuccess } from '../helpers/forms.js'
 import { BUDGETS, assertWithinBudget } from '../fixtures/budgets.js'
 
@@ -10,7 +10,8 @@ test.describe('PR smoke', () => {
     const t0 = Date.now()
     await page.goto(LOGIN_PATHS.platform)
     await evidence.stepScreenshot('PR-01-login')
-    await fillLogin(page, process.env.E2E_PLATFORM_USER, process.env.E2E_PLATFORM_PASSWORD)
+    const { email, password } = credentials('E2E_PLATFORM')
+    await fillLogin(page, email, password)
     await submitPlatformLogin(page)
     await expect(page.locator('nav, [data-sidebar], aside').first()).toBeVisible({ timeout: 45_000 })
     assertWithinBudget(Date.now() - t0, BUDGETS.authShellMs, 'auth shell')

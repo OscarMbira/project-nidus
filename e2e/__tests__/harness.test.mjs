@@ -80,6 +80,13 @@ test('stepProblems: performance misses warn on the baseline and fail once enforc
   assert.equal(stepProblems(slow, { perfMode: 'fail', limits: LIMITS }).errors.length, 2)
 })
 
+test('stepProblems: advisory accessibility findings are warnings, not errors', () => {
+  const step = cleanStep({ a11yAdvisory: true, a11y: { counts: { serious: 1 }, blocking: [{ id: 'label', impact: 'serious', help: 'Form elements must have labels', nodes: 9 }] } })
+  const p = stepProblems(step, { limits: LIMITS })
+  assert.equal(p.errors.length, 0)
+  assert.match(p.warnings[0], /Accessibility \(serious\): label/)
+})
+
 test('buildReadinessReport: READY only when every test ran and passed with clean steps', () => {
   const ok = { project: 'platform-chromium', title: 'PS-01', status: 'passed', durationMs: 60000, steps: [cleanStep()] }
   assert.equal(buildReadinessReport([ok]).verdict, 'READY')

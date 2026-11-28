@@ -24,7 +24,7 @@ export function stepProblems(step, { perfMode = 'warn', limits = LIMITS } = {}) 
   for (const e of list(step.pageErrors)) errors.push(`Page crash: ${e}`)
   for (const e of list(step.consoleErrors)) errors.push(`Console error: ${e}`)
   for (const e of list(step.failedRequests)) errors.push(`Failed request: ${e}`)
-  for (const v of list(step.a11y?.blocking)) errors.push(`Accessibility (${v.impact}): ${v.id} — ${v.help} (${v.nodes} element${v.nodes === 1 ? '' : 's'})`)
+  for (const v of list(step.a11y?.blocking)) (step.a11yAdvisory ? warnings : errors).push(`Accessibility (${v.impact}): ${v.id} — ${v.help} (${v.nodes} element${v.nodes === 1 ? '' : 's'})`)
   if (step.status === 'fail' && step.error) errors.push(`Step failed: ${step.error}`)
   const misses = rateVitals(step.vitals || {}, { timing: step.limitMs ? { ms: step.ms, limitMs: step.limitMs } : null, slowRequests: list(step.slowRequests) }, limits)
   for (const m of misses) {

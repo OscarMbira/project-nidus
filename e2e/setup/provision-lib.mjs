@@ -1,0 +1,234 @@
+/**
+ * Provisioning of the gate's test organisation and users (v1360 S1, gap G4). Idempotent: run it every time.
+ *
+ * Every step goes through the same server pieces the app uses:
+ *   - sign-ins: Supabase Auth (admin API, email confirmed) — the only step a person cannot do in the app
+ *   - profiles: public.get_or_create_user, called as the person (as the sign-up page does)
+ *   - the organisation: created by the owner in the real registration wizard (browser, e2e/setup/provision.setup.js)
+ *   - members: an organisation invitation inserted as the owner (under RLS, as the Invite screen does), accepted
+ *     through the accept-invitation edge function (as the accept page does)
+ * The service key is used only to create sign-ins, look records up, flag the organisation (SQL v1613) and reset it.
+ * Passwords live in e2e/.auth/personas.json and the result in e2e/.auth/provision.json (both git-ignored).
+ */
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import '../load-env.mjs'
+import { PERSONAS } from './personas.js'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+export const AUTH_DIR = path.join(__dirname, '..', '.auth')
+export const PASSWORDS_FILE = path.join(AUTH_DIR, 'personas.json')
+export const STATE_FILE = path.join(AUTH_DIR, 'provision.json')
+
+/** The public (anon) key: E2E_SUPABASE_ANON_KEY, else the apps' own VITE_SUPABASE_ANON_KEY from the root .env. */
+function readAnonKey() {
+  if (process.env.E2E_SUPABASE_ANON_KEY) return process.env.E2E_SUPABASE_ANON_KEY
+  const file = path.join(__dirname, '..', '..', '.env')
+  if (!fs.existsSync(file)) return ''
+  const m = fs.readFileSync(file, 'utf8').match(/^VITE_SUPABASE_ANON_KEY=(.*)$/m)
+  return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : ''
+}
+
+export function config() {
+  const url = (process.env.E2E_SUPABASE_URL || '').replace(/\/$/, '')
+  const serviceKey = process.env.E2E_SUPABASE_SERVICE_ROLE_KEY || ''
+  const anonKey = readAnonKey()
+  const missing = [!url && 'E2E_SUPABASE_URL', !serviceKey && 'E2E_SUPABASE_SERVICE_ROLE_KEY', !anonKey && 'E2E_SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY in .env)'].filter(Boolean)
+  if (missing.length) throw new Error(`Provisioning needs ${missing.join(', ')} in e2e/.env.local`)
+  return { url, serviceKey, anonKey }
+}
+
+/** A strong password per test user, generated once and kept (git-ignored). */
+export function loadPasswords(personas = PERSONAS, file = PASSWORDS_FILE) {
+  const saved = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
+  let changed = false
+  for (const p of Object.values(personas)) {
+    if (!saved[p.email]) {
+      saved[p.email] = `E2e-${crypto.randomBytes(18).toString('base64url')}-9a`
+      changed = true
+    }
+  }
+  if (changed) {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, JSON.stringify(saved, null, 2), { encoding: 'utf8', mode: 0o600 })
+  }
+  return saved
+}
+
+async function call(cfg, pathname, { method = 'GET', token, body, apikey, prefer } = {}) {
+  const key = apikey || cfg.serviceKey
+  const res = await fetch(`${cfg.url}${pathname}`, {
+    method,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${token || key}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(prefer ? { Prefer: prefer } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  const text = await res.text()
+  let data = null
+  try { data = text ? JSON.parse(text) : null } catch { data = text }
+  if (!res.ok) {
+    const msg = (data && (data.message || data.msg || data.error_description || data.error)) || text || res.statusText
+    const err = new Error(`${method} ${pathname.split('?')[0]} → ${res.status}: ${msg}`)
+    err.status = res.status
+    err.data = data
+    throw err
+  }
+  return data
+}
+
+export async function findAuthUser(cfg, email) {
+  for (let page = 1; page <= 50; page += 1) {
+    const data = await call(cfg, `/auth/v1/admin/users?page=${page}&per_page=500`)
+    const users = data?.users || []
+    const hit = users.find((u) => String(u.email).toLowerCase() === email.toLowerCase())
+    if (hit) return hit
+    if (users.length < 500) return null
+  }
+  return null
+}
+
+/** Create the sign-in (email confirmed) or reset its password to the saved one. */
+export async function ensureAuthUser(cfg, persona, password) {
+  const existing = await findAuthUser(cfg, persona.email)
+  if (existing) {
+    await call(cfg, `/auth/v1/admin/users/${existing.id}`, { method: 'PUT', body: { password, email_confirm: true } })
+    return existing.id
+  }
+  const created = await call(cfg, '/auth/v1/admin/users', {
+    method: 'POST',
+    body: { email: persona.email, password, email_confirm: true, user_metadata: { full_name: persona.fullName } },
+  })
+  return created.id
+}
+
+export async function signIn(cfg, email, password) {
+  const data = await call(cfg, '/auth/v1/token?grant_type=password', { method: 'POST', apikey: cfg.anonKey, token: cfg.anonKey, body: { email, password } })
+  return { token: data.access_token, authUserId: data.user?.id }
+}
+
+/** The person's profile row, created as the sign-up page does. */
+export async function ensureUserRow(cfg, session, persona) {
+  const rows = await call(cfg, '/rest/v1/rpc/get_or_create_user', {
+    method: 'POST', apikey: cfg.anonKey, token: session.token,
+    body: { p_auth_user_id: session.authUserId, p_email: persona.email, p_full_name: persona.fullName, p_first_name: null, p_last_name: null, p_is_verified: true },
+  })
+  const row = Array.isArray(rows) ? rows[0] : rows
+  if (!row?.user_id) throw new Error(`No profile returned for ${persona.email}`)
+  return row.user_id
+}
+
+export async function findOwnedOrganisation(cfg, userId) {
+  const rows = await call(cfg, `/rest/v1/accounts?owner_user_id=eq.${userId}&is_deleted=eq.false&select=id,account_name,is_e2e_test,product_edition&order=created_at.asc&limit=1`)
+  return rows?.[0] || null
+}
+
+export async function isAcceptedMember(cfg, accountId, email) {
+  const rows = await call(cfg, `/rest/v1/organisation_invitations?organisation_id=eq.${accountId}&invited_email=eq.${encodeURIComponent(email)}&invitation_status=eq.accepted&select=id&limit=1`)
+  return Array.isArray(rows) && rows.length > 0
+}
+
+/** The owner invites the person (same row as the Invite screen writes); the invitation is accepted as on the accept page. */
+export async function inviteAndAccept(cfg, { ownerSession, ownerUserId, accountId, persona, password }) {
+  const roles = await call(cfg, `/rest/v1/roles?role_name=eq.${persona.role}&is_active=eq.true&select=id,role_name&limit=1`)
+  if (!roles?.[0]) throw new Error(`Role ${persona.role} not found`)
+  // Cancel this person's earlier pending invitations so the new one is the only open one.
+  await call(cfg, `/rest/v1/organisation_invitations?organisation_id=eq.${accountId}&invited_email=eq.${encodeURIComponent(persona.email)}&invitation_status=eq.pending`, {
+    method: 'PATCH', body: { invitation_status: 'cancelled' }, prefer: 'return=minimal',
+  }).catch(() => {})
+  const invitationToken = crypto.randomBytes(32).toString('hex')
+  await call(cfg, '/rest/v1/organisation_invitations', {
+    method: 'POST', apikey: cfg.anonKey, token: ownerSession.token, prefer: 'return=minimal',
+    body: {
+      organisation_id: accountId,
+      invited_email: persona.email,
+      role_id: roles[0].id,
+      role_name: persona.role,
+      invited_by_user_id: ownerUserId,
+      invitation_token: invitationToken,
+      invitation_message: `Dear ${persona.fullName}, you are invited to join the test organisation.`,
+      invitation_expires_at: new Date(Date.now() + 7 * 86400000).toISOString(),
+      invitation_status: 'pending',
+    },
+  })
+  const res = await fetch(`${cfg.url}/functions/v1/accept-invitation`, {
+    method: 'POST',
+    headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ invitation_token: invitationToken, email: persona.email, password }),
+  })
+  const out = await res.json().catch(() => ({}))
+  if (!res.ok || out.success === false) throw new Error(`Accepting the invitation for ${persona.email} failed (${res.status}): ${out.error || 'no detail'}`)
+}
+
+export async function flagOrganisation(cfg, accountId) {
+  return call(cfg, '/rest/v1/rpc/e2e_flag_test_organisation', { method: 'POST', body: { p_account_id: accountId, p_flag: true } })
+}
+
+/** Delete the test organisation's project data (SQL v1613), in time-limited calls until done. */
+export async function resetOrganisation(cfg, accountId, { maxCalls = 30, log = () => {} } = {}) {
+  let deleted = 0
+  for (let i = 0; i < maxCalls; i += 1) {
+    const out = await call(cfg, '/rest/v1/rpc/e2e_reset_test_organisation', { method: 'POST', body: { p_account_id: accountId, p_budget_ms: 20000 } })
+    deleted += Number(out?.deleted || 0)
+    if (out?.done) return { deleted, calls: i + 1 }
+    if (out?.stalled) throw new Error(`Reset cannot go on: ${JSON.stringify(out.errors)}`)
+    log(`reset: ${out?.tables_left} table(s) left`)
+  }
+  throw new Error(`Reset not finished after ${maxCalls} calls`)
+}
+
+/**
+ * Sign-ins, profiles, flag, members, reset. Returns { accountId, needsOnboarding, personas }; when the owner has
+ * no organisation yet, needsOnboarding is true and the browser setup creates it, then calls this again.
+ */
+export async function provision({ reset = true, log = console.log, personas = PERSONAS } = {}) {
+  const cfg = config()
+  const passwords = loadPasswords(personas)
+  const people = {}
+  for (const [key, persona] of Object.entries(personas)) {
+    const authUserId = await ensureAuthUser(cfg, persona, passwords[persona.email])
+    const session = await signIn(cfg, persona.email, passwords[persona.email])
+    const userId = await ensureUserRow(cfg, session, persona)
+    people[key] = { email: persona.email, app: persona.app, role: persona.role, authUserId, userId, session }
+  }
+  log(`sign-ins and profiles ready: ${Object.keys(people).join(', ')}`)
+
+  const owner = people.owner
+  const organisation = await findOwnedOrganisation(cfg, owner.userId)
+  if (!organisation) {
+    log('the owner has no organisation yet — the registration wizard must run (browser)')
+    return writeState({ accountId: null, needsOnboarding: true, personas: strip(people) })
+  }
+  if (!organisation.is_e2e_test) await flagOrganisation(cfg, organisation.id)
+  log(`test organisation: ${organisation.account_name} (flagged)`)
+
+  for (const [key, persona] of Object.entries(personas)) {
+    if (!persona.role) continue
+    if (await isAcceptedMember(cfg, organisation.id, persona.email)) continue
+    await inviteAndAccept(cfg, { ownerSession: owner.session, ownerUserId: owner.userId, accountId: organisation.id, persona, password: passwords[persona.email] })
+    log(`${key} joined as ${persona.role}`)
+  }
+
+  if (reset) {
+    const r = await resetOrganisation(cfg, organisation.id, { log })
+    log(`reset: ${r.deleted} row(s) deleted`)
+  }
+  return writeState({ accountId: organisation.id, accountName: organisation.account_name, needsOnboarding: false, personas: strip(people) })
+}
+
+const strip = (people) => Object.fromEntries(Object.entries(people).map(([k, { session, ...rest }]) => [k, rest]))
+
+function writeState(state) {
+  fs.mkdirSync(AUTH_DIR, { recursive: true })
+  fs.writeFileSync(STATE_FILE, JSON.stringify({ ...state, at: new Date().toISOString() }, null, 2), 'utf8')
+  return state
+}
+
+export const readState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : null)
+export const passwordFor = (email) => loadPasswords()[email]

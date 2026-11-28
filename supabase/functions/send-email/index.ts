@@ -10,6 +10,7 @@
  */
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { shouldSuppress, suppressedLogRow } from '../_shared/email/suppression.js';
 // nodemailer is imported dynamically inside sendViaSMTP only.
 
 const corsHeaders = {
@@ -75,6 +76,24 @@ serve(async (req) => {
       return new Response(
         JSON.stringify({ success: false, error: 'Missing required fields: to, subject, html' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // ── Automated test runs (v1360): emails to test users are recorded, never sent ──
+    const suppress = await shouldSuppress(emailData.to, async (to: string) => {
+      const res = await fetch(`${supabaseUrl}/rest/v1/rpc/email_send_suppressed`, {
+        method: 'POST', headers: srHeaders, body: JSON.stringify({ p_to: to }),
+      });
+      if (!res.ok) throw new Error(`email_send_suppressed ${res.status}`);
+      return (await res.json()) === true;
+    });
+    if (suppress) {
+      await fetch(`${supabaseUrl}/rest/v1/email_logs`, {
+        method: 'POST', headers: srHeaders, body: JSON.stringify(suppressedLogRow(emailData)),
+      }).catch((e) => console.error('email_logs insert failed (non-critical):', e));
+      return new Response(
+        JSON.stringify({ success: true, suppressed: true, message: 'Not sent: test recipient', timestamp: new Date().toISOString() }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 

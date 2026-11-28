@@ -61,7 +61,8 @@ export const test = base.extend({
 
       /**
        * Run one user-visible step and record its evidence.
-       * opts: { limitMs, a11y = true, screenshot = true, fullPage = true, allowConsole: RegExp[], a11yExclude: string[] }
+       * opts: { limitMs, a11y = true | 'advisory' (scanned and reported as warnings, not failing), screenshot = true,
+       *         fullPage = true, allowConsole: RegExp[], a11yExclude: string[] }
        */
       async step(name, fn, opts = {}) {
         const { limitMs = null, a11y = true, screenshot = true, fullPage = true, allowConsole = [], a11yExclude = [] } = opts
@@ -102,6 +103,7 @@ export const test = base.extend({
           ...happened,
           vitals,
           a11y: a11yResult && { counts: a11yResult.counts, blocking: a11yResult.blocking },
+          a11yAdvisory: a11y === 'advisory',
         }
         steps.push(record)
         if (error) throw error

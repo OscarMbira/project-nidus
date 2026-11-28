@@ -58,12 +58,33 @@ before each file (rule 18.0). Suites run one at a time.
       self-test of the fixture `node e2e/run.mjs -- --project=harness-selftest` with `E2E_SERVE=dev`.
 
 ### S1 — Test organisation, users, reset, email suppression
-- [ ] SQL: `accounts.is_e2e_test`; `e2e_reset_test_organisation(account)` (service role; refuses unflagged accounts;
+- [x] SQL: `accounts.is_e2e_test`; `e2e_reset_test_organisation(account)` (service role; refuses unflagged accounts;
       deletes the organisation's project data in dependency order, reusing the v1358 delete plan); outbound email
       and notices skipped for flagged organisations; SQL tests (refusal, reset, suppression).
-- [ ] `e2e/setup/provision.mjs`: create / update test users (admin API), the flagged organisation(s) (Platform and
-      Planner editions), roles, regional settings, tax code, industries — idempotent.
-- [ ] Global setup: provision (if needed) → reset → sign in each persona (saved sign-in state).
+      → `SQL/v1613_e2e_test_organisation.sql`, tests `SQL/v1614_e2e_test_organisation_tests.sql` (rolled back).
+      Reset scope is project data only (projects, tables with `project_id`, their required children) — the v1358
+      plan scopes by organisation and would also remove the organisation's own set-up; it reuses that plan's
+      approach (passes, unlinking blocking links, kept tables excluded). The flag can only be set for an
+      organisation owned by a test address (reserved domains), and signed-in users can never change it.
+      Suppression: `send-email` asks `public.email_send_suppressed` and records suppressed emails (full body, so a
+      test can read an invitation link) with `delivery_status = 'suppressed'` (`supabase/functions/_shared/email`).
+- [~] `e2e/setup/provision-lib.mjs` / `provision.mjs`: test sign-ins (admin API), profiles (`get_or_create_user` as
+      the person), members through a real organisation invitation + `accept-invitation`, flag, reset — idempotent.
+      Personas in `e2e/setup/personas.js` (Account Owner, PMO, PM, Sponsor, Member, Finance, Portfolio, learner,
+      Planner owner); passwords generated once into the git-ignored `e2e/.auth/personas.json`. Regional settings,
+      tax code and industries are set by the case studies themselves (PS-05 step 01, PS-01 start). Planner and
+      Simulator workspaces: S2 (their first sign-in). **Not yet run** — waits for SQL v1613 and the `send-email`
+      deployment.
+- [~] Global setup: Playwright project `setup-provision` (`e2e/setup/provision.setup.js`) runs first; on the first
+      run the owner creates the organisation in the real registration wizard; every sign-in setup depends on it
+      and falls back to the provisioned users (`credentials()` in `e2e/helpers/env.js`).
+
+**Finding (S1, security, fixed):** the service key was in the built Platform app and in the built Admin shell and
+two Admin modules. Code read `import.meta.env` as a whole object, so Vite copied every `VITE_` setting into the
+bundle. Fixed in both repos (monorepo c75ad68f, Admin 6e05a2a); `scripts/check-bundle-secrets.mjs` (both repos)
+fails on the pattern and on any secret value in a built file; CI `bundle-secrets.yml`; the gate runs it after every
+build. Owner actions: rotate the service key if any build made before the fix was ever deployed, and rename the
+`VITE_…SERVICE_ROLE_KEY` settings without `VITE_`.
 
 ### S2 — Screen crawler
 - [ ] Read each role's rendered sidebar; visit every page; per page: screenshot (light, dark), phone screenshot,

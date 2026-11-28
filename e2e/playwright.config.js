@@ -73,23 +73,35 @@ export default defineConfig({
   projects: [
     // v1360 S0: the evidence fixture against a local page (no apps). Run with E2E_SERVE=dev.
     { name: 'harness-selftest', testMatch: /__tests__[\\/]harness\.selftest\.spec\.js$/, use: { ...devices['Desktop Chrome'] } },
+    // v1360 S1: test sign-ins, the flagged test organisation, members, and a reset of its project data.
+    // Needs E2E_SUPABASE_URL / E2E_SUPABASE_SERVICE_ROLE_KEY; every sign-in setup runs after it.
+    {
+      name: 'setup-provision',
+      testMatch: /setup[\/]provision.setup.js$/,
+      timeout: 15 * 60_000,
+      use: { ...devices['Desktop Chrome'], baseURL: platformUrl },
+    },
     {
       name: 'setup-platform',
+      dependencies: ['setup-provision'],
       testMatch: /auth\.setup\.platform\.js/,
       use: { baseURL: platformUrl },
     },
     {
       name: 'setup-simulator',
+      dependencies: ['setup-provision'],
       testMatch: /auth\.setup\.simulator\.js/,
       use: { baseURL: simulatorUrl },
     },
     {
       name: 'setup-approver',
+      dependencies: ['setup-provision'],
       testMatch: /auth\.setup\.approver\.js/,
       use: { baseURL: platformUrl },
     },
     {
       name: 'setup-planner',
+      dependencies: ['setup-provision'],
       testMatch: /auth\.setup\.planner\.js/,
       use: { baseURL: plannerUrl },
     },
