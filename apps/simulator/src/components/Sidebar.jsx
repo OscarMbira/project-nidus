@@ -220,7 +220,7 @@ function SidebarMenuItem({
     const expanded = usesAccordion ? expandedMenuId === nodeKey : isExpandedLocal
     const trackIconMap = { structured: Shield, standards_based: Settings2, agile: Zap }
     const TrackIcon = trackIconMap[menuItem.methodology_track] || iconMap[menuItem.menu_icon] || Shield
-    const accent = menuItem.menu_color || '#3B82F6'
+    const accent = menuItem.menu_color || '#2563EB'
     const badgeText = menuItem.badge_text || 'S'
 
     const handleSectionClick = (e) => {

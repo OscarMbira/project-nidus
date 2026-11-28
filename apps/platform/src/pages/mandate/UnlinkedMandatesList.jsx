@@ -4,6 +4,7 @@ import { Plus, FileText, CheckCircle } from 'lucide-react'
 import { RowActionButton } from '@nidus/ui'
 import { getUnlinkedMandates, createProjectFromMandate } from '../../services/projectMandateService'
 import { platformDb } from '@nidus/supabase'
+import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
 import ExportListMenu from '@nidus/ui/ExportListMenu'
 
 const UNLINKED_MANDATE_COLUMNS = [
@@ -38,15 +39,13 @@ export default function UnlinkedMandatesList() {
       const { data: { user } } = await platformDb.auth.getUser()
       if (!user) throw new Error('User not authenticated')
 
-      const { data: userData } = await platformDb
-        .from('users')
-        .select('organisation_id')
-        .eq('id', user.id)
-        .single()
+      // v1360: users has no organisation_id and users.id is not the sign-in id, so this lookup always failed and
+      // the list stayed empty. The organisation is the current account.
+      const accountId = await getCurrentUserAccountId().catch(() => null)
 
-      if (userData?.organisation_id) {
-        setOrganisationId(userData.organisation_id)
-        const unlinked = await getUnlinkedMandates(userData.organisation_id)
+      if (accountId) {
+        setOrganisationId(accountId)
+        const unlinked = await getUnlinkedMandates(accountId)
         setMandates(unlinked || [])
       }
     } catch (error) {

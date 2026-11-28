@@ -88,15 +88,15 @@ export async function startDraftMicroPlanFromWorkPackage(projectId, workPackageI
   if (!user?.id) throw new Error('Not authenticated')
   const { data: proj, error: pe } = await platformDb
     .from('projects')
-    .select('organisation_id')
+    .select('account_id') // v1360: projects has account_id, not organisation_id (this always failed)
     .eq('id', projectId)
     .single()
   if (pe) throw pe
-  if (!proj?.organisation_id) throw new Error('Project organisation not found')
+  if (!proj?.account_id) throw new Error('Project organisation not found')
   const wpRef = typeof workPackageId === 'string' ? workPackageId.replace(/-/g, '').slice(0, 8) : 'wp'
   return createMicroPlan({
     project_id: projectId,
-    organisation_id: proj.organisation_id,
+    organisation_id: proj.account_id,
     owner_id: user.id,
     plan_name: `Team delivery — ${wpRef}`,
     plan_type: 'team_delivery',

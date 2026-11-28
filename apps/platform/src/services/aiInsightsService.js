@@ -20,18 +20,20 @@ async function fetchInsightData() {
   const [risksRes, issuesRes, mandatesRes] = await Promise.all([
     platformDb
       .from('risks')
-      .select('id, risk_reference, risk_title, risk_score, risk_owner_id, project:project_id(project_name)')
+      // v1360: risk_code / issue_code / issues.status / document_status are the real columns (the old names
+      // made every query fail with 400, so the panel never had data).
+      .select('id, risk_code, risk_title, risk_score, risk_owner_id, project:project_id(project_name)')
       .eq('is_deleted', false)
       .limit(100),
     platformDb
       .from('issues')
-      .select('id, issue_reference, issue_title, status_enum, created_at, project:project_id(project_name)')
+      .select('id, issue_code, issue_title, status, created_at, project:project_id(project_name)')
       .eq('is_deleted', false)
-      .neq('status_enum', 'Closed')
+      .not('status', 'in', '(closed,resolved,cancelled)')
       .limit(100),
     platformDb
       .from('project_mandates')
-      .select('id, mandate_reference, project_name, approval_status, created_at')
+      .select('id, mandate_reference, project_name, document_status, created_at')
       .eq('is_deleted', false)
       .limit(50),
   ])
@@ -44,7 +46,7 @@ async function fetchInsightData() {
   const issuesUnresolved21 = issues.filter((i) => new Date(i.created_at) <= new Date(twentyOneDaysAgo))
   const mandatesPending7 = mandates.filter(
     (m) =>
-      (m.approval_status === 'Pending' || m.approval_status === 'Submitted') &&
+      String(m.document_status || '').toLowerCase() === 'submitted' &&
       new Date(m.created_at) <= new Date(sevenDaysAgo)
   )
 

@@ -146,10 +146,10 @@ export default function MicroPlanForm() {
             next_review_date: form.next_review_date || null,
           }
         } else {
-          const { data: proj } = await platformDb.from('projects').select('organisation_id').eq('id', projectId).maybeSingle()
+          const { data: proj } = await platformDb.from('projects').select('account_id').eq('id', projectId).maybeSingle()
           payload = {
             project_id: projectId,
-            organisation_id: proj?.organisation_id ?? null,
+            organisation_id: proj?.account_id ?? null,
             owner_id: user.id,
             created_by: user.id,
             plan_type: 'individual',

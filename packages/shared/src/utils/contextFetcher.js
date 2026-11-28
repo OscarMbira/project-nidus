@@ -184,8 +184,8 @@ export async function fetchRiskContext(userId, projectId) {
   try {
     const result = await fetchRiskData(userId, projectId)
     return section('Open Risks', result.rows, (r) =>
-      `- [${r.risk_reference || r.id?.slice(0, 8)}] ${r.risk_title} | ` +
-      `Status: ${r.status_enum} | Score: ${r.risk_score || 'N/A'} | ` +
+      `- [${r.risk_code || r.id?.slice(0, 8)}] ${r.risk_title} | ` +
+      `Status: ${r.status_enum || r.status || 'N/A'} | Score: ${r.risk_score || 'N/A'} | ` +
       `Project: ${r.project?.project_name || 'N/A'}`
     )
   } catch (err) {
@@ -219,8 +219,8 @@ export async function fetchIssueContext(userId, projectId) {
   try {
     const result = await fetchIssueData(userId, projectId)
     return section('Open Issues', result.rows, (i) =>
-      `- [${i.issue_reference || i.id?.slice(0, 8)}] ${i.issue_title} | ` +
-      `Status: ${i.status_enum} | Priority: ${i.priority || 'N/A'} | ` +
+      `- [${i.issue_code || i.id?.slice(0, 8)}] ${i.issue_title} | ` +
+      `Status: ${i.status || 'N/A'} | Priority: ${i.priority || 'N/A'} | ` +
       `Project: ${i.project?.project_name || 'N/A'}`
     )
   } catch (err) {
@@ -235,7 +235,8 @@ export async function fetchIssueData(userId, projectId) {
       .from('issues')
       .select('*, project:project_id(project_name)')
       .eq('is_deleted', false)
-      .neq('status_enum', 'Closed')
+      // v1360: issues have status (lower case); status_enum does not exist, so this query always failed (400).
+      .not('status', 'in', '(closed,resolved,cancelled)')
       .order('created_at', { ascending: true })
       .limit(100)
     if (projectId) q = q.eq('project_id', projectId)
@@ -256,7 +257,7 @@ export async function fetchMandateContext(userId, orgId) {
     const result = await fetchMandateData(userId, orgId)
     return section('Project Mandates', result.rows, (m) =>
       `- [${m.mandate_reference || m.id?.slice(0, 8)}] ${m.project_name || m.project?.project_name || 'N/A'} | ` +
-      `Approval: ${m.approval_status || 'N/A'} | Submission: ${m.submission_status || 'N/A'}`
+      `Status: ${m.document_status || 'N/A'}`
     )
   } catch (err) {
     console.error('[AI] fetchMandateContext error:', err)
@@ -577,8 +578,8 @@ const SYSTEM_FIELDS = new Set([
  *   joins:      nested Supabase join objects — { key: string, label: string }
  */
 const MODULE_FORMATTER_CONFIG = {
-  risks:        { refField: 'risk_reference',    titleField: 'risk_title',       joins: [{ key: 'project',          label: 'Project' }] },
-  issues:       { refField: 'issue_reference',   titleField: 'issue_title',      joins: [{ key: 'project',          label: 'Project' }] },
+  risks:        { refField: 'risk_code',         titleField: 'risk_title',       joins: [{ key: 'project',          label: 'Project' }] },
+  issues:       { refField: 'issue_code',        titleField: 'issue_title',      joins: [{ key: 'project',          label: 'Project' }] },
   mandates:     { refField: 'mandate_reference', titleField: 'mandate_title',    joins: [{ key: 'project',          label: 'Project' }] },
   projects:     { refField: 'project_code',      titleField: 'project_name',     joins: [{ key: 'project_statuses', label: 'Status'  }] },
   stakeholders: { refField: null,                titleField: 'stakeholder_name', joins: [{ key: 'project',          label: 'Project' }] },

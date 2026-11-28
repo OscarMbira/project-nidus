@@ -9,7 +9,8 @@
  */
 export function resolveSidebarThemeTokens(theme = 'dark', branding = {}) {
   const isDark = theme === 'dark'
-  const activeColor = branding?.sidebar_active_color || '#3B82F6'
+  // v1360: blue-600 — white text on the old blue-500 (#3B82F6) was 3.7:1, below the 4.5:1 minimum (WCAG AA).
+  const activeColor = branding?.sidebar_active_color || '#2563EB'
 
   if (isDark) {
     return {

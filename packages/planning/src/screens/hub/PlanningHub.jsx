@@ -82,9 +82,9 @@ export default function PlanningHub() {
         setGovPending((gov || []).filter((g) => g.status === 'pending' || g.status === 'non_compliant').length)
         setMicroCount((micro || []).length)
 
-        const { data: proj } = await platformDb.from('projects').select('organisation_id').eq('id', projectId).single()
-        if (proj?.organisation_id) {
-          const alerts = await collisionApi.getCollisionAlerts(proj.organisation_id, { status: 'open' }).catch(() => [])
+        const { data: proj } = await platformDb.from('projects').select('account_id').eq('id', projectId).single()
+        if (proj?.account_id) {
+          const alerts = await collisionApi.getCollisionAlerts(proj.account_id, { status: 'open' }).catch(() => [])
           if (!c) setCollisionCount((alerts || []).length)
         }
       } catch (e) {

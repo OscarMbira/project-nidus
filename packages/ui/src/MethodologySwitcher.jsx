@@ -46,7 +46,7 @@ export default function MethodologySwitcher({ onChange, className = '' }) {
           </option>
         ))}
       </select>
-      <p className="mt-1 text-[10px] text-gray-500 dark:text-gray-500">
+      <p className="mt-1 text-[10px] text-gray-600 dark:text-gray-400">
         Focus hides other methodology tracks. Organisation settings can lock tracks for everyone.
       </p>
     </div>

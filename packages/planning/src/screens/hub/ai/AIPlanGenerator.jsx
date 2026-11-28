@@ -36,12 +36,12 @@ export default function AIPlanGenerator() {
           authUserId: user?.id ?? null,
         })
       } else {
-        const { data: proj } = await platformDb.from('projects').select('organisation_id').eq('id', projectId).single()
+        const { data: proj } = await platformDb.from('projects').select('account_id').eq('id', projectId).single()
         await api.generatePlan({
           prompt: prompt.trim(),
           industryTemplate: industry,
           projectId,
-          organisationId: proj.organisation_id,
+          organisationId: proj.account_id,
           createdByProfileId: null,
         })
       }

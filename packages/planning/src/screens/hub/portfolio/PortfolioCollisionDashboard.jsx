@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
-import { platformDb } from '@nidus/supabase'
+import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
 import * as api from '../../../services/platform/planCollisionService'
 import BackButton from '../../../components/BackButton.jsx'
 
@@ -12,10 +12,10 @@ export default function PortfolioCollisionDashboard() {
 
   useEffect(() => {
     ;(async () => {
-      const { data: userData } = await platformDb.auth.getUser()
-      if (!userData?.user) return
-      const { data: u } = await platformDb.from('users').select('organisation_id').eq('auth_user_id', userData.user.id).maybeSingle()
-      if (u?.organisation_id) setOrgId(u.organisation_id)
+      // v1360: users has no organisation_id (that query always failed, so the page never had an organisation);
+      // the organisation is the current account (plan_collision_alerts.organisation_id → accounts.id).
+      const accountId = await getCurrentUserAccountId().catch(() => null)
+      if (accountId) setOrgId(accountId)
     })()
   }, [])
 
