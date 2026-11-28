@@ -1,0 +1,95 @@
+/**
+ * Screen crawler (v1360 S2, PRD D4): every sidebar page of each role — light and dark on desktop, then phone size.
+ * Per page: screenshot, console / page errors, failed and slow requests, crash screen, LCP / CLS, accessibility
+ * (axe), and on the phone pass no sideways page scroll. Problems are recorded per page and the crawl goes on; the
+ * test fails at the end if any page had a blocking problem. Results go to the readiness report.
+ *
+ * Roles: E2E_CRAWL_ROLES (comma list, default all): owner (Account Owner + PMO Admin), pm, member.
+ * Quick checks: E2E_CRAWL_LIMIT=5 visits the first five pages of each role; E2E_CRAWL_ONLY=<regex on the path>.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { test, expect } from '../fixtures/evidence.js'
+import { LIMITS } from '../helpers/vitals.js'
+import { collectSidebarLinks } from './sidebar.js'
+import { signInAs } from '../helpers/signin.js'
+
+export const CRAWL_ROLES = [
+  { key: 'owner', title: 'Account Owner / PMO Admin', home: '/platform/dashboard' },
+  { key: 'pm', title: 'Project Manager', home: '/platform/dashboard' },
+  { key: 'member', title: 'Team Member', home: '/platform/dashboard' },
+]
+
+const wanted = (process.env.E2E_CRAWL_ROLES || '').split(',').map((s) => s.trim()).filter(Boolean)
+const limit = Number(process.env.E2E_CRAWL_LIMIT || 0)
+// Re-check only matching pages after a fix, e.g. E2E_CRAWL_ONLY='^/pmo/(procurement|admin)'
+const only = process.env.E2E_CRAWL_ONLY ? new RegExp(process.env.E2E_CRAWL_ONLY) : null
+const PHONE = { width: 390, height: 844 }
+const CRASH = /Something went wrong|Page failed to load|Module unavailable|Unexpected Application Error/i
+
+/** Problems a person would see that the browser does not report as errors. */
+async function pageChecks(page, { phone = false, theme = null } = {}) {
+  const found = []
+  const text = await page.locator('body').innerText().catch(() => '')
+  if (CRASH.test(text)) found.push(`Crash screen: "${(text.match(CRASH) || [''])[0]}"`)
+  if (/\/login\b/.test(new URL(page.url()).pathname)) found.push('Sent to the sign-in page (signed out or not allowed)')
+  if (theme) {
+    const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'))
+    if (dark !== (theme === 'dark')) found.push(`Theme did not switch to ${theme}`)
+  }
+  if (phone) {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    if (overflow > 2) found.push(`Page scrolls sideways on a phone (${overflow}px wider than the screen)`)
+  }
+  return found
+}
+
+async function openPage(page, href) {
+  await page.goto(href, { waitUntil: 'domcontentloaded' })
+  await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
+  // Loading spinners / skeletons gone (best effort; a page stuck loading shows in its screenshot and time).
+  await page.locator('[aria-busy="true"], .animate-spin').first().waitFor({ state: 'hidden', timeout: 10_000 }).catch(() => {})
+}
+
+const setTheme = (page, theme) => page.evaluate((t) => { try { localStorage.setItem('theme', t) } catch { /* blocked */ } }, theme)
+
+for (const role of CRAWL_ROLES) {
+  if (wanted.length && !wanted.includes(role.key)) continue
+
+  test.describe(`Crawl — ${role.title}`, () => {
+    test(`every sidebar page — ${role.key}`, async ({ page, evidence }) => {
+      test.setTimeout(4 * 60 * 60_000)
+
+      let links = []
+      await evidence.step(`${role.key}: signs in and the sidebar is read`, async () => {
+        await signInAs(page, role.key)
+        await openPage(page, role.home)
+        links = await collectSidebarLinks(page)
+        expect(links.length, 'the sidebar has pages').toBeGreaterThan(0)
+      }, { soft: true })
+      expect(links.length, 'the sidebar was read').toBeGreaterThan(0)
+      fs.writeFileSync(path.join(evidence.testDir, 'sidebar-pages.json'), JSON.stringify(links, null, 2), 'utf8')
+      if (only) links = links.filter((l) => only.test(l.path))
+      if (limit) links = links.slice(0, limit)
+
+      for (const [i, link] of links.entries()) {
+        const n = `${String(i + 1).padStart(3, '0')} ${link.label || link.path}`
+        await page.setViewportSize({ width: 1280, height: 800 })
+        await setTheme(page, 'light')
+        await evidence.step(`${n} — light`, () => openPage(page, link.href), {
+          soft: true, limitMs: LIMITS.pageChangeMs, check: () => pageChecks(page, { theme: 'light' }),
+        })
+        await setTheme(page, 'dark')
+        await evidence.step(`${n} — dark`, () => openPage(page, page.url()), {
+          soft: true, check: () => pageChecks(page, { theme: 'dark' }),
+        })
+        await page.setViewportSize(PHONE)
+        await evidence.step(`${n} — phone`, () => page.reload({ waitUntil: 'domcontentloaded' }), {
+          soft: true, a11y: false, fullPage: false, check: () => pageChecks(page, { phone: true }),
+        })
+      }
+      await setTheme(page, 'light')
+      evidence.assertNoProblems()
+    })
+  })
+}

@@ -20,6 +20,9 @@ export function summariseAxe(results) {
     help: v.help,
     nodes: v.nodes?.length || 0,
     targets: (v.nodes || []).slice(0, 3).map((n) => [].concat(n.target).join(' ')),
+    // e.g. 'insufficient color contrast of 2.9 (foreground color: #ffffff, background color: #10b981 …)'
+    detail: String(v.nodes?.[0]?.any?.[0]?.message || v.nodes?.[0]?.failureSummary || '').slice(0, 240),
+    html: String(v.nodes?.[0]?.html || '').slice(0, 200),
   }))
   const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 }
   for (const v of violations) counts[v.impact] = (counts[v.impact] || 0) + 1

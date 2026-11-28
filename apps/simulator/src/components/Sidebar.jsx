@@ -87,6 +87,7 @@ import { useBranding } from '../lib/BrandingContext'
 import { resolveMenuRoutePathForLayout, menuPathIsActive, getSidebarMenuNodeKey, persistLastActiveMenuKey, readLastActiveMenuKey, resolvePreferredActiveMenuKey, findTopLevelKeyForActiveMenu, menuNodeContainsKey } from '@nidus/shared/utils/sidebarRouteUtils'
 import { persistMenuLayoutScope } from '@nidus/shared/utils/menuLayoutUtils'
 import { resolveSidebarThemeTokens } from '@nidus/shared/utils/sidebarThemeUtils'
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 import { sidebarPanelTransformClass, useSidebarCollapsed } from '@nidus/shared/hooks/useSidebarCollapsed'
 import { getSidebarNestedRowPadding } from '@nidus/shared/utils/sidebarNavUtils'
 import { useOpenPlanningFindingsCount } from '@nidus/shared/hooks/useOpenPlanningFindingsCount'
@@ -220,7 +221,7 @@ function SidebarMenuItem({
     const expanded = usesAccordion ? expandedMenuId === nodeKey : isExpandedLocal
     const trackIconMap = { structured: Shield, standards_based: Settings2, agile: Zap }
     const TrackIcon = trackIconMap[menuItem.methodology_track] || iconMap[menuItem.menu_icon] || Shield
-    const accent = menuItem.menu_color || '#2563EB'
+    const accent = readableBackground(menuItem.menu_color || '#2563EB')
     const badgeText = menuItem.badge_text || 'S'
 
     const handleSectionClick = (e) => {
@@ -308,7 +309,8 @@ function SidebarMenuItem({
 
   const Icon = iconMap[menuItem.menu_icon] || LayoutDashboard
 
-  const brandActiveColor = menuItem.menu_color || tokens.activeBackgroundColor
+  // v1360: menu and brand colours are data; darken just enough for white text to stay readable (4.5:1).
+  const brandActiveColor = readableBackground(menuItem.menu_color || tokens.activeBackgroundColor)
   const isSectionParent = hasChildren && !String(menuItem.route_path || '').trim()
 
   const routePath = menuItem.route_path || ''

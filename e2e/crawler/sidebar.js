@@ -1,0 +1,69 @@
+/**
+ * Read a role's rendered sidebar (v1360 S2): open every section, collect every page link, as a user would see them.
+ * The rendered sidebar is the truth for a role (role grants, industry, placements, per-project switch-off), so the
+ * crawler never reads the menu tables itself.
+ */
+
+const NAV = 'aside[aria-label="Sidebar navigation"]'
+
+/** Visible text of a sidebar row, without badge counts and "[ABC]" track badges. */
+export function cleanLabel(text) {
+  return String(text || '')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\b\d+\+?\s*$/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/** Only in-app pages: same origin, not "#", not sign-out, not a file download. */
+export function isCrawlable(href, origin) {
+  if (!href) return false
+  let url
+  try { url = new URL(href, origin) } catch { return false }
+  if (url.origin !== new URL(origin).origin) return false
+  if (url.hash && url.pathname === new URL(origin).pathname && !url.search) return false
+  if (/\/(logout|sign-?out)\b/i.test(url.pathname)) return false
+  if (/\.(pdf|zip|csv|xlsx?|docx?|pptx?)$/i.test(url.pathname)) return false
+  return true
+}
+
+/** Path + query, which identifies a page (the same page under two menus is visited once). */
+export const pageKey = (href, origin) => {
+  const u = new URL(href, origin)
+  return `${u.pathname.replace(/\/+$/, '') || '/'}${u.search}`
+}
+
+/**
+ * Expand every collapsed section (accordion: opening one may close another, so links are collected after each
+ * click) and return [{ label, path, href }] in sidebar order.
+ */
+export async function collectSidebarLinks(page, { maxClicks = 400 } = {}) {
+  const nav = page.locator(NAV)
+  await nav.waitFor({ state: 'visible', timeout: 30_000 })
+  const origin = new URL(page.url()).origin
+  const links = new Map()
+  const clicked = new Set()
+
+  const harvest = async () => {
+    const rows = await nav.locator('a[href]').evaluateAll((els) => els.map((a) => ({ href: a.getAttribute('href'), text: a.innerText })))
+    for (const r of rows) {
+      if (!isCrawlable(r.href, origin)) continue
+      const key = pageKey(r.href, origin)
+      if (!links.has(key)) links.set(key, { label: cleanLabel(r.text), path: key, href: new URL(r.href, origin).toString() })
+    }
+  }
+
+  await harvest()
+  for (let i = 0; i < maxClicks; i += 1) {
+    // Collapsed section buttons, "Expand submenu" chevrons, and section rows linking to "#".
+    const candidates = await nav.locator('button[aria-expanded="false"], [aria-label="Expand submenu"], a[href="#"]').evaluateAll((els) =>
+      els.map((el, idx) => ({ idx, key: `${el.tagName}:${(el.closest('a,button')?.innerText || el.innerText || '').trim()}`, expanded: el.getAttribute('aria-expanded') })))
+    const next = candidates.find((c) => !clicked.has(c.key))
+    if (!next) break
+    clicked.add(next.key)
+    await nav.locator('button[aria-expanded="false"], [aria-label="Expand submenu"], a[href="#"]').nth(next.idx).click({ timeout: 5_000 }).catch(() => {})
+    await page.waitForTimeout(150)
+    await harvest()
+  }
+  return [...links.values()]
+}

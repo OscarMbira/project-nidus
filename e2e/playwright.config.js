@@ -81,6 +81,20 @@ export default defineConfig({
       timeout: 15 * 60_000,
       use: { ...devices['Desktop Chrome'], baseURL: platformUrl },
     },
+    // v1360 S2: the crawler visits every sidebar page of each role (both browsers); each role signs in itself
+    // (sessions live in sessionStorage, which saved storage state does not carry).
+    {
+      name: 'crawl-chromium',
+      dependencies: ['setup-provision'],
+      testMatch: /crawler[\/]crawl.spec.js$/,
+      use: { ...devices['Desktop Chrome'], baseURL: platformUrl },
+    },
+    {
+      name: 'crawl-firefox',
+      dependencies: ['setup-provision'],
+      testMatch: /crawler[\/]crawl.spec.js$/,
+      use: { ...devices['Desktop Firefox'], baseURL: platformUrl },
+    },
     {
       name: 'setup-platform',
       dependencies: ['setup-provision'],

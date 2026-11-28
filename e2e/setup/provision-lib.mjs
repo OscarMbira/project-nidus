@@ -183,6 +183,89 @@ export async function resetOrganisation(cfg, accountId, { maxCalls = 30, log = (
   throw new Error(`Reset not finished after ${maxCalls} calls`)
 }
 
+export const BASELINE_PROJECT = 'Example Baseline Project'
+
+/** Team on the baseline project: persona → project role. */
+export const BASELINE_TEAM = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'pm_team_member' }
+
+/**
+ * After each reset the owner creates the baseline project the crawler needs, so project-scoped roles (Project
+ * Manager, Team Member) have a sidebar: inserted as the owner with the fields the Create Project wizard saves
+ * (same table, same RLS), authorised through authorise_project (which runs validate_project_readiness), and the team
+ * added to it. The wizard screens themselves are tested step by step in PS-01.
+ */
+export async function ensureBaselineProject(cfg, { owner, people, accountId }) {
+  const asOwner = { apikey: cfg.anonKey, token: owner.session.token }
+  const existing = await call(cfg, `/rest/v1/projects?account_id=eq.${accountId}&project_name=eq.${encodeURIComponent(BASELINE_PROJECT)}&is_deleted=eq.false&select=id,intake_status&limit=1`)
+  let project = existing?.[0]
+  if (!project) {
+    const [types, statuses, methods] = await Promise.all([
+      call(cfg, '/rest/v1/project_types?is_active=eq.true&is_deleted=eq.false&select=id,type_name&order=type_name&limit=1'),
+      call(cfg, '/rest/v1/project_statuses?is_active=eq.true&is_deleted=eq.false&select=id,status_name,status_code&order=status_name'),
+      call(cfg, '/rest/v1/delivery_methodology_options?select=code&order=display_order&limit=1'),
+    ])
+    const status = statuses.find((s) => /active|in.?progress/i.test(`${s.status_code} ${s.status_name}`)) || statuses[0]
+    const start = new Date()
+    const end = new Date(Date.now() + 180 * 86400000)
+    const rows = await call(cfg, '/rest/v1/projects', {
+      method: 'POST', ...asOwner, prefer: 'return=representation',
+      body: {
+        account_id: accountId,
+        project_name: BASELINE_PROJECT,
+        project_description: 'Baseline project for the automated production-readiness gate (v1360). Recreated on every run.',
+        project_code: `PRJ-${Date.now().toString().slice(-6)}`,
+        project_type_id: types?.[0]?.id ?? null,
+        status_id: status?.id ?? null,
+        planned_start_date: start.toISOString().slice(0, 10),
+        planned_end_date: end.toISOString().slice(0, 10),
+        owner_user_id: owner.userId,
+        created_by: owner.userId,
+        created_by_user_id: owner.userId,
+        intake_status: 'draft',
+        executive_user_id: people.sponsor.userId,
+        board_required: false,
+        business_objective: 'Prove the platform end to end before release.',
+        strategic_alignment: 'Operational excellence',
+        expected_benefits_summary: 'Release with confidence; fewer production defects.',
+        benefit_owner_user_id: owner.userId,
+        delivery_methodology: methods?.[0]?.code ?? 'hybrid',
+        lifecycle_template: 'Standard',
+        stage_model: 'fixed',
+        tolerance_time_days: '10',
+        tolerance_cost_percentage: '5',
+        budget_currency: 'GBP',
+        budget_type: 'opex',
+        budget_amount: 100000,
+        funding_source: 'Operating budget',
+        budget_approval_status: 'approved',
+        initial_risk_rating: 'low',
+        complexity_rating: 'low',
+        mandate_status: 'approved',
+        business_case_status: 'approved',
+        brief_status: 'approved',
+        pid_status: 'approved',
+        benefits_review_plan_status: 'approved',
+        funding_approval_status: 'approved',
+      },
+    })
+    project = rows[0]
+  }
+  if (project.intake_status !== 'authorised') {
+    const out = await call(cfg, '/rest/v1/rpc/authorise_project', { method: 'POST', ...asOwner, body: { p_project_id: project.id } })
+    if (!out?.success) throw new Error(`Authorising the baseline project failed: ${out?.error || JSON.stringify(out)}`)
+  }
+  for (const [key, roleName] of Object.entries(BASELINE_TEAM)) {
+    const roles = await call(cfg, `/rest/v1/roles?role_name=eq.${roleName}&is_active=eq.true&select=id&limit=1`)
+    const have = await call(cfg, `/rest/v1/user_roles?user_id=eq.${people[key].userId}&project_id=eq.${project.id}&role_id=eq.${roles[0].id}&is_active=eq.true&select=id&limit=1`)
+    if (have?.length) continue
+    await call(cfg, '/rest/v1/user_roles', {
+      method: 'POST', ...asOwner, prefer: 'return=minimal',
+      body: { user_id: people[key].userId, role_id: roles[0].id, project_id: project.id, is_active: true, assigned_by: owner.userId },
+    })
+  }
+  return project.id
+}
+
 /**
  * Sign-ins, profiles, flag, members, reset. Returns { accountId, needsOnboarding, personas }; when the owner has
  * no organisation yet, needsOnboarding is true and the browser setup creates it, then calls this again.
@@ -219,7 +302,9 @@ export async function provision({ reset = true, log = console.log, personas = PE
     const r = await resetOrganisation(cfg, organisation.id, { log })
     log(`reset: ${r.deleted} row(s) deleted`)
   }
-  return writeState({ accountId: organisation.id, accountName: organisation.account_name, needsOnboarding: false, personas: strip(people) })
+  const baselineProjectId = await ensureBaselineProject(cfg, { owner, people, accountId: organisation.id })
+  log(`baseline project ready: ${BASELINE_PROJECT}`)
+  return writeState({ accountId: organisation.id, accountName: organisation.account_name, needsOnboarding: false, baselineProjectId, personas: strip(people) })
 }
 
 const strip = (people) => Object.fromEntries(Object.entries(people).map(([k, { session, ...rest }]) => [k, rest]))

@@ -67,10 +67,13 @@ export const test = base.extend({
       /**
        * Run one user-visible step and record its evidence.
        * opts: { limitMs, a11y = true | 'advisory' (scanned and reported as warnings, not failing), screenshot = true,
-       *         fullPage = true, allowConsole: RegExp[], a11yExclude: string[] }
+       *         fullPage = true, allowConsole: RegExp[], a11yExclude: string[],
+       *         check: async () => string[]  extra problems found on the page (crash screen, sideways scroll, …),
+       *         soft: true  record the problems and return instead of throwing (the crawler goes on to the next page;
+       *                     call assertNoProblems() at the end) }
        */
       async step(name, fn, opts = {}) {
-        const { limitMs = null, a11y = true, screenshot = true, fullPage = true, allowConsole = [], a11yExclude = [] } = opts
+        const { limitMs = null, a11y = true, screenshot = true, fullPage = true, allowConsole = [], a11yExclude = [], check = null, soft = false } = opts
         const mark = collectors.mark()
         await resetVitals(page)
         const started = Date.now()
@@ -86,6 +89,7 @@ export const test = base.extend({
         const happened = collectors.since(mark)
         happened.consoleErrors = happened.consoleErrors.filter((t) => !allowConsole.some((re) => re.test(t)))
         const vitals = await readVitals(page)
+        const extra = check && !error ? await check().catch((e) => [`Page check failed: ${String(e.message || e).split('\n')[0]}`]) : []
         let a11yResult = null
         if (a11y && !error) a11yResult = await scanA11y(page, { exclude: a11yExclude }).catch((e) => ({ counts: {}, violations: [], blocking: [], error: String(e.message || e) }))
 
@@ -109,10 +113,13 @@ export const test = base.extend({
           vitals,
           a11y: a11yResult && { counts: a11yResult.counts, blocking: a11yResult.blocking },
           a11yAdvisory: a11y === 'advisory',
+          problems: extra || [],
         }
         steps.push(record)
-        if (error) throw error
+        if (error && !soft) throw error
         const problems = stepProblems(record, { perfMode: perfMode() })
+        record.blocking = problems.errors.length > 0
+        if (soft) return record
         if (problems.errors.length) throw new Error(`Step "${name}" has problems:\n- ${problems.errors.join('\n- ')}`)
         return record
       },
@@ -124,6 +131,12 @@ export const test = base.extend({
         steps.push({ name, status: status === 'fail' ? 'fail' : 'pass', ms: null, screenshot: path.relative(process.cwd(), file), consoleErrors: [], pageErrors: [], failedRequests: [], slowRequests: [], vitals: {} })
         await testInfo.attach(slug(name), { path: file, contentType: 'image/png' })
         return file
+      },
+
+      /** After soft steps: fail the test, listing every page that had a blocking problem. */
+      assertNoProblems() {
+        const bad = steps.filter((s) => s.blocking || s.status === 'fail')
+        if (bad.length) throw new Error(`${bad.length} of ${steps.length} step(s) had problems (see the readiness report):\n- ${bad.slice(0, 30).map((s) => s.name).join('\n- ')}`)
       },
 
       assertNoPageErrors() {
