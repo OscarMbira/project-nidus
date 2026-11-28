@@ -1,0 +1,59 @@
+name: Production readiness gate
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  full-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium firefox
+
+      - name: Run full production-readiness gate
+        env:
+          E2E_GATE_MODE: full
+          E2E_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          E2E_PLATFORM_URL: ${{ vars.E2E_PLATFORM_URL }}
+          E2E_SIMULATOR_URL: ${{ vars.E2E_SIMULATOR_URL }}
+          E2E_PLANNER_URL: ${{ vars.E2E_PLANNER_URL }}
+          E2E_PLATFORM_USER: ${{ secrets.E2E_PLATFORM_USER }}
+          E2E_PLATFORM_PASSWORD: ${{ secrets.E2E_PLATFORM_PASSWORD }}
+          E2E_SIM_USER: ${{ secrets.E2E_SIM_USER }}
+          E2E_SIM_PASSWORD: ${{ secrets.E2E_SIM_PASSWORD }}
+          E2E_APPROVER_USER: ${{ secrets.E2E_APPROVER_USER }}
+          E2E_APPROVER_PASSWORD: ${{ secrets.E2E_APPROVER_PASSWORD }}
+          E2E_PLANNER_USER: ${{ secrets.E2E_PLANNER_USER }}
+          E2E_PLANNER_PASSWORD: ${{ secrets.E2E_PLANNER_PASSWORD }}
+          E2E_FIN_PROJECT_HOME: ${{ vars.E2E_FIN_PROJECT_HOME }}
+          E2E_ICT_PROJECT_HOME: ${{ vars.E2E_ICT_PROJECT_HOME }}
+          E2E_CON_PROJECT_HOME: ${{ vars.E2E_CON_PROJECT_HOME }}
+          E2E_COMPOSITE_PROJECT_HOME: ${{ vars.E2E_COMPOSITE_PROJECT_HOME }}
+        run: pnpm test:e2e:gate
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prod-gate-evidence
+          path: |
+            test-results/prod-gate/
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore

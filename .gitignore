@@ -36,6 +36,13 @@ dist-ssr
 # Testing
 /coverage
 *.lcov
+/test-results/
+/playwright-report/
+/e2e/.auth/*.json
+!/e2e/.auth/.gitkeep
+/e2e/.env.local
+blob-report/
+playwright/.cache/
 
 # Production builds
 /build

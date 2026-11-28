@@ -1,0 +1,115 @@
+# Plan v1360 — Production-readiness end-to-end gate (extends v1357)
+
+**PRD:** `projectprd/v1360_production_readiness_e2e_gate_PRD.md` (owner decisions D1–D10, 2026-11-28).
+**Case studies:** `Documentation/Production_Readiness_Case_Studies/scenarios/PS-01…PS-05`.
+**Status:** Approved by the owner 2026-11-28 — in progress (S0).
+**Method:** tracer-bullet slices, test-first (App_Guide). Each slice is committed; SQL numbers from `ls SQL` right
+before each file (rule 18.0). Suites run one at a time.
+
+## 1. Audit of v1357 (2026-11-28)
+
+| # | Gap | Severity | Fix in |
+|---|---|---|---|
+| G1 | Never run against a live app; no evidence; routes guessed (e.g. `/platform/risks/new`) | Blocking | S3–S8 (navigate via the sidebar; real runs) |
+| G2 | Soft assertions — steps wrapped in `if (count)`; approver path asserts nothing; a missing button passes | Blocking | S0 (`must*` helpers; no optional branches in gate specs) |
+| G3 | Feature slices only; no end-to-end project; newest features untested | Blocking | S3–S7 (PS-01…PS-05) |
+| G4 | Hand-prepared accounts and data (D7 of v1357) — not repeatable | Blocking | S1 (flagged test organisation, provisioning, reset) |
+| G5 | Performance = stopwatch only; no LCP / CLS / INP, no slow-request capture | High | S0 (metrics collector) |
+| G6 | No accessibility checks | High | S0 (`@axe-core/playwright`) |
+| G7 | No screen-by-screen coverage; no phone viewport; theme check only on a few pages | High | S2 (crawler) |
+| G8 | Admin app excluded | High | S2, S7 (Admin crawler + flows) |
+| G9 | Outbound email not suppressed — test runs would send real emails | High | S1 |
+| G10 | `SQL/v1604_tc_prod_readiness_case_study_paths.sql` reuses number v1604 (rule 18.0) | Medium | S0 (renumber) |
+| G11 | `tc_test_cases` seeded with v1357 slice paths only | Medium | S9 (add PS / crawler paths) |
+| G12 | No readiness report; evidence index only | Medium | S0 (report writer) |
+| G13 | Dev-server URLs by default — timings meaningless | Medium | S0 (`e2e/serve-builds.mjs`, D8) |
+| G14 | Everything uncommitted (another session) | Medium | S0 (commit under v1360, D1) |
+| G15 | `e2e/.env.local` holds passwords — must stay untracked | Safety | S0 (check `.gitignore`; never commit) |
+
+## 2. Prerequisites from the owner (before S1 runs)
+
+1. In `e2e/.env.local` (never committed): `E2E_SUPABASE_URL` and `E2E_SUPABASE_SERVICE_ROLE_KEY` (for provisioning and
+   reset only).
+2. A test Admin user created through the normal Admin invite / activation, with its two-factor secret in
+   `E2E_ADMIN_TOTP_SECRET` (Admin users cannot be created by script — invite-only, two checkpoints).
+3. Run each SQL file this plan produces.
+
+## 3. Slices
+
+### S0 — Take over and harden the harness
+- [x] Commit v1357's files under v1360 (not `e2e/.env.local`, `e2e/.auth/*.json`, `tools/supabase.exe`); renumber
+      its SQL (G10, G14, G15). → `SQL/v1612_tc_prod_readiness_case_study_paths.sql`; `.gitignore` covers the env file
+      and saved sign-ins.
+- [x] Strict helpers: `mustSee`, `mustClick`, `formChecks(page, spec)` (empty save → messages + no success; invalid
+      values; valid save → success message with reference; reload shows values; Audit tab; unsaved-changes guard);
+      `confirmFirst(action)`; `sidebar.go('Section › Page')` (G2). → `e2e/helpers/strict.js`.
+- [x] Evidence fixture: per-step screenshot, console / page-error / failed-request capture per step, timings,
+      LCP / CLS / INP collector (injected script), axe scan per page (G5, G6). → `evidence.step(name, fn, opts)` in
+      `e2e/fixtures/evidence.js`, `e2e/helpers/vitals.js`, `e2e/helpers/a11y.js`; also slow requests (> 5 s) and
+      HTTP ≥ 400 responses; service workers blocked so the offline cache never serves stale pages.
+- [x] `e2e/serve-builds.mjs`: build Platform, Simulator, Planner and serve the built files on their ports (D8, G13).
+      The Playwright config serves the builds itself (`webServer`, a busy port is an error); `E2E_SERVE=dev` tests
+      running dev servers instead; `run.mjs` builds first unless `--skip-build`.
+- [x] Readiness report writer → `Documentation/Production_Readiness_Runs/<date>_<run>.md` (G12, D10). →
+      `e2e/helpers/report.js` + reporter `e2e/reporters/readiness.mjs`; full gate runs only (others write into the
+      evidence folder); skipped tests make the verdict NOT READY; a run in which nothing ran writes nothing.
+- [x] Tests for the helpers and the report writer (no browser). → `node --test e2e/__tests__/harness.test.mjs`
+      (Node's runner, like `test-runner/__tests__`, instead of Vitest: no app config needed), plus the browser
+      self-test of the fixture `node e2e/run.mjs -- --project=harness-selftest` with `E2E_SERVE=dev`.
+
+### S1 — Test organisation, users, reset, email suppression
+- [ ] SQL: `accounts.is_e2e_test`; `e2e_reset_test_organisation(account)` (service role; refuses unflagged accounts;
+      deletes the organisation's project data in dependency order, reusing the v1358 delete plan); outbound email
+      and notices skipped for flagged organisations; SQL tests (refusal, reset, suppression).
+- [ ] `e2e/setup/provision.mjs`: create / update test users (admin API), the flagged organisation(s) (Platform and
+      Planner editions), roles, regional settings, tax code, industries — idempotent.
+- [ ] Global setup: provision (if needed) → reset → sign in each persona (saved sign-in state).
+
+### S2 — Screen crawler
+- [ ] Read each role's rendered sidebar; visit every page; per page: screenshot (light, dark), phone screenshot,
+      console / network errors, crash screen, LCP / CLS, axe; results table for the report.
+- [ ] Roles: Account Owner / PMO Admin, Project Manager, Team Member (Platform); learner (Simulator); Planner user.
+- [ ] Admin crawler with the two-factor code generated from `E2E_ADMIN_TOTP_SECRET`.
+
+### S3 — PS-01 Example Freight (tracer bullet for the scenario helpers)
+- [ ] Spec per the case study; run; fix loop (D9); evidence.
+### S4 — PS-02 Example Bank
+- [ ] Spec; run; fix loop.
+### S5 — PS-03 Example Roads Authority
+- [ ] Spec; run; fix loop.
+### S6 — PS-04 Example Group
+- [ ] Spec; run; fix loop.
+### S7 — PS-05 Organisation setup and integrations (+ Admin flows)
+- [ ] Spec; run; fix loop.
+
+### S8 — Full baseline run (both browsers) and fixes
+- [ ] `pnpm test:e2e:gate` end to end; performance misses as warnings (D7); readiness report committed.
+- [ ] Fix loop on everything found (D9); list decisions needed for the owner.
+- [ ] Owner confirms the performance limits → misses fail from then on.
+
+### S9 — CI, Testing Centre paths, documents, close
+- [ ] Update `prod-readiness-gate.yml` / `e2e-pr-smoke.yml` (builds + serve; secrets; artifacts).
+- [ ] `tc_test_cases` paths for PS-01…05 and the crawler (G11).
+- [ ] Guide `Documentation/Production_Readiness_Gate_v1360_Guide.md`; mark v1357's feature slices as the regression
+      pack; close v1357 and v1360.
+
+## 4. Fix loop (D9)
+
+Run → read the failure (screenshot, trace, console) → classify: test fault / product defect / needs a decision →
+fix with a regression test (unit or spec) → re-run the failing spec → commit → continue. Decisions are collected and
+put to the owner one at a time.
+
+## 5. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Test data beside real data in one Supabase project | Flag + guarded reset (service role only, refuses unflagged); all scenario writes go through the app under RLS |
+| Real emails sent during runs | Suppression for flagged organisations, tested in SQL |
+| Long runs (two browsers, five roles, two themes, phone) | Run in stages (`--project`), crawler parallel per role where safe; expect 1–2 h |
+| Flaky timing | Playwright auto-wait; one retry only in CI; timings measured, not slept |
+| A scenario blocked by a product decision | Collected and asked; the rest of the gate continues |
+| Admin two-factor | Secret only in env; generated per run |
+
+## 6. Review
+
+(to be completed after implementation)

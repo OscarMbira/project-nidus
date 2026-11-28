@@ -1,0 +1,148 @@
+import './load-env.mjs'
+import { defineConfig, devices } from '@playwright/test'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { APPS, previewCommand } from './serve-builds.mjs'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const gateMode = process.env.E2E_GATE_MODE === 'smoke' ? 'smoke' : 'full'
+const isFullGate = gateMode === 'full'
+// One run id for the main process and every worker (workers inherit this environment) — v1360 S0.
+process.env.E2E_RUN_ID ||= new Date().toISOString().replace(/[:.]/g, '-')
+// Production builds by default (D8); E2E_SERVE=dev tests already-running development servers instead.
+const serveBuilds = process.env.E2E_SERVE !== 'dev'
+
+const platformUrl = process.env.E2E_PLATFORM_URL || 'http://localhost:5173'
+const simulatorUrl = process.env.E2E_SIMULATOR_URL || 'http://localhost:5174'
+const plannerUrl = process.env.E2E_PLANNER_URL || 'http://localhost:5176'
+
+/** @param {string} url */
+function assertNonProductionUrl(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    const blockedExact = new Set(['nidus.app', 'www.nidus.app', 'app.nidus.app'])
+    if (blockedExact.has(host) || host.endsWith('.nidus.app')) {
+      throw new Error(`Refusing E2E against production-like host: ${host}`)
+    }
+  } catch (err) {
+    if (String(err.message || err).includes('Refusing')) throw err
+  }
+}
+
+assertNonProductionUrl(platformUrl)
+assertNonProductionUrl(simulatorUrl)
+assertNonProductionUrl(plannerUrl)
+
+const authDir = path.join(__dirname, '.auth')
+
+export default defineConfig({
+  testDir: __dirname,
+  fullyParallel: false,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  workers: 1,
+  timeout: 120_000,
+  expect: { timeout: 15_000 },
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: path.join(__dirname, '..', 'playwright-report') }],
+    ['json', { outputFile: path.join(__dirname, '..', 'test-results', 'playwright-results.json') }],
+    [path.join(__dirname, 'reporters', 'readiness.mjs')],
+  ],
+  // Serve the built apps; a port already in use (e.g. a dev server) is an error, so timings never come from dev.
+  webServer: serveBuilds
+    ? Object.keys(APPS).map((name) => ({
+        command: previewCommand(name),
+        url: APPS[name].url,
+        reuseExistingServer: false,
+        timeout: 120_000,
+        stdout: 'ignore',
+        stderr: 'pipe',
+      }))
+    : undefined,
+  outputDir: path.join(__dirname, '..', 'test-results', 'artifacts'),
+  use: {
+    trace: isFullGate ? 'on' : 'retain-on-failure',
+    video: isFullGate ? 'on' : 'retain-on-failure',
+    screenshot: 'off',
+    // The app's offline cache (PWA service worker) must not serve stale pages between runs.
+    serviceWorkers: 'block',
+    actionTimeout: 20_000,
+    navigationTimeout: 45_000,
+  },
+  projects: [
+    // v1360 S0: the evidence fixture against a local page (no apps). Run with E2E_SERVE=dev.
+    { name: 'harness-selftest', testMatch: /__tests__[\\/]harness\.selftest\.spec\.js$/, use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'setup-platform',
+      testMatch: /auth\.setup\.platform\.js/,
+      use: { baseURL: platformUrl },
+    },
+    {
+      name: 'setup-simulator',
+      testMatch: /auth\.setup\.simulator\.js/,
+      use: { baseURL: simulatorUrl },
+    },
+    {
+      name: 'setup-approver',
+      testMatch: /auth\.setup\.approver\.js/,
+      use: { baseURL: platformUrl },
+    },
+    {
+      name: 'setup-planner',
+      testMatch: /auth\.setup\.planner\.js/,
+      use: { baseURL: plannerUrl },
+    },
+    {
+      name: 'platform-chromium',
+      dependencies: ['setup-platform'],
+      testMatch: /case-studies\/CS-0[1-4].*|smoke\/pr-smoke/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'platform-firefox',
+      dependencies: ['setup-platform'],
+      testMatch: /case-studies\/CS-0[1-4].*|smoke\/pr-smoke/,
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'platform-gate-chromium',
+      dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
+      testMatch: /CS-05-parity-performance-gate|case-studies\/industry\//,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'platform-gate-firefox',
+      dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
+      testMatch: /CS-05-parity-performance-gate|case-studies\/industry\//,
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'planner-chromium',
+      dependencies: ['setup-planner'],
+      testMatch: /planner-smoke/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: plannerUrl,
+        storageState: path.join(authDir, 'planner.json'),
+      },
+    },
+  ],
+  metadata: { gateMode, platformUrl, simulatorUrl, plannerUrl, serve: serveBuilds ? 'builds' : 'dev' },
+})
