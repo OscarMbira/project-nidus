@@ -102,10 +102,31 @@ build. Owner actions: rotate the service key if any build made before the fix wa
 `VITE_…SERVICE_ROLE_KEY` settings without `VITE_`.
 
 ### S2 — Screen crawler
-- [ ] Read each role's rendered sidebar; visit every page; per page: screenshot (light, dark), phone screenshot,
+- [x] Read each role's rendered sidebar; visit every page; per page: screenshot (light, dark), phone screenshot,
       console / network errors, crash screen, LCP / CLS, axe; results table for the report.
-- [ ] Roles: Account Owner / PMO Admin, Project Manager, Team Member (Platform); learner (Simulator); Planner user.
+      → `e2e/crawler/` (projects `crawl-chromium` / `crawl-firefox`); each role signs in itself (the app keeps the
+      session in sessionStorage, which saved storage state does not carry); soft steps so one bad page does not stop
+      the crawl; `E2E_CRAWL_ONLY` / `E2E_CRAWL_LIMIT` for re-checks; `e2e/tools/summarise-run.mjs` groups problems
+      by cause. Owner: 60 pages.
+- [~] Roles: Account Owner / PMO Admin, Project Manager, Team Member (Platform) — baseline project created and
+      authorised by provisioning after every reset (owner decision 2026-11-28; crawl again after PS-01 adds its
+      project). Simulator learner and Planner user: next.
 - [ ] Admin crawler with the two-factor code generated from `E2E_ADMIN_TOTP_SECRET`.
+
+**Findings and fixes from the S2 runs (D9):**
+- F6 *defect, fixed (3b19fbb3):* dashboard insights and the AI context queried columns that do not exist
+  (risk_reference, issue_reference, issues.status_enum, approval_status) — every query 400.
+- F7 *defect, fixed (3b19fbb3):* `users` / `projects` have no organisation_id — Portfolio Collisions, Planning Hub,
+  AI plan generator, micro plans and Unlinked Mandates never found the organisation.
+- F8 *defect, fixed (SQL v1615, run 2026-11-28):* validate_project_readiness and authorise_project stored the
+  sign-in id in columns referencing users(id) — no project could be validated or authorised.
+- F9 *accessibility, fixed (3b19fbb3, d6a87073, bce62e10):* zoom disabled app-wide; sidebar active item and every
+  brand-filled button below 4.5:1 (colours are data — now darkened just enough, `colorContrast.js`); dark-mode
+  placeholders; 138 icon-only Back buttons unnamed; unnamed selects / inputs / checkboxes; Tailwind
+  amber/emerald/sky-600 under white text.
+- F10 *for PS-01 to confirm:* the Create Project wizard always saves funding_source empty, but readiness requires
+  it; the budget currency list is hard-coded (USD/EUR/GBP/ZWL/ZAR) instead of the organisation's regional settings.
+- Known, not mine: `aiInsightsService.test.js › getOrgInsightsEnabled` already failed before these changes.
 
 ### S3 — PS-01 Example Freight (tracer bullet for the scenario helpers)
 - [ ] Spec per the case study; run; fix loop (D9); evidence.
