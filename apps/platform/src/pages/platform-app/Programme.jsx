@@ -149,7 +149,7 @@ export default function Programme() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         {toast && (
-          <div className={`mb-4 p-3 rounded-lg ${toast.type === 'success' ? 'bg-green-900/30 text-green-200' : 'bg-red-900/30 text-red-200'}`}>
+          <div className={`mb-4 p-3 rounded-lg ${toast.type === 'success' ? 'bg-green-100 dark:bg-green-900/30 text-green-200' : 'bg-red-100 dark:bg-red-900/30 text-red-200'}`}>
             {toast.message}
           </div>
         )}
@@ -272,7 +272,7 @@ export default function Programme() {
                   <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">{programme.programme_description}</p>
                 )}
                 <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
-                  <span className={programme.programme_status === 'active' ? 'text-green-400' : 'text-gray-600'}>
+                  <span className={programme.programme_status === 'active' ? 'text-green-700 dark:text-green-400' : 'text-gray-600'}>
                     {programme.programme_status || 'Unknown'}
                   </span>
                   {programme.programme_owner && (

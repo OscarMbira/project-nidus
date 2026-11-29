@@ -99,7 +99,7 @@ function IssueReportOptionsSectionBody({
           rows={4}
           className={`w-full px-3 py-2 border rounded-lg ${
             readOnly
-              ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+              ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
               : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
           }`}
           placeholder="Overall summary of the options analysis..."
@@ -163,7 +163,7 @@ function IssueReportOptionsSectionBody({
                   readOnly={readOnly}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   }`}
                   placeholder="Brief title for this option"
@@ -181,7 +181,7 @@ function IssueReportOptionsSectionBody({
                   rows={3}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   }`}
                   placeholder="Detailed description of this option"
@@ -200,7 +200,7 @@ function IssueReportOptionsSectionBody({
                     rows={4}
                     className={`w-full px-3 py-2 border rounded-lg ${
                       readOnly
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                         : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                     }`}
                     placeholder="List advantages..."
@@ -218,7 +218,7 @@ function IssueReportOptionsSectionBody({
                     rows={4}
                     className={`w-full px-3 py-2 border rounded-lg ${
                       readOnly
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                         : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                     }`}
                     placeholder="List disadvantages..."
@@ -237,7 +237,7 @@ function IssueReportOptionsSectionBody({
                   rows={3}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   }`}
                   placeholder="Assess feasibility..."
@@ -256,7 +256,7 @@ function IssueReportOptionsSectionBody({
                     rows={3}
                     className={`w-full px-3 py-2 border rounded-lg ${
                       readOnly
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                         : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                     }`}
                     placeholder="Cost impact..."
@@ -274,7 +274,7 @@ function IssueReportOptionsSectionBody({
                     rows={3}
                     className={`w-full px-3 py-2 border rounded-lg ${
                       readOnly
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                         : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                     }`}
                     placeholder="Schedule impact..."
@@ -292,7 +292,7 @@ function IssueReportOptionsSectionBody({
                     rows={3}
                     className={`w-full px-3 py-2 border rounded-lg ${
                       readOnly
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                         : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                     }`}
                     placeholder="Risk impact..."
@@ -323,7 +323,7 @@ function IssueReportOptionsSectionBody({
             rows={4}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             } ${errors.recommendation ? 'border-red-500' : ''}`}
             placeholder="Recommended option and solution..."
@@ -344,7 +344,7 @@ function IssueReportOptionsSectionBody({
             rows={4}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             }`}
             placeholder="Why this option is recommended..."

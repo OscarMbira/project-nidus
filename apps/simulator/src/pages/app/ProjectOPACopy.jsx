@@ -184,7 +184,7 @@ function ProjectOPACopyBody() {
             type="button"
             onClick={() => setStep(i)}
             className={`px-3 py-1 rounded-full text-xs font-medium ${
-              i === step ? 'bg-sky-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+              i === step ? 'bg-sky-700 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}
           >
             {i + 1}. {label}

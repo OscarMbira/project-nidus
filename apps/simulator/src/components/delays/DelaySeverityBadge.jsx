@@ -1,9 +1,9 @@
 export default function DelaySeverityBadge({ severity }) {
   const s = (severity || 'medium').toLowerCase()
   const map = {
-    low: 'bg-slate-600/80 text-slate-100',
+    low: 'bg-slate-600/80 text-gray-900 dark:text-slate-100',
     medium: 'bg-amber-600/90 text-white',
-    high: 'bg-orange-600 text-white',
+    high: 'bg-orange-700 text-white',
     critical: 'bg-red-700 text-white',
   }
   return (

@@ -62,7 +62,7 @@ export default function ExceptionReportPrintView({
         </button>
         <button
           onClick={handlePrint}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
         >
           <Printer className="h-4 w-4" />
           Print

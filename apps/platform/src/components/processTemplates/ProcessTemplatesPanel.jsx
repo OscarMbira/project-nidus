@@ -4,9 +4,9 @@ import { getTemplatesByGroup, getTemplateListPath, resolvePath } from './process
 import { canCreateMasterTemplate } from '../../services/processTemplatesService'
 
 const KIND_BADGE = {
-  new: 'bg-blue-900/50 text-blue-300 border-blue-700',
-  existing: 'bg-emerald-900/40 text-emerald-300 border-emerald-700',
-  partial: 'bg-amber-900/40 text-amber-300 border-amber-700',
+  new: 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border-blue-700',
+  existing: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-700',
+  partial: 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-700',
 }
 
 export default function ProcessTemplatesPanel({ groupId, roleKey, hubBase }) {

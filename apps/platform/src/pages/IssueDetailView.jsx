@@ -457,7 +457,7 @@ export default function IssueDetailView() {
           {issue.status === 'resolved' && (
             <button
               onClick={() => handleStatusChange('closed')}
-              className="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-sm disabled:cursor-not-allowed disabled:opacity-50"
+              className="px-3 py-1 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded text-sm disabled:cursor-not-allowed disabled:opacity-50"
               disabled={lifecycleLocked}
             >
               Close Issue

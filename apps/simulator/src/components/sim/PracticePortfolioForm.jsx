@@ -201,8 +201,8 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               onClick={() => setActiveSection(tab.id)}
               className={`px-3 py-2 text-sm border-b-2 whitespace-nowrap ${
                 activeSection === tab.id
-                  ? 'border-blue-500 text-blue-400'
-                  : 'border-transparent text-gray-400 hover:text-gray-300'
+                  ? 'border-blue-500 text-blue-700 dark:text-blue-400'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-300'
               }`}
             >
               {tab.label}
@@ -546,7 +546,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                         onChange={(num) => updateBudgetItem(index, 'amount', num != null ? num : '')}
                         placeholder="0"
                         min={0}
-                        inputClassName="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                        inputClassName="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                       />
                     </div>
                     <div className="col-span-2">

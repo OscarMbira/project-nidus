@@ -12,7 +12,7 @@ export default function PlanHealthScoreCard({ score, loading, onRecalculate }) {
   const label =
     v == null ? '—' : v >= 75 ? 'Healthy' : v >= 50 ? 'Watch' : 'At risk'
   const color =
-    v == null ? 'text-gray-400' : v >= 75 ? 'text-emerald-400' : v >= 50 ? 'text-amber-400' : 'text-red-400'
+    v == null ? 'text-gray-500 dark:text-gray-400' : v >= 75 ? 'text-emerald-700 dark:text-emerald-400' : v >= 50 ? 'text-amber-700 dark:text-amber-400' : 'text-red-700 dark:text-red-400'
 
   return (
     <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/80 p-4 shadow-lg">

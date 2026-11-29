@@ -79,11 +79,11 @@ export default function SimulationRunDashboard() {
       {tickMsg && <div className="text-sm text-red-600">{tickMsg}</div>}
       <SimPhaseProgressBar activeStage={run.active_stage || 'initiation'} theme={theme} />
       <div className="grid lg:grid-cols-2 gap-6">
-        <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-700 bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
+        <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
           <h2 className="font-semibold mb-3">Project health</h2>
           <SimHealthGauges health={run.project_health} theme={theme} />
         </section>
-        <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-700 bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
+        <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
           <h2 className="font-semibold mb-3">EVM snapshot</h2>
           <SimEVMPanel evm={run.evm_snapshot} theme={theme} />
           <Link className="mt-3 inline-block text-sm text-blue-600" to={`/simulator/run/${runId}/evm`}>
@@ -102,11 +102,11 @@ export default function SimulationRunDashboard() {
           Exception flow
         </Link>
       </div>
-      <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-700 bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
+      <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
         <h2 className="font-semibold mb-3">NPC team</h2>
         <SimNPCTeamView assignments={assignments} memory={memory} runId={runId} onMessageSent={() => loadNpcMemory(runId).then(setMemory).catch(() => {})} />
       </section>
-      <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-700 bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
+      <section className={`rounded-xl border p-4 ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/40' : 'border-gray-200 bg-white'}`}>
         <h2 className="font-semibold mb-3">Activity</h2>
         <SimActivityFeed items={feed} theme={theme} />
       </section>

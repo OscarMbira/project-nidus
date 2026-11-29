@@ -303,7 +303,7 @@ export default function DailyScrum() {
                 )}
                 <button
                   onClick={resetTimer}
-                  className="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-sm"
+                  className="px-3 py-1 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded text-sm"
                 >
                   Reset
                 </button>

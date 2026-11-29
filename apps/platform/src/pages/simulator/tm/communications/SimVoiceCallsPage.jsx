@@ -9,10 +9,10 @@ import PlanningProjectBar, { usePlanningProjectId } from '../../../../components
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
 
 const STATUS_COLORS = {
-  scheduled:   'bg-blue-900/40 text-blue-300 border-blue-700',
-  in_progress: 'bg-amber-900/40 text-amber-300 border-amber-700',
-  completed:   'bg-emerald-900/40 text-emerald-300 border-emerald-700',
-  cancelled:   'bg-slate-700 text-slate-300 border-slate-600',
+  scheduled:   'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-700',
+  in_progress: 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-700',
+  completed:   'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-700',
+  cancelled:   'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-slate-300 border-gray-300 dark:border-slate-600',
 }
 
 const EMPTY_FORM = {

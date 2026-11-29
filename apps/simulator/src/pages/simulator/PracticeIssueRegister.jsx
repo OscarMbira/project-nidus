@@ -148,12 +148,12 @@ export default function PracticeIssueRegister() {
                 <span
                   className={`px-2 py-1 text-xs rounded ${
                     issue.priority === 'critical'
-                      ? 'bg-red-900/40 text-red-200'
+                      ? 'bg-red-100 dark:bg-red-900/40 text-red-200'
                       : issue.priority === 'high'
-                        ? 'bg-orange-900/40 text-orange-200'
+                        ? 'bg-orange-100 dark:bg-orange-900/40 text-orange-200'
                         : issue.priority === 'medium'
-                          ? 'bg-yellow-900/40 text-yellow-200'
-                          : 'bg-green-900/40 text-green-200'
+                          ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-200'
+                          : 'bg-green-100 dark:bg-green-900/40 text-green-200'
                   }`}
                 >
                   {issue.priority}

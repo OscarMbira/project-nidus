@@ -171,7 +171,7 @@ export default function RoleSelection() {
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
             <div className="p-3 bg-blue-600 rounded-full">
-              <User className="h-10 w-10 text-white" />
+              <User className="h-10 w-10 text-gray-900 dark:text-white" />
             </div>
           </div>
           <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">
@@ -241,7 +241,7 @@ export default function RoleSelection() {
                       <div className={`p-2 rounded-lg ${
                         isSelected
                           ? 'bg-blue-600 text-white'
-                          : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                          : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       }`}>
                         <Icon className="h-6 w-6" />
                       </div>
@@ -262,7 +262,7 @@ export default function RoleSelection() {
                         : 'border-gray-300 dark:border-gray-600'
                     }`}>
                       {isSelected && (
-                        <CheckCircle className="h-4 w-4 text-white" />
+                        <CheckCircle className="h-4 w-4 text-gray-900 dark:text-white" />
                       )}
                     </div>
                   </div>

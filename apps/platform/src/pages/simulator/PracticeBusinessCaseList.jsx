@@ -16,7 +16,7 @@ const STATUS_COLORS = {
   refined: 'bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200',
   approved: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200',
   under_review: 'bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200',
-  archived: 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400',
+  archived: 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300',
 }
 
 const STATUS_OPTIONS = [

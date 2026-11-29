@@ -22,7 +22,7 @@ export default function DashboardRegisterTabBar({
   const tabBtn = (active) =>
     `inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-sm font-medium transition-colors ${
       active
-        ? 'bg-sky-600 text-white'
+        ? 'bg-sky-700 text-white'
         : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
     }`
 

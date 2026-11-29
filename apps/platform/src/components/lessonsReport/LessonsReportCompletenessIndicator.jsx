@@ -76,7 +76,7 @@ export default function LessonsReportCompletenessIndicator({ completeness }) {
                 ? 'text-green-600 dark:text-green-400'
                 : section.completeness_percentage > 0
                 ? 'text-orange-600 dark:text-orange-400'
-                : 'text-gray-400'
+                : 'text-gray-500 dark:text-gray-400'
             }`}>
               {Math.round(section.completeness_percentage)}%
             </span>

@@ -258,7 +258,7 @@ function ResourceSkillsBody({ resourceId, onClose, onSave }) {
                             key={i}
                             className={`h-3 w-3 ${
                               i < getProficiencyStars(skill.proficiency_level)
-                                ? 'fill-yellow-400 text-yellow-400'
+                                ? 'fill-yellow-400 text-yellow-700 dark:text-yellow-400'
                                 : 'text-gray-300 dark:text-gray-600'
                             }`}
                           />

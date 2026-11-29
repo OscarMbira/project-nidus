@@ -120,12 +120,12 @@ const EventModal = ({ event, onResponse, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className={`w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+      <div className={`w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl ${theme === 'dark' ? 'bg-white dark:bg-gray-800' : 'bg-white'}`}>
         {/* Header */}
-        <div className={`p-4 border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
+        <div className={`p-4 border-b ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700' : 'border-gray-200'}`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className={`p-2 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-100'}`}>
+              <div className={`p-2 rounded-lg ${theme === 'dark' ? 'bg-gray-100 dark:bg-gray-700' : 'bg-gray-100'}`}>
                 {getCategoryIcon(event.category)}
               </div>
               <div>
@@ -135,7 +135,7 @@ const EventModal = ({ event, onResponse, onClose }) => {
                     {getSeverityLabel(event.severity)}
                   </span>
                 </div>
-                <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'} capitalize`}>
+                <p className={`text-xs ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-500'} capitalize`}>
                   {event.category} Event
                 </p>
               </div>
@@ -149,19 +149,19 @@ const EventModal = ({ event, onResponse, onClose }) => {
           {event.npc && (
             <div className="flex items-start space-x-4 mb-4">
               <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                <span className="text-white font-bold text-lg">
+                <span className="text-gray-900 dark:text-white font-bold text-lg">
                   {event.npc.name.charAt(0)}
                 </span>
               </div>
               <div className="flex-1">
                 <div className="flex items-center space-x-2 mb-1">
                   <span className="font-medium">{event.npc.name}</span>
-                  <span className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                  <span className={`text-xs ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-500'}`}>
                     {event.npc.role}
                   </span>
                 </div>
-                <div className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-100'}`}>
-                  <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+                <div className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-100 dark:bg-gray-700' : 'bg-gray-100'}`}>
+                  <p className={`text-sm ${theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'}`}>
                     {event.description}
                   </p>
                 </div>
@@ -171,13 +171,13 @@ const EventModal = ({ event, onResponse, onClose }) => {
 
           {/* Options */}
           {!event.npc && (
-            <p className={`mb-4 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+            <p className={`mb-4 ${theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'}`}>
               {event.description}
             </p>
           )}
 
           <div className="space-y-3">
-            <p className={`text-sm font-medium ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm font-medium ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
               How do you respond?
             </p>
             {event.options.map((option, index) => (
@@ -193,7 +193,7 @@ const EventModal = ({ event, onResponse, onClose }) => {
                     : showFeedback
                     ? 'opacity-50 cursor-not-allowed'
                     : theme === 'dark'
-                    ? 'border-gray-700 hover:border-gray-600'
+                    ? 'border-gray-200 dark:border-gray-700 hover:border-gray-600'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
@@ -204,12 +204,12 @@ const EventModal = ({ event, onResponse, onClose }) => {
                         ? 'bg-green-500 text-white'
                         : 'bg-yellow-500 text-white'
                       : theme === 'dark'
-                      ? 'bg-gray-700'
+                      ? 'bg-gray-100 dark:bg-gray-700'
                       : 'bg-gray-200'
                   }`}>
                     {String.fromCharCode(65 + index)}
                   </span>
-                  <span className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <span className={`text-sm ${theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'}`}>
                     {option.text}
                   </span>
                 </div>
@@ -243,14 +243,14 @@ const EventModal = ({ event, onResponse, onClose }) => {
                   +{feedback.score} pts
                 </span>
               </div>
-              <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+              <p className={`text-sm ${theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'}`}>
                 {feedback.text}
               </p>
 
               {/* Impact indicators */}
               {feedback.impact && Object.keys(feedback.impact).length > 0 && (
                 <div className="mt-3 pt-3 border-t border-gray-300 dark:border-gray-600">
-                  <p className={`text-xs font-medium mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                  <p className={`text-xs font-medium mb-2 ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-500'}`}>
                     Impact on Project:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -277,7 +277,7 @@ const EventModal = ({ event, onResponse, onClose }) => {
 
         {/* Footer */}
         {showFeedback && (
-          <div className={`p-4 border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
+          <div className={`p-4 border-t ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700' : 'border-gray-200'}`}>
             <button
               onClick={handleContinue}
               className="w-full py-3 px-4 rounded-lg font-medium bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700"

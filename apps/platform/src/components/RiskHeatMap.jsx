@@ -24,7 +24,7 @@ export default function RiskHeatMap({ risks }) {
 
   const getTextColor = (prob, impact) => {
     const score = prob * impact
-    if (score >= 6) return 'text-white'
+    if (score >= 6) return 'text-gray-900 dark:text-white'
     return 'text-gray-900 dark:text-gray-100'
   }
 
@@ -41,7 +41,7 @@ export default function RiskHeatMap({ risks }) {
           <table className="w-full border-collapse">
             <thead>
               <tr>
-                <th className="border border-gray-300 dark:border-gray-600 p-2 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700">
+                <th className="border border-gray-300 dark:border-gray-600 p-2 text-xs text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700">
                   Probability →
                   <br />
                   Impact ↓
@@ -49,7 +49,7 @@ export default function RiskHeatMap({ risks }) {
                 {impactLabels.map((label, idx) => (
                   <th
                     key={idx}
-                    className="border border-gray-300 dark:border-gray-600 p-2 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700"
+                    className="border border-gray-300 dark:border-gray-600 p-2 text-xs text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700"
                   >
                     {label}
                   </th>
@@ -59,7 +59,7 @@ export default function RiskHeatMap({ risks }) {
             <tbody>
               {grid.map((row, probIdx) => (
                 <tr key={probIdx}>
-                  <td className="border border-gray-300 dark:border-gray-600 p-2 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700 font-medium">
+                  <td className="border border-gray-300 dark:border-gray-600 p-2 text-xs text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 font-medium">
                     {probabilityLabels[probIdx]}
                   </td>
                   {row.map((cellRisks, impactIdx) => {

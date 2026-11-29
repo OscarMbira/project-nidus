@@ -173,7 +173,7 @@ export default function GlobalSearchModal({ open, onClose, sim = false }) {
               type="button"
               onClick={() => goTo(item)}
               className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
-                idx === selectedIndex ? 'bg-blue-600/20 text-white' : 'text-gray-300 hover:bg-gray-800'
+                idx === selectedIndex ? 'bg-blue-600/20 text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
             >
               {item.kind === 'favourite' && <Star className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />}

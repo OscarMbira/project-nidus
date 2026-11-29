@@ -329,7 +329,7 @@ function MobileMenuItem({ item, menuItems, onClick, level = 0, currentProjectId 
             <span className="flex-1">{item.menu_label}</span>
             {item.badge_text && (
               <span
-                className="px-2 py-0.5 text-xs rounded-full font-medium text-white"
+                className="px-2 py-0.5 text-xs rounded-full font-medium text-gray-900 dark:text-white"
                 style={{ backgroundColor: item.badge_color || '#EF4444' }}
               >
                 {item.badge_text}

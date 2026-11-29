@@ -291,7 +291,7 @@ function OrganisationAuthoritiesBody() {
                     <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{row.min_amount} – {row.max_amount ?? '∞'} {row.currency}</td>
                     <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">L{row.required_approval_level}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${row.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${row.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>
                         {row.is_active ? 'Active' : 'Inactive'}
                       </span>
                     </td>
@@ -314,7 +314,7 @@ function OrganisationAuthoritiesBody() {
               <div key={row.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 space-y-2">
                 <div className="flex items-start justify-between">
                   <RowNumberBadge number={getDisplayRowNumber(index)} />
-                  <span className={`px-2 py-0.5 text-xs rounded-full ${row.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
+                  <span className={`px-2 py-0.5 text-xs rounded-full ${row.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>
                     {row.is_active ? 'Active' : 'Inactive'}
                   </span>
                 </div>

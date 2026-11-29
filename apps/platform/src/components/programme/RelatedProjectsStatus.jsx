@@ -35,7 +35,7 @@ export default function RelatedProjectsStatus({ projects = [] }) {
       case 'cancelled':
         return 'text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30';
       default:
-        return 'text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700';
+        return 'text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700';
     }
   };
 

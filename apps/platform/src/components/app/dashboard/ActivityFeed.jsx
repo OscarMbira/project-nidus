@@ -20,12 +20,12 @@ const activityIcons = {
 };
 
 const activityColors = {
-  created: 'text-green-400',
-  updated: 'text-blue-400',
-  deleted: 'text-red-400',
-  completed: 'text-purple-400',
-  assigned: 'text-yellow-400',
-  default: 'text-gray-400',
+  created: 'text-green-700 dark:text-green-400',
+  updated: 'text-blue-700 dark:text-blue-400',
+  deleted: 'text-red-700 dark:text-red-400',
+  completed: 'text-purple-700 dark:text-purple-400',
+  assigned: 'text-yellow-700 dark:text-yellow-400',
+  default: 'text-gray-500 dark:text-gray-400',
 };
 
 const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, filterProjectIds = null }) {

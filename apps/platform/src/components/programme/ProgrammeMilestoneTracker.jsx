@@ -42,7 +42,7 @@ export default function ProgrammeMilestoneTracker({ milestones = [] }) {
 
   const getStatusColor = (milestone) => {
     if (milestone.milestone_status === 'completed') return 'text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30';
-    if (milestone.milestone_status === 'cancelled') return 'text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700';
+    if (milestone.milestone_status === 'cancelled') return 'text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700';
     if (!milestone.milestone_date) return 'text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30';
     const milestoneDate = parseISO(milestone.milestone_date);
     if (isBefore(milestoneDate, now)) return 'text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30';

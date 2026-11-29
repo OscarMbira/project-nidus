@@ -127,7 +127,7 @@ export default function RiskMatrixChart({ projectId, risks = [] }) {
                       title={risksInCell.length > 0 ? risksInCell.map(r => r.risk_title).join('\n') : 'No risks'}
                     >
                       {risksInCell.length > 0 && (
-                        <span className="text-white text-sm font-bold">
+                        <span className="text-gray-900 dark:text-white text-sm font-bold">
                           {risksInCell.length}
                         </span>
                       )}

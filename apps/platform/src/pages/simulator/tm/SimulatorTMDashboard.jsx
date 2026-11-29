@@ -4,12 +4,12 @@ import { simDb } from '../../../services/supabase/supabaseClient'
 import { CheckSquare, GitBranch, Clock, MessageCircle, ShieldAlert, Gavel } from 'lucide-react'
 
 const QUICK_LINKS = [
-  { label: 'My Tasks', path: '/simulator/tm/tasks', icon: CheckSquare, color: 'text-blue-400' },
-  { label: 'My Plans', path: '/simulator/tm/plans/my-plans', icon: GitBranch, color: 'text-indigo-400' },
-  { label: 'Timesheets', path: '/simulator/tm/timesheets', icon: Clock, color: 'text-emerald-400' },
-  { label: 'Team Chat', path: '/simulator/tm/communications/chat', icon: MessageCircle, color: 'text-purple-400' },
-  { label: 'Risk Register', path: '/simulator/pm/risks', icon: ShieldAlert, color: 'text-amber-400' },
-  { label: 'Decision Log', path: '/simulator/tm/decisions', icon: Gavel, color: 'text-rose-400' },
+  { label: 'My Tasks', path: '/simulator/tm/tasks', icon: CheckSquare, color: 'text-blue-700 dark:text-blue-400' },
+  { label: 'My Plans', path: '/simulator/tm/plans/my-plans', icon: GitBranch, color: 'text-indigo-700 dark:text-indigo-400' },
+  { label: 'Timesheets', path: '/simulator/tm/timesheets', icon: Clock, color: 'text-emerald-700 dark:text-emerald-400' },
+  { label: 'Team Chat', path: '/simulator/tm/communications/chat', icon: MessageCircle, color: 'text-purple-700 dark:text-purple-400' },
+  { label: 'Risk Register', path: '/simulator/pm/risks', icon: ShieldAlert, color: 'text-amber-700 dark:text-amber-400' },
+  { label: 'Decision Log', path: '/simulator/tm/decisions', icon: Gavel, color: 'text-rose-700 dark:text-rose-400' },
 ]
 
 export default function SimulatorTMDashboard() {

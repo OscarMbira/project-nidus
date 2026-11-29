@@ -41,7 +41,7 @@ export default function IndustryTemplateBrowser({ isSim = false }) {
       </h1>
       <p className="text-sm text-slate-600 mt-1">Browse PMO industry plan blueprints and copy into your project.</p>
       <div className="relative mt-4 max-w-md">
-        <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+        <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-500 dark:text-slate-400" />
         <input
           className="w-full rounded-lg border py-2 pl-9 pr-3 text-sm dark:bg-slate-800"
           placeholder="Search…"

@@ -36,7 +36,7 @@ export default function TemplatePreviewPanel({ messageBody, sampleContext }) {
         <div className="mt-3 rounded-xl border border-gray-200 dark:border-gray-600 overflow-hidden text-sm shadow-sm">
           {/* Email header */}
           <div className="bg-blue-100 dark:bg-blue-800 px-6 py-5">
-            <p className="text-white font-bold text-lg leading-tight">Project Nidus</p>
+            <p className="text-gray-900 dark:text-white font-bold text-lg leading-tight">Project Nidus</p>
             <p className="text-blue-200 text-xs mt-1">Project Management Platform</p>
           </div>
 

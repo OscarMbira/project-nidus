@@ -194,7 +194,7 @@ function SimulatorLoginBody() {
         <div>
           <div className="flex justify-center">
             <div className="p-3 bg-green-600 rounded-full">
-              <LogIn className="h-10 w-10 text-white" />
+              <LogIn className="h-10 w-10 text-gray-900 dark:text-white" />
             </div>
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">

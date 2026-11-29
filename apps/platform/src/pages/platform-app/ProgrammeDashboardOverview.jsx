@@ -21,8 +21,8 @@ function MetricCard({ title, value, subtitle, icon: Icon, iconBg, iconColor, onC
       }
       icon={Icon}
       iconClassName={iconColor}
-      accentClassName="text-gray-100"
-      borderClassName="border-gray-700 hover:border-blue-500/50"
+      accentClassName="text-gray-900 dark:text-gray-100"
+      borderClassName="border-gray-200 dark:border-gray-700 hover:border-blue-500/50"
       className="!bg-gray-800"
       onClick={onClick}
     />
@@ -154,8 +154,8 @@ export default function ProgrammeDashboardOverview() {
             value={metrics.totalProgrammes}
             subtitle={`${metrics.activeProjects} active projects across programmes`}
             icon={Layers}
-            iconBg="bg-blue-900/40"
-            iconColor="text-purple-400"
+            iconBg="bg-blue-100 dark:bg-blue-900/40"
+            iconColor="text-purple-700 dark:text-purple-400"
             onClick={() => document.getElementById('programme-breakdown')?.scrollIntoView({ behavior: 'smooth' })}
           />
           <MetricCard
@@ -163,40 +163,40 @@ export default function ProgrammeDashboardOverview() {
             value={metrics.totalProjects}
             subtitle={`${metrics.activeProjects} active • ${metrics.completedProjects} completed`}
             icon={Target}
-            iconBg="bg-blue-900/40"
-            iconColor="text-blue-400"
+            iconBg="bg-blue-100 dark:bg-blue-900/40"
+            iconColor="text-blue-700 dark:text-blue-400"
           />
           <MetricCard
             title="Avg. Progress"
             value={`${Math.round(metrics.avgProgressPct)}%`}
             subtitle="Across all programmes"
             icon={TrendingUp}
-            iconBg="bg-green-900/40"
-            iconColor="text-green-400"
+            iconBg="bg-green-100 dark:bg-green-900/40"
+            iconColor="text-green-700 dark:text-green-400"
           />
           <MetricCard
             title="Benefits Realized"
             value={metrics.totalPlannedBenefits > 0 ? `${Math.round(metrics.benefitsRealizationPct)}%` : '0%'}
             subtitle={metrics.totalPlannedBenefits > 0 ? `${metrics.totalRealisedBenefits.toLocaleString()} of ${metrics.totalPlannedBenefits.toLocaleString()} planned` : 'No benefits planned yet'}
             icon={CheckCircle}
-            iconBg="bg-emerald-900/40"
-            iconColor="text-emerald-400"
+            iconBg="bg-emerald-100 dark:bg-emerald-900/40"
+            iconColor="text-emerald-700 dark:text-emerald-400"
           />
           <MetricCard
             title="Avg. Health Score"
             value={`${Math.round(metrics.avgHealthPct)}%`}
             subtitle="Programme health"
             icon={Activity}
-            iconBg="bg-amber-900/40"
-            iconColor="text-amber-400"
+            iconBg="bg-amber-100 dark:bg-amber-900/40"
+            iconColor="text-amber-700 dark:text-amber-400"
           />
           <MetricCard
             title="Budget (Spent)"
             value={metrics.totalBudget > 0 ? `${Number(metrics.totalSpent).toLocaleString()} / ${Number(metrics.totalBudget).toLocaleString()}` : '0'}
             subtitle={metrics.totalBudget > 0 ? 'Spent vs total budget' : 'No budget data'}
             icon={DollarSign}
-            iconBg="bg-gray-700"
-            iconColor="text-gray-300"
+            iconBg="bg-gray-100 dark:bg-gray-700"
+            iconColor="text-gray-700 dark:text-gray-300"
           />
         </div>
 

@@ -268,7 +268,7 @@ function SidebarMenuItem({
             title={menuItem.menu_label}
           >
             <span
-              className="flex-shrink-0 text-[10px] font-bold uppercase tracking-wide px-1 sm:px-1.5 py-0.5 rounded text-white"
+              className="flex-shrink-0 text-[10px] font-bold uppercase tracking-wide px-1 sm:px-1.5 py-0.5 rounded text-gray-900 dark:text-white"
               style={{ backgroundColor: accent }}
               aria-hidden
             >
@@ -420,7 +420,7 @@ function SidebarMenuItem({
             )}
             {badgeText && (
               <span
-                className="px-2 py-0.5 text-xs rounded-full font-medium text-white"
+                className="px-2 py-0.5 text-xs rounded-full font-medium text-gray-900 dark:text-white"
                 style={{ backgroundColor: badgeColorResolved }}
               >
                 {badgeText}
@@ -450,7 +450,7 @@ function SidebarMenuItem({
             )}
             {badgeText && (
               <span
-                className="px-2 py-0.5 text-xs rounded-full font-medium text-white"
+                className="px-2 py-0.5 text-xs rounded-full font-medium text-gray-900 dark:text-white"
                 style={{ backgroundColor: badgeColorResolved }}
               >
                 {badgeText}

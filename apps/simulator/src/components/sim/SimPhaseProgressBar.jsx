@@ -13,13 +13,13 @@ export default function SimPhaseProgressBar({ activeStage = 'initiation', theme 
               i <= idx
                 ? 'bg-blue-600 text-white'
                 : theme === 'dark'
-                  ? 'bg-gray-700 text-gray-400'
+                  ? 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'
                   : 'bg-gray-200 text-gray-600'
             }`}
           >
             {p}
           </span>
-          {i < PHASES.length - 1 && <span className={theme === 'dark' ? 'text-gray-600' : 'text-gray-400'}>→</span>}
+          {i < PHASES.length - 1 && <span className={theme === 'dark' ? 'text-gray-600' : 'text-gray-500 dark:text-gray-400'}>→</span>}
         </React.Fragment>
       ))}
     </div>

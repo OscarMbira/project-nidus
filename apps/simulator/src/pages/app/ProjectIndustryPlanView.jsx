@@ -141,7 +141,7 @@ export default function ProjectIndustryPlanView({ isSim = false }) {
               item.milestone_name ||
               item.role_title}
             {item.activity_type && (
-              <span className="ml-2 text-xs text-slate-400">
+              <span className="ml-2 text-xs text-gray-500 dark:text-slate-400">
                 {item.activity_type} · {item.typical_duration}
               </span>
             )}

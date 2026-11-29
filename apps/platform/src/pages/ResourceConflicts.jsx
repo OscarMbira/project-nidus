@@ -392,7 +392,7 @@ export default function ResourceConflicts() {
                     )}
                   </div>
                   {conflict.resolution_notes && (
-                    <div className="mt-2 p-3 bg-gray-50 dark:bg-gray-700 rounded text-sm text-gray-600 dark:text-gray-400">
+                    <div className="mt-2 p-3 bg-gray-50 dark:bg-gray-700 rounded text-sm text-gray-600 dark:text-gray-300">
                       <strong>Resolution Notes:</strong> {conflict.resolution_notes}
                     </div>
                   )}

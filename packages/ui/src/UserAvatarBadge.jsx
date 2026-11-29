@@ -65,7 +65,7 @@ export default function UserAvatarBadge({
 
   return (
     <div className={`${sizeClassName} rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center shadow-md`}>
-      <span className="text-white text-xs sm:text-sm font-medium">{initials}</span>
+      <span className="text-gray-900 dark:text-white text-xs sm:text-sm font-medium">{initials}</span>
     </div>
   )
 }

@@ -97,10 +97,10 @@ export default function ProjectCostManagement() {
           </div>
           <div className="flex items-center gap-2">
             <ExportListMenu columns={exportCols} data={rows} baseFilename={`project_costs_${routeKey || projectId}`} />
-            <button type="button" onClick={() => setView('table')} className={`p-2 rounded border ${view === 'table' ? 'bg-blue-600 text-white' : 'border-gray-600'}`} aria-label="Table">
+            <button type="button" onClick={() => setView('table')} className={`p-2 rounded border ${view === 'table' ? 'bg-blue-600 text-white' : 'border-gray-300 dark:border-gray-600'}`} aria-label="Table">
               <List className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => setView('cards')} className={`p-2 rounded border ${view === 'cards' ? 'bg-blue-600 text-white' : 'border-gray-600'}`} aria-label="Cards">
+            <button type="button" onClick={() => setView('cards')} className={`p-2 rounded border ${view === 'cards' ? 'bg-blue-600 text-white' : 'border-gray-300 dark:border-gray-600'}`} aria-label="Cards">
               <LayoutGrid className="h-5 w-5" />
             </button>
           </div>

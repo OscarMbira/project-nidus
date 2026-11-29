@@ -225,7 +225,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
           <button
             type="button"
             onClick={() => setView('table')}
-            className={`px-3 py-2 text-sm ${view === 'table' ? 'bg-gray-700 text-white' : 'text-gray-400'}`}
+            className={`px-3 py-2 text-sm ${view === 'table' ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
             aria-label="Table view"
           >
             <Table2 className="h-4 w-4" />
@@ -233,7 +233,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
           <button
             type="button"
             onClick={() => setView('card')}
-            className={`px-3 py-2 text-sm ${view === 'card' ? 'bg-gray-700 text-white' : 'text-gray-400'}`}
+            className={`px-3 py-2 text-sm ${view === 'card' ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
             aria-label="Card view"
           >
             <LayoutGrid className="h-4 w-4" />

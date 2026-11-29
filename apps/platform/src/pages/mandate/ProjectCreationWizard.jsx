@@ -194,7 +194,7 @@ export default function ProjectCreationWizard() {
           {[1, 2, 3].map((stepNum, index) => (
             <div key={stepNum} className="flex items-center flex-1">
               <div className={`flex items-center justify-center w-10 h-10 rounded-full ${
-                step >= stepNum ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                step >= stepNum ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
               }`}>
                 {step > stepNum ? <CheckCircle className="w-6 h-6" /> : stepNum}
               </div>

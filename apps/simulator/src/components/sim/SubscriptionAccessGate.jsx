@@ -71,7 +71,7 @@ const SubscriptionAccessGate = ({ children, requiredFeature, requiredRole, scena
   // Show access restriction message
   return (
     <div className="max-w-2xl mx-auto">
-      <div className={`rounded-xl p-8 text-center ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-lg`}>
+      <div className={`rounded-xl p-8 text-center ${theme === 'dark' ? 'bg-white dark:bg-gray-800' : 'bg-white'} shadow-lg`}>
         <Lock className="w-16 h-16 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
         <h2 className="text-2xl font-bold mb-2">Subscription Required</h2>
         
@@ -92,11 +92,11 @@ const SubscriptionAccessGate = ({ children, requiredFeature, requiredRole, scena
             </div>
           </div>
         ) : statusSummary?.status === 'expired' ? (
-          <p className={`mb-6 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+          <p className={`mb-6 ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
             Your subscription has expired. Renew your subscription to continue accessing premium features.
           </p>
         ) : (
-          <p className={`mb-6 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+          <p className={`mb-6 ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
             {requiresCollaborative
               ? 'Collaborative Team sessions require an active Team subscription seat.'
               : scenario

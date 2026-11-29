@@ -159,7 +159,7 @@ ${content.topTip ? `<p><strong>Key takeaway:</strong> ${content.topTip}</p>` : '
             type="button"
             onClick={() => setMobileTab(tab.id)}
             className={`flex-1 py-2 text-sm font-medium ${
-              mobileTab === tab.id ? 'text-purple-400 border-b-2 border-purple-500' : 'text-gray-400'
+              mobileTab === tab.id ? 'text-purple-700 dark:text-purple-400 border-b-2 border-purple-500' : 'text-gray-500 dark:text-gray-400'
             }`}
           >
             {tab.label}

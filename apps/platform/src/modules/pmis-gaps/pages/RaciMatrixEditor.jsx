@@ -238,7 +238,7 @@ export default function RaciMatrixEditor() {
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-gray-50 dark:bg-gray-700">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase sticky left-0 bg-gray-50 dark:bg-gray-700">Deliverable</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase sticky left-0 bg-gray-50 dark:bg-gray-700">Deliverable</th>
                     {members.map((m) => (
                       <th key={m.authUserId} className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">{m.fullName}</th>
                     ))}

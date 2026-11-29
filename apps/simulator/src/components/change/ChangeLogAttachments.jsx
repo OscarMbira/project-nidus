@@ -53,7 +53,7 @@ function PreviewModal({ attachment, onClose }) {
           alt={attachment.file_name}
           className="rounded-lg max-w-full max-h-[85vh] object-contain"
         />
-        <p className="text-white text-sm text-center mt-2 opacity-75">{attachment.file_name}</p>
+        <p className="text-gray-900 dark:text-white text-sm text-center mt-2 opacity-75">{attachment.file_name}</p>
       </div>
     </div>
   )

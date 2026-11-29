@@ -302,8 +302,8 @@ function SimPortfolioCategoriesBody() {
                       <span
                         className={`px-2 py-1 text-xs rounded ${
                           row.is_active
-                            ? 'bg-green-900/30 text-green-300'
-                            : 'bg-gray-700 text-gray-400'
+                            ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                            : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'
                         }`}
                       >
                         {row.is_active ? 'Active' : 'Inactive'}

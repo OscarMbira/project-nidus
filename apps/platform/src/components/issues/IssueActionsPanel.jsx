@@ -158,7 +158,7 @@ export default function IssueActionsPanel({ issueId, actions, onRefresh }) {
                     )}
                   </div>
                   {action.completion_notes && (
-                    <div className="mt-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700 rounded p-2">
+                    <div className="mt-2 text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 rounded p-2">
                       {action.completion_notes}
                     </div>
                   )}
@@ -194,7 +194,7 @@ export default function IssueActionsPanel({ issueId, actions, onRefresh }) {
                   {action.status !== 'completed' && action.status !== 'cancelled' && (
                     <button
                       onClick={() => handleCancel(action.id)}
-                      className="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-sm flex items-center gap-1"
+                      className="px-3 py-1 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded text-sm flex items-center gap-1"
                     >
                       <XCircle className="h-3 w-3" />
                       Cancel

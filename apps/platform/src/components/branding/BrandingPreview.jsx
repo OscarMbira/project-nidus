@@ -1,3 +1,4 @@
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 /**
  * BrandingPreview
  * A mini live-preview panel showing how the current branding
@@ -53,14 +54,14 @@ export default function BrandingPreview({ branding }) {
             <img src={primary_logo_url} alt="Logo" className="h-6 object-contain" />
           ) : (
             <div
-              className="w-6 h-6 rounded flex items-center justify-center text-white text-xs font-bold"
+              className="w-6 h-6 rounded flex items-center justify-center text-gray-900 dark:text-white text-xs font-bold"
               style={{ backgroundColor: primary_color }}
             >
               {displayName[0]?.toUpperCase() || 'P'}
             </div>
           )}
           <div>
-            <p className="text-white text-xs font-bold leading-tight">{displayName}</p>
+            <p className="text-gray-900 dark:text-white text-xs font-bold leading-tight">{displayName}</p>
             {app_tagline && (
               <p className="text-gray-500 dark:text-gray-400 text-[10px] leading-tight">{app_tagline}</p>
             )}
@@ -85,7 +86,7 @@ export default function BrandingPreview({ branding }) {
               className="px-2 py-1 rounded text-[10px] truncate"
               style={
                 i === 0
-                  ? { backgroundColor: sidebar_active_color, color: '#ffffff', fontWeight: 600 }
+                  ? { backgroundColor: readableBackground(sidebar_active_color), color: '#ffffff', fontWeight: 600 } // as the real sidebar draws it (v1360)
                   : { color: sidebar_text_color, opacity: 0.75 }
               }
             >
@@ -111,13 +112,13 @@ export default function BrandingPreview({ branding }) {
           </p>
           <div className="flex gap-2">
             <button
-              className="px-3 py-1 rounded text-[10px] text-white font-medium"
+              className="px-3 py-1 rounded text-[10px] text-gray-900 dark:text-white font-medium"
               style={{ backgroundColor: button_color }}
             >
               Primary
             </button>
             <button
-              className="px-3 py-1 rounded text-[10px] text-white font-medium"
+              className="px-3 py-1 rounded text-[10px] text-gray-900 dark:text-white font-medium"
               style={{ backgroundColor: secondary_color }}
             >
               Secondary

@@ -129,15 +129,15 @@ export function SmartAmountInput({
     if (disabled) {
       return `${base} cursor-not-allowed opacity-60 ${
         isDark
-          ? 'bg-gray-800 border-gray-700 text-gray-500'
-          : 'bg-gray-100 border-gray-300 text-gray-400'
+          ? 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500'
+          : 'bg-gray-100 border-gray-300 text-gray-500 dark:text-gray-400'
       }`;
     }
 
     if (error) {
       return `${base} ${
         isDark
-          ? 'bg-gray-700 border-red-500 text-white focus:ring-red-500'
+          ? 'bg-gray-100 dark:bg-gray-700 border-red-500 text-gray-900 dark:text-white focus:ring-red-500'
           : 'bg-white border-red-500 text-gray-900 focus:ring-red-500'
       }`;
     }
@@ -152,7 +152,7 @@ export function SmartAmountInput({
 
     return `${base} ${
       isDark
-        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500'
+        ? 'bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500'
         : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:ring-blue-500'
     }`;
   }, [isDark, disabled, error, justConverted, size]);
@@ -175,7 +175,7 @@ export function SmartAmountInput({
         {currencySymbolDisplay && (
           <span
             className={`absolute left-3 ${
-              isDark ? 'text-gray-400' : 'text-gray-500'
+              isDark ? 'text-gray-500 dark:text-gray-400' : 'text-gray-500'
             } ${size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-lg' : 'text-base'}`}
           >
             {currencySymbolDisplay}
@@ -216,7 +216,7 @@ export function SmartAmountInput({
             onClick={() => setShowHelper(!showHelper)}
             className={`absolute right-2 p-1 rounded transition-colors ${
               isDark
-                ? 'text-gray-400 hover:text-gray-200 hover:bg-gray-600'
+                ? 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-600'
                 : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100'
             }`}
             aria-label="Show shorthand help"
@@ -245,7 +245,7 @@ export function SmartAmountInput({
         <div
           id={hintId}
           className={`mt-1 text-xs flex items-center gap-1 ${
-            isDark ? 'text-blue-400' : 'text-blue-600'
+            isDark ? 'text-blue-700 dark:text-blue-400' : 'text-blue-600'
           }`}
           role="status"
           aria-live="polite"
@@ -273,7 +273,7 @@ export function SmartAmountInput({
         <div
           id={errorId}
           className={`mt-1 text-xs ${
-            isDark ? 'text-red-400' : 'text-red-600'
+            isDark ? 'text-red-700 dark:text-red-400' : 'text-red-600'
           }`}
           role="alert"
         >
@@ -286,7 +286,7 @@ export function SmartAmountInput({
         <div
           className={`absolute z-10 mt-1 p-3 rounded-lg shadow-lg border ${
             isDark
-              ? 'bg-gray-800 border-gray-700 text-gray-200'
+              ? 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200'
               : 'bg-white border-gray-200 text-gray-800'
           }`}
           style={{ minWidth: '200px' }}
@@ -296,18 +296,18 @@ export function SmartAmountInput({
             {SHORTHAND_SUFFIXES.map((item) => (
               <div
                 key={item.suffix}
-                className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}
+                className={`text-xs ${isDark ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}
               >
                 <span className="font-mono font-medium">{item.suffix}</span>
                 <span className="mx-1">=</span>
                 <span>{item.name}</span>
-                <span className={`ml-2 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+                <span className={`ml-2 ${isDark ? 'text-gray-500' : 'text-gray-500 dark:text-gray-400'}`}>
                   ({item.example})
                 </span>
               </div>
             ))}
           </div>
-          <div className={`mt-2 text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+          <div className={`mt-2 text-xs ${isDark ? 'text-gray-500' : 'text-gray-500 dark:text-gray-400'}`}>
             Press Enter or Tab to convert
           </div>
         </div>

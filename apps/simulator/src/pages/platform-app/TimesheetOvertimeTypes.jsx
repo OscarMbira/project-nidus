@@ -341,7 +341,7 @@ function TimesheetOvertimeTypesBody() {
                         <span className="text-sm text-gray-900 dark:text-gray-100 flex items-center gap-2">
                           {type.name}
                           {type.is_system && (
-                            <span className="px-1.5 py-0.5 text-xs rounded bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400">System</span>
+                            <span className="px-1.5 py-0.5 text-xs rounded bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-300">System</span>
                           )}
                         </span>
                       </td>
@@ -356,7 +356,7 @@ function TimesheetOvertimeTypesBody() {
                           className={`px-2 py-1 text-xs rounded ${
                             type.is_active
                               ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                              : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400'
+                              : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'
                           }`}
                         >
                           {type.is_active ? 'Active' : 'Inactive'}

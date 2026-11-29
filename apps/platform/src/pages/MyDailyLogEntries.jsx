@@ -145,15 +145,15 @@ export default function MyDailyLogEntries() {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-lg shadow">
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
           <div className="text-sm text-gray-500 dark:text-gray-400">Total Assigned</div>
           <div className="text-2xl font-bold">{entries.length}</div>
         </div>
-        <div className="bg-white p-4 rounded-lg shadow">
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
           <div className="text-sm text-gray-500 dark:text-gray-400">Overdue</div>
           <div className="text-2xl font-bold text-red-600">{getOverdueCount()}</div>
         </div>
-        <div className="bg-white p-4 rounded-lg shadow">
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
           <div className="text-sm text-gray-500 dark:text-gray-400">Due This Week</div>
           <div className="text-2xl font-bold text-blue-600">{getDueThisWeek()}</div>
         </div>
@@ -172,6 +172,7 @@ export default function MyDailyLogEntries() {
             />
           </div>
           <select
+            aria-label="Filter by status"
             value={filters.status}
             onChange={(e) => setFilters({ ...filters, status: e.target.value })}
             className="px-3 py-2 border border-gray-300 rounded-md"
@@ -184,6 +185,7 @@ export default function MyDailyLogEntries() {
             <option value="escalated">Escalated</option>
           </select>
           <select
+            aria-label="Filter by entry type"
             value={filters.entry_type}
             onChange={(e) => setFilters({ ...filters, entry_type: e.target.value })}
             className="px-3 py-2 border border-gray-300 rounded-md"
@@ -257,7 +259,7 @@ export default function MyDailyLogEntries() {
                     entry.daily_log?.projects?.project_code || entry.daily_log?.project_id,
                     'daily-log',
                   ))}
-                  className="px-3 py-1 bg-gray-600 text-white rounded text-sm hover:bg-gray-700"
+                  className="px-3 py-1 bg-gray-600 text-white rounded text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
                 >
                   View Log
                 </button>

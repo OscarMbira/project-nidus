@@ -215,7 +215,7 @@ const MilestoneManager = ({
         <div className="bg-gradient-to-r from-amber-600 to-amber-700 dark:from-amber-800 dark:to-amber-900 px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
                 <span>⭐</span>
                 <span>Milestone Manager</span>
               </h2>
@@ -225,7 +225,7 @@ const MilestoneManager = ({
             </div>
             <button
               onClick={onClose}
-              className="text-white hover:text-amber-200 transition-colors"
+              className="text-gray-900 dark:text-white hover:text-amber-200 transition-colors"
               aria-label="Close"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

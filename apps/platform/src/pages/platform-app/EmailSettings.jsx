@@ -295,8 +295,8 @@ function EmailSettingsBody() {
         {feedback && (
           <div className={`flex items-start gap-3 p-4 rounded-lg border ${
             feedback.type === 'success'
-              ? 'bg-green-900/30 border-green-700 text-green-300'
-              : 'bg-red-900/30 border-red-700 text-red-300'
+              ? 'bg-green-100 dark:bg-green-900/30 border-green-700 text-green-700 dark:text-green-300'
+              : 'bg-red-100 dark:bg-red-900/30 border-red-700 text-red-700 dark:text-red-300'
           }`}>
             {feedback.type === 'success'
               ? <CheckCircle className="w-5 h-5 shrink-0 mt-0.5" />
@@ -316,13 +316,13 @@ function EmailSettingsBody() {
         <div className="flex gap-2 p-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl">
           <button type="button" onClick={() => setProvider('resend')} disabled={formDisabled}
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 ${
-              provider === 'resend' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'
+              provider === 'resend' ? 'bg-blue-600 text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
             }`}>
             <Zap className="w-4 h-4" /> Resend API
           </button>
           <button type="button" onClick={() => setProvider('smtp')} disabled={formDisabled}
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 ${
-              provider === 'smtp' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'
+              provider === 'smtp' ? 'bg-blue-600 text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
             }`}>
             <Settings className="w-4 h-4" /> SMTP
           </button>

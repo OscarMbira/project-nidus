@@ -72,9 +72,9 @@ export function HoldButton({
 
   // Variant classes
   const variantClasses = {
-    secondary: 'bg-gray-600 hover:bg-gray-700 text-white border border-gray-500',
-    outline: 'bg-transparent hover:bg-gray-700 text-gray-300 border border-gray-500',
-    ghost: 'bg-transparent hover:bg-gray-700 text-gray-300'
+    secondary: 'bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white border border-gray-500',
+    outline: 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-500',
+    ghost: 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
   };
 
   const handleClick = () => {

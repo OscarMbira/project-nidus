@@ -24,7 +24,7 @@ export default function IssueStatusHistory({ history }) {
           <div key={entry.id} className="relative flex items-start gap-4 pb-6">
             {/* Timeline dot */}
             <div className="relative z-10 flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full">
-              <Clock className="h-4 w-4 text-white" />
+              <Clock className="h-4 w-4 text-gray-900 dark:text-white" />
             </div>
 
             {/* Content */}

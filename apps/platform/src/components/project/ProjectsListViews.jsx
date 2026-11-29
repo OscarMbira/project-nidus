@@ -67,7 +67,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({
             </h3>
           </div>
           {project.project_code && (
-            <span className="text-xs text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded shrink-0">
+            <span className="text-xs text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded shrink-0">
               {project.project_code}
             </span>
           )}

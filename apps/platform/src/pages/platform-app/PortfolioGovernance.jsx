@@ -28,7 +28,7 @@ function modelBadge(m) {
     Matrix:        'bg-yellow-700 text-yellow-100',
   }
   return m ? (
-    <span className={`${map[m] || 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>{m}</span>
+    <span className={`${map[m] || 'bg-gray-600 text-gray-800 dark:text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>{m}</span>
   ) : <span className="text-gray-500 dark:text-gray-400 text-xs">—</span>
 }
 
@@ -205,7 +205,7 @@ function PortfolioGovernanceBody() {
               </thead>
               <tbody>
                 {filtered.map((r, i) => (
-                  <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
+                  <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-100 dark:bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                     <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.portfolio?.portfolio_name || '—'}</td>
                     <td className="px-4 py-3">{modelBadge(r.governance_model)}</td>

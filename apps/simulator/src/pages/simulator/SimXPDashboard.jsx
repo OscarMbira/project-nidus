@@ -36,7 +36,7 @@ export default function SimXPDashboard() {
       <h1 className="text-xl font-bold mt-4 mb-4">XP dashboard (sim)</h1>
       <div className="flex gap-2 mb-4">
         {['pair', 'reviews', 'ci', 'tdd'].map((t) => (
-          <button key={t} type="button" onClick={() => setTab(t)} className={`px-3 py-1 rounded text-sm ${tab === t ? 'bg-blue-600' : 'bg-gray-800'}`}>
+          <button key={t} type="button" onClick={() => setTab(t)} className={`px-3 py-1 rounded text-sm ${tab === t ? 'bg-blue-600' : 'bg-white dark:bg-gray-800'}`}>
             {t}
           </button>
         ))}

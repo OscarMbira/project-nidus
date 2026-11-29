@@ -68,7 +68,7 @@ function IssueReportDecisionSectionBody({
               readOnly={readOnly}
               className={`w-full px-3 py-2 border rounded-lg ${
                 readOnly
-                  ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                  ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                   : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
               } ${errors.decision_by ? 'border-red-500' : ''}`}
               placeholder="e.g., Project Board Executive"
@@ -92,7 +92,7 @@ function IssueReportDecisionSectionBody({
                   readOnly={readOnly}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   }`}
                 />
@@ -109,7 +109,7 @@ function IssueReportDecisionSectionBody({
                   rows={4}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   } ${errors.decision_made ? 'border-red-500' : ''}`}
                   placeholder="What decision was made..."
@@ -130,7 +130,7 @@ function IssueReportDecisionSectionBody({
                   disabled={readOnly}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   }`}
                 >
@@ -150,7 +150,7 @@ function IssueReportDecisionSectionBody({
                     placeholder="External decision maker name"
                     className={`w-full mt-2 px-3 py-2 border rounded-lg ${
                       readOnly
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                         : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                     }`}
                   />
@@ -168,7 +168,7 @@ function IssueReportDecisionSectionBody({
                   rows={4}
                   className={`w-full px-3 py-2 border rounded-lg ${
                     readOnly
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                   }`}
                   placeholder="Any conditions attached to the decision..."

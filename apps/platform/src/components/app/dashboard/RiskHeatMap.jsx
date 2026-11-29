@@ -15,13 +15,13 @@ const IMPACT_LEVELS = ['low', 'medium', 'high'];
 const getRiskColor = (score) => {
   if (score >= 15) return 'bg-red-600 text-white';
   if (score >= 8) return 'bg-yellow-600 text-white';
-  return 'bg-green-600 text-white';
+  return 'bg-green-700 text-white';
 };
 
 const getRiskBgColor = (score) => {
-  if (score >= 15) return 'bg-red-900/40';
-  if (score >= 8) return 'bg-yellow-900/40';
-  return 'bg-green-900/40';
+  if (score >= 15) return 'bg-red-100 dark:bg-red-900/40';
+  if (score >= 8) return 'bg-yellow-100 dark:bg-yellow-900/40';
+  return 'bg-green-100 dark:bg-green-900/40';
 };
 
 const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds = null }) {
@@ -166,9 +166,9 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                           title={`${risks.length} risk(s) - Score: ${score}`}
                         >
                           <div className={`text-xl font-bold ${
-                            score >= 15 ? 'text-red-400' :
-                            score >= 8 ? 'text-yellow-400' :
-                            'text-green-400'
+                            score >= 15 ? 'text-red-700 dark:text-red-400' :
+                            score >= 8 ? 'text-yellow-700 dark:text-yellow-400' :
+                            'text-green-700 dark:text-green-400'
                           }`}>
                             {risks.length}
                           </div>
@@ -198,9 +198,9 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                   >
                     <div className="flex items-center gap-3">
                       <AlertCircle className={`w-5 h-5 ${
-                        risk.riskScore >= 15 ? 'text-red-400' :
-                        risk.riskScore >= 8 ? 'text-yellow-400' :
-                        'text-green-400'
+                        risk.riskScore >= 15 ? 'text-red-700 dark:text-red-400' :
+                        risk.riskScore >= 8 ? 'text-yellow-700 dark:text-yellow-400' :
+                        'text-green-700 dark:text-green-400'
                       }`} />
                       <div>
                         <div className="text-sm font-medium text-gray-800 dark:text-gray-200">{risk.name}</div>
@@ -209,9 +209,9 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                     </div>
                     <div className="text-right">
                       <div className={`text-sm font-semibold ${
-                        risk.riskScore >= 15 ? 'text-red-400' :
-                        risk.riskScore >= 8 ? 'text-yellow-400' :
-                        'text-green-400'
+                        risk.riskScore >= 15 ? 'text-red-700 dark:text-red-400' :
+                        risk.riskScore >= 8 ? 'text-yellow-700 dark:text-yellow-400' :
+                        'text-green-700 dark:text-green-400'
                       }`}>
                         Score: {risk.riskScore}
                       </div>

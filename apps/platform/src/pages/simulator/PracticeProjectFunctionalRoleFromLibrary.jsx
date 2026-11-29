@@ -268,7 +268,7 @@ export default function PracticeProjectFunctionalRoleFromLibrary() {
                   onClick={() => toggleIndustryFilter(pi.industry_category_id)}
                   className={`px-2.5 py-1 rounded-full text-xs border whitespace-nowrap ${
                     active
-                      ? 'bg-sky-600 border-sky-600 text-white'
+                      ? 'bg-sky-700 border-sky-600 text-white'
                       : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300'
                   }`}
                 >

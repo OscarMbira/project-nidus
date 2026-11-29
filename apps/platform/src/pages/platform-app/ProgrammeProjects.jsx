@@ -120,8 +120,8 @@ export default function ProgrammeProjectsPage() {
                       onClick={() => setSelectedProgrammeId(p.id)}
                       className={`border-b border-gray-700/80 last:border-0 cursor-pointer transition-colors ${
                         selectedProgrammeId === p.id
-                          ? 'bg-blue-900/30 text-blue-100'
-                          : 'hover:bg-gray-700/50 text-gray-200'
+                          ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-100'
+                          : 'hover:bg-gray-100 dark:hover:bg-gray-700/50 text-gray-800 dark:text-gray-200'
                       }`}
                     >
                       <td className="py-3 px-4 font-medium">{p.programme_name || '—'}</td>

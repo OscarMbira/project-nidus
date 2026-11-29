@@ -110,7 +110,7 @@ export default function PlatformSelectionModal({ isOpen, onClose, platform, user
           {/* Header */}
           <div className="text-center mb-6">
             <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-4">
-              <Icon className="h-8 w-8 text-white" />
+              <Icon className="h-8 w-8 text-gray-900 dark:text-white" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
               Welcome to {info.name}!

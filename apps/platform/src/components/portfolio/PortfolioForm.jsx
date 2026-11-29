@@ -398,7 +398,7 @@ function PortfolioFormBody({ portfolio, onSave, onCancel, useModalLayout = true,
                   className={`px-3 py-2 text-sm border-b-2 whitespace-nowrap ${
                     activeSection === tab.id
                       ? 'border-blue-500 text-blue-500'
-                      : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500'
+                      : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:border-gray-500'
                   }`}
                 >
                   {tab.label}

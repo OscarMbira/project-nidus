@@ -258,7 +258,7 @@ export default function LegacyTemplateUploadWizard({
         {STEPS.map((s) => (
           <span
             key={s}
-            className={`rounded px-2 py-1 ${step === s ? 'bg-blue-700 text-white' : 'bg-slate-800 text-slate-400'}`}
+            className={`rounded px-2 py-1 ${step === s ? 'bg-blue-700 text-white' : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-400'}`}
           >
             {s}
           </span>
@@ -276,7 +276,7 @@ export default function LegacyTemplateUploadWizard({
                 className={`rounded-lg border px-3 py-3 text-left text-sm ${
                   track === t.id
                     ? 'border-blue-500 bg-blue-950/40 text-blue-100'
-                    : 'border-slate-600 text-slate-300 hover:bg-slate-800'
+                    : 'border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {t.label}
@@ -438,7 +438,7 @@ export default function LegacyTemplateUploadWizard({
             {results.map((r) => (
               <li
                 key={`${r.title}-${r.id || r.error}`}
-                className={r.ok ? 'text-emerald-300' : 'text-red-300'}
+                className={r.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}
               >
                 {r.ok ? `✓ ${r.title} (${r.kind})` : `✗ ${r.title}: ${r.error}`}
                 {r.ok && r.kind === 'schedule' && (

@@ -48,7 +48,7 @@ export default function WizardStepLayout({ stepId, icon: Icon, title, subtitle, 
                 ? 'bg-blue-600 text-white'
                 : isUnlocked
                 ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'
-                : 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-400'
+                : 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-300'
 
               const labelClass = isCurrent
                 ? 'text-gray-900 dark:text-gray-100 font-medium'

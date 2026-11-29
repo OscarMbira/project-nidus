@@ -84,7 +84,7 @@ const ProjectTypeSelection = () => {
             className={`bg-gray-800 rounded-xl shadow-2xl p-8 border-2 transition-all ${
               trialEligible
                 ? 'border-green-600 hover:shadow-green-900/50'
-                : 'border-gray-700 opacity-60'
+                : 'border-gray-200 dark:border-gray-700 opacity-60'
             }`}
           >
             <div className="flex items-center justify-between mb-6">
@@ -166,8 +166,8 @@ const ProjectTypeSelection = () => {
               disabled={!trialEligible}
               className={`w-full font-semibold py-4 px-6 rounded-lg transition text-lg flex items-center justify-center gap-2 ${
                 trialEligible
-                  ? 'bg-green-600 hover:bg-green-700 text-white'
-                  : 'bg-gray-700 text-gray-500 cursor-not-allowed'
+                  ? 'bg-green-700 hover:bg-green-800 text-white'
+                  : 'bg-gray-100 dark:bg-gray-700 text-gray-500 cursor-not-allowed'
               }`}
             >
               {trialEligible ? (

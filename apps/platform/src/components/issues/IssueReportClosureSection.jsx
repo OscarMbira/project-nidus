@@ -57,7 +57,7 @@ function IssueReportClosureSectionBody({
             readOnly={readOnly}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             } ${errors.closure_date ? 'border-red-500' : ''}`}
           />
@@ -78,7 +78,7 @@ function IssueReportClosureSectionBody({
             rows={6}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             } ${errors.closure_outcome ? 'border-red-500' : ''}`}
             placeholder="Describe the outcome of the issue resolution..."
@@ -100,7 +100,7 @@ function IssueReportClosureSectionBody({
             disabled={readOnly}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             }`}
           >
@@ -140,7 +140,7 @@ function IssueReportClosureSectionBody({
                 rows={4}
                 className={`w-full px-3 py-2 border rounded-lg ${
                   readOnly
-                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                     : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                 }`}
                 placeholder="Describe what follow-up actions are needed..."
@@ -177,7 +177,7 @@ function IssueReportClosureSectionBody({
                 rows={6}
                 className={`w-full px-3 py-2 border rounded-lg ${
                   readOnly
-                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                     : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                 }`}
                 placeholder="Summarize lessons learned from handling this issue..."

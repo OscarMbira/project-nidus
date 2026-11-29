@@ -32,7 +32,7 @@ function modelBadge(m) {
     Matrix: 'bg-yellow-700 text-yellow-100',
   }
   return m ? (
-    <span className={`${map[m] || 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>
+    <span className={`${map[m] || 'bg-gray-600 text-gray-800 dark:text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>
       {m}
     </span>
   ) : (
@@ -284,7 +284,7 @@ function SimPortfolioGovernanceBody() {
                   <tr
                     key={r.id}
                     className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${
-                      i % 2 ? 'bg-gray-700/10' : ''
+                      i % 2 ? 'bg-gray-100 dark:bg-gray-700/10' : ''
                     }`}
                   >
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />

@@ -313,7 +313,7 @@ function SettingsBody() {
                       type="email"
                       value={profileData.email}
                       disabled
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300 cursor-not-allowed"
                     />
                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                       Email cannot be changed

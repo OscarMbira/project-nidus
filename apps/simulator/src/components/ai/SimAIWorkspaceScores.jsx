@@ -74,7 +74,7 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
       {runSummary && (
         <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-700">
           <p className="text-xs text-gray-600 dark:text-gray-400">Overall</p>
-          <p className={`text-lg font-bold ${runSummary.total_score >= 80 ? 'text-green-400' : runSummary.total_score >= 60 ? 'text-yellow-400' : 'text-red-400'}`}>
+          <p className={`text-lg font-bold ${runSummary.total_score >= 80 ? 'text-green-700 dark:text-green-400' : runSummary.total_score >= 60 ? 'text-yellow-700 dark:text-yellow-400' : 'text-red-700 dark:text-red-400'}`}>
             {runSummary.total_score ?? 0}%
             {runSummary.total_score >= 60 ? ' (Pass)' : ' (Review)'}
           </p>

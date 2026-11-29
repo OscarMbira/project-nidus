@@ -85,7 +85,7 @@ export default function VisibilitySettings({ logId, currentVisibility, onUpdate 
               } ${saving ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
             >
               <div className="flex items-start gap-3">
-                <Icon className={`w-5 h-5 mt-0.5 ${isSelected ? option.color : 'text-gray-400'}`} />
+                <Icon className={`w-5 h-5 mt-0.5 ${isSelected ? option.color : 'text-gray-500 dark:text-gray-400'}`} />
                 <div className="flex-1">
                   <div className="font-medium text-sm text-gray-900 dark:text-gray-100">{option.label}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{option.description}</div>

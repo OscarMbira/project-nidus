@@ -66,14 +66,14 @@ export default function LegacyReferenceTemplatesPage() {
         <button
           type="button"
           onClick={() => setTab('documents')}
-          className={`rounded px-3 py-1.5 text-sm ${tab === 'documents' ? 'bg-blue-700 text-white' : 'border border-slate-600 text-slate-300'}`}
+          className={`rounded px-3 py-1.5 text-sm ${tab === 'documents' ? 'bg-blue-700 text-white' : 'border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300'}`}
         >
           Documents
         </button>
         <button
           type="button"
           onClick={() => setTab('lists')}
-          className={`rounded px-3 py-1.5 text-sm ${tab === 'lists' ? 'bg-blue-700 text-white' : 'border border-slate-600 text-slate-300'}`}
+          className={`rounded px-3 py-1.5 text-sm ${tab === 'lists' ? 'bg-blue-700 text-white' : 'border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300'}`}
         >
           Structured lists
         </button>

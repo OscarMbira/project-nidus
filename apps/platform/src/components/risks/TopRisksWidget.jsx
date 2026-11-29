@@ -49,10 +49,10 @@ const TopRisksWidget = ({ risks = [], limit = 5, className = '' }) => {
             {risk.severity && (
               <span className={`px-2 py-1 text-xs rounded ${
                 risk.severity === 'high' || risk.severity === 'critical'
-                  ? 'bg-red-500/20 text-red-400'
+                  ? 'bg-red-500/20 text-red-700 dark:text-red-400'
                   : risk.severity === 'medium'
-                  ? 'bg-yellow-500/20 text-yellow-400'
-                  : 'bg-green-500/20 text-green-400'
+                  ? 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-400'
+                  : 'bg-green-500/20 text-green-700 dark:text-green-400'
               }`}>
                 {risk.severity}
               </span>

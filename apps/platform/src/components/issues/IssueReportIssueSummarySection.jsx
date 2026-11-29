@@ -109,7 +109,7 @@ function IssueReportIssueSummarySectionBody({
             readOnly={readOnly}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             }`}
             placeholder="ISS-2026-001"
@@ -128,7 +128,7 @@ function IssueReportIssueSummarySectionBody({
             readOnly={readOnly}
             className={`w-full px-3 py-2 border rounded-lg ${
               readOnly
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                 : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
             }`}
             placeholder="Request for Change, Off-Specification, Problem/Concern"
@@ -148,7 +148,7 @@ function IssueReportIssueSummarySectionBody({
           readOnly={readOnly}
           className={`w-full px-3 py-2 border rounded-lg ${
             readOnly
-              ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+              ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
               : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
           } ${errors.issue_title ? 'border-red-500' : ''}`}
           placeholder="Brief description of the issue"
@@ -170,7 +170,7 @@ function IssueReportIssueSummarySectionBody({
           rows={8}
           className={`w-full px-3 py-2 border rounded-lg ${
             readOnly
-              ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+              ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
               : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
           } ${errors.issue_description ? 'border-red-500' : ''}`}
           placeholder="Detailed description of the issue..."

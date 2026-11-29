@@ -291,7 +291,7 @@ const Documentation = () => {
             </Button>
             <Button 
               asChild
-              className="text-white shadow-lg transition-colors"
+              className="text-gray-900 dark:text-white shadow-lg transition-colors"
               style={isPMPlatform 
                 ? { background: '#E63946' }
                 : { background: '#059669' }

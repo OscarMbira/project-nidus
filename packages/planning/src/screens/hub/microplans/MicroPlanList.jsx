@@ -161,7 +161,7 @@ export default function MicroPlanList({ scope }) {
               <button
                 type="button"
                 onClick={() => setView('card')}
-                className={`px-2 py-1 rounded ${view === 'card' ? 'bg-gray-700 text-white' : 'text-gray-400'}`}
+                className={`px-2 py-1 rounded ${view === 'card' ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
                 title="Card view"
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -169,7 +169,7 @@ export default function MicroPlanList({ scope }) {
               <button
                 type="button"
                 onClick={() => setView('table')}
-                className={`px-2 py-1 rounded ${view === 'table' ? 'bg-gray-700 text-white' : 'text-gray-400'}`}
+                className={`px-2 py-1 rounded ${view === 'table' ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
                 title="Table view"
               >
                 <Table2 className="h-4 w-4" />

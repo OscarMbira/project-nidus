@@ -113,14 +113,14 @@ const DependencyManager = ({
         <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-800 dark:to-blue-900 px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white">Manage Dependencies</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Manage Dependencies</h2>
               <p className="text-blue-100 text-sm mt-1">
                 {currentTask?.task_name || currentTask?.taskName || 'Task'}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="text-white hover:text-blue-200 transition-colors"
+              className="text-gray-900 dark:text-white hover:text-blue-200 transition-colors"
               aria-label="Close"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

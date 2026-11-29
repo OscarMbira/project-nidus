@@ -580,7 +580,7 @@ function PlatformAccountSetupBody() {
                           ? 'bg-green-500 border-green-500 text-white'
                           : isActive
                           ? 'bg-blue-600 border-blue-600 text-white'
-                          : 'bg-gray-200 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400'
+                          : 'bg-gray-200 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-300'
                       }`}
                     >
                       {isCompleted ? (

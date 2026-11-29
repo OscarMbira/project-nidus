@@ -249,8 +249,8 @@ function EmailSenderProfilesBody() {
         {feedback && (
           <div className={`flex items-start gap-3 p-4 rounded-lg border ${
             feedback.type === 'success'
-              ? 'bg-green-900/30 border-green-700 text-green-300'
-              : 'bg-red-900/30 border-red-700 text-red-300'
+              ? 'bg-green-100 dark:bg-green-900/30 border-green-700 text-green-700 dark:text-green-300'
+              : 'bg-red-100 dark:bg-red-900/30 border-red-700 text-red-700 dark:text-red-300'
           }`}>
             {feedback.type === 'success'
               ? <CheckCircle className="w-5 h-5 shrink-0" />
@@ -366,8 +366,8 @@ function EmailSenderProfilesBody() {
               {testFeedback && (
                 <div className={`flex items-start gap-2 p-3 rounded-lg text-sm ${
                   testFeedback.type === 'success'
-                    ? 'bg-green-900/30 border border-green-700 text-green-300'
-                    : 'bg-red-900/30 border border-red-700 text-red-300'
+                    ? 'bg-green-100 dark:bg-green-900/30 border border-green-700 text-green-700 dark:text-green-300'
+                    : 'bg-red-100 dark:bg-red-900/30 border border-red-700 text-red-700 dark:text-red-300'
                 }`}>
                   {testFeedback.type === 'success'
                     ? <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" />

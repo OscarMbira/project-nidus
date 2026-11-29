@@ -582,9 +582,9 @@ export default function EmailConfirmation() {
                 : 'bg-blue-600'
             }`}>
               {status === 'success' ? (
-                <CheckCircle className="h-10 w-10 text-white" />
+                <CheckCircle className="h-10 w-10 text-gray-900 dark:text-white" />
               ) : (
-                <Mail className="h-10 w-10 text-white" />
+                <Mail className="h-10 w-10 text-gray-900 dark:text-white" />
               )}
             </div>
           </div>

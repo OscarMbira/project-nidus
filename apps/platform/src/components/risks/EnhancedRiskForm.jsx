@@ -1220,8 +1220,8 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
                       activeStep === step.id
                         ? 'bg-blue-600 text-white'
                         : activeStep > step.id
-                        ? 'bg-green-600 text-white'
-                        : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
+                        ? 'bg-green-700 text-white'
+                        : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-300'
                     }`}
                   >
                     {activeStep > step.id ? (

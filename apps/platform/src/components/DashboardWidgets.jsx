@@ -69,7 +69,7 @@ export function TaskListWidget({ title, tasks, onTaskClick }) {
                 </span>
                 {task.task_statuses && (
                   <span
-                    className="px-2 py-1 text-xs rounded text-white"
+                    className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
                     style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
                   >
                     {task.task_statuses.status_name}
@@ -111,7 +111,7 @@ export function ProjectListWidget({ title, projects, onProjectClick }) {
                 </span>
                 {project.project_statuses && (
                   <span
-                    className="px-2 py-1 text-xs rounded text-white"
+                    className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
                     style={{ backgroundColor: project.project_statuses.status_color || '#6B7280' }}
                   >
                     {project.project_statuses.status_name}

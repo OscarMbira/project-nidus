@@ -139,14 +139,14 @@ export default function PlanningHub() {
             <button
               type="button"
               onClick={() => setExec(false)}
-              className={`text-xs px-2 py-1 rounded ${!exec ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`text-xs px-2 py-1 rounded ${!exec ? 'bg-blue-600 text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
             >
               Planner
             </button>
             <button
               type="button"
               onClick={() => setExec(true)}
-              className={`text-xs px-2 py-1 rounded ${exec ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`text-xs px-2 py-1 rounded ${exec ? 'bg-blue-600 text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
             >
               Executive
             </button>

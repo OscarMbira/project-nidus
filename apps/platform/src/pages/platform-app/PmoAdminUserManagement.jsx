@@ -241,6 +241,7 @@ export default function PmoAdminUserManagement() {
           </p>
           <div className="flex flex-wrap gap-2">
             <select
+              aria-label="Transfer ownership to"
               value={transferUserId}
               onChange={(e) => setTransferUserId(e.target.value)}
               className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"

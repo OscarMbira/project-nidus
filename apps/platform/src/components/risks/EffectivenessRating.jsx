@@ -12,7 +12,7 @@ export default function EffectivenessRating({ responseId, rating: initialRating,
   const [saving, setSaving] = useState(false)
 
   const ratings = [
-    { value: 'not_assessed', label: 'Not Assessed', color: 'text-gray-400', stars: 0 },
+    { value: 'not_assessed', label: 'Not Assessed', color: 'text-gray-500 dark:text-gray-400', stars: 0 },
     { value: 'ineffective', label: 'Ineffective', color: 'text-red-500', stars: 1 },
     { value: 'partially_effective', label: 'Partially Effective', color: 'text-yellow-500', stars: 2 },
     { value: 'effective', label: 'Effective', color: 'text-green-500', stars: 3 },

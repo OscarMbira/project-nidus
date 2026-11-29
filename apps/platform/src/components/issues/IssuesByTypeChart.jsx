@@ -103,7 +103,7 @@ export default function IssuesByTypeChart({ projectId, chartType: initialChartTy
                   >
                     <div className="h-full flex items-center justify-end px-2">
                       {count > 0 && (
-                        <span className="text-xs text-white font-medium">{count}</span>
+                        <span className="text-xs text-gray-900 dark:text-white font-medium">{count}</span>
                       )}
                     </div>
                   </div>

@@ -19,7 +19,7 @@ const STATUS_OPTS = ['active', 'inactive']
 
 function statusBadge(s) {
   return (
-    <span className={`${s === 'active' ? 'bg-green-700 text-green-100' : 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full capitalize`}>
+    <span className={`${s === 'active' ? 'bg-green-700 text-green-100' : 'bg-gray-600 text-gray-800 dark:text-gray-200'} text-xs px-2 py-0.5 rounded-full capitalize`}>
       {s || '—'}
     </span>
   )
@@ -225,7 +225,7 @@ function PortfolioResourcesBody() {
                 {filtered.map((r, i) => {
                   const isEditing = editId === r.id
                   return (
-                    <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
+                    <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-100 dark:bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                       <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.user?.full_name || '—'}</td>
                       <td className="px-4 py-3 text-gray-700 dark:text-gray-300 text-xs">{r.user?.email || '—'}</td>

@@ -61,7 +61,7 @@ const PlatformRequestDemoPage = () => {
       <PlatformHeader />
 
       {/* Hero Section - Platform colors */}
-      <section className="relative text-white py-20 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #457B9D 0%, #1D3557 100%)' }}>
+      <section className="relative text-gray-900 dark:text-white py-20 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #457B9D 0%, #1D3557 100%)' }}>
         <div className="absolute inset-0 opacity-30">
           <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg" className="absolute top-0 right-0 w-1/2 h-full">
             <defs>
@@ -279,7 +279,7 @@ const PlatformRequestDemoPage = () => {
 
                 <Button 
                   type="submit" 
-                  className="w-full text-white" 
+                  className="w-full text-gray-900 dark:text-white" 
                   size="lg"
                   style={{ background: '#E63946' }}
                   onMouseEnter={(e) => e.currentTarget.style.background = '#d62839'}

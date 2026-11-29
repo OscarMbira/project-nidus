@@ -187,7 +187,7 @@ function AttachmentThumbnail({ attachment, db, disabled, onOpenPreview, onReplac
         {isImage && thumbUrl ? (
           <img src={thumbUrl} alt={attachment.caption || attachment.file_name} className="h-full w-full object-cover" />
         ) : (
-          <FileText className={`h-8 w-8 ${thumbError ? 'text-red-400' : 'text-gray-400'}`} aria-label={thumbError || undefined} />
+          <FileText className={`h-8 w-8 ${thumbError ? 'text-red-700 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'}`} aria-label={thumbError || undefined} />
         )}
       </button>
       <p className="truncate text-[11px] text-gray-600 dark:text-gray-300" title={attachment.file_name}>

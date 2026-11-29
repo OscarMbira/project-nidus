@@ -404,7 +404,7 @@ export default function ProjectPlanForm({
                         isActive
                           ? 'border-blue-600 bg-blue-600 text-white'
                           : isCompleted
-                          ? 'border-green-600 bg-green-600 text-white'
+                          ? 'border-green-600 bg-green-700 text-white'
                           : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400'
                       }`}
                     >

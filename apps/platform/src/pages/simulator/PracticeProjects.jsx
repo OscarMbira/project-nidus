@@ -52,7 +52,7 @@ function PracticeProjectGridCard({ project, onSelect, rowNumber }) {
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{project.project_name}</h3>
         </div>
         {project.project_code && (
-          <span className="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded shrink-0 font-mono">
+          <span className="text-xs text-gray-500 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded shrink-0 font-mono">
             {project.project_code}
           </span>
         )}
@@ -63,7 +63,7 @@ function PracticeProjectGridCard({ project, onSelect, rowNumber }) {
       <div className="flex items-center justify-between gap-2 flex-wrap">
         {status?.status_name && (
           <span
-            className="px-2 py-1 text-xs rounded text-white"
+            className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
             style={{ backgroundColor: status.status_color || '#6B7280' }}
           >
             {status.status_name}
@@ -117,7 +117,7 @@ function PracticeProjectTableRow({ project, onSelect }) {
       <td className="px-4 py-3">
         {status?.status_name ? (
           <span
-            className="px-2 py-1 text-xs rounded text-white"
+            className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
             style={{ backgroundColor: status.status_color || '#6B7280' }}
           >
             {status.status_name}

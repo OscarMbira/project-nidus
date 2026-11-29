@@ -75,12 +75,12 @@ export default function InvitationDetailsCard({ invitation }) {
               {inviteeFullName ? (
                 <>
                   Invitation for{' '}
-                  <span className="font-medium text-white">{inviteeFullName}</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{inviteeFullName}</span>
                   {' · '}
                 </>
               ) : null}
               Role:{' '}
-              <span className="font-medium text-white">{invitation.role_display_name}</span>
+              <span className="font-medium text-gray-900 dark:text-white">{invitation.role_display_name}</span>
             </p>
           </div>
         </div>

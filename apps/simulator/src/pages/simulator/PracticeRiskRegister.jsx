@@ -168,12 +168,12 @@ export default function PracticeRiskRegister() {
                 <span
                   className={`px-2 py-1 text-xs rounded ${
                     risk.risk_level === 'critical'
-                      ? 'bg-red-900/40 text-red-200'
+                      ? 'bg-red-100 dark:bg-red-900/40 text-red-200'
                       : risk.risk_level === 'high'
-                        ? 'bg-orange-900/40 text-orange-200'
+                        ? 'bg-orange-100 dark:bg-orange-900/40 text-orange-200'
                         : risk.risk_level === 'medium'
-                          ? 'bg-yellow-900/40 text-yellow-200'
-                          : 'bg-green-900/40 text-green-200'
+                          ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-200'
+                          : 'bg-green-100 dark:bg-green-900/40 text-green-200'
                   }`}
                 >
                   {risk.risk_level}

@@ -177,12 +177,12 @@ export function HoldModal({
             {/* Draft Slots */}
             <div className="flex items-start gap-2 bg-white dark:bg-gray-900/50 rounded-lg p-3">
               <AlertCircle className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                remainingSlots <= 3 ? 'text-amber-400' : 'text-gray-400'
+                remainingSlots <= 3 ? 'text-amber-700 dark:text-amber-400' : 'text-gray-500 dark:text-gray-400'
               }`} />
               <div>
                 <p className="text-xs font-medium text-gray-700 dark:text-gray-300">Draft slots</p>
                 <p className={`text-sm ${
-                  remainingSlots <= 3 ? 'text-amber-400' : 'text-white'
+                  remainingSlots <= 3 ? 'text-amber-700 dark:text-amber-400' : 'text-gray-900 dark:text-white'
                 }`}>
                   {remainingSlots} of {maxDrafts} left
                 </p>

@@ -395,7 +395,7 @@ export default function PracticeBusinessCaseEdit() {
               {loading ? 'Saving...' : 'Save Changes'}
             </button>
             {activeSection < SECTIONS.length - 1 && (
-              <button type="button" onClick={() => setActiveSection(s => s + 1)} className="inline-flex items-center px-4 py-2 text-sm bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+              <button type="button" onClick={() => setActiveSection(s => s + 1)} className="inline-flex items-center px-4 py-2 text-sm bg-gray-600 text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
                 Next <ArrowRight className="w-4 h-4 ml-2" />
               </button>
             )}

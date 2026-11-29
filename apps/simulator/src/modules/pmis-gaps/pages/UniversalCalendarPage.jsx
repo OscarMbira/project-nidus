@@ -72,7 +72,7 @@ export default function UniversalCalendarPage({ sim = false }) {
               type="button"
               onClick={() => setView(v)}
               className={`px-3 py-2 rounded-lg text-sm capitalize ${
-                view === v ? 'bg-blue-600 text-white' : 'bg-gray-800 text-gray-300'
+                view === v ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
               }`}
             >
               {v}

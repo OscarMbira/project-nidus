@@ -172,7 +172,7 @@ export default function Strategy() {
                   <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">{objective.objective_description}</p>
                 )}
                 <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-                  <span className={objective.objective_status === 'active' ? 'text-green-400' : 'text-gray-600'}>
+                  <span className={objective.objective_status === 'active' ? 'text-green-700 dark:text-green-400' : 'text-gray-600'}>
                     {objective.objective_status || 'Unknown'}
                   </span>
                 </div>

@@ -100,11 +100,11 @@ export default function PracticeProgrammeDashboardOverview() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4 mb-8">
           <DashboardStatCard label="Total Programmes" value={metrics.totalProgrammes} description={`${metrics.activeProjects} active projects across programmes`} icon={Layers} iconClassName="text-blue-500" />
-          <DashboardStatCard label="Total Projects" value={metrics.totalProjects} description={`${metrics.activeProjects} active`} icon={Target} iconClassName="text-blue-400" />
-          <DashboardStatCard label="Avg. Progress" value={`${Math.round(metrics.avgProgressPct)}%`} description="Across all programmes" icon={TrendingUp} iconClassName="text-green-400" />
+          <DashboardStatCard label="Total Projects" value={metrics.totalProjects} description={`${metrics.activeProjects} active`} icon={Target} iconClassName="text-blue-700 dark:text-blue-400" />
+          <DashboardStatCard label="Avg. Progress" value={`${Math.round(metrics.avgProgressPct)}%`} description="Across all programmes" icon={TrendingUp} iconClassName="text-green-700 dark:text-green-400" />
           <DashboardStatCard label="Benefits Realized" value="0%" description="No benefits in simulator" icon={CheckCircle} iconClassName="text-emerald-400" />
-          <DashboardStatCard label="Avg. Health Score" value={`${Math.round(metrics.avgHealthPct)}%`} description="Programme health" icon={Activity} iconClassName="text-amber-400" />
-          <DashboardStatCard label="Budget (Allocated)" value={metrics.totalBudget > 0 ? `${Number(metrics.totalSpent).toLocaleString()} / ${Number(metrics.totalBudget).toLocaleString()}` : '0'} description={metrics.totalBudget > 0 ? 'Allocated vs total budget' : 'No budget data'} icon={DollarSign} iconClassName="text-gray-300" />
+          <DashboardStatCard label="Avg. Health Score" value={`${Math.round(metrics.avgHealthPct)}%`} description="Programme health" icon={Activity} iconClassName="text-amber-700 dark:text-amber-400" />
+          <DashboardStatCard label="Budget (Allocated)" value={metrics.totalBudget > 0 ? `${Number(metrics.totalSpent).toLocaleString()} / ${Number(metrics.totalBudget).toLocaleString()}` : '0'} description={metrics.totalBudget > 0 ? 'Allocated vs total budget' : 'No budget data'} icon={DollarSign} iconClassName="text-gray-700 dark:text-gray-300" />
         </div>
 
         <QraRollupPanel

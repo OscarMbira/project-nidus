@@ -449,7 +449,7 @@ function SprintReviewBody() {
                           key={rating}
                           className={`h-4 w-4 ${
                             rating <= fb.feedback_rating
-                              ? 'text-yellow-400 fill-current'
+                              ? 'text-yellow-700 dark:text-yellow-400 fill-current'
                               : 'text-gray-300 dark:text-gray-600'
                           }`}
                         />

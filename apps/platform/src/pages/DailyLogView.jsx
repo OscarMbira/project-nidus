@@ -277,7 +277,7 @@ export default function DailyLogView() {
             <ExportListMenu columns={DAILY_LOG_COLUMNS} data={entries} baseFilename="DailyLog" disabled={!entries?.length} />
             <button
               onClick={() => setShowExport(!showExport)}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
+              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
             >
               <Download className="w-4 h-4" />
               Export

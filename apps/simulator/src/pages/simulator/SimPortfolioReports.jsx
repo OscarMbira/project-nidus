@@ -30,11 +30,11 @@ function statusBadge(s) {
     completed:   'bg-green-700 text-green-100',
     distributed: 'bg-blue-700 text-blue-100',
     in_progress: 'bg-yellow-700 text-yellow-100',
-    pending:     'bg-gray-600 text-gray-200',
+    pending:     'bg-gray-600 text-gray-800 dark:text-gray-200',
     cancelled:   'bg-red-700 text-red-100',
   }
   return (
-    <span className={`${map[s] || 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>
+    <span className={`${map[s] || 'bg-gray-600 text-gray-800 dark:text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>
       {(s || '—').replace(/_/g, ' ')}
     </span>
   )
@@ -310,7 +310,7 @@ function SimPortfolioReportsBody() {
                   <tr
                     key={r.id}
                     className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${
-                      i % 2 ? 'bg-gray-700/10' : ''
+                      i % 2 ? 'bg-gray-100 dark:bg-gray-700/10' : ''
                     }`}
                   >
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />

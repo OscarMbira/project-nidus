@@ -238,7 +238,7 @@ function RolesAndResponsibilitiesBody() {
                   <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{row.role_name}</td>
                   <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{row.raci_code} — {RACI_LABELS[row.raci_code]}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${row.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
+                    <span className={`px-2 py-0.5 text-xs rounded-full ${row.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>
                       {row.is_active ? 'Active' : 'Inactive'}
                     </span>
                   </td>

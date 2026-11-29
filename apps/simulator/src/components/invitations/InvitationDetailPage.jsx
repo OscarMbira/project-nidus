@@ -140,7 +140,7 @@ export default function InvitationDetailPage() {
   if (!invitation) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-950">
-        <Info className="h-12 w-12 text-slate-400 mb-4" aria-hidden />
+        <Info className="h-12 w-12 text-gray-500 dark:text-slate-400 mb-4" aria-hidden />
         <p className="text-slate-600 dark:text-slate-400 text-center mb-6">
           No invitation data found. Please return to the tracker and try again.
         </p>
@@ -208,7 +208,7 @@ export default function InvitationDetailPage() {
               <h2 className="text-xl font-bold leading-snug">{entityName}</h2>
               <p className="mt-1.5 text-blue-100 text-sm">
                 Role:{' '}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-gray-900 dark:text-white">
                   {invitation.role_display_name || invitation.role_name || '—'}
                 </span>
               </p>

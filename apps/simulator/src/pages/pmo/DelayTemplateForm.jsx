@@ -132,8 +132,8 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
         {formTab === 'details' && (
         <>
         <div className="px-4 py-2 flex gap-2">
-          <button type="button" className={`text-xs px-2 py-1 rounded ${step === 0 ? 'bg-blue-600' : 'bg-slate-800'}`} onClick={() => setStep(0)}>1. Info</button>
-          <button type="button" className={`text-xs px-2 py-1 rounded ${step === 1 ? 'bg-blue-600' : 'bg-slate-800'}`} onClick={() => setStep(1)}>2. Content</button>
+          <button type="button" className={`text-xs px-2 py-1 rounded ${step === 0 ? 'bg-blue-600' : 'bg-white dark:bg-slate-800'}`} onClick={() => setStep(0)}>1. Info</button>
+          <button type="button" className={`text-xs px-2 py-1 rounded ${step === 1 ? 'bg-blue-600' : 'bg-white dark:bg-slate-800'}`} onClick={() => setStep(1)}>2. Content</button>
         </div>
         {done && (
           <div className="mx-4 mb-2 rounded bg-emerald-100 dark:bg-emerald-900/40 border border-emerald-700/50 px-3 py-2 text-sm">

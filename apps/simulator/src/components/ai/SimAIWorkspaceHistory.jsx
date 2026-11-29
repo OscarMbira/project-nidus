@@ -31,7 +31,7 @@ export default function SimAIWorkspaceHistory({ debriefs, selectedDebriefId, onS
                 className={`w-full text-left text-sm px-2 py-2 rounded-lg flex items-center gap-2 truncate ${
                   selectedDebriefId === d.id
                     ? 'bg-purple-600 text-white'
-                    : 'text-gray-300 hover:bg-gray-700'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
                 <FileText className="w-4 h-4 flex-shrink-0" />

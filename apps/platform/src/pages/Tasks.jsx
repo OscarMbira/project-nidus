@@ -199,11 +199,11 @@ export default function Tasks() {
   // Memoize getPriorityColor to avoid function recreation
   const getPriorityColor = useCallback((priority) => {
     switch (priority?.toLowerCase()) {
-      case 'critical': return 'bg-red-500/20 text-red-300 border-red-500/50';
-      case 'high': return 'bg-orange-500/20 text-orange-300 border-orange-500/50';
-      case 'medium': return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50';
-      case 'low': return 'bg-green-500/20 text-green-300 border-green-500/50';
-      default: return 'bg-gray-500/20 text-gray-300 border-gray-500/50';
+      case 'critical': return 'bg-red-500/20 text-red-700 dark:text-red-300 border-red-500/50';
+      case 'high': return 'bg-orange-500/20 text-orange-700 dark:text-orange-300 border-orange-500/50';
+      case 'medium': return 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 border-yellow-500/50';
+      case 'low': return 'bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/50';
+      default: return 'bg-gray-500/20 text-gray-700 dark:text-gray-300 border-gray-500/50';
     }
   }, []);
 
@@ -275,8 +275,8 @@ export default function Tasks() {
                   onClick={() => setActiveView('my')}
                   className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                     activeView === 'my'
-                      ? 'border-purple-500 text-purple-400'
-                      : 'border-transparent text-gray-400 hover:text-gray-300'
+                      ? 'border-purple-500 text-purple-700 dark:text-purple-400'
+                      : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-300'
                   }`}
                 >
                   My Tasks
@@ -285,8 +285,8 @@ export default function Tasks() {
                   onClick={() => setActiveView('all')}
                   className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                     activeView === 'all'
-                      ? 'border-purple-500 text-purple-400'
-                      : 'border-transparent text-gray-400 hover:text-gray-300'
+                      ? 'border-purple-500 text-purple-700 dark:text-purple-400'
+                      : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-300'
                   }`}
                 >
                   All Tasks

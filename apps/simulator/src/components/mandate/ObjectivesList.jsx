@@ -159,7 +159,7 @@ const ObjectiveItem = memo(function ObjectiveItem({ objective, index, onUpdate, 
         <button
           type="button"
           onClick={handleCancel}
-          className="px-3 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm"
+          className="px-3 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-sm"
         >
           Cancel
         </button>

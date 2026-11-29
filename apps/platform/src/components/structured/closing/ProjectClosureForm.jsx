@@ -914,7 +914,7 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
                       type="button"
                       onClick={handleArchive}
                       disabled={archiving}
-                      className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg text-sm font-medium disabled:opacity-50"
+                      className="px-4 py-2 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded-lg text-sm font-medium disabled:opacity-50"
                     >
                       {archiving ? 'Archiving...' : 'Archive Project Closure'}
                     </button>

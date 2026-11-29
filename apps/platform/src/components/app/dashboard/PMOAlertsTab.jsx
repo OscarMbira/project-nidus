@@ -74,8 +74,8 @@ const PMOAlertsTab = memo(function PMOAlertsTab({
                     ? 'bg-red-950/50 text-red-200'
                     : row.severity === 'warning'
                       ? 'bg-amber-950/50 text-amber-200'
-                      : 'bg-slate-800 text-slate-200'
-                  : 'bg-slate-800/50 text-slate-500'
+                      : 'bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200'
+                  : 'bg-white dark:bg-slate-800/50 text-slate-500'
               }`}
             >
               {row.count}

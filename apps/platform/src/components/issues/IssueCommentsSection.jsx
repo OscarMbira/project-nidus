@@ -239,7 +239,7 @@ export default function IssueCommentsSection({ issueId, comments, onRefresh }) {
                         setEditingId(null)
                         setEditText('')
                       }}
-                      className="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-sm"
+                      className="px-3 py-1 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded text-sm"
                     >
                       Cancel
                     </button>

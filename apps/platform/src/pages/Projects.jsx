@@ -430,8 +430,8 @@ export default function Projects() {
                   onClick={goToMyProjects}
                   className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                     activeView === 'my'
-                      ? 'border-purple-500 text-purple-400'
-                      : 'border-transparent text-gray-400 hover:text-gray-300'
+                      ? 'border-purple-500 text-purple-700 dark:text-purple-400'
+                      : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-300'
                   }`}
                 >
                   My Projects
@@ -441,8 +441,8 @@ export default function Projects() {
                   onClick={goToAllProjects}
                   className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                     activeView === 'all'
-                      ? 'border-purple-500 text-purple-400'
-                      : 'border-transparent text-gray-400 hover:text-gray-300'
+                      ? 'border-purple-500 text-purple-700 dark:text-purple-400'
+                      : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-300'
                   }`}
                 >
                   All Projects

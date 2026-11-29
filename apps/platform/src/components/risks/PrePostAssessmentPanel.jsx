@@ -94,7 +94,7 @@ export default function PrePostAssessmentPanel({ risk }) {
         postScore ? 'bg-white dark:bg-gray-800 border-green-200 dark:border-green-800' : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700'
       }`}>
         <div className="flex items-center gap-2 mb-4">
-          <TrendingDown className={`h-5 w-5 ${postScore ? 'text-green-600' : 'text-gray-400'}`} />
+          <TrendingDown className={`h-5 w-5 ${postScore ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}`} />
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
             Post-Response Assessment (Residual Risk)
           </h3>

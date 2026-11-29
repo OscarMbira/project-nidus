@@ -22,7 +22,7 @@ const STATUS_CLASS = {
   processing: 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300',
   created: 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300',
   rejected: 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300',
-  spam: 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400',
+  spam: 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300',
 }
 
 export default function IntakeFormSubmissionListPage({ sim = false }) {

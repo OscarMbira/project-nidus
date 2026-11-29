@@ -282,7 +282,7 @@ export default function AcceptanceTestingPage() {
             onClick={() => setFilter('passed')}
             className={`px-4 py-2 rounded-lg text-sm font-medium ${
               filter === 'passed'
-                ? 'bg-green-600 text-white'
+                ? 'bg-green-700 text-white'
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
             }`}
           >

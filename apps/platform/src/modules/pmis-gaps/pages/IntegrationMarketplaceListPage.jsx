@@ -176,6 +176,7 @@ export default function IntegrationMarketplaceListPage({ basePath = '/pm/integra
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white max-w-xs"
             />
             <select
+              aria-label="Filter by category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-700 dark:text-white"
@@ -188,10 +189,10 @@ export default function IntegrationMarketplaceListPage({ basePath = '/pm/integra
           </div>
           <div className="flex items-center gap-2">
             <ExportListMenu columns={exportColumns} data={sorted} baseFilename="IntegrationsMarketplace" />
-            <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg ${viewMode === 'list' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'text-gray-400'}`} aria-label="Table view">
+            <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg ${viewMode === 'list' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`} aria-label="Table view">
               <ListIcon className="h-4 w-4" />
             </button>
-            <button onClick={() => setViewMode('grid')} className={`p-2 rounded-lg ${viewMode === 'grid' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'text-gray-400'}`} aria-label="Card view">
+            <button onClick={() => setViewMode('grid')} className={`p-2 rounded-lg ${viewMode === 'grid' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`} aria-label="Card view">
               <LayoutGrid className="h-4 w-4" />
             </button>
           </div>

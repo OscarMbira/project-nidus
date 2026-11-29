@@ -1313,7 +1313,7 @@ export default function ProjectsCreate() {
             type="button"
             onClick={(e) => handleSubmit(e, true)}
             disabled={loading}
-            className="flex items-center gap-2 px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-6 py-2 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading && <Loader className="h-4 w-4 animate-spin" />}
             {loading ? 'Saving...' : createdProjectId ? 'Update Draft' : 'Save Draft'}

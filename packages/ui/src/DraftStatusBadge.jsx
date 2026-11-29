@@ -52,35 +52,35 @@ export function DraftStatusBadge({
       icon: PauseCircle,
       label: 'On Hold',
       bgColor: 'bg-amber-500/20',
-      textColor: 'text-amber-400',
+      textColor: 'text-amber-700 dark:text-amber-400',
       borderColor: 'border-amber-500/30'
     },
     resumed: {
       icon: Play,
       label: 'Resumed',
       bgColor: 'bg-blue-500/20',
-      textColor: 'text-blue-400',
+      textColor: 'text-blue-700 dark:text-blue-400',
       borderColor: 'border-blue-500/30'
     },
     expired: {
       icon: AlertTriangle,
       label: 'Expired',
       bgColor: 'bg-red-500/20',
-      textColor: 'text-red-400',
+      textColor: 'text-red-700 dark:text-red-400',
       borderColor: 'border-red-500/30'
     },
     deleted: {
       icon: Trash2,
       label: 'Deleted',
       bgColor: 'bg-gray-500/20',
-      textColor: 'text-gray-400',
+      textColor: 'text-gray-500 dark:text-gray-400',
       borderColor: 'border-gray-500/30'
     },
     completed: {
       icon: CheckCircle,
       label: 'Completed',
       bgColor: 'bg-green-500/20',
-      textColor: 'text-green-400',
+      textColor: 'text-green-700 dark:text-green-400',
       borderColor: 'border-green-500/30'
     }
   };
@@ -148,28 +148,28 @@ export function ExpiryBadge({
     config = {
       label: 'Expired',
       bgColor: 'bg-red-500/20',
-      textColor: 'text-red-400',
+      textColor: 'text-red-700 dark:text-red-400',
       borderColor: 'border-red-500/30'
     };
   } else if (daysRemaining <= 3) {
     config = {
       label: `${daysRemaining}d left`,
       bgColor: 'bg-red-500/20',
-      textColor: 'text-red-400',
+      textColor: 'text-red-700 dark:text-red-400',
       borderColor: 'border-red-500/30'
     };
   } else if (daysRemaining <= 7) {
     config = {
       label: `${daysRemaining}d left`,
       bgColor: 'bg-amber-500/20',
-      textColor: 'text-amber-400',
+      textColor: 'text-amber-700 dark:text-amber-400',
       borderColor: 'border-amber-500/30'
     };
   } else {
     config = {
       label: `${daysRemaining}d left`,
       bgColor: 'bg-gray-500/20',
-      textColor: 'text-gray-400',
+      textColor: 'text-gray-500 dark:text-gray-400',
       borderColor: 'border-gray-500/30'
     };
   }
@@ -218,11 +218,11 @@ export function CompletionBadge({
   // Determine color based on completion
   let color;
   if (percentage >= 80) {
-    color = 'text-green-400';
+    color = 'text-green-700 dark:text-green-400';
   } else if (percentage >= 50) {
-    color = 'text-amber-400';
+    color = 'text-amber-700 dark:text-amber-400';
   } else {
-    color = 'text-blue-400';
+    color = 'text-blue-700 dark:text-blue-400';
   }
 
   return (

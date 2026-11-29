@@ -222,7 +222,7 @@ export default function PlatformPricing() {
                   {isCurrent ? (
                     <button
                       disabled
-                      className="w-full px-6 py-3 bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg font-medium cursor-not-allowed"
+                      className="w-full px-6 py-3 bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg font-medium cursor-not-allowed"
                     >
                       Current Plan
                     </button>
@@ -300,7 +300,7 @@ export default function PlatformPricing() {
                     {isCurrent ? (
                       <button
                         disabled
-                        className="w-full px-6 py-3 bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg font-medium cursor-not-allowed"
+                        className="w-full px-6 py-3 bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg font-medium cursor-not-allowed"
                       >
                         Current Plan
                       </button>

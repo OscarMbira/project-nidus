@@ -295,7 +295,7 @@ export default function RiskList({ risks, onEdit, onRefresh, projectId, routePro
                 <button
                   type="button"
                   onClick={() => handleStatusChange(risk.id, 'closed')}
-                  className="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded text-sm"
+                  className="px-3 py-1 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded text-sm"
                 >
                   Close
                 </button>

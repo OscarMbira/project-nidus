@@ -85,7 +85,7 @@ export default function XPDashboard() {
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`px-3 py-1 rounded text-sm capitalize ${tab === t ? 'bg-blue-600' : 'bg-gray-800'}`}
+            className={`px-3 py-1 rounded text-sm capitalize ${tab === t ? 'bg-blue-600' : 'bg-white dark:bg-gray-800'}`}
           >
             {t === 'ci' ? 'CI' : t}
           </button>

@@ -32,7 +32,7 @@ function KPICard({ icon: Icon, label, value, color }) {
   return (
     <div className={kpiCard}>
       <div className={`rounded-full p-3 ${color}`}>
-        <Icon size={22} className="text-white" />
+        <Icon size={22} className="text-gray-900 dark:text-white" />
       </div>
       <div>
         <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">{label}</p>

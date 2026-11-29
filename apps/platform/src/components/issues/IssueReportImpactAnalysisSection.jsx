@@ -52,7 +52,7 @@ function IssueReportImpactAnalysisSectionBody({
                 rows={4}
                 className={`w-full px-3 py-2 border rounded-lg ${
                   readOnly
-                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                     : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                 } ${errors[fieldKey] ? 'border-red-500' : ''}`}
                 placeholder={`Describe the impact on ${variable.label.toLowerCase()}...`}
@@ -114,7 +114,7 @@ function IssueReportImpactAnalysisSectionBody({
                 rows={6}
                 className={`w-full px-3 py-2 border rounded-lg ${
                   readOnly
-                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                    ? 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                     : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white'
                 } ${errors.tolerance_impact_details ? 'border-red-500' : ''}`}
                 placeholder="Describe how this issue affects stage or project tolerances..."

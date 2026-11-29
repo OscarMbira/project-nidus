@@ -45,7 +45,7 @@ export default function Risks() {
   const tabBtn = (active) =>
     `px-3 py-1.5 rounded text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
       active
-        ? 'bg-sky-600 text-white'
+        ? 'bg-sky-700 text-white'
         : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
     }`
 
@@ -373,7 +373,7 @@ export default function Risks() {
                   onClick={() => setActiveView('list')}
                   className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
                     activeView === 'list'
-                      ? 'bg-sky-600 text-white'
+                      ? 'bg-sky-700 text-white'
                       : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -384,7 +384,7 @@ export default function Risks() {
                   onClick={() => setActiveView('heatmap')}
                   className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
                     activeView === 'heatmap'
-                      ? 'bg-sky-600 text-white'
+                      ? 'bg-sky-700 text-white'
                       : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >

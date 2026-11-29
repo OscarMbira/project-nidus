@@ -159,7 +159,7 @@ export default function Portfolio() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {toast && (
-          <div className={`mb-4 p-3 rounded-lg ${toast.type === 'success' ? 'bg-green-900/30 text-green-200' : 'bg-red-900/30 text-red-200'}`}>
+          <div className={`mb-4 p-3 rounded-lg ${toast.type === 'success' ? 'bg-green-100 dark:bg-green-900/30 text-green-200' : 'bg-red-100 dark:bg-red-900/30 text-red-200'}`}>
             {toast.message}
           </div>
         )}
@@ -293,7 +293,7 @@ export default function Portfolio() {
                   <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">{portfolio.portfolio_description}</p>
                 )}
                 <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-                  <span className={portfolio.portfolio_status === 'active' ? 'text-green-400' : 'text-gray-600'}>
+                  <span className={portfolio.portfolio_status === 'active' ? 'text-green-700 dark:text-green-400' : 'text-gray-600'}>
                     {portfolio.portfolio_status || 'Unknown'}
                   </span>
                   {portfolio.portfolio_owner && (

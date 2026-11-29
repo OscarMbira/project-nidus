@@ -454,7 +454,7 @@ function EndStageReportFormEnhancedBody({
                     ? 'bg-blue-600 text-white'
                     : isCompleted
                     ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                 } ${mode === 'view' ? 'cursor-default' : 'cursor-pointer'}`}
               >
                 <Icon className="h-4 w-4" />
@@ -488,7 +488,7 @@ function EndStageReportFormEnhancedBody({
         <button
           onClick={handlePrevious}
           disabled={activeStep === 0}
-          className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-4 py-2 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ArrowLeft className="h-4 w-4" />
           Previous

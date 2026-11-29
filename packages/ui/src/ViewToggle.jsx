@@ -19,7 +19,7 @@ export default function ViewToggle({ value, onChange, ariaLabel = 'List layout',
         onClick={() => onChange('grid')}
         className={`min-h-[44px] min-w-[44px] p-2 rounded transition-colors flex items-center justify-center ${
           value === 'grid'
-            ? 'bg-sky-600 text-white'
+            ? 'bg-sky-700 text-white'
             : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
         }`}
       >
@@ -33,7 +33,7 @@ export default function ViewToggle({ value, onChange, ariaLabel = 'List layout',
         onClick={() => onChange('list')}
         className={`min-h-[44px] min-w-[44px] p-2 rounded transition-colors flex items-center justify-center ${
           value === 'list'
-            ? 'bg-sky-600 text-white'
+            ? 'bg-sky-700 text-white'
             : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
         }`}
       >

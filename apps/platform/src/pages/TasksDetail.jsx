@@ -428,7 +428,7 @@ function TasksDetailBody() {
               <>
                 {task.task_statuses && (
                   <span
-                    className="px-4 py-2 text-sm font-medium rounded text-white"
+                    className="px-4 py-2 text-sm font-medium rounded text-gray-900 dark:text-white"
                     style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
                   >
                     {task.task_statuses.status_name}

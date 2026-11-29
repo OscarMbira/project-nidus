@@ -374,7 +374,7 @@ export default function InvitationTrackerView({
           </select>
         )}
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" aria-hidden />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-slate-400" aria-hidden />
           <input
             type="search"
             value={search}

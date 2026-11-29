@@ -34,7 +34,7 @@ const TrialCountdownBanner = ({ daysRemaining, trialEndDate, onUpgrade }) => {
       case 'critical':
         return {
           container: 'bg-gradient-to-r from-red-900/50 to-orange-900/50 border-red-600',
-          icon: 'text-red-400',
+          icon: 'text-red-700 dark:text-red-400',
           text: 'text-red-100',
           button: 'bg-red-600 hover:bg-red-700',
           glow: 'shadow-lg shadow-red-900/50'
@@ -42,7 +42,7 @@ const TrialCountdownBanner = ({ daysRemaining, trialEndDate, onUpgrade }) => {
       case 'warning':
         return {
           container: 'bg-gradient-to-r from-yellow-900/50 to-orange-900/50 border-yellow-600',
-          icon: 'text-yellow-400',
+          icon: 'text-yellow-700 dark:text-yellow-400',
           text: 'text-yellow-100',
           button: 'bg-yellow-600 hover:bg-yellow-700',
           glow: 'shadow-lg shadow-yellow-900/50'
@@ -50,7 +50,7 @@ const TrialCountdownBanner = ({ daysRemaining, trialEndDate, onUpgrade }) => {
       default:
         return {
           container: 'bg-gradient-to-r from-green-900/30 to-blue-900/30 border-green-600',
-          icon: 'text-green-400',
+          icon: 'text-green-700 dark:text-green-400',
           text: 'text-green-100',
           button: 'bg-green-600 hover:bg-green-700',
           glow: ''

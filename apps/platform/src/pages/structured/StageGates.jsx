@@ -751,7 +751,7 @@ function GateDetailsModal({ gate, projectId, onClose, onUpdate }) {
                       className={`h-5 w-5 mt-0.5 ${
                         item.is_completed
                           ? 'text-green-600 dark:text-green-400'
-                          : 'text-gray-400'
+                          : 'text-gray-500 dark:text-gray-400'
                       }`}
                     />
                     <div className="flex-1">

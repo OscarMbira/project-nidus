@@ -46,7 +46,7 @@ function Field({ label, children, required }) {
   )
 }
 
-const inputCls = 'w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-sm text-gray-100 placeholder:text-gray-500 focus:border-blue-500 focus:outline-none'
+const inputCls = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-500 focus:border-blue-500 focus:outline-none'
 const textareaCls = `${inputCls} resize-y min-h-[80px]`
 
 export default function MicroPlanForm() {

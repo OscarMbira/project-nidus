@@ -17,17 +17,17 @@ export function resolveSidebarThemeTokens(theme = 'dark', branding = {}) {
       asideClass: branding?.sidebar_bg_color ? '' : 'bg-gray-900',
       asideStyle: branding?.sidebar_bg_color ? { backgroundColor: branding.sidebar_bg_color } : undefined,
       inactiveItemClass:
-        'text-gray-300 hover:bg-gray-700/80 hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50',
+        'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/80 hover:text-gray-900 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50',
       sectionParentClass:
-        'text-gray-200 hover:bg-gray-700/60 hover:text-white',
-      childBorderClass: 'border-gray-600',
-      chevronClass: 'text-gray-400',
+        'text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/60 hover:text-gray-900 dark:hover:text-white',
+      childBorderClass: 'border-gray-300 dark:border-gray-600',
+      chevronClass: 'text-gray-500 dark:text-gray-400',
       useBrandInactiveText: Boolean(branding?.sidebar_text_color),
       brandInactiveTextColor: branding?.sidebar_text_color || null,
       activeBackgroundColor: activeColor,
       activeTextColor: '#ffffff',
-      methodologyHeaderBg: 'bg-gray-800/80',
-      methodologyHeaderText: 'text-gray-300',
+      methodologyHeaderBg: 'bg-white dark:bg-gray-800/80',
+      methodologyHeaderText: 'text-gray-700 dark:text-gray-300',
     }
   }
 

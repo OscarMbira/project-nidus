@@ -14,7 +14,7 @@ export default function CallControls({
       <button
         type="button"
         onClick={onToggleMute}
-        className={`inline-flex items-center justify-center h-12 w-12 rounded-full ${muted ? 'bg-red-600' : 'bg-gray-700'} text-white`}
+        className={`inline-flex items-center justify-center h-12 w-12 rounded-full ${muted ? 'bg-red-600' : 'bg-gray-100 dark:bg-gray-700'} text-white`}
         aria-label={muted ? 'Unmute' : 'Mute'}
       >
         {muted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
@@ -22,7 +22,7 @@ export default function CallControls({
       <button
         type="button"
         onClick={onToggleVideo}
-        className={`inline-flex items-center justify-center h-12 w-12 rounded-full ${videoOff ? 'bg-red-600' : 'bg-gray-700'} text-white`}
+        className={`inline-flex items-center justify-center h-12 w-12 rounded-full ${videoOff ? 'bg-red-600' : 'bg-gray-100 dark:bg-gray-700'} text-white`}
         aria-label={videoOff ? 'Camera on' : 'Camera off'}
       >
         {videoOff ? <VideoOff className="h-5 w-5" /> : <Video className="h-5 w-5" />}
@@ -30,7 +30,7 @@ export default function CallControls({
       <button
         type="button"
         onClick={onScreenShare}
-        className={`inline-flex items-center justify-center h-12 w-12 rounded-full ${screenSharing ? 'bg-cyan-600' : 'bg-gray-700'} text-white`}
+        className={`inline-flex items-center justify-center h-12 w-12 rounded-full ${screenSharing ? 'bg-cyan-600' : 'bg-gray-100 dark:bg-gray-700'} text-white`}
         aria-label="Screen share"
       >
         <MonitorUp className="h-5 w-5" />

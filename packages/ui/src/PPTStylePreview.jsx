@@ -99,7 +99,7 @@ export default function PPTStylePreview({
         ) : (
           <>
             <div className="px-6 py-3" style={{ backgroundColor: headerColor }}>
-              <h2 className="text-white font-semibold text-sm">{slide.title}</h2>
+              <h2 className="text-gray-900 dark:text-white font-semibold text-sm">{slide.title}</h2>
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
               {slide.steps.map((step, stepIdx) => {

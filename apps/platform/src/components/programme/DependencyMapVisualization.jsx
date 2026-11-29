@@ -105,7 +105,7 @@ export default function DependencyMapVisualization({ dependencies = [] }) {
                 {/* Arrow */}
                 <div className="flex items-center gap-1">
                   <Link2 className={`h-4 w-4 ${
-                    isCritical ? 'text-red-500' : isAtRisk ? 'text-orange-500' : 'text-gray-400'
+                    isCritical ? 'text-red-500' : isAtRisk ? 'text-orange-500' : 'text-gray-500 dark:text-gray-400'
                   }`} />
                   <span className="text-xs text-gray-500 dark:text-gray-400 capitalize">
                     {link.type?.replace('-', ' ') || 'dependency'}

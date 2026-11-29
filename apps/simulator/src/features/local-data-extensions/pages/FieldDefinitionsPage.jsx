@@ -58,14 +58,14 @@ export default function FieldDefinitionsPage() {
         <div className="flex gap-2">
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-lg text-sm ${tab === 'all' ? 'bg-emerald-600 text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
+            className={`px-3 py-1.5 rounded-lg text-sm ${tab === 'all' ? 'bg-emerald-700 text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
             onClick={() => setTab('all')}
           >
             All definitions
           </button>
           <button
             type="button"
-            className={`px-3 py-1.5 rounded-lg text-sm ${tab === 'drafts' ? 'bg-amber-600 text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
+            className={`px-3 py-1.5 rounded-lg text-sm ${tab === 'drafts' ? 'bg-amber-700 text-white' : 'bg-gray-100 dark:bg-gray-800'}`}
             onClick={() => setTab('drafts')}
           >
             Draft queue ({queueDrafts.length})

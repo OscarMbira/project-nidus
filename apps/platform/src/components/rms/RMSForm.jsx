@@ -546,49 +546,49 @@ function RMSFormBody({ rms, projectId, onSave, onCancel, onHoldComplete }) {
                   <div className="space-y-2 text-sm">
                     <div className="flex items-start gap-2">
                       <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                        formData.purpose && formData.purpose.trim().length >= 50 ? 'text-green-600' : 'text-gray-400'
+                        formData.purpose && formData.purpose.trim().length >= 50 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'
                       }`} />
-                      <span className={formData.purpose && formData.purpose.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400'}>
+                      <span className={formData.purpose && formData.purpose.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                         Purpose defined
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
                       <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                        formData.objectives && formData.objectives.trim().length >= 30 ? 'text-green-600' : 'text-gray-400'
+                        formData.objectives && formData.objectives.trim().length >= 30 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'
                       }`} />
-                      <span className={formData.objectives && formData.objectives.trim().length >= 30 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400'}>
+                      <span className={formData.objectives && formData.objectives.trim().length >= 30 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                         Objectives defined
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
                       <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                        formData.scope && formData.scope.trim().length >= 30 ? 'text-green-600' : 'text-gray-400'
+                        formData.scope && formData.scope.trim().length >= 30 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'
                       }`} />
-                      <span className={formData.scope && formData.scope.trim().length >= 30 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400'}>
+                      <span className={formData.scope && formData.scope.trim().length >= 30 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                         Scope defined
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
                       <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                        formData.risk_identification_approach && formData.risk_identification_approach.trim().length >= 50 ? 'text-green-600' : 'text-gray-400'
+                        formData.risk_identification_approach && formData.risk_identification_approach.trim().length >= 50 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'
                       }`} />
-                      <span className={formData.risk_identification_approach && formData.risk_identification_approach.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400'}>
+                      <span className={formData.risk_identification_approach && formData.risk_identification_approach.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                         Risk identification approach defined
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
                       <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                        formData.risk_assessment_approach && formData.risk_assessment_approach.trim().length >= 50 ? 'text-green-600' : 'text-gray-400'
+                        formData.risk_assessment_approach && formData.risk_assessment_approach.trim().length >= 50 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'
                       }`} />
-                      <span className={formData.risk_assessment_approach && formData.risk_assessment_approach.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400'}>
+                      <span className={formData.risk_assessment_approach && formData.risk_assessment_approach.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                         Risk assessment approach defined
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
                       <CheckCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                        formData.risk_response_approach && formData.risk_response_approach.trim().length >= 50 ? 'text-green-600' : 'text-gray-400'
+                        formData.risk_response_approach && formData.risk_response_approach.trim().length >= 50 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'
                       }`} />
-                      <span className={formData.risk_response_approach && formData.risk_response_approach.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-400'}>
+                      <span className={formData.risk_response_approach && formData.risk_response_approach.trim().length >= 50 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                         Risk response approach defined
                       </span>
                     </div>
@@ -669,8 +669,8 @@ function RMSFormBody({ rms, projectId, onSave, onCancel, onHoldComplete }) {
                   <div className="flex items-center flex-1">
                     <div className={`flex items-center justify-center w-10 h-10 rounded-full ${
                       isActive ? 'bg-blue-600 text-white' :
-                      isCompleted ? 'bg-green-600 text-white' :
-                      'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      isCompleted ? 'bg-green-700 text-white' :
+                      'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
                     }`}>
                       <Icon className="h-5 w-5" />
                     </div>

@@ -10,7 +10,7 @@ import { platformDb } from '@nidus/supabase';
 import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId.js';
 
 const STATUS_COLORS = {
-  draft: 'bg-gray-600 text-gray-100',
+  draft: 'bg-gray-600 text-gray-900 dark:text-gray-100',
   pending: 'bg-yellow-700 text-yellow-100',
   approved: 'bg-green-700 text-green-100',
   rejected: 'bg-red-700 text-red-100',
@@ -109,7 +109,7 @@ export default function StageGateList() {
                   <td className="px-4 py-3 font-medium">{r.gate_name}</td>
                   <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.stage ?? '—'}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 rounded text-xs font-medium ${STATUS_COLORS[r.status] ?? 'bg-gray-600 text-gray-100'}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-medium ${STATUS_COLORS[r.status] ?? 'bg-gray-600 text-gray-900 dark:text-gray-100'}`}>
                       {r.status}
                     </span>
                   </td>

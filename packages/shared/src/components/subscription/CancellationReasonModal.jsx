@@ -93,7 +93,7 @@ export default function CancellationReasonModal({
                   className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${
                     reasonId === cat.id
                       ? 'border-blue-500 bg-blue-950/30'
-                      : 'border-gray-700 hover:border-gray-600'
+                      : 'border-gray-200 dark:border-gray-700 hover:border-gray-600'
                   }`}
                 >
                   <input

@@ -682,7 +682,7 @@ export default function RMSView() {
         <div className="mt-4">
           <button
             onClick={() => setShowPrintView(false)}
-            className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg text-sm font-medium"
+            className="px-4 py-2 bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-white rounded-lg text-sm font-medium"
           >
             Back to RMS View
           </button>

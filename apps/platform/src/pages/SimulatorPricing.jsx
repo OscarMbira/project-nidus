@@ -156,13 +156,13 @@ export default function SimulatorPricing() {
       {/* Billing Cycle Toggle (for monthly/yearly) */}
       {false && ( // Disabled for now, can enable when yearly pricing is added
         <div className="flex justify-center">
-          <div className={`inline-flex rounded-lg p-1 ${theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'}`}>
+          <div className={`inline-flex rounded-lg p-1 ${theme === 'dark' ? 'bg-white dark:bg-gray-800' : 'bg-gray-200'}`}>
             <button
               onClick={() => setBillingCycle('monthly')}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 billingCycle === 'monthly'
                   ? 'bg-blue-500 text-white'
-                  : theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+                  : theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'
               }`}
             >
               Monthly
@@ -172,7 +172,7 @@ export default function SimulatorPricing() {
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 billingCycle === 'yearly'
                   ? 'bg-blue-500 text-white'
-                  : theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+                  : theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'
               }`}
             >
               Yearly
@@ -200,9 +200,9 @@ export default function SimulatorPricing() {
                   isPopular
                     ? 'border-blue-500 shadow-lg scale-105'
                     : theme === 'dark'
-                      ? 'border-gray-700'
+                      ? 'border-gray-200 dark:border-gray-700'
                       : 'border-gray-200'
-                } ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}
+                } ${theme === 'dark' ? 'bg-white dark:bg-gray-800' : 'bg-white'}`}
               >
                 {isPopular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
@@ -219,7 +219,7 @@ export default function SimulatorPricing() {
                       {formatPreviewPrice(plan, billingCycle)}
                     </span>
                     {isLifetime && (
-                      <span className={`block text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                      <span className={`block text-sm mt-1 ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
                         one-time
                       </span>
                     )}
@@ -227,7 +227,7 @@ export default function SimulatorPricing() {
                 </div>
 
                 {plan.previous_tier_name && (
-                  <p className={`mb-3 text-sm font-medium ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <p className={`mb-3 text-sm font-medium ${theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'}`}>
                     Everything in {plan.previous_tier_name}, plus:
                   </p>
                 )}
@@ -236,7 +236,7 @@ export default function SimulatorPricing() {
                   {(plan.features || []).map((feature) => (
                     <li key={feature} className="flex items-start">
                       <Check className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+                      <span className={`text-sm ${theme === 'dark' ? 'text-gray-700 dark:text-gray-300' : 'text-gray-700'}`}>
                         {feature}
                       </span>
                     </li>
@@ -274,12 +274,12 @@ export default function SimulatorPricing() {
       )}
 
       {comparisonRows.length > 0 && plans.length > 0 && (
-      <div className={`rounded-xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} mb-8`}>
+      <div className={`rounded-xl p-8 ${theme === 'dark' ? 'bg-white dark:bg-gray-800' : 'bg-white'} mb-8`}>
         <h2 className="text-2xl font-bold mb-8 text-center">Feature Comparison</h2>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
+              <tr className={`border-b ${theme === 'dark' ? 'border-gray-200 dark:border-gray-700' : 'border-gray-200'}`}>
                 <TableRowNumberHeader className="!normal-case" />
                 <th className="text-left py-4 px-4 font-semibold">Feature</th>
                 {plans.map((plan) => (
@@ -316,30 +316,30 @@ export default function SimulatorPricing() {
       )}
 
       {/* FAQ Section */}
-      <div className={`rounded-xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+      <div className={`rounded-xl p-8 ${theme === 'dark' ? 'bg-white dark:bg-gray-800' : 'bg-white'}`}>
         <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
         <div className="space-y-4">
           <div>
             <h3 className="font-semibold mb-2">Can I cancel anytime?</h3>
-            <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
               Yes, you can cancel your subscription at any time. You'll continue to have access until the end of your billing period.
             </p>
           </div>
           <div>
             <h3 className="font-semibold mb-2">What happens after I cancel?</h3>
-            <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
               You'll retain access to all features until your current billing period ends. After that, you'll be moved to the Free plan.
             </p>
           </div>
           <div>
             <h3 className="font-semibold mb-2">Can I upgrade or downgrade?</h3>
-            <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
               Yes, you can change your plan at any time. Upgrades take effect immediately, and downgrades take effect at the end of your billing period.
             </p>
           </div>
           <div>
             <h3 className="font-semibold mb-2">Is there a refund policy?</h3>
-            <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${theme === 'dark' ? 'text-gray-500 dark:text-gray-400' : 'text-gray-600'}`}>
               We offer a 30-day money-back guarantee for all new subscriptions. Lifetime purchases are final but include all future updates.
             </p>
           </div>

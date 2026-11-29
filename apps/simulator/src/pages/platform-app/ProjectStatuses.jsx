@@ -56,7 +56,7 @@ const StatusTableRow = memo(function StatusTableRow({ status, onEdit, onDelete }
             <span className="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">Final</span>
           )}
           {!status.is_initial_status && !status.is_final_status && (
-            <span className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400">Regular</span>
+            <span className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">Regular</span>
           )}
         </div>
       </td>
@@ -64,8 +64,8 @@ const StatusTableRow = memo(function StatusTableRow({ status, onEdit, onDelete }
         <span
           className={`px-2 py-1 text-xs rounded ${
             status.is_active
-              ? 'bg-green-900/30 text-green-300'
-              : 'bg-gray-700 text-gray-400'
+              ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+              : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'
           }`}
         >
           {status.is_active ? 'Active' : 'Inactive'}

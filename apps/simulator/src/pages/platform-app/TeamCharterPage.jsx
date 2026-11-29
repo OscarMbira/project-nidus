@@ -198,14 +198,14 @@ export default function TeamCharterPage() {
               <p className="text-blue-100 text-xs font-medium uppercase tracking-wide mb-1">
                 Team Charter
               </p>
-              <h2 className="text-xl font-bold text-white">{charter.title}</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">{charter.title}</h2>
               <span
                 className={`mt-2 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border ${
                   charter.status === 'active'
-                    ? 'bg-emerald-900/40 text-emerald-200 border-emerald-600'
+                    ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-200 border-emerald-600'
                     : charter.status === 'draft'
-                      ? 'bg-amber-900/40 text-amber-200 border-amber-600'
-                      : 'bg-gray-700 text-gray-200 border-gray-500'
+                      ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-200 border-amber-600'
+                      : 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-500'
                 }`}
               >
                 {charter.status}

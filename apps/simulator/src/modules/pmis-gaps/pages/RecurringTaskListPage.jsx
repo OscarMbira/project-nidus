@@ -155,7 +155,7 @@ export default function RecurringTaskListPage() {
                       <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300 capitalize">{row.entity_type}</td>
                       <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300 capitalize">{row.recurrence_pattern}</td>
                       <td className="px-4 py-3 text-sm">
-                        <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${row.is_active ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
+                        <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${row.is_active ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>
                           {row.is_active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
@@ -176,7 +176,7 @@ export default function RecurringTaskListPage() {
                 <div key={row.id} className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 space-y-2">
                   <div className="flex items-start justify-between">
                     <RowNumberBadge number={getDisplayRowNumber(index, { page, pageSize: PAGE_SIZE })} />
-                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${row.is_active ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
+                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${row.is_active ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>
                       {row.is_active ? 'Active' : 'Inactive'}
                     </span>
                   </div>

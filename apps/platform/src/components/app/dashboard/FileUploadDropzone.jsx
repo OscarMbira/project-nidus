@@ -173,7 +173,7 @@ const FileUploadDropzone = memo(function FileUploadDropzone({
           htmlFor="file-upload-input"
           className="cursor-pointer flex flex-col items-center gap-4"
         >
-          <Upload className={`h-12 w-12 ${isDragging ? 'text-blue-500' : 'text-gray-400'}`} />
+          <Upload className={`h-12 w-12 ${isDragging ? 'text-blue-500' : 'text-gray-500 dark:text-gray-400'}`} />
           <div>
             <p className="text-lg font-medium text-gray-900 dark:text-white">
               {isDragging ? 'Drop files here' : 'Drag & drop files here'}

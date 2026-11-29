@@ -186,7 +186,7 @@ const PaidProjectSetup = () => {
             className={`px-6 py-2 rounded-lg font-medium transition ${
               billingCycle === 'monthly'
                 ? 'bg-blue-600 text-white'
-                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
+                : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
             }`}
           >
             Monthly
@@ -196,7 +196,7 @@ const PaidProjectSetup = () => {
             className={`px-6 py-2 rounded-lg font-medium transition relative ${
               billingCycle === 'yearly'
                 ? 'bg-blue-600 text-white'
-                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
+                : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
             }`}
           >
             Yearly
@@ -215,7 +215,7 @@ const PaidProjectSetup = () => {
               className={`bg-gray-800 rounded-xl p-6 cursor-pointer transition-all ${
                 selectedPlan?.id === plan.id
                   ? 'border-2 border-blue-500 shadow-lg shadow-blue-900/50'
-                  : 'border-2 border-gray-700 hover:border-gray-600'
+                  : 'border-2 border-gray-200 dark:border-gray-700 hover:border-gray-600'
               } ${plan.is_popular ? 'relative' : ''}`}
             >
               {/* Popular Badge */}

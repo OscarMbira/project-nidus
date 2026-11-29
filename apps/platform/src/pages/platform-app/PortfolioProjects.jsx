@@ -23,7 +23,7 @@ function statusBadge(s) {
     on_hold: 'bg-yellow-700 text-yellow-100',
   }
   return (
-    <span className={`${map[s] || 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full capitalize`}>
+    <span className={`${map[s] || 'bg-gray-600 text-gray-800 dark:text-gray-200'} text-xs px-2 py-0.5 rounded-full capitalize`}>
       {(s || '—').replace(/_/g, ' ')}
     </span>
   )
@@ -229,7 +229,7 @@ function PortfolioProjectsBody() {
               </thead>
               <tbody>
                 {filtered.map((r, i) => (
-                  <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
+                  <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-100 dark:bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                     <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.project?.project_name || '—'}</td>
                     <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">{r.project?.project_code || '—'}</td>

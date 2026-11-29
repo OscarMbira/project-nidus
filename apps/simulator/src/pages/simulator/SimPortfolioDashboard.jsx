@@ -31,11 +31,11 @@ function statusBadge(s) {
   const map = {
     active:    'bg-green-700 text-green-100',
     planning:  'bg-blue-700 text-blue-100',
-    completed: 'bg-gray-600 text-gray-200',
+    completed: 'bg-gray-600 text-gray-800 dark:text-gray-200',
     cancelled: 'bg-red-700 text-red-100',
     'on-hold': 'bg-yellow-700 text-yellow-100',
   }
-  return <span className={`${map[s] || 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full capitalize`}>{s || '—'}</span>
+  return <span className={`${map[s] || 'bg-gray-600 text-gray-800 dark:text-gray-200'} text-xs px-2 py-0.5 rounded-full capitalize`}>{s || '—'}</span>
 }
 
 export default function SimPortfolioDashboard() {
@@ -134,7 +134,7 @@ export default function SimPortfolioDashboard() {
               </thead>
               <tbody>
                 {portfolios.map((p, i) => (
-                  <tr key={p.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
+                  <tr key={p.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-100 dark:bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                     <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{p.portfolio_name}</td>
                     <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">{p.portfolio_code || '—'}</td>

@@ -43,7 +43,7 @@ function TMSidebarMenuItem({ menuItem, level = 0, expandedMenuId = null, onToggl
           onClick={handleClick}
           className={`flex items-center gap-2 sm:gap-3 ${getSidebarNestedRowPadding(level)} py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
             isActive
-              ? 'bg-emerald-600 text-white'
+              ? 'bg-emerald-700 text-white'
               : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
           }`}
         >

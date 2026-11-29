@@ -119,7 +119,7 @@ export default function PracticeBenefitsRealization() {
                   {filteredProgrammes.map((p, index) => (
                     <tr
                       key={p.id}
-                      className={`hover:bg-gray-700/30 cursor-pointer ${selectedProgrammeId === p.id ? 'bg-purple-900/20' : ''}`}
+                      className={`hover:bg-gray-700/30 cursor-pointer ${selectedProgrammeId === p.id ? 'bg-purple-100 dark:bg-purple-900/20' : ''}`}
                       onClick={() => setSelectedProgrammeId(p.id)}
                     >
                       <td className="px-4 py-2 text-gray-800 dark:text-gray-200 text-sm">{p.programme_code || '—'}</td>

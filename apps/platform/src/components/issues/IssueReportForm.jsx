@@ -469,7 +469,7 @@ export default function IssueReportForm({
                       ? 'bg-green-500 border-green-500 text-white'
                       : mode === 'view' || index <= activeStep
                       ? 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500'
-                      : 'bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-400 dark:text-gray-400 cursor-not-allowed'
+                      : 'bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-400 dark:text-gray-300 cursor-not-allowed'
                   }`}
                 >
                   {isCompleted ? (

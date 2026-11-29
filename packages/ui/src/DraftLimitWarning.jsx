@@ -52,23 +52,23 @@ export function DraftLimitWarning({
     critical: {
       bg: 'bg-red-500/10',
       border: 'border-red-500/30',
-      icon: 'text-red-400',
-      title: 'text-red-400',
-      text: 'text-red-300'
+      icon: 'text-red-700 dark:text-red-400',
+      title: 'text-red-700 dark:text-red-400',
+      text: 'text-red-700 dark:text-red-300'
     },
     high: {
       bg: 'bg-amber-500/10',
       border: 'border-amber-500/30',
-      icon: 'text-amber-400',
-      title: 'text-amber-400',
-      text: 'text-amber-300'
+      icon: 'text-amber-700 dark:text-amber-400',
+      title: 'text-amber-700 dark:text-amber-400',
+      text: 'text-amber-700 dark:text-amber-300'
     },
     medium: {
       bg: 'bg-amber-500/10',
       border: 'border-amber-500/30',
-      icon: 'text-amber-400',
-      title: 'text-amber-400',
-      text: 'text-gray-300'
+      icon: 'text-amber-700 dark:text-amber-400',
+      title: 'text-amber-700 dark:text-amber-400',
+      text: 'text-gray-700 dark:text-gray-300'
     }
   };
 
@@ -231,7 +231,7 @@ export function DraftLimitMeter({
         <div className="flex items-center justify-between mb-1">
           <span className="text-xs text-gray-600 dark:text-gray-400">Draft Slots</span>
           <span className={`text-xs font-medium ${
-            remaining <= 3 ? 'text-amber-400' : 'text-gray-300'
+            remaining <= 3 ? 'text-amber-700 dark:text-amber-400' : 'text-gray-700 dark:text-gray-300'
           }`}>
             {count}/{max}
           </span>

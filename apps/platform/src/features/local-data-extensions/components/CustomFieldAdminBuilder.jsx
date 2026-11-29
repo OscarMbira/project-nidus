@@ -162,7 +162,7 @@ export default function CustomFieldAdminBuilder({
               type="button"
               onClick={() => setTab(t)}
               className={`px-3 py-2 text-sm capitalize rounded-t-lg ${
-                tab === t ? 'bg-emerald-600 text-white' : 'text-gray-600 dark:text-gray-400'
+                tab === t ? 'bg-emerald-700 text-white' : 'text-gray-600 dark:text-gray-400'
               }`}
             >
               {t}

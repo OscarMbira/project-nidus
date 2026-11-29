@@ -9,11 +9,11 @@ const STATUS_ICON = {
 }
 
 const STATUS_COLOR = {
-  waiting: 'text-gray-400',
+  waiting: 'text-gray-500 dark:text-gray-400',
   pending: 'text-amber-500',
   approved: 'text-green-500',
   rejected: 'text-red-500',
-  withdrawn: 'text-gray-400',
+  withdrawn: 'text-gray-500 dark:text-gray-400',
 }
 
 export default function ApprovalChainDisplay({ progress, chain = [], className = '' }) {
@@ -61,7 +61,7 @@ export default function ApprovalChainDisplay({ progress, chain = [], className =
                 const Icon = STATUS_ICON[a.status] || Circle
                 return (
                   <li key={i} className="flex items-center gap-2 text-sm">
-                    <Icon className={`h-4 w-4 ${STATUS_COLOR[a.status] || 'text-gray-400'}`} />
+                    <Icon className={`h-4 w-4 ${STATUS_COLOR[a.status] || 'text-gray-500 dark:text-gray-400'}`} />
                     <span className="text-gray-900 dark:text-gray-100">{a.name}</span>
                     <span className="text-gray-500 dark:text-gray-400 capitalize">{a.status}</span>
                   </li>

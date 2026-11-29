@@ -50,7 +50,7 @@ export default function SimOPADetail() {
       <button type="button" onClick={() => navigate(-1)} className="text-gray-500 dark:text-gray-400 mb-4 inline-block">
         Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-4">{row.title}</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{row.title}</h1>
       {provenance && (
         <Link
           to={`/simulator/pmo/template-library/preview/${provenance.id}`}
