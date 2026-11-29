@@ -48,14 +48,14 @@ export default function PracticeWorkPackageList() {
           </button>
         </div>
       </div>
-      {loading ? <div className="text-center py-12">Loading...</div> : workPackages.length === 0 ? <div className="text-center py-12 text-gray-500">No work packages found</div> : (
+      {loading ? <div className="text-center py-12">Loading...</div> : workPackages.length === 0 ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">No work packages found</div> : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {workPackages.map((wp, index) => (
             <div key={wp.id} onClick={() => navigate(`/simulator/practice-work-packages/${wp.id}?projectId=${projectId}`)} className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 cursor-pointer hover:shadow-lg">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{wp.work_package_name}</h3>
               <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{wp.work_package_description?.substring(0, 100)}...</p>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs text-gray-500">{wp.work_package_code}</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">{wp.work_package_code}</span>
                 <span className={`px-2 py-1 text-xs rounded ${wp.status === 'completed' ? 'bg-green-100 text-green-800' : wp.status === 'in_progress' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'}`}>{wp.status}</span>
               </div>
             </div>

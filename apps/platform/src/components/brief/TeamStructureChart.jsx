@@ -149,7 +149,7 @@ export default function TeamStructureChart({ briefId, readOnly = false }) {
               </p>
             )}
             {role.time_commitment && (
-              <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 Time: {role.time_commitment}
               </p>
             )}

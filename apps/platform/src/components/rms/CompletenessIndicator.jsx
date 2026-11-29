@@ -75,7 +75,7 @@ export default function CompletenessIndicator({ validation, showDetails = false 
               ) : (
                 <XCircle className="w-4 h-4 text-gray-400 flex-shrink-0" />
               )}
-              <span className={section.is_complete ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-500'}>
+              <span className={section.is_complete ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                 {section.section_name}
                 {section.missing_items && section.missing_items.length > 0 && (
                   <span className="ml-2 text-xs text-gray-400">

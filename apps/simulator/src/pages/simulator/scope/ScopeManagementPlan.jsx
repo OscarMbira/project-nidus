@@ -117,7 +117,7 @@ function ScopeManagementPlanBody() {
   }
 
   if (loading) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-gray-500">Loading…</div>
+    return <div className="flex min-h-[40vh] items-center justify-center text-gray-500 dark:text-gray-400">Loading…</div>
   }
 
   const exportPayload = { ...form, id: record?.id }

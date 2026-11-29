@@ -66,15 +66,15 @@ export default function AgileMetricsHub() {
       {forecast && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-            <div className="text-xs text-gray-500">Backlog (pts)</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Backlog (pts)</div>
             <div className="text-xl font-semibold">{forecast.remainingPoints}</div>
           </div>
           <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-            <div className="text-xs text-gray-500">Sprints to clear</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Sprints to clear</div>
             <div className="text-xl font-semibold">{forecast.sprintsRemaining ?? '—'}</div>
           </div>
           <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-            <div className="text-xs text-gray-500">Velocity (avg)</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Velocity (avg)</div>
             <div className="text-xl font-semibold">{forecast.avgVelocity}</div>
           </div>
         </div>

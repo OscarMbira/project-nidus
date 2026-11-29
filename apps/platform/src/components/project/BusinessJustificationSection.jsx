@@ -165,7 +165,7 @@ export default function BusinessJustificationSection({
                     <button
                       type="button"
                       onClick={() => removeObjective(index)}
-                      className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                      className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                       title="Remove this objective"
                       aria-label={`Remove objective ${index + 1}`}
                     >
@@ -277,7 +277,7 @@ export default function BusinessJustificationSection({
                     <button
                       type="button"
                       onClick={() => removeBenefit(index)}
-                      className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                      className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                       title="Remove this benefit"
                       aria-label={`Remove benefit ${index + 1}`}
                     >

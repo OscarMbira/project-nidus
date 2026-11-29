@@ -109,14 +109,14 @@ const AssignmentCard = memo(function AssignmentCard({ row, index, codeField, nam
   return (
     <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-sm flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-mono text-gray-500">{row[codeField]}</div>
+        <div className="text-xs font-mono text-gray-500 dark:text-gray-400">{row[codeField]}</div>
         <RowNumberBadge number={getDisplayRowNumber(index)} />
       </div>
       <div className="font-semibold text-gray-900 dark:text-white">{row[nameField]}</div>
       <div className="text-sm text-gray-600 dark:text-gray-300">
         Manager: {row.manager?.full_name || row.manager?.email || '—'}
       </div>
-      <div className="text-xs text-gray-500">Workload: {mid != null ? `${w} / ${limit}` : '—'}</div>
+      <div className="text-xs text-gray-500 dark:text-gray-400">Workload: {mid != null ? `${w} / ${limit}` : '—'}</div>
       <div className="flex gap-2 mt-2">
         <button
           type="button"

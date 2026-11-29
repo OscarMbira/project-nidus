@@ -95,7 +95,7 @@ export default function SelectOptionsEditor({ value = [], onChange }) {
                   <button
                     type="button"
                     onClick={() => updateRow(index, { showCustom: false, customValue: '' })}
-                    className="text-xs text-gray-500 hover:text-gray-300"
+                    className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-300"
                   >
                     Use auto value
                   </button>

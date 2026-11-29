@@ -91,7 +91,7 @@ export default function PracticeRiskRegister() {
       {loading ? (
         <div className="text-center py-12">Loading...</div>
       ) : risks.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">No risks found</div>
+        <div className="text-center py-12 text-gray-500 dark:text-gray-400">No risks found</div>
       ) : riskViewMode === 'list' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">

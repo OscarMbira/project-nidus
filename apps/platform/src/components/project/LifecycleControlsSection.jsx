@@ -201,7 +201,7 @@ export default function LifecycleControlsSection({
                       {timeLines.map((line, index) => (
                         <li key={index} className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-3 py-2">
                           <span className="flex-1 text-gray-900 dark:text-white">{line}</span>
-                          <button type="button" onClick={() => setLines('tolerance_time_days', timeLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove time tolerance ${index + 1}`}>
+                          <button type="button" onClick={() => setLines('tolerance_time_days', timeLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove time tolerance ${index + 1}`}>
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </li>
@@ -209,7 +209,7 @@ export default function LifecycleControlsSection({
                     </ul>
                   )}
                   {timeLines.length > 0 && (
-                    <button type="button" onClick={() => { setLines('tolerance_time_days', []); setNewTime(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+                    <button type="button" onClick={() => { setLines('tolerance_time_days', []); setNewTime(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                       <X className="h-4 w-4" /> Clear all
                     </button>
                   )}
@@ -233,7 +233,7 @@ export default function LifecycleControlsSection({
                       {benefitsLines.map((line, index) => (
                         <li key={index} className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-3 py-2">
                           <span className="flex-1 text-gray-900 dark:text-white whitespace-pre-wrap">{line}</span>
-                          <button type="button" onClick={() => setLines('tolerance_benefits_description', benefitsLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove benefits tolerance ${index + 1}`}>
+                          <button type="button" onClick={() => setLines('tolerance_benefits_description', benefitsLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove benefits tolerance ${index + 1}`}>
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </li>
@@ -241,7 +241,7 @@ export default function LifecycleControlsSection({
                     </ul>
                   )}
                   {benefitsLines.length > 0 && (
-                    <button type="button" onClick={() => { setLines('tolerance_benefits_description', []); setNewBenefits(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+                    <button type="button" onClick={() => { setLines('tolerance_benefits_description', []); setNewBenefits(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                       <X className="h-4 w-4" /> Clear all
                     </button>
                   )}
@@ -267,7 +267,7 @@ export default function LifecycleControlsSection({
                       {costLines.map((line, index) => (
                         <li key={index} className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-3 py-2">
                           <span className="flex-1 text-gray-900 dark:text-white">{line}</span>
-                          <button type="button" onClick={() => setLines('tolerance_cost_percentage', costLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove cost tolerance ${index + 1}`}>
+                          <button type="button" onClick={() => setLines('tolerance_cost_percentage', costLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove cost tolerance ${index + 1}`}>
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </li>
@@ -275,7 +275,7 @@ export default function LifecycleControlsSection({
                     </ul>
                   )}
                   {costLines.length > 0 && (
-                    <button type="button" onClick={() => { setLines('tolerance_cost_percentage', []); setNewCost(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+                    <button type="button" onClick={() => { setLines('tolerance_cost_percentage', []); setNewCost(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                       <X className="h-4 w-4" /> Clear all
                     </button>
                   )}
@@ -299,7 +299,7 @@ export default function LifecycleControlsSection({
                       {scopeLines.map((line, index) => (
                         <li key={index} className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-3 py-2">
                           <span className="flex-1 text-gray-900 dark:text-white whitespace-pre-wrap">{line}</span>
-                          <button type="button" onClick={() => setLines('tolerance_scope_description', scopeLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove scope tolerance ${index + 1}`}>
+                          <button type="button" onClick={() => setLines('tolerance_scope_description', scopeLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove scope tolerance ${index + 1}`}>
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </li>
@@ -307,7 +307,7 @@ export default function LifecycleControlsSection({
                     </ul>
                   )}
                   {scopeLines.length > 0 && (
-                    <button type="button" onClick={() => { setLines('tolerance_scope_description', []); setNewScope(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+                    <button type="button" onClick={() => { setLines('tolerance_scope_description', []); setNewScope(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                       <X className="h-4 w-4" /> Clear all
                     </button>
                   )}
@@ -333,7 +333,7 @@ export default function LifecycleControlsSection({
                       {qualityLines.map((line, index) => (
                         <li key={index} className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-3 py-2">
                           <span className="flex-1 text-gray-900 dark:text-white whitespace-pre-wrap">{line}</span>
-                          <button type="button" onClick={() => setLines('tolerance_quality_description', qualityLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove quality tolerance ${index + 1}`}>
+                          <button type="button" onClick={() => setLines('tolerance_quality_description', qualityLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove quality tolerance ${index + 1}`}>
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </li>
@@ -341,7 +341,7 @@ export default function LifecycleControlsSection({
                     </ul>
                   )}
                   {qualityLines.length > 0 && (
-                    <button type="button" onClick={() => { setLines('tolerance_quality_description', []); setNewQuality(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+                    <button type="button" onClick={() => { setLines('tolerance_quality_description', []); setNewQuality(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                       <X className="h-4 w-4" /> Clear all
                     </button>
                   )}
@@ -365,7 +365,7 @@ export default function LifecycleControlsSection({
                       {riskLines.map((line, index) => (
                         <li key={index} className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-3 py-2">
                           <span className="flex-1 text-gray-900 dark:text-white whitespace-pre-wrap">{line}</span>
-                          <button type="button" onClick={() => setLines('tolerance_risk_description', riskLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove risk tolerance ${index + 1}`}>
+                          <button type="button" onClick={() => setLines('tolerance_risk_description', riskLines.filter((_, i) => i !== index))} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Remove" aria-label={`Remove risk tolerance ${index + 1}`}>
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </li>
@@ -373,7 +373,7 @@ export default function LifecycleControlsSection({
                     </ul>
                   )}
                   {riskLines.length > 0 && (
-                    <button type="button" onClick={() => { setLines('tolerance_risk_description', []); setNewRisk(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+                    <button type="button" onClick={() => { setLines('tolerance_risk_description', []); setNewRisk(''); }} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
                       <X className="h-4 w-4" /> Clear all
                     </button>
                   )}

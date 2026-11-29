@@ -323,7 +323,7 @@ function PracticeTeamsBody() {
       </div>
 
       {activeTab === 'teams' && (
-        loading ? <div className="text-center py-12">Loading...</div> : teams.length === 0 ? <div className="text-center py-12 text-gray-500">No teams found</div> : (
+        loading ? <div className="text-center py-12">Loading...</div> : teams.length === 0 ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">No teams found</div> : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {teams.map((team) => (
               <div key={team.id} onClick={() => navigate(`/simulator/practice-teams/${team.id}?projectId=${projectId}`)} className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 cursor-pointer hover:shadow-lg">

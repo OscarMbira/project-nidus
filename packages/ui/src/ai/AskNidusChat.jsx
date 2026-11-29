@@ -306,7 +306,7 @@ export default function AskNidusChat({
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </button>
         </div>
-        <p className="mt-1 text-center text-[11px] text-gray-400 dark:text-gray-500">
+        <p className="mt-1 text-center text-[11px] text-gray-400 dark:text-gray-400">
           Answers use only data you can already see. AI can make mistakes — check important figures.
         </p>
       </div>

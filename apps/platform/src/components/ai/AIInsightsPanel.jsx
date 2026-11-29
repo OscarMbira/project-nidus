@@ -99,7 +99,7 @@ const AIInsightsPanel = memo(function AIInsightsPanel({ onAskAbout, orgId = null
 
       {/* Insight cards */}
       {insights.length === 0 ? (
-        <p className="text-xs text-gray-400 dark:text-gray-500 text-center py-4">
+        <p className="text-xs text-gray-400 dark:text-gray-400 text-center py-4">
           No insights available. Click refresh to generate.
         </p>
       ) : (
@@ -127,7 +127,7 @@ const AIInsightsPanel = memo(function AIInsightsPanel({ onAskAbout, orgId = null
         </div>
       )}
 
-      <p className="text-xs text-gray-400 dark:text-gray-500 mt-3 text-center">
+      <p className="text-xs text-gray-400 dark:text-gray-400 mt-3 text-center">
         Rule-based from your data. Optional summary may use Google Gemini.
       </p>
     </div>

@@ -300,20 +300,20 @@ function ProjectOPACopyBody() {
             {sourceOpa ? (
               <dl className="text-sm space-y-2">
                 <div>
-                  <dt className="text-gray-500">Title</dt>
+                  <dt className="text-gray-500 dark:text-gray-400">Title</dt>
                   <dd>{previewSource.title}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Type</dt>
+                  <dt className="text-gray-500 dark:text-gray-400">Type</dt>
                   <dd>{previewSource.opa_type}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Description</dt>
+                  <dt className="text-gray-500 dark:text-gray-400">Description</dt>
                   <dd>{previewSource.description || '—'}</dd>
                 </div>
               </dl>
             ) : (
-              <p className="text-gray-500 text-sm">Select or paste a source OPA template.</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Select or paste a source OPA template.</p>
             )}
           </div>
         </div>
@@ -374,7 +374,7 @@ function ProjectOPACopyBody() {
             <dl className="text-sm space-y-2">
               {visibleFields.map((f, index) => (
                 <div key={f.field_key}>
-                  <dt className="text-gray-500">{f.custom_label || f.field_label}</dt>
+                  <dt className="text-gray-500 dark:text-gray-400">{f.custom_label || f.field_label}</dt>
                   <dd>
                     {f.field_key === 'tags' && Array.isArray(previewSource.tags)
                       ? previewSource.tags.join(', ') || '—'

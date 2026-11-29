@@ -43,7 +43,7 @@ export default function LeadTimeCycleTimeChart({ cards = [], slaDays = { p50: 5,
             />
           ))}
         </div>
-        <div className="flex justify-between text-[10px] text-gray-500 mt-1">
+        <div className="flex justify-between text-[10px] text-gray-500 dark:text-gray-400 mt-1">
           <span>0d</span>
           <span>SLA p50: {slaDays.p50}d</span>
           <span>{maxBin}d+</span>

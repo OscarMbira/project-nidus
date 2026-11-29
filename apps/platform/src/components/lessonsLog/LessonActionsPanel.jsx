@@ -164,10 +164,10 @@ export default function LessonActionsPanel({ lessonId }) {
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300">{action.action_description}</p>
                 {action.assigned_to_name && (
-                  <p className="text-xs text-gray-500 mt-1">Assigned to: {action.assigned_to_name}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Assigned to: {action.assigned_to_name}</p>
                 )}
                 {action.target_date && (
-                  <p className="text-xs text-gray-500">Target: {new Date(action.target_date).toLocaleDateString()}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Target: {new Date(action.target_date).toLocaleDateString()}</p>
                 )}
               </div>
               <div className="flex items-center gap-2">

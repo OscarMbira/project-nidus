@@ -26,8 +26,8 @@ export default function SCurvePage({ sim = false }) {
       <div className="flex items-center gap-3 mb-6">
         <LineChart className="h-8 w-8 text-blue-400" />
         <div>
-          <h1 className="text-3xl font-bold text-gray-100">S-Curve & Baseline Comparison</h1>
-          <p className="text-gray-400">Planned vs actual progress over time.</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">S-Curve & Baseline Comparison</h1>
+          <p className="text-gray-600 dark:text-gray-400">Planned vs actual progress over time.</p>
         </div>
       </div>
       {error && <div className="mb-4 p-3 rounded-lg bg-red-900/30 text-red-200">{error}</div>}
@@ -39,20 +39,20 @@ export default function SCurvePage({ sim = false }) {
         <>
           <div className="mb-6 grid gap-4 sm:grid-cols-3">
             {baselines.length === 0 ? (
-              <p className="text-gray-500 col-span-3">No baselines defined.</p>
+              <p className="text-gray-500 dark:text-gray-400 col-span-3">No baselines defined.</p>
             ) : (
               baselines.map((b) => (
-                <div key={b.id} className="p-4 rounded-lg bg-gray-800 border border-gray-700">
-                  <div className="font-medium text-gray-100">{b.baseline_name || b.name}</div>
-                  <div className="text-sm text-gray-400 mt-1">Version {b.baseline_version ?? '—'}</div>
+                <div key={b.id} className="p-4 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                  <div className="font-medium text-gray-900 dark:text-gray-100">{b.baseline_name || b.name}</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">Version {b.baseline_version ?? '—'}</div>
                 </div>
               ))
             )}
           </div>
-          <div className="rounded-lg border border-gray-700 bg-gray-800 p-4 min-h-[200px]">
-            <h2 className="text-sm font-semibold text-gray-300 mb-3">Snapshot trend ({snapshots.length} points)</h2>
+          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 min-h-[200px]">
+            <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Snapshot trend ({snapshots.length} points)</h2>
             {snapshots.length === 0 ? (
-              <p className="text-gray-500 text-sm">No snapshot data yet.</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">No snapshot data yet.</p>
             ) : (
               <div className="flex items-end gap-1 h-32">
                 {snapshots.slice(-30).map((s, i) => {

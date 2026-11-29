@@ -260,11 +260,11 @@ export default function PracticeProjectDetail() {
               />
             </div>
           )}
-          {activeTab === 'tasks' && <div className="text-center py-8 text-gray-500">Tasks coming soon</div>}
-          {activeTab === 'briefs' && <div className="text-center py-8 text-gray-500">Briefs coming soon</div>}
-          {activeTab === 'risks' && <div className="text-center py-8 text-gray-500">Risks coming soon</div>}
-          {activeTab === 'issues' && <div className="text-center py-8 text-gray-500">Issues coming soon</div>}
-          {activeTab === 'quality' && <div className="text-center py-8 text-gray-500">Quality coming soon</div>}
+          {activeTab === 'tasks' && <div className="text-center py-8 text-gray-500 dark:text-gray-400">Tasks coming soon</div>}
+          {activeTab === 'briefs' && <div className="text-center py-8 text-gray-500 dark:text-gray-400">Briefs coming soon</div>}
+          {activeTab === 'risks' && <div className="text-center py-8 text-gray-500 dark:text-gray-400">Risks coming soon</div>}
+          {activeTab === 'issues' && <div className="text-center py-8 text-gray-500 dark:text-gray-400">Issues coming soon</div>}
+          {activeTab === 'quality' && <div className="text-center py-8 text-gray-500 dark:text-gray-400">Quality coming soon</div>}
           {activeTab === 'audit' && (
             <AuditDetailsPanel description="Who created this project.">
               <AuditCard title="Identity" description="How this project is labelled.">

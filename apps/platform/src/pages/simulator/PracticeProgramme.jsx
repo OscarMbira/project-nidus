@@ -45,7 +45,7 @@ export default function PracticeProgramme() {
           </button>
         </div>
       </div>
-      {loading ? <div className="text-center py-12">Loading...</div> : programmes.length === 0 ? <div className="text-center py-12 text-gray-500">No programmes found</div> : programmeViewMode === 'list' ? (
+      {loading ? <div className="text-center py-12">Loading...</div> : programmes.length === 0 ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">No programmes found</div> : programmeViewMode === 'list' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">

@@ -534,7 +534,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
 
             <div>
               <FieldLabelWithHelp helpKey="public.risks.risk_title" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
-                Risk Title * <span className="text-xs text-gray-500">(Brief summary, min 10 characters)</span>
+                Risk Title * <span className="text-xs text-gray-500 dark:text-gray-400">(Brief summary, min 10 characters)</span>
               </FieldLabelWithHelp>
               <input
                 type="text"
@@ -756,7 +756,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
                     <button
                       type="button"
                       onClick={() => handleRemoveTag(tag)}
-                      className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                      className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -939,7 +939,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
 
             <div>
               <FieldLabelWithHelp helpKey="public.risks.response_category" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
-                Response Category * <span className="text-xs text-gray-500">({formData.risk_type === 'threat' ? 'Threat responses' : 'Opportunity responses'})</span>
+                Response Category * <span className="text-xs text-gray-500 dark:text-gray-400">({formData.risk_type === 'threat' ? 'Threat responses' : 'Opportunity responses'})</span>
               </FieldLabelWithHelp>
               <select
                 value={formData.response_category}
@@ -1051,7 +1051,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <FieldLabelWithHelp helpKey="public.risks.risk_owner_id" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" listOptions={false}>
-                  Risk Owner (Who manages it) * <span className="text-xs text-gray-500">Required</span>
+                  Risk Owner (Who manages it) * <span className="text-xs text-gray-500 dark:text-gray-400">Required</span>
                 </FieldLabelWithHelp>
                 <select
                   value={formData.risk_owner_id}
@@ -1071,7 +1071,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
               </div>
               <div>
                 <FieldLabelWithHelp helpKey="public.risks.risk_actionee_id" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" listOptions={false}>
-                  Risk Actionee (Who implements response) <span className="text-xs text-gray-500">Optional</span>
+                  Risk Actionee (Who implements response) <span className="text-xs text-gray-500 dark:text-gray-400">Optional</span>
                 </FieldLabelWithHelp>
                 <select
                   value={formData.risk_actionee_id}

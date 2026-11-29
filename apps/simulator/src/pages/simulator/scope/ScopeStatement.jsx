@@ -48,7 +48,7 @@ const RAID_IMPACT_BADGE = {
 }
 
 function RaidBadge({ value, map }) {
-  if (!value) return <span className="text-gray-400 dark:text-gray-500">—</span>
+  if (!value) return <span className="text-gray-400 dark:text-gray-400">—</span>
   return (
     <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium capitalize ${map[value] || map.low || map.open}`}>
       {value}
@@ -280,7 +280,7 @@ function ScopeStatementBody() {
     }
   }
 
-  if (!projectId) return <p className="p-6 text-gray-500">Missing project.</p>
+  if (!projectId) return <p className="p-6 text-gray-500 dark:text-gray-400">Missing project.</p>
   if (loading) return <div className="flex min-h-[40vh] items-center justify-center">Loading…</div>
 
   const exportFlat = {

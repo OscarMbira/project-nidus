@@ -46,21 +46,21 @@ export default function ScenarioList() {
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Schedule scenarios</h1>
         <ProjectBar />
         {!projectId && <p className="text-amber-400/90 text-sm">Select a project.</p>}
-        {loading && <p className="text-gray-500">Loading…</p>}
+        {loading && <p className="text-gray-500 dark:text-gray-400">Loading…</p>}
         {projectId && !loading && (
           <ul className="mt-4 space-y-2">
             {rows.map((s) => (
               <li key={s.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 flex justify-between items-center bg-white dark:bg-gray-900/50">
                 <div>
                   <div className="font-medium text-gray-900 dark:text-white">{s.name}</div>
-                  <div className="text-xs text-gray-500">{s.scenario_type} · {s.status}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">{s.scenario_type} · {s.status}</div>
                 </div>
                 {s.is_baseline && (
                   <span className="text-xs bg-emerald-900 text-emerald-300 px-2 py-0.5 rounded">Baseline</span>
                 )}
               </li>
             ))}
-            {rows.length === 0 && <p className="text-gray-500 text-sm">No scenarios yet.</p>}
+            {rows.length === 0 && <p className="text-gray-500 dark:text-gray-400 text-sm">No scenarios yet.</p>}
           </ul>
         )}
       </div>

@@ -98,7 +98,7 @@ export default function DependencyMap() {
           <p className="text-gray-500 dark:text-gray-400 mb-4">
             Interactive dependency network visualization will be displayed here
           </p>
-          <p className="text-sm text-gray-400 dark:text-gray-500">
+          <p className="text-sm text-gray-400 dark:text-gray-400">
             This feature will show a visual network graph of project dependencies using a graph visualization library.
             {dependencies.length > 0 && (
               <span className="block mt-2">

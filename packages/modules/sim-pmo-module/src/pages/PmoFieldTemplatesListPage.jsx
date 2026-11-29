@@ -65,7 +65,7 @@ export default function PmoFieldTemplatesListPage() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {loading && <p className="text-sm text-gray-500">Loading…</p>}
+      {loading && <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>}
       {error && <p className="text-sm text-red-500">{error}</p>}
 
       <ul className="space-y-2">
@@ -82,7 +82,7 @@ export default function PmoFieldTemplatesListPage() {
               >
                 {row.name}
               </Link>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 {row.tier} · {row.status} · v{row.version}
                 {row.is_system_synced ? ' · system-synced' : ''}
               </p>

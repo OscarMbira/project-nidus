@@ -101,7 +101,7 @@ export default function LessonCommentsSection({ lessonId }) {
   };
 
   if (loading) {
-    return <div className="text-center py-4 text-gray-500">Loading comments...</div>;
+    return <div className="text-center py-4 text-gray-500 dark:text-gray-400">Loading comments...</div>;
   }
 
   return (
@@ -140,7 +140,7 @@ export default function LessonCommentsSection({ lessonId }) {
                   <span className="font-medium text-gray-900 dark:text-white">
                     {comment.commented_by_user?.full_name || 'Unknown'}
                   </span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     {new Date(comment.created_at).toLocaleString()}
                   </span>
                 </div>

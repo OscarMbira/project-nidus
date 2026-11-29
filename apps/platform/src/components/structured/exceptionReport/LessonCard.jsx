@@ -150,14 +150,14 @@ function LessonCardBody({ lesson, onEdit, onDelete, onEscalate, isEditing, onSav
           
           {lesson.recommendation && (
             <div className="mb-2">
-              <span className="text-xs font-medium text-gray-500">Recommendation:</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Recommendation:</span>
               <p className="text-sm text-gray-700 dark:text-gray-300">{lesson.recommendation}</p>
             </div>
           )}
 
           {lesson.preventive_action && (
             <div>
-              <span className="text-xs font-medium text-gray-500">Preventive Action:</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Preventive Action:</span>
               <p className="text-sm text-gray-700 dark:text-gray-300">{lesson.preventive_action}</p>
             </div>
           )}

@@ -44,7 +44,7 @@ export default function ScenarioAdmin() {
               <td className="px-4 py-3 text-gray-300 capitalize">{s.methodology??'—'}</td>
               <td className="px-4 py-3">{s.run_count??0}</td>
               <td className="px-4 py-3">{s.avg_score!=null?`${Math.round(s.avg_score)}%`:'—'}</td>
-              <td className="px-4 py-3"><button onClick={()=>toggle(s)}>{s.is_published?<ToggleRight size={18} className="text-green-400"/>:<ToggleLeft size={18} className="text-gray-500"/>}</button></td>
+              <td className="px-4 py-3"><button onClick={()=>toggle(s)}>{s.is_published?<ToggleRight size={18} className="text-green-400"/>:<ToggleLeft size={18} className="text-gray-500 dark:text-gray-400"/>}</button></td>
               <td className="px-4 py-3"><div className="flex gap-2">
                 <button onClick={()=>navigate(`/simulator/admin/scenarios/${s.id}/analytics`)} className="text-blue-400 hover:text-blue-300"><Eye size={15}/></button>
                 <button onClick={()=>navigate(`/simulator/admin/scenarios/${s.id}/edit`)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>

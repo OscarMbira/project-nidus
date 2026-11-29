@@ -96,7 +96,7 @@ export default function CorporateLessonsLibrary() {
             <Building2 className="w-6 h-6" />
             Corporate Lessons Library
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             Lessons learned across all projects in your organization
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function CorporateLessonsLibrary() {
           {lessons.length === 0 ? (
             <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-lg">
               <Building2 className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">No corporate lessons found</p>
+              <p className="text-gray-500 dark:text-gray-400">No corporate lessons found</p>
             </div>
           ) : (
             lessons.map((lesson, index) => (

@@ -125,7 +125,7 @@ function AgileTemplatesBody() {
       <ul className="space-y-2 text-sm">
         {rows.map((r) => (
           <li key={r.id} className="rounded border border-gray-800 p-3 bg-gray-900">
-            <span className="uppercase text-gray-500">{r.template_type}</span> — {Array.isArray(r.items) ? r.items.length : 0} items
+            <span className="uppercase text-gray-500 dark:text-gray-400">{r.template_type}</span> — {Array.isArray(r.items) ? r.items.length : 0} items
             {r.auto_apply_to_new_stories && <span className="ml-2 text-emerald-400">auto-apply</span>}
           </li>
         ))}

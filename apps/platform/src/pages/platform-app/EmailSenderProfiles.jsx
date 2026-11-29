@@ -269,7 +269,7 @@ function EmailSenderProfilesBody() {
 
           {profiles.length === 0 ? (
             <div className="p-8 text-center text-gray-400 text-sm">
-              <Mail className="w-8 h-8 mx-auto mb-3 text-gray-500" />
+              <Mail className="w-8 h-8 mx-auto mb-3 text-gray-500 dark:text-gray-400" />
               <p>No sender profiles yet. Add a system default profile to customise outbound email identities.</p>
             </div>
           ) : (
@@ -328,7 +328,7 @@ function EmailSenderProfilesBody() {
           )}
         </div>
 
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-gray-500 dark:text-gray-400">
           From addresses must use your verified domain <span className="text-gray-400">@{RESEND_DEFAULT_FROM_DOMAIN}</span>.
           Profile name is for admin reference only.
         </p>
@@ -360,7 +360,7 @@ function EmailSenderProfilesBody() {
                   placeholder="recipient@example.com"
                   className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
                 />
-                <p className="text-xs text-gray-500">Check the received email — the From field should show "{testProfile.from_name}".</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Check the received email — the From field should show "{testProfile.from_name}".</p>
               </div>
 
               {testFeedback && (

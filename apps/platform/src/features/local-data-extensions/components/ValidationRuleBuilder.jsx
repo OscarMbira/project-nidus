@@ -40,7 +40,7 @@ function DefaultValueInput({ fieldType, options, value, onChange }) {
             {o.option_label}
           </label>
         ))}
-        {!options.length && <span className="text-gray-500">No options defined.</span>}
+        {!options.length && <span className="text-gray-500 dark:text-gray-400">No options defined.</span>}
       </div>
     )
   }

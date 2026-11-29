@@ -140,7 +140,7 @@ export default function ConstraintCategorySelect({
               onClick={handleClear}
               className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
             >
-              <X className="w-4 h-4 text-gray-500" />
+              <X className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             </button>
           )}
           <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />

@@ -289,7 +289,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-[11px] text-gray-500">Same categories as Programmes. Manage in PMO Admin → Portfolio Categories.</p>
+              <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">Same categories as Programmes. Manage in PMO Admin → Portfolio Categories.</p>
             </div>
 
             <div>
@@ -304,7 +304,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                 placeholder="None (Top Level)"
                 searchPlaceholder="Search portfolios..."
               />
-              <p className="mt-1 text-[11px] text-gray-500">Assign this as a sub-portfolio under another portfolio.</p>
+              <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">Assign this as a sub-portfolio under another portfolio.</p>
             </div>
 
             <div className="md:col-span-2">
@@ -379,7 +379,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               <FieldLabelWithHelp helpKey="sim.practice_portfolios.goals" className="block text-xs font-medium text-gray-400 mb-1">Goals</FieldLabelWithHelp>
               <div className="space-y-2">
                 {(!Array.isArray(formData.portfolio_goals) || formData.portfolio_goals.length === 0) && (
-                  <p className="text-[11px] text-gray-500">No goals added yet. Use &quot;Add goal&quot; to capture key outcomes.</p>
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400">No goals added yet. Use &quot;Add goal&quot; to capture key outcomes.</p>
                 )}
                 {Array.isArray(formData.portfolio_goals) &&
                   formData.portfolio_goals.map((goal, index) => (
@@ -494,7 +494,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                 <option value="opex">OpEx (Operational Expenditure)</option>
                 <option value="mixed">Mixed (CapEx + OpEx)</option>
               </select>
-              <p className="mt-1 text-[11px] text-gray-500 flex items-center gap-1">
+              <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1">
                 <Info className="h-3 w-3 flex-shrink-0" />
                 CapEx: capital investment. OpEx: operational costs. Mixed: both.
               </p>
@@ -512,12 +512,12 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                 Add category
               </button>
             </div>
-            <p className="text-[11px] text-gray-500 mb-3">
+            <p className="text-[11px] text-gray-500 dark:text-gray-400 mb-3">
               Add rows for each budget category. Categories and funding sources use the same PMO Admin lookups as the Platform.
             </p>
             {budgetItems.length > 0 && (
               <div className="space-y-3 mb-4">
-                <div className="grid grid-cols-12 gap-2 text-xs font-medium text-gray-500">
+                <div className="grid grid-cols-12 gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
                   <div className="col-span-4">Category</div>
                   <div className="col-span-3">Amount</div>
                   <div className="col-span-2">Currency</div>
@@ -591,7 +591,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               </div>
             )}
             {budgetItems.length === 0 && (
-              <p className="text-[11px] text-gray-500">No budget categories yet. Use &quot;Add category&quot; to add lines.</p>
+              <p className="text-[11px] text-gray-500 dark:text-gray-400">No budget categories yet. Use &quot;Add category&quot; to add lines.</p>
             )}
             {Object.keys(budgetTotalsByCurrency).length > 0 && (
               <div className="mt-4 space-y-2">

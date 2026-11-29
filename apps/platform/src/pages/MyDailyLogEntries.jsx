@@ -138,7 +138,7 @@ export default function MyDailyLogEntries() {
           <BookOpen className="w-8 h-8" />
           My Daily Log Entries
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
           Entries assigned to you across all projects
         </p>
       </div>
@@ -146,15 +146,15 @@ export default function MyDailyLogEntries() {
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="bg-white p-4 rounded-lg shadow">
-          <div className="text-sm text-gray-500">Total Assigned</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Total Assigned</div>
           <div className="text-2xl font-bold">{entries.length}</div>
         </div>
         <div className="bg-white p-4 rounded-lg shadow">
-          <div className="text-sm text-gray-500">Overdue</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Overdue</div>
           <div className="text-2xl font-bold text-red-600">{getOverdueCount()}</div>
         </div>
         <div className="bg-white p-4 rounded-lg shadow">
-          <div className="text-sm text-gray-500">Due This Week</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Due This Week</div>
           <div className="text-2xl font-bold text-blue-600">{getDueThisWeek()}</div>
         </div>
       </div>
@@ -203,7 +203,7 @@ export default function MyDailyLogEntries() {
       {/* Entries List */}
       <div className="space-y-4">
         {entries.length === 0 ? (
-          <div className="bg-white rounded-lg shadow p-8 text-center text-gray-500">
+          <div className="bg-white rounded-lg shadow p-8 text-center text-gray-500 dark:text-gray-400">
             No entries assigned to you.
           </div>
         ) : (
@@ -211,7 +211,7 @@ export default function MyDailyLogEntries() {
             <div key={entry.id} className="bg-white rounded-lg shadow p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-gray-500">#{entry.entry_number}</span>
+                  <span className="text-sm font-semibold text-gray-500 dark:text-gray-400">#{entry.entry_number}</span>
                   <EntryTypeBadge type={entry.entry_type} />
                   <EntryStatusBadge status={entry.status} />
                   {entry.priority && (
@@ -220,12 +220,12 @@ export default function MyDailyLogEntries() {
                     </span>
                   )}
                 </div>
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-gray-500 dark:text-gray-400">
                   {new Date(entry.entry_date).toLocaleDateString()}
                 </div>
               </div>
               <p className="text-gray-700 mb-4">{entry.description}</p>
-              <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
+              <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
                 <div className="flex items-center gap-1">
                   <BookOpen className="w-4 h-4" />
                   {entry.daily_log?.projects?.project_name || 'Unknown Project'}

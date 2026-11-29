@@ -44,7 +44,7 @@ function utilPct(approved, spent) {
 }
 
 function UtilBar({ pct }) {
-  if (pct == null) return <span className="text-gray-500 text-xs">—</span>
+  if (pct == null) return <span className="text-gray-500 dark:text-gray-400 text-xs">—</span>
   const colour = pct > 90 ? 'bg-red-500' : pct > 70 ? 'bg-yellow-500' : 'bg-green-500'
   return (
     <div className="flex items-center gap-2">
@@ -281,7 +281,7 @@ function PortfolioFinancialBody() {
         {loading ? (
           <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-blue-500" /></div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">No budget records found.</div>
+          <div className="text-center py-12 text-gray-500 dark:text-gray-400">No budget records found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

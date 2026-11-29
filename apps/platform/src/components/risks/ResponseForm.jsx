@@ -200,7 +200,7 @@ function ResponseFormBody({ riskId, response, onSave, onCancel }) {
           <>
           <div>
             <FieldLabelWithHelp helpKey="public.risk_responses.action_description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
-              Action Description * <span className="text-xs text-gray-500">(Min 20 characters)</span>
+              Action Description * <span className="text-xs text-gray-500 dark:text-gray-400">(Min 20 characters)</span>
             </FieldLabelWithHelp>
             <textarea
               value={formData.action_description}

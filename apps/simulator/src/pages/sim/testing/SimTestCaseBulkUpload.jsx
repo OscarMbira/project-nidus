@@ -31,7 +31,7 @@ function Body({ projectId }) {
 
   const memoMap = useMemo(() => suiteMap, [suiteMap])
 
-  if (!projectId) return <p className="text-gray-500 text-sm">Select a practice project.</p>
+  if (!projectId) return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a practice project.</p>
 
   return (
     <TestBulkUploadWizard

@@ -256,7 +256,7 @@ export default function TableListInput({
               <dl className="grid flex-1 grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
                 {columns.map((col, c) => (
                   <div key={col.key} className="min-w-0">
-                    <dt className="text-xs uppercase text-gray-400 dark:text-gray-500">{col.label}</dt>
+                    <dt className="text-xs uppercase text-gray-400 dark:text-gray-400">{col.label}</dt>
                     <dd className="whitespace-pre-wrap text-sm text-gray-900 dark:text-gray-100">{show(col, row[c]) || '—'}</dd>
                   </div>
                 ))}

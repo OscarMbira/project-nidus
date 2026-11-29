@@ -59,7 +59,7 @@ export default function TemplatePreviewPanel({ messageBody, sampleContext }) {
                   </p>
                 ))
               ) : (
-                <p className="text-gray-500 italic m-0">No additional message.</p>
+                <p className="text-gray-500 dark:text-gray-400 italic m-0">No additional message.</p>
               )}
               {expiry && (
                 <p className="m-0 rounded-md bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 px-3 py-2 text-blue-900 dark:text-blue-100 text-sm leading-relaxed">
@@ -108,7 +108,7 @@ export default function TemplatePreviewPanel({ messageBody, sampleContext }) {
 
             {/* Sender block — always appended, anti-spam */}
             <div className="rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-4 py-4 space-y-1">
-              <p className="text-gray-400 dark:text-gray-500 text-xs uppercase tracking-widest font-semibold mb-2">
+              <p className="text-gray-400 dark:text-gray-400 text-xs uppercase tracking-widest font-semibold mb-2">
                 Invitation sent by
               </p>
               <div className="grid grid-cols-[90px_1fr] gap-y-1 text-xs">

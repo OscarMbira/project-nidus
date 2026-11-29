@@ -400,7 +400,7 @@ export default function FinancialReportingHub() {
               </thead>
               <tbody>
                 {budgetRows.length === 0 ? (
-                  <tr><td colSpan={5} className="px-3 py-4 text-center text-gray-500">No budget lines recorded for this project.</td></tr>
+                  <tr><td colSpan={5} className="px-3 py-4 text-center text-gray-500 dark:text-gray-400">No budget lines recorded for this project.</td></tr>
                 ) : budgetRows.map((b, index) => (
                   <tr key={b.category} className="border-t border-gray-100 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
@@ -457,7 +457,7 @@ export default function FinancialReportingHub() {
               </thead>
               <tbody>
                 {evmSnapshots.length === 0 ? (
-                  <tr><td colSpan={4} className="px-3 py-4 text-center text-gray-500">No EVM snapshots recorded for this project yet.</td></tr>
+                  <tr><td colSpan={4} className="px-3 py-4 text-center text-gray-500 dark:text-gray-400">No EVM snapshots recorded for this project yet.</td></tr>
                 ) : evmSnapshots.map((s, index) => {
                   const m = computeEvmMetrics(s, bac)
                   return (
@@ -480,15 +480,15 @@ export default function FinancialReportingHub() {
           <ProfitChart revenue={revTotal} cost={costTotal} profit={grossProfit} />
           <div className="grid sm:grid-cols-3 gap-3 text-sm">
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-              <div className="text-xs text-gray-500">Total revenue</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">Total revenue</div>
               <div className="text-2xl font-semibold tabular-nums">{fmt(revTotal)}</div>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-              <div className="text-xs text-gray-500">Total cost</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">Total cost</div>
               <div className="text-2xl font-semibold tabular-nums">{fmt(costTotal)}</div>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-              <div className="text-xs text-gray-500">Gross profit / margin</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">Gross profit / margin</div>
               <div className="text-2xl font-semibold tabular-nums">{fmt(grossProfit)} {margin != null ? `(${margin.toFixed(1)}%)` : ''}</div>
             </div>
           </div>
@@ -511,7 +511,7 @@ export default function FinancialReportingHub() {
               </thead>
               <tbody>
                 {evmSnapshots.length === 0 ? (
-                  <tr><td colSpan={5} className="px-3 py-4 text-center text-gray-500">No EVM snapshots recorded for this project yet.</td></tr>
+                  <tr><td colSpan={5} className="px-3 py-4 text-center text-gray-500 dark:text-gray-400">No EVM snapshots recorded for this project yet.</td></tr>
                 ) : evmSnapshots.map((s, index) => (
                   <tr key={s.id || s.period_date} className="border-t border-gray-100 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
@@ -542,7 +542,7 @@ export default function FinancialReportingHub() {
               </thead>
               <tbody>
                 {expenseByStatus.size === 0 ? (
-                  <tr><td colSpan={4} className="px-3 py-4 text-center text-gray-500">No expense claims recorded for this project yet.</td></tr>
+                  <tr><td colSpan={4} className="px-3 py-4 text-center text-gray-500 dark:text-gray-400">No expense claims recorded for this project yet.</td></tr>
                 ) : Array.from(expenseByStatus.entries()).map(([status, v], index) => (
                   <tr key={status} className="border-t border-gray-100 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />

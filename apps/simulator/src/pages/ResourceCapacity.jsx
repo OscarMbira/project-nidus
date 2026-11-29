@@ -772,7 +772,7 @@ export default function ResourceCapacity() {
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
           <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
           <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Resources Found</p>
-          <p className="text-gray-400 dark:text-gray-500 text-sm">Create resources to view capacity data</p>
+          <p className="text-gray-400 dark:text-gray-400 text-sm">Create resources to view capacity data</p>
         </div>
       )}
     </div>

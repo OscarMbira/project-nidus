@@ -72,7 +72,7 @@ export default function PortfolioFormPage() {
   if (portfolioId && error) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-gray-800 rounded-lg border border-gray-700 p-6 text-center">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 text-center">
           <p className="text-red-400 mb-4">{error}</p>
           <button
             onClick={() => navigate(-1)}
@@ -95,14 +95,14 @@ export default function PortfolioFormPage() {
         <div className="mb-6 flex flex-wrap items-center gap-4">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 hover:bg-gray-700 rounded-lg text-gray-400 hover:text-gray-100"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-100"
             aria-label="Back to list"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="flex-1 flex items-center gap-2">
             <Briefcase className="h-8 w-8 text-blue-500" />
-            <h1 className="text-2xl font-bold text-gray-100">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
               {portfolio ? (viewOnly ? 'View Portfolio' : 'Edit Portfolio') : 'Create Portfolio'}
             </h1>
           </div>

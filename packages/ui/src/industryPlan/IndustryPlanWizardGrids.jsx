@@ -782,7 +782,7 @@ export function IndustryPlanWbsGrid({
                           <td key={key} className="px-2 py-1.5 font-semibold text-gray-800 dark:text-gray-100">
                             <button
                               type="button"
-                              className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700"
+                              className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
                               onClick={(e) => { e.stopPropagation(); toggle(g.wbs) }}
                               aria-label={open ? 'Collapse' : 'Expand'}
                             >

@@ -38,7 +38,7 @@ export default function TestRunsPage({ pathPrefix, mode }) {
         {rows.map((r) => (
           <li key={r.id} className="rounded border border-gray-200 dark:border-gray-800 p-3 flex justify-between">
             <Link to={`${pathPrefix}/runs/${r.id}`} className="font-mono text-blue-500">{r.run_code || r.id}</Link>
-            <span className="text-sm text-gray-500">{r.run_status}</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">{r.run_status}</span>
           </li>
         ))}
       </ul>

@@ -561,7 +561,7 @@ export default function IndustryTemplateForm() {
               {activities.length} activities, {deliverables.length} deliverables, {risks.length} risks
             </p>
             {customDefs.length > 0 && (
-              <p className="text-xs text-gray-500">Custom columns: {customDefs.map((d) => d.label).join(', ')}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Custom columns: {customDefs.map((d) => d.label).join(', ')}</p>
             )}
           </div>
         )}

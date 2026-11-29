@@ -72,7 +72,7 @@ function GovernanceRulesConfigPageBody() {
           <table className="w-full text-sm"><thead className="bg-gray-50 dark:bg-gray-800"><tr>{['#','Rule Name','Type','Threshold','Applies To','Actions'].map(h=><th key={h} className="px-4 py-3 text-gray-500 dark:text-gray-400 font-medium text-left">{h}</th>)}</tr></thead>
           <tbody>{filtered.map((r,i)=>(
             <tr key={r.id} className="border-t border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700/40">
-              <td className="px-4 py-3 text-gray-500">{i+1}</td>
+              <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{i+1}</td>
               <td className="px-4 py-3 font-medium">{r.rule_name}</td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300 text-xs capitalize">{r.rule_type}</td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.threshold_value??'—'}</td>

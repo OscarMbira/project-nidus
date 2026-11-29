@@ -181,7 +181,7 @@ function DroppableColumn({ column, cards, onCardClick, onCreateCard, wipLimit })
             />
           ))}
           {cards.length === 0 && (
-            <div className="text-center py-8 text-gray-400 dark:text-gray-500 text-sm">
+            <div className="text-center py-8 text-gray-400 dark:text-gray-400 text-sm">
               Drop cards here
             </div>
           )}
@@ -544,7 +544,7 @@ function KanbanBoardBody() {
           {cosList.map((c, index) => (
             <li key={c.id}>
               {c.name}
-              {c.wip_limit != null && <span className="text-gray-500"> (WIP {c.wip_limit})</span>}
+              {c.wip_limit != null && <span className="text-gray-500 dark:text-gray-400"> (WIP {c.wip_limit})</span>}
             </li>
           ))}
         </ul>

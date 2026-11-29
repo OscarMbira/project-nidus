@@ -58,10 +58,10 @@ export default function QuickCaptureFab() {
           aria-modal="true"
           aria-label="Quick capture"
         >
-          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-gray-700 p-4 shadow-xl">
+          <div className="w-full max-w-md rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 shadow-xl">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-100">Quick Capture</h2>
-              <button type="button" onClick={() => setOpen(false)} className="text-gray-400 hover:text-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Quick Capture</h2>
+              <button type="button" onClick={() => setOpen(false)} className="text-gray-600 dark:text-gray-400 hover:text-gray-200">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -70,14 +70,14 @@ export default function QuickCaptureFab() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Title"
-              className="w-full mb-3 px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full mb-3 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 outline-none"
             />
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Notes (optional)"
               rows={3}
-              className="w-full mb-4 px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+              className="w-full mb-4 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 outline-none resize-none"
             />
             {message && (
               <p className={`mb-3 text-sm ${message.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>

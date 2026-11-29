@@ -226,7 +226,7 @@ const TrialProjectSetup = () => {
                     className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white cursor-not-allowed"
                   />
                 </div>
-                <p className="text-xs text-gray-500 mt-1">Starts today</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Starts today</p>
               </div>
 
               <div>

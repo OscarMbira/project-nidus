@@ -371,7 +371,7 @@ function EmailSettingsBody() {
                 </div>
               </div>
               <div className="space-y-1">
-                <FieldLabelWithHelp helpKey="public.email_configurations.reply_to_email" className="text-xs font-medium text-gray-400">Reply-To Email <span className="text-gray-500">(optional)</span></FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.email_configurations.reply_to_email" className="text-xs font-medium text-gray-400">Reply-To Email <span className="text-gray-500 dark:text-gray-400">(optional)</span></FieldLabelWithHelp>
                 <input type="email" value={resendForm.reply_to_email} disabled={formDisabled}
                   onChange={(e) => handleResendChange('reply_to_email', e.target.value)}
                   placeholder="support@projectastute.com"
@@ -445,7 +445,7 @@ function EmailSettingsBody() {
                 </div>
               </div>
               <div className="space-y-1">
-                <FieldLabelWithHelp helpKey="public.email_configurations.reply_to_email" className="text-xs font-medium text-gray-400">Reply-To Email <span className="text-gray-500">(optional)</span></FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.email_configurations.reply_to_email" className="text-xs font-medium text-gray-400">Reply-To Email <span className="text-gray-500 dark:text-gray-400">(optional)</span></FieldLabelWithHelp>
                 <input type="email" value={smtpForm.reply_to_email} disabled={formDisabled}
                   onChange={(e) => handleSmtpChange('reply_to_email', e.target.value)}
                   className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 disabled:opacity-60" />

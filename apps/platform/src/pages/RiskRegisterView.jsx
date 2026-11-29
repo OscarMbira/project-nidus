@@ -347,7 +347,7 @@ export default function RiskRegisterView() {
           </h1>
           <AskNidusAboutButton registerLabel="Risk Register" className="mt-2" />
           {register && (
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               Reference: {register.register_reference} • Version: {register.version_number || '1.0'}
             </p>
           )}

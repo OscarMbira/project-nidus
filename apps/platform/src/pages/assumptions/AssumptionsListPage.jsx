@@ -49,7 +49,7 @@ function StatusBadge({ status }) {
 }
 
 function ImpactBadge({ impact }) {
-  if (!impact) return <span className="text-gray-400 dark:text-gray-500">—</span>
+  if (!impact) return <span className="text-gray-400 dark:text-gray-400">—</span>
   return (
     <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${IMPACT_BADGE[impact] || IMPACT_BADGE.low}`}>
       {IMPACT_LABELS[impact] || impact}

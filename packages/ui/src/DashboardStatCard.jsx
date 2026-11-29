@@ -23,7 +23,7 @@ export default function DashboardStatCard({
   description,
   icon: Icon,
   accentClassName = 'text-gray-900 dark:text-white',
-  iconClassName = 'text-gray-400 dark:text-gray-500',
+  iconClassName = 'text-gray-400 dark:text-gray-400',
   borderClassName = 'border-gray-200 dark:border-gray-700',
   onClick,
   className = '',

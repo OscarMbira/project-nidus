@@ -121,7 +121,7 @@ function RunExecuteBody({ runId }) {
     }
   }
 
-  if (!run) return <p className="text-gray-500">Loading…</p>
+  if (!run) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const runClosed = CLOSED_RUN_STATUSES.has(run.status)
   // The practice project owner plays the Project Manager role here (SQL/v1202).

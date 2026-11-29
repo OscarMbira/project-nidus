@@ -51,7 +51,7 @@ function CauseAnalysisSectionBody({ formData, onChange, errors, mode }) {
         {errors.cause_description && (
           <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.cause_description}</p>
         )}
-        <p className="mt-1 text-xs text-gray-500">Minimum 100 characters required</p>
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Minimum 100 characters required</p>
       </div>
 
       <div>
@@ -93,7 +93,7 @@ function CauseAnalysisSectionBody({ formData, onChange, errors, mode }) {
         {errors.root_cause_analysis && (
           <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.root_cause_analysis}</p>
         )}
-        <p className="mt-1 text-xs text-gray-500">Minimum 100 characters required</p>
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Minimum 100 characters required</p>
       </div>
 
       <div>

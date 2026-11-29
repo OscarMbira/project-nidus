@@ -205,7 +205,7 @@ export default function Programme() {
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <Layers className="h-16 w-16 text-gray-500 dark:text-gray-600 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-300 mb-2">No Programmes Found</h3>
-            <p className="text-gray-600 dark:text-gray-500 mb-6">
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
               {searchInput ? 'No programmes match your search.' : 'Get started by creating your first programme.'}
             </p>
             {!searchInput && (
@@ -271,7 +271,7 @@ export default function Programme() {
                 {programme.programme_description && (
                   <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">{programme.programme_description}</p>
                 )}
-                <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-500">
+                <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
                   <span className={programme.programme_status === 'active' ? 'text-green-400' : 'text-gray-600'}>
                     {programme.programme_status || 'Unknown'}
                   </span>

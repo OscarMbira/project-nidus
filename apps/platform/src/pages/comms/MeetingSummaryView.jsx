@@ -95,9 +95,9 @@ export default function MeetingSummaryView() {
           sentiment={summary.sentiment}
         />
       ) : (
-        <p className="text-gray-500">No AI summary yet. End a call and run processing from the extraction flow.</p>
+        <p className="text-gray-500 dark:text-gray-400">No AI summary yet. End a call and run processing from the extraction flow.</p>
       )}
-      <Link to={`${basePath}/meetings`} className="text-cyan-600 dark:text-cyan-400 text-sm">
+      <Link to={`${basePath}/meetings`} className="text-cyan-700 dark:text-cyan-400 text-sm">
         ← Meetings
       </Link>
     </div>

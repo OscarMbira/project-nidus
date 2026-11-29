@@ -213,7 +213,7 @@ export default function MeetingExtractionReview() {
         if (!rows.length) return null
         return (
           <section key={kind} className="space-y-3">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{label} <span className="text-sm font-normal text-gray-500">({rows.length})</span></h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{label} <span className="text-sm font-normal text-gray-500 dark:text-gray-400">({rows.length})</span></h2>
             {rows.map((row, i) => {
               const choice = choices[row.id] || 'create'
               const edit = edits[row.id] || {}

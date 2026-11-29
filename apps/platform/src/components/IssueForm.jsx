@@ -1160,7 +1160,7 @@ function IssueFormBody({
                         <button
                           type="button"
                           onClick={() => handleRemoveArea(index)}
-                          className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                          className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                         >
                           <X className="h-3 w-3" />
                         </button>

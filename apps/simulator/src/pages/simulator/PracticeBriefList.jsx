@@ -56,7 +56,7 @@ export default function PracticeBriefList() {
       {loading ? (
         <div className="text-center py-12">Loading...</div>
       ) : briefs.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">No briefs found</div>
+        <div className="text-center py-12 text-gray-500 dark:text-gray-400">No briefs found</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {briefs.map((brief, index) => (

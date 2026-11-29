@@ -22,13 +22,13 @@ export default function DefectHistoryTimeline({ defectId, getHistory = getDefect
     }
   }, [defectId])
 
-  if (loading) return <p className="text-xs text-gray-500">Loading history…</p>
+  if (loading) return <p className="text-xs text-gray-500 dark:text-gray-400">Loading history…</p>
 
   return (
     <div className="rounded-xl border border-gray-800 bg-gray-900/40 p-4">
       <h3 className="text-sm font-semibold text-white mb-3">History</h3>
       <ul className="space-y-3 text-sm">
-        {rows.length === 0 && <li className="text-gray-500 text-xs">No changes recorded.</li>}
+        {rows.length === 0 && <li className="text-gray-500 dark:text-gray-400 text-xs">No changes recorded.</li>}
         {rows.map((r) => (
           <li key={r.id} className="border-l-2 border-emerald-700 pl-3">
             <p className="text-gray-200">
@@ -40,7 +40,7 @@ export default function DefectHistoryTimeline({ defectId, getHistory = getDefect
                 </span>
               )}
             </p>
-            <p className="text-[11px] text-gray-500">{new Date(r.changed_at).toLocaleString()}</p>
+            <p className="text-[11px] text-gray-500 dark:text-gray-400">{new Date(r.changed_at).toLocaleString()}</p>
           </li>
         ))}
       </ul>

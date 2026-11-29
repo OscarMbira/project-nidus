@@ -813,7 +813,7 @@ export default function ProjectUsers() {
                                 <p className="font-medium">{member.name}</p>
                                 <p className="text-sm text-gray-600 dark:text-gray-400">{member.email}</p>
                                 <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">{member.role}</p>
-                                <p className="text-xs text-gray-500 dark:text-gray-500 mt-1 capitalize">
+                                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 capitalize">
                                   Status: {member.status}
                                 </p>
                               </div>
@@ -939,7 +939,7 @@ export default function ProjectUsers() {
                               <p className="text-sm text-gray-600 dark:text-gray-400">
                                 Role: {invitation.role?.role_display_name || invitation.role?.role_name}
                               </p>
-                              <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                 Sent {new Date(invitation.invitation_sent_at).toLocaleDateString()}
                               </p>
                             </div>

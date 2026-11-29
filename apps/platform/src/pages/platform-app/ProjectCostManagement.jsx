@@ -123,7 +123,7 @@ export default function ProjectCostManagement() {
         )}
 
         {loading ? (
-          <p className="text-gray-500">Loading…</p>
+          <p className="text-gray-500 dark:text-gray-400">Loading…</p>
         ) : view === 'table' ? (
           <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
             <table className="min-w-full text-sm">
@@ -154,12 +154,12 @@ export default function ProjectCostManagement() {
                 ))}
               </tbody>
             </table>
-            {rows.length === 0 && <p className="p-6 text-center text-gray-500">No cost entries yet.</p>}
+            {rows.length === 0 && <p className="p-6 text-center text-gray-500 dark:text-gray-400">No cost entries yet.</p>}
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {rows.map((r, index) => (
-              <div key={r.id} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">                <div className="text-xs text-gray-500">{r.entry_date}</div>
+              <div key={r.id} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">                <div className="text-xs text-gray-500 dark:text-gray-400">{r.entry_date}</div>
                 <div className="text-lg font-semibold tabular-nums">{r.amount} {r.currency}</div>
                 <div className="text-sm text-gray-600 dark:text-gray-300">{r.description || '—'}</div>
               </div>

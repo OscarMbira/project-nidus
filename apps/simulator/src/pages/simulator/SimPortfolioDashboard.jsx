@@ -21,7 +21,7 @@ function KpiCard({ label, value, icon: Icon, colour }) {
 }
 
 function healthBadge(score) {
-  if (score == null) return <span className="text-gray-500 text-xs">N/A</span>
+  if (score == null) return <span className="text-gray-500 dark:text-gray-400 text-xs">N/A</span>
   const pct = Math.round(score)
   const colour = pct >= 70 ? 'bg-green-600' : pct >= 40 ? 'bg-yellow-600' : 'bg-red-600'
   return <span className={`${colour} text-white text-xs px-2 py-0.5 rounded-full`}>{pct}%</span>
@@ -120,7 +120,7 @@ export default function SimPortfolioDashboard() {
           <h2 className="text-white font-semibold">Practice Portfolio Health Overview</h2>
         </div>
         {portfolios.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">No practice portfolios found. Create one to get started.</div>
+          <div className="text-center py-12 text-gray-500 dark:text-gray-400">No practice portfolios found. Create one to get started.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

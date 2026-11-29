@@ -740,7 +740,7 @@ function TeamsBody() {
             </div>
           ) : sortedTeams.length === 0 ? (
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-              <Users className="h-16 w-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
+              <Users className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">No Teams Found</h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 {searchTerm ? 'No teams match your search.' : 'Get started by creating your first team.'}
@@ -992,7 +992,7 @@ function TeamsBody() {
             </div>
           ) : filteredResources.length === 0 ? (
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-              <UserSearch className="h-16 w-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
+              <UserSearch className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">No Resources Found</h3>
               <p className="text-gray-600 dark:text-gray-300">
                 {searchTerm

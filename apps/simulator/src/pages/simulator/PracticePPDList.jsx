@@ -43,7 +43,7 @@ export default function PracticePPDList() {
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Practice Project Product Description</h1>
         {ppd && <ExportListMenu columns={PRACTICE_PPD_COLUMNS} data={[ppd]} baseFilename="PracticePPD" />}
       </div>
-      {loading ? <div className="text-center py-12">Loading...</div> : !ppd ? <div className="text-center py-12 text-gray-500">No PPD found. Create one from the project detail page.</div> : (
+      {loading ? <div className="text-center py-12">Loading...</div> : !ppd ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">No PPD found. Create one from the project detail page.</div> : (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
           <h2 className="text-xl font-semibold mb-4">{ppd.product_title}</h2>
           <p className="text-gray-600 dark:text-gray-400">{ppd.purpose || 'No purpose defined'}</p>

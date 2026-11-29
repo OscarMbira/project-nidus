@@ -93,7 +93,7 @@ function ActionBadge({ type }) {
 }
 
 function SoftBadge({ value, colourMap }) {
-  if (!value) return <span className="text-gray-400 dark:text-gray-500">—</span>
+  if (!value) return <span className="text-gray-400 dark:text-gray-400">—</span>
   const key = String(value).toLowerCase()
   const cls = (colourMap && colourMap[key])
     || 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
@@ -245,7 +245,7 @@ function EntryModal({ mode, entry, projects, currentUserId, onSave, onClose, emb
             {isEdit ? 'Edit Log Entry' : 'Add Log Entry'}
           </h2>
           <button type="button" onClick={onClose} className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Close">
-            <X className="h-5 w-5 text-gray-500" />
+            <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
@@ -464,7 +464,7 @@ function ViewModal({ entry, onClose, onEdit, canEdit }) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Log Entry Detail</h2>
           <button onClick={onClose} className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
-            <X className="h-5 w-5 text-gray-500" />
+            <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 

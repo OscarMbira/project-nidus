@@ -135,7 +135,7 @@ export default function ActionDescriptionItemsField({ items = [], onChange, disa
                           <button type="button" onClick={saveEdit} className="p-2 rounded text-green-600 hover:bg-green-50 dark:text-green-400 dark:hover:bg-green-900/20" aria-label={`Save action description ${index + 1}`}>
                             <Check className="h-4 w-4" />
                           </button>
-                          <button type="button" onClick={() => setEditingIndex(null)} className="p-2 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700" aria-label={`Cancel editing action description ${index + 1}`}>
+                          <button type="button" onClick={() => setEditingIndex(null)} className="p-2 rounded text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700" aria-label={`Cancel editing action description ${index + 1}`}>
                             <X className="h-4 w-4" />
                           </button>
                         </>
@@ -189,7 +189,7 @@ export default function ActionDescriptionItemsField({ items = [], onChange, disa
       )}
 
       {!disabled && items.length > 0 && (
-        <button type="button" onClick={() => setPendingDelete('all')} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400">
+        <button type="button" onClick={() => setPendingDelete('all')} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400">
           <X className="h-4 w-4" /> Clear all
         </button>
       )}

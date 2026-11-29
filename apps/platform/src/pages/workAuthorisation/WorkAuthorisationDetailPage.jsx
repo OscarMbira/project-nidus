@@ -139,7 +139,7 @@ export default function WorkAuthorisationDetailPage() {
                 <li key={h.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-gray-50 dark:bg-gray-800/50">
                   <div className="flex justify-between gap-2">
                     <span className="font-medium">{h.action}</span>
-                    <span className="text-gray-500 text-xs">{h.created_at ? new Date(h.created_at).toLocaleString() : ''}</span>
+                    <span className="text-gray-500 dark:text-gray-400 text-xs">{h.created_at ? new Date(h.created_at).toLocaleString() : ''}</span>
                   </div>
                   <p className="text-gray-600 dark:text-gray-400">
                     {(h.from_status || '—')} → {h.to_status}
@@ -156,7 +156,7 @@ export default function WorkAuthorisationDetailPage() {
       <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/40 p-6 space-y-4">
         <div className="flex flex-wrap justify-between gap-2">
           <div>
-            <p className="font-mono text-sm text-gray-500">{row.reference_code}</p>
+            <p className="font-mono text-sm text-gray-500 dark:text-gray-400">{row.reference_code}</p>
             <h1 className="text-2xl font-bold">{row.title}</h1>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{label}</p>
           </div>
@@ -165,22 +165,22 @@ export default function WorkAuthorisationDetailPage() {
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div>
-            <dt className="text-gray-500">Action type</dt>
+            <dt className="text-gray-500 dark:text-gray-400">Action type</dt>
             <dd>{row.action_type}</dd>
           </div>
           <div>
-            <dt className="text-gray-500">Updated</dt>
+            <dt className="text-gray-500 dark:text-gray-400">Updated</dt>
             <dd>{row.updated_at ? new Date(row.updated_at).toLocaleString() : '—'}</dd>
           </div>
           {row.rationale && (
             <div className="sm:col-span-2">
-              <dt className="text-gray-500">Rationale</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Rationale</dt>
               <dd className="whitespace-pre-wrap">{row.rationale}</dd>
             </div>
           )}
           {row.risk_impact_summary && (
             <div className="sm:col-span-2">
-              <dt className="text-gray-500">Risk / impact</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Risk / impact</dt>
               <dd className="whitespace-pre-wrap">{row.risk_impact_summary}</dd>
             </div>
           )}
@@ -244,7 +244,7 @@ export default function WorkAuthorisationDetailPage() {
       </div>
 
       {projectId && (
-        <p className="mt-6 text-xs text-gray-500 dark:text-gray-500">
+        <p className="mt-6 text-xs text-gray-500 dark:text-gray-400">
           Project ID: {projectId}
         </p>
       )}

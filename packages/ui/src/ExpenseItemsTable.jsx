@@ -148,7 +148,7 @@ export default function ExpenseItemsTable({ items = [], onChange, categories = [
                         <button
                           type="button"
                           onClick={cancelEdit}
-                          className="p-2 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="p-2 rounded text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                           aria-label={`Cancel editing item ${index + 1}`}
                           title="Cancel"
                         >

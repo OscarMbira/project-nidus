@@ -87,9 +87,9 @@ export default function ProjectsEVMLandingPage() {
             </tbody>
           </table>
           {!loading && rollup.length === 0 && (
-            <p className="p-6 text-center text-gray-500">No project EVM snapshots recorded yet.</p>
+            <p className="p-6 text-center text-gray-500 dark:text-gray-400">No project EVM snapshots recorded yet.</p>
           )}
-          {loading && <p className="p-6 text-center text-gray-500">Loading project EVM data…</p>}
+          {loading && <p className="p-6 text-center text-gray-500 dark:text-gray-400">Loading project EVM data…</p>}
         </div>
       </div>
     </div>

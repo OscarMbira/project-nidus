@@ -24,7 +24,7 @@ import SignatureCaptureControl from './SignatureCaptureControl'
 import SelectField from './SelectField'
 
 const STATUS_BADGE = {
-  pending: { Icon: Circle, className: 'text-gray-400 dark:text-gray-500', label: 'Pending' },
+  pending: { Icon: Circle, className: 'text-gray-400 dark:text-gray-400', label: 'Pending' },
   signed: { Icon: CheckCircle2, className: 'text-green-600 dark:text-green-400', label: 'Signed' },
   declined: { Icon: XCircle, className: 'text-red-600 dark:text-red-400', label: 'Declined' },
   expired: { Icon: Lock, className: 'text-gray-500 dark:text-gray-400', label: 'Closed' },

@@ -41,7 +41,7 @@ export default function FormFieldRenderer({
     return (
       <div className="space-y-1">
         <input {...common} type="number" />
-        {preview && <p className="text-xs text-gray-500">{preview}</p>}
+        {preview && <p className="text-xs text-gray-500 dark:text-gray-400">{preview}</p>}
       </div>
     )
   }
@@ -71,7 +71,7 @@ export default function FormFieldRenderer({
           type="text"
           onBlur={(e) => onChange(field.key, parseShorthandNumber(e.target.value))}
         />
-        {preview && <p className="text-xs text-gray-500">{preview}</p>}
+        {preview && <p className="text-xs text-gray-500 dark:text-gray-400">{preview}</p>}
       </div>
     )
   }

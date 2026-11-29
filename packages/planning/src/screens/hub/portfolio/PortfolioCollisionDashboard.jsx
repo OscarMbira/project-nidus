@@ -48,7 +48,7 @@ export default function PortfolioCollisionDashboard() {
       <div className="max-w-5xl mx-auto">
         <BackButton />
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Portfolio collision alerts</h1>
-        <p className="text-gray-500 text-sm mb-4">PMO / portfolio view — resource overlaps across projects.</p>
+        <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">PMO / portfolio view — resource overlaps across projects.</p>
         <div className="flex flex-wrap gap-2 items-center mb-4">
           <input
             value={orgId}
@@ -59,21 +59,21 @@ export default function PortfolioCollisionDashboard() {
           <button type="button" onClick={load} className="rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm">
             Refresh
           </button>
-          <button type="button" onClick={detect} className="rounded-lg bg-blue-600 hover:bg-blue-700 px-3 py-2 text-sm">
+          <button type="button" onClick={detect} className="rounded-lg bg-blue-600 hover:bg-blue-700 px-3 py-2 text-sm text-white">
             Detect collisions
           </button>
         </div>
-        {loading && <p className="text-gray-500">Loading…</p>}
+        {loading && <p className="text-gray-500 dark:text-gray-400">Loading…</p>}
         <ul className="space-y-2">
           {alerts.map((a) => (
             <li key={a.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 text-sm bg-white dark:bg-gray-900/50">
               <span className="text-amber-400 capitalize">{a.collision_type}</span>
               <p className="text-gray-700 dark:text-gray-300 mt-1">{a.description}</p>
-              <p className="text-gray-500 text-xs mt-1">{a.severity} · {a.status}</p>
+              <p className="text-gray-500 dark:text-gray-400 text-xs mt-1">{a.severity} · {a.status}</p>
             </li>
           ))}
         </ul>
-        {!loading && alerts.length === 0 && orgId && <p className="text-gray-500 text-sm">No alerts.</p>}
+        {!loading && alerts.length === 0 && orgId && <p className="text-gray-500 dark:text-gray-400 text-sm">No alerts.</p>}
       </div>
     </div>
   )

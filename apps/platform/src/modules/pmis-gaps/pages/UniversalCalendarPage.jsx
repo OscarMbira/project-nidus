@@ -61,8 +61,8 @@ export default function UniversalCalendarPage({ sim = false }) {
         <div className="flex items-center gap-3">
           <CalendarDays className="h-8 w-8 text-blue-400" />
           <div>
-            <h1 className="text-3xl font-bold text-gray-100">Calendar</h1>
-            <p className="text-gray-400">Tasks, milestones, meetings, and calendar events in one view.</p>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Calendar</h1>
+            <p className="text-gray-600 dark:text-gray-400">Tasks, milestones, meetings, and calendar events in one view.</p>
           </div>
         </div>
         <div className="flex gap-2">
@@ -88,17 +88,17 @@ export default function UniversalCalendarPage({ sim = false }) {
       ) : (
         <div className="space-y-2">
           {allItems.length === 0 ? (
-            <p className="text-center text-gray-500 py-12">No calendar items with dates found.</p>
+            <p className="text-center text-gray-500 dark:text-gray-400 py-12">No calendar items with dates found.</p>
           ) : (
             allItems.map((item) => (
               <div
                 key={`${item.type}-${item.id}`}
-                className="flex items-center gap-4 p-3 rounded-lg bg-gray-800 border border-gray-700"
+                className="flex items-center gap-4 p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
               >
                 <span className="text-sm font-mono text-blue-400 w-28 shrink-0">{item.date || '—'}</span>
-                <span className="text-xs uppercase px-2 py-0.5 rounded bg-gray-700 text-gray-300">{item.type}</span>
-                <span className="text-gray-100 flex-1 truncate">{item.title}</span>
-                {item.status && <span className="text-xs text-gray-500">{item.status}</span>}
+                <span className="text-xs uppercase px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">{item.type}</span>
+                <span className="text-gray-900 dark:text-gray-100 flex-1 truncate">{item.title}</span>
+                {item.status && <span className="text-xs text-gray-500 dark:text-gray-400">{item.status}</span>}
               </div>
             ))
           )}

@@ -54,21 +54,21 @@ function AttachmentPreviewModal({ attachment, db, onClose }) {
             {isImage && (
               <>
                 <button type="button" onClick={() => setZoom((z) => Math.min(z + 0.25, 3))} className="rounded p-2 hover:bg-gray-100 dark:hover:bg-gray-700" title="Zoom in">
-                  <ZoomIn className="h-4 w-4 text-gray-500" />
+                  <ZoomIn className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </button>
                 <button type="button" onClick={() => setZoom((z) => Math.max(z - 0.25, 0.5))} className="rounded p-2 hover:bg-gray-100 dark:hover:bg-gray-700" title="Zoom out">
-                  <ZoomOut className="h-4 w-4 text-gray-500" />
+                  <ZoomOut className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </button>
                 <button type="button" onClick={() => setRotation((r) => (r + 90) % 360)} className="rounded p-2 hover:bg-gray-100 dark:hover:bg-gray-700" title="Rotate">
-                  <RotateCw className="h-4 w-4 text-gray-500" />
+                  <RotateCw className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </button>
               </>
             )}
             <button type="button" onClick={handleDownload} className="rounded p-2 hover:bg-gray-100 dark:hover:bg-gray-700" title="Download">
-              <Download className="h-4 w-4 text-gray-500" />
+              <Download className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             </button>
             <button type="button" onClick={onClose} className="rounded p-2 hover:bg-gray-100 dark:hover:bg-gray-700" title="Close">
-              <X className="h-5 w-5 text-gray-500" />
+              <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
           </div>
         </div>
@@ -193,7 +193,7 @@ function AttachmentThumbnail({ attachment, db, disabled, onOpenPreview, onReplac
       <p className="truncate text-[11px] text-gray-600 dark:text-gray-300" title={attachment.file_name}>
         {attachment.file_name}
       </p>
-      <p className="text-[10px] text-gray-400 dark:text-gray-500">
+      <p className="text-[10px] text-gray-400 dark:text-gray-400">
         {attachment.display_id || 'v' + attachment.version_number} · {formatFileSizeLabel(attachment.file_size)}
       </p>
       {disabled ? (
@@ -468,15 +468,15 @@ function AttachmentsPanelBody({
                 }}
               />
             </label>
-            <span className="text-gray-400 dark:text-gray-500">
+            <span className="text-gray-400 dark:text-gray-400">
               or drag & drop, or paste (Ctrl+V) here · {attachments.length}/{maxFiles}
             </span>
           </div>
         )}
 
-        {loading && <p className="text-xs text-gray-400 dark:text-gray-500">Loading attachments…</p>}
+        {loading && <p className="text-xs text-gray-400 dark:text-gray-400">Loading attachments…</p>}
         {!loading && attachments.length === 0 && disabled && (
-          <p className="text-xs text-gray-400 dark:text-gray-500">No attachments.</p>
+          <p className="text-xs text-gray-400 dark:text-gray-400">No attachments.</p>
         )}
         {error && <p className="text-xs text-red-500">{error}</p>}
       </div>

@@ -141,7 +141,7 @@ export default function ProfileSignatureSection({ db, accountId, authUserId = nu
           />
         </div>
       ) : (
-        <p className="mb-3 text-xs text-gray-400 dark:text-gray-500">No signature saved yet.</p>
+        <p className="mb-3 text-xs text-gray-400 dark:text-gray-400">No signature saved yet.</p>
       )}
       <div className="flex flex-wrap items-center gap-2">
         <label data-help="exempt" className={`inline-flex cursor-pointer items-center gap-1.5 rounded border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-800 ${busy ? 'pointer-events-none opacity-50' : ''}`}>
@@ -191,7 +191,7 @@ export default function ProfileSignatureSection({ db, accountId, authUserId = nu
           Copy a signature image, click this box, then press Ctrl+V (or Cmd+V).
         </div>
       )}
-      <p className="mt-2 text-[11px] text-gray-400 dark:text-gray-500">PNG, JPEG, GIF, SVG, or WEBP — up to 2MB.</p>
+      <p className="mt-2 text-[11px] text-gray-400 dark:text-gray-400">PNG, JPEG, GIF, SVG, or WEBP — up to 2MB.</p>
     </div>
   )
 }

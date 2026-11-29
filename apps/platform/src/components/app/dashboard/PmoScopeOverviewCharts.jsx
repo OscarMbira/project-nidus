@@ -95,7 +95,7 @@ export const PortfolioLifecycleCharts = memo(function PortfolioLifecycleCharts({
         subtitle="Count by portfolio status"
       >
         {lifecycle.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-gray-500">No portfolio data</div>
+          <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">No portfolio data</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={lifecycle} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -117,7 +117,7 @@ export const PortfolioLifecycleCharts = memo(function PortfolioLifecycleCharts({
         subtitle="Programmes with vs without a parent portfolio"
       >
         {alignment.length === 0 || progTotal === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-gray-500">
+          <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">
             No programme data
           </div>
         ) : (
@@ -170,7 +170,7 @@ export const ProgrammesLifecycleCharts = memo(function ProgrammesLifecycleCharts
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
       <ChartCard title="Programme lifecycle" subtitle="Count by programme status">
         {lifecycle.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-gray-500">No programme data</div>
+          <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">No programme data</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={lifecycle} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -189,7 +189,7 @@ export const ProgrammesLifecycleCharts = memo(function ProgrammesLifecycleCharts
       </ChartCard>
       <ChartCard title="Portfolio linkage" subtitle="Hierarchy coverage (programme register)">
         {linkage.length === 0 || total === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-gray-500">No programme data</div>
+          <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">No programme data</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -281,7 +281,7 @@ export const ProjectsLifecycleCharts = memo(function ProjectsLifecycleCharts({ p
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <ChartCard title="Project lifecycle" subtitle="Count by project status (executive buckets)">
           {lifecycle.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-xs text-gray-500">No project data</div>
+            <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">No project data</div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={lifecycle} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -303,7 +303,7 @@ export const ProjectsLifecycleCharts = memo(function ProjectsLifecycleCharts({ p
           subtitle="Distinct projects by governance linkage"
         >
           {linkage.length === 0 || linkTotal === 0 ? (
-            <div className="h-full flex items-center justify-center text-xs text-gray-500">No project data</div>
+            <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">No project data</div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -332,7 +332,7 @@ export const ProjectsLifecycleCharts = memo(function ProjectsLifecycleCharts({ p
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <ChartCard title="Health distribution (RAG)" subtitle="In-scope portfolio health view">
           {health.length === 0 || healthTotal === 0 ? (
-            <div className="h-full flex items-center justify-center text-xs text-gray-500">
+            <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">
               No health breakdown
             </div>
           ) : (
@@ -392,7 +392,7 @@ export const ProjectsLifecycleCharts = memo(function ProjectsLifecycleCharts({ p
           </ChartCard>
         ) : (
           <ChartCard title="Schedule / budget chart" subtitle="No schedule RAG or budget totals yet">
-            <div className="h-full flex items-center justify-center text-xs text-gray-500 px-4 text-center">
+            <div className="h-full flex items-center justify-center text-xs text-gray-500 dark:text-gray-400 px-4 text-center">
               Extended metrics will populate schedule RAG or budget bars when data is available.
             </div>
           </ChartCard>

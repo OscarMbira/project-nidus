@@ -275,7 +275,7 @@ export default function Notifications() {
           <div className="text-center py-12">
             <Bell className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Notifications</p>
-            <p className="text-gray-400 dark:text-gray-500 text-sm">
+            <p className="text-gray-400 dark:text-gray-400 text-sm">
               {searchQuery ? 'No notifications match your search' : "You're all caught up!"}
             </p>
           </div>

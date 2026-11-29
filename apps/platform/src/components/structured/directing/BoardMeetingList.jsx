@@ -65,7 +65,7 @@ export default function BoardMeetingList({ meetings, onEdit, onRefresh, onAdd, o
   if (!meetings || meetings.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Calendar className="h-16 w-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
+        <Calendar className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Board Meetings
         </h3>

@@ -43,13 +43,13 @@ export default function RecordVersionHistory({
       </button>
       {open && (
         <div className="p-4 space-y-3 max-h-80 overflow-y-auto">
-          {loading && <p className="text-sm text-gray-500">Loading lineage…</p>}
-          {!loading && !versions.length && <p className="text-sm text-gray-500">No version history.</p>}
+          {loading && <p className="text-sm text-gray-500 dark:text-gray-400">Loading lineage…</p>}
+          {!loading && !versions.length && <p className="text-sm text-gray-500 dark:text-gray-400">No version history.</p>}
           {versions.map((v) => (
             <div key={v.id || v.record_version} className="flex items-center justify-between text-sm border-b border-gray-100 dark:border-gray-700 pb-2">
               <div>
                 <span className="font-medium text-gray-900 dark:text-gray-100">v{v.record_version ?? '?'}</span>
-                <span className="ml-2 text-gray-500">{v.id?.slice(0, 8)}…</span>
+                <span className="ml-2 text-gray-500 dark:text-gray-400">{v.id?.slice(0, 8)}…</span>
               </div>
               <RecordStatusBadge status={v.record_status} />
             </div>

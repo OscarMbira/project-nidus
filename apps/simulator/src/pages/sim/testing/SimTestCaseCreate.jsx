@@ -37,7 +37,7 @@ function CreateBody({ projectId }) {
   }, [projectId])
 
   if (!projectId) {
-    return <p className="text-gray-500 text-sm">Select a practice project in the header.</p>
+    return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a practice project in the header.</p>
   }
 
   const listPath = suiteFilter

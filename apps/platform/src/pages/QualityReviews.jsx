@@ -293,7 +293,7 @@ export default function QualityReviews() {
                           </div>
                         )}
                         {review.project && (
-                          <div className="text-xs text-gray-400 dark:text-gray-500 mt-1 truncate" title={review.project.project_name}>
+                          <div className="text-xs text-gray-400 dark:text-gray-400 mt-1 truncate" title={review.project.project_name}>
                             {review.project.project_name}
                           </div>
                         )}

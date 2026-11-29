@@ -90,7 +90,7 @@ export default function PracticeEngagementPlanning() {
         </select>
       </div>
 
-      {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div> : !selectedProjectId ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">Select a project.</div> : plans.length === 0 ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">No engagement plans yet.</div> : (
+      {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div> : !selectedProjectId ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">Select a project.</div> : plans.length === 0 ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">No engagement plans yet.</div> : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border overflow-hidden">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead className="bg-gray-50 dark:bg-gray-700">

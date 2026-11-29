@@ -44,7 +44,7 @@ export default function StakeholderQuickCaptureSection({ rows = [], onAdd, onRem
                 <button
                   type="button"
                   onClick={() => onRemove(index)}
-                  className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                  className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                   title="Remove"
                   aria-label={`Remove stakeholder ${row.stakeholder_name}`}
                 >
@@ -105,7 +105,7 @@ export default function StakeholderQuickCaptureSection({ rows = [], onAdd, onRem
           </button>
         </div>
       )}
-      <p className="text-xs text-gray-400 dark:text-gray-500">
+      <p className="text-xs text-gray-400 dark:text-gray-400">
         For full stakeholder management (analysis, engagement tracking) use the Stakeholder Register once the project is saved.
       </p>
     </div>

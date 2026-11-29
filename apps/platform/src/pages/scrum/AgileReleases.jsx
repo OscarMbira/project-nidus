@@ -90,7 +90,7 @@ export default function AgileReleases() {
           <li key={r.id} className="rounded-xl border border-gray-800 bg-gray-900 p-4 flex justify-between gap-4">
             <div>
               <div className="font-semibold text-white">{r.release_name}</div>
-              <div className="text-xs text-gray-500">{r.release_status}</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">{r.release_status}</div>
             </div>
             <Link
               to={`${platformProjectPath(routeKey, 'scrum', 'releases', r.release_reference || r.id)}`}

@@ -85,10 +85,10 @@ export default function ChannelView() {
           </button>
           <div>
             <h1 className="text-lg font-semibold text-gray-900 dark:text-white">Channel</h1>
-            <p className="text-xs text-gray-500 font-mono">{channelId}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">{channelId}</p>
           </div>
         </div>
-        <Link to={`${basePath}/meetings/new`} className="text-sm text-cyan-600 dark:text-cyan-400 min-h-[44px] inline-flex items-center">
+        <Link to={`${basePath}/meetings/new`} className="text-sm text-cyan-700 dark:text-cyan-400 min-h-[44px] inline-flex items-center">
           Schedule call
         </Link>
       </div>
@@ -105,7 +105,7 @@ export default function ChannelView() {
         <TypingIndicator names={[]} />
       </div>
       <MessageInput onSend={send} disabled={!myUserId} />
-      <Link to={basePath} className="text-center text-sm text-gray-500 py-2">
+      <Link to={basePath} className="text-center text-sm text-gray-500 dark:text-gray-400 py-2">
         ← Hub
       </Link>
     </div>

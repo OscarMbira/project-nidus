@@ -39,7 +39,7 @@ export default function EEFOnHold() {
                 <button type="button" className="font-medium text-left text-gray-900 dark:text-white hover:underline" onClick={() => navigate(`/platform/eef/${r.id}/edit`)}>
                   {r.title}
                 </button>
-                <p className="text-xs text-gray-500 mt-1">{r.on_hold_reason || 'On hold'}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{r.on_hold_reason || 'On hold'}</p>
               </div>
               <button type="button" className="text-sky-600 dark:text-sky-400 text-sm" onClick={() => navigate(`/platform/eef/${r.id}/edit`)}>
                 Resume

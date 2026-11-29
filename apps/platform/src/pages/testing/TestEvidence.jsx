@@ -254,7 +254,7 @@ function Body({ projectId }) {
                         {r.defectRef || 'Defect'}
                       </Link>
                     ) : (
-                      <span className="text-gray-400 dark:text-gray-500">—</span>
+                      <span className="text-gray-400 dark:text-gray-400">—</span>
                     )}
                   </td>
                   <td className="p-3 text-gray-500 dark:text-gray-400">{r.uploadedBy || '—'}</td>

@@ -49,7 +49,7 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
 
   if (!runId) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-gray-500 p-6">
+      <div className="flex flex-col items-center justify-center h-full text-gray-500 dark:text-gray-400 p-6">
         <BarChart3 className="w-12 h-12 mb-2 opacity-50" />
         <p className="text-sm text-center">Select a debrief to see module scores.</p>
       </div>
@@ -112,7 +112,7 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
             </select>
             {compareScores.length > 0 && (
               <div className="mt-2 space-y-1">
-                <p className="text-xs text-gray-500">Other run</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Other run</p>
                 {compareScores.map((row) => (
                   <div key={row.id} className="flex justify-between text-xs text-gray-400">
                     <span className="truncate">{row.module_name || row.module_type}</span>

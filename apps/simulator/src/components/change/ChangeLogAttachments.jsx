@@ -166,7 +166,7 @@ export default function ChangeLogAttachments({ logEntryId, readOnly = false }) {
           <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
         </div>
       ) : attachments.length === 0 ? (
-        <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">
+        <p className="text-sm text-gray-400 dark:text-gray-400 text-center py-4">
           No attachments yet
         </p>
       ) : (
@@ -295,7 +295,7 @@ function AttachmentRow({ att, readOnly, downloading, onDownload, onDelete }) {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{att.file_name}</p>
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-gray-400 dark:text-gray-400">
           {formatSize(att.file_size)}
           {att.uploaded_by_user?.full_name && ` · ${att.uploaded_by_user.full_name}`}
           {att.created_at && ` · ${new Date(att.created_at).toLocaleDateString()}`}

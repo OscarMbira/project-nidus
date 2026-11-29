@@ -46,7 +46,7 @@ export default function MultiLineListInput({
                 <button
                   type="button"
                   onClick={() => setLines(lines.filter((_, i) => i !== index))}
-                  className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                  className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                   title="Remove"
                   aria-label={`Remove ${ariaLabelPrefix} ${index + 1}`}
                 >
@@ -64,7 +64,7 @@ export default function MultiLineListInput({
             setLines([])
             setDraft('')
           }}
-          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+          className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
         >
           <X className="h-4 w-4" /> Clear all
         </button>

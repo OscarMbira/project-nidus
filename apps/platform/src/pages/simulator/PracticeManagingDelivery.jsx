@@ -49,7 +49,7 @@ export default function PracticeManagingDelivery() {
             <Package className="h-5 w-5 mr-2" /> Work Packages
           </h2>
           {workPackages.length === 0 ? (
-            <p className="text-gray-500">No work packages found</p>
+            <p className="text-gray-500 dark:text-gray-400">No work packages found</p>
           ) : (
             <div className="space-y-2">
               {workPackages.slice(0, 5).map((wp, index) => (
@@ -69,7 +69,7 @@ export default function PracticeManagingDelivery() {
             <CheckCircle className="h-5 w-5 mr-2" /> Quality Checks
           </h2>
           {qualityItems.length === 0 ? (
-            <p className="text-gray-500">No quality items found</p>
+            <p className="text-gray-500 dark:text-gray-400">No quality items found</p>
           ) : (
             <div className="space-y-2">
               {qualityItems.slice(0, 5).map((item, index) => (

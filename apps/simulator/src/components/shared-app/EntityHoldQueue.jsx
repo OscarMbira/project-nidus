@@ -308,7 +308,7 @@ export function EntityHoldQueue({
           <div className="text-center py-12">
             <Folder className="w-12 h-12 text-gray-600 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-400">No drafts on hold</h3>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               {searchQuery
                 ? 'No drafts match your search'
                 : `You don't have any ${getEntityLabel(entityType, true).toLowerCase()} on hold`}
@@ -385,7 +385,7 @@ function DraftCard({
               <div className="flex items-center gap-2 mt-1">
                 <DraftStatusBadge status={draft.hold_status} size="sm" />
                 {draft.form_mode === 'edit' && (
-                  <span className="text-xs text-gray-500">(Edit)</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">(Edit)</span>
                 )}
               </div>
             </div>
@@ -416,7 +416,7 @@ function DraftCard({
           )}
 
           {/* Meta info */}
-          <div className="mt-3 flex items-center gap-4 text-xs text-gray-500">
+          <div className="mt-3 flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
             <span className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
               Held: {formatRelativeTime(draft.last_saved_at)}

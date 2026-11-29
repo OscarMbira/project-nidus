@@ -178,7 +178,7 @@ export default function ConfigurationMSList({ filters = {} }) {
                       </p>
                     )}
                     {cfgMs.version_number && (
-                      <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                         Version {cfgMs.version_number}
                       </p>
                     )}

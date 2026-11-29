@@ -75,7 +75,7 @@ function ProjectEVMPageBody() {
           </Link>
           <div>
             <h1 className="text-xl font-bold">Earned value management</h1>
-            <p className="text-sm text-gray-500">{project?.project_code} — {project?.project_name}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{project?.project_code} — {project?.project_name}</p>
           </div>
         </div>
 

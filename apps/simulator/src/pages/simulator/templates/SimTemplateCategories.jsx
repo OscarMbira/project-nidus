@@ -109,7 +109,7 @@ export default function TemplateCategories() {
             >
               <div>
                 <span className="font-medium text-gray-900 dark:text-white">{r.category_name}</span>
-                <span className="text-sm text-gray-500 ml-2">{r.category_code}</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400 ml-2">{r.category_code}</span>
                 {r.is_active === false && <span className="ml-2 text-xs text-amber-600">inactive</span>}
               </div>
               <button type="button" onClick={() => del(r.id)} className="text-sm text-red-600">

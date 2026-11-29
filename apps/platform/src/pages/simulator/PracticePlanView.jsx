@@ -76,7 +76,7 @@ export default function PracticePlanView() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center text-sm text-gray-500 hover:text-gray-700">
+      <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700">
         <ArrowLeft className="h-4 w-4 mr-2" /> Back
       </button>
       <div className="flex justify-between items-start mb-6 flex-wrap gap-3">
@@ -113,7 +113,7 @@ export default function PracticePlanView() {
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 space-y-6">
         <div>
           <h3 className="font-medium mb-4">Milestones</h3>
-          {milestones.length === 0 ? <p className="text-gray-500">No milestones defined</p> : (
+          {milestones.length === 0 ? <p className="text-gray-500 dark:text-gray-400">No milestones defined</p> : (
             <ul className="space-y-2">
               {milestones.map((m) => (
                 <li key={m.id} className="text-gray-600 dark:text-gray-400">{m.milestone_name} - {m.milestone_date}</li>
@@ -123,7 +123,7 @@ export default function PracticePlanView() {
         </div>
         <div>
           <h3 className="font-medium mb-4">Resources</h3>
-          {resources.length === 0 ? <p className="text-gray-500">No resources defined</p> : (
+          {resources.length === 0 ? <p className="text-gray-500 dark:text-gray-400">No resources defined</p> : (
             <ul className="space-y-2">
               {resources.map((r) => (
                 <li key={r.id} className="text-gray-600 dark:text-gray-400">{r.resource_name} - {r.resource_type}</li>

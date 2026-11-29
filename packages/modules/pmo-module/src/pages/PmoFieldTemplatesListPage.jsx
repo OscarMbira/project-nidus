@@ -68,11 +68,11 @@ export default function PmoFieldTemplatesListPage() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {loading && <p className="text-sm text-gray-500">Loading…</p>}
+      {loading && <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>}
       {error && <p className="text-sm text-red-500">{error}</p>}
 
       {!loading && !error && filtered.length === 0 && (
-        <p className="text-sm text-gray-500">No field template nodes for this account yet. Publish a Global Template from Admin, or create a PMO draft.</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">No field template nodes for this account yet. Publish a Global Template from Admin, or create a PMO draft.</p>
       )}
 
       <ul className="space-y-2">
@@ -89,7 +89,7 @@ export default function PmoFieldTemplatesListPage() {
               >
                 {row.name}
               </Link>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 {row.tier} · {row.status} · v{row.version}
                 {row.is_system_synced ? ' · system-synced' : ''}
               </p>

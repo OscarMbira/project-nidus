@@ -124,7 +124,7 @@ export default function PmoAdminOverviewWidget() {
             <AIInsightsPanel orgId={accountId} />
           </Suspense>
           {isOrgAdmin && (
-            <p className="text-xs text-gray-600 dark:text-gray-500 mt-2">
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
               Org-wide: Manage proactive insights and AI settings in{' '}
               <button type="button" onClick={() => navigate('/platform/organization-admin')} className="text-purple-600 dark:text-purple-400 hover:underline">
                 Organization Settings

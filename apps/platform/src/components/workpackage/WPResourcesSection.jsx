@@ -115,7 +115,7 @@ export default function WPResourcesSection({ wpId, mode = 'view' }) {
 
       {resources.length === 0 ? (
         <div className="bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Briefcase className="h-16 w-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
+          <Briefcase className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
             No Resources Defined
           </h3>

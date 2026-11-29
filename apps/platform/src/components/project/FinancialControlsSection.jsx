@@ -162,7 +162,7 @@ export default function FinancialControlsSection({
                     <button
                       type="button"
                       onClick={() => removeCategory(index)}
-                      className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                      className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                       title="Remove row"
                       aria-label={`Remove category ${index + 1}`}
                     >

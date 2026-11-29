@@ -145,7 +145,7 @@ function PairTab({ projectId, uid, pairs, onRefresh }) {
   return (
     <div>
       <form onSubmit={submit} className="mb-6 space-y-2 max-w-md">
-        <p className="text-xs text-gray-500">Enter user UUIDs from your team directory.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400">Enter user UUIDs from your team directory.</p>
         <input placeholder="Driver user id" value={driver} onChange={(e) => setDriver(e.target.value)} className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
         <input placeholder="Navigator user id" value={nav} onChange={(e) => setNav(e.target.value)} className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
         <button type="submit" className="px-3 py-1 rounded bg-blue-600 text-sm">

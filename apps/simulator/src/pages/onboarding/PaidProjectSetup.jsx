@@ -360,7 +360,7 @@ const PaidProjectSetup = () => {
                     className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none"
                   />
                 </div>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   Minimum {selectedPlan.member_limit} members included in plan
                   {memberCount > selectedPlan.member_limit && (
                     <span className="text-blue-400">

@@ -116,7 +116,7 @@ export default function PracticeBusinessCaseCreate() {
       <FieldHelpScope helpKeys={PRACTICE_BUSINESS_CASE_HELP_KEYS}>
       <button
         onClick={() => navigate(backPath)}
-        className="mb-4 inline-flex items-center text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+        className="mb-4 inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
       >
         <ChevronLeft className="h-4 w-4 mr-1" /> Back to list
       </button>

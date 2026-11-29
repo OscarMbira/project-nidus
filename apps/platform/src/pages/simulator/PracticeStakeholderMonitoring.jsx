@@ -81,7 +81,7 @@ export default function PracticeStakeholderMonitoring() {
         </select>
       </div>
 
-      {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div> : !selectedProjectId ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">Select a project.</div> : !stats ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">No stats.</div> : (
+      {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div> : !selectedProjectId ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">Select a project.</div> : !stats ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">No stats.</div> : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <DashboardStatCard label="Total stakeholders" value={stats.totalStakeholders} />
           <DashboardStatCard label="Active" value={stats.activeStakeholders} accentClassName="text-green-600 dark:text-green-400" />

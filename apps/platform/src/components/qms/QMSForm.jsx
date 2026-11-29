@@ -608,7 +608,7 @@ function QMSFormBody({ qms, projectId, onSave, onCancel, onHoldComplete }) {
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                       isActive ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' :
                       isCompleted ? 'border-green-500 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400' :
-                      'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-400 dark:text-gray-500'
+                      'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-400 dark:text-gray-400'
                     }`}>
                       {isCompleted ? (
                         <CheckCircle className="h-5 w-5" />

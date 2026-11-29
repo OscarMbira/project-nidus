@@ -80,7 +80,7 @@ export default function SimEventInbox() {
               className={`w-full text-left rounded-lg border border-gray-200 px-4 py-3 dark:border-gray-700 ${ev.severity === 'critical' ? 'border-red-500 ring-1 ring-red-500/40' : ''}`}
             >
               <div className="font-medium text-gray-900 dark:text-gray-100">{ev.event_name}</div>
-              <div className="text-xs text-gray-500 capitalize">{ev.severity} · {ev.event_category}</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400 capitalize">{ev.severity} · {ev.event_category}</div>
             </button>
             {filter === 'resolved' && assessments[ev.id] && (
               <AiAssessmentCard assessment={assessments[ev.id]} flagged={flagged.has(assessments[ev.id].id)} />

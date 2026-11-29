@@ -39,7 +39,7 @@ export default function TurnEventCard({ event, selectedOption, onSelectOption })
             >
               <span className="font-medium text-gray-900 dark:text-white">{opt.label}</span>
               {opt.score_delta != null && (
-                <span className="block text-xs text-gray-500 mt-1">Score impact: {opt.score_delta > 0 ? '+' : ''}{opt.score_delta}</span>
+                <span className="block text-xs text-gray-500 dark:text-gray-400 mt-1">Score impact: {opt.score_delta > 0 ? '+' : ''}{opt.score_delta}</span>
               )}
             </button>
           ))}

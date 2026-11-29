@@ -46,7 +46,7 @@ export default function StakeholderMonitoringDashboard({ projectId }) {
 
   if (!projectId) return null
   if (loading) return <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div>
-  if (!stats) return <div className="text-gray-500">No stats available.</div>
+  if (!stats) return <div className="text-gray-500 dark:text-gray-400">No stats available.</div>
 
   const highRisk = analysis.filter(a => a.current_attitude !== a.desired_attitude || ['critic', 'blocker'].includes(a.current_attitude))
 

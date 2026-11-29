@@ -44,7 +44,7 @@ function LessonsReportOverviewSectionBody({
             {errors.purpose && (
               <p className="mt-1 text-sm text-red-600">{errors.purpose}</p>
             )}
-            <p className="mt-1 text-xs text-gray-500">Minimum 50 characters required</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Minimum 50 characters required</p>
           </>
         )}
       </div>
@@ -113,7 +113,7 @@ function LessonsReportOverviewSectionBody({
             {errors.executive_summary && (
               <p className="mt-1 text-sm text-red-600">{errors.executive_summary}</p>
             )}
-            <p className="mt-1 text-xs text-gray-500">Minimum 100 characters required</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Minimum 100 characters required</p>
           </>
         )}
       </div>

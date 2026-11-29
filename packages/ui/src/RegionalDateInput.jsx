@@ -239,7 +239,7 @@ export default function RegionalDateInput({
                           aria-pressed={isSel}
                           className={[
                             'h-8 w-8 rounded-full text-sm',
-                            isSel ? 'bg-blue-600 text-white' : c.inMonth ? 'text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700',
+                            isSel ? 'bg-blue-600 text-white' : c.inMonth ? 'text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700' : 'text-gray-400 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700',
                             c.iso === today && !isSel ? 'ring-1 ring-blue-500' : '',
                             isFocus ? 'outline outline-2 outline-blue-400' : '',
                             !allowed ? 'opacity-40 cursor-not-allowed' : '',

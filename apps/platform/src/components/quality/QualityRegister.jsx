@@ -334,7 +334,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
             </div>
           ) : activities.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No activities found</div>
+            <div className="text-center py-8 text-gray-500 dark:text-gray-400">No activities found</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -545,7 +545,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
                       </div>
                     )}
                     {item.project && (
-                      <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                      <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                         {item.project.project_name}
                       </div>
                     )}

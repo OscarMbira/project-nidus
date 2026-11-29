@@ -43,7 +43,7 @@ export default function PoliciesComplianceList() {
           <table className="w-full text-sm"><thead className="bg-gray-800"><tr>{['#','Policy Name','Category','Status','Review Date','Actions'].map(h=><th key={h} className="px-4 py-3 text-gray-400 font-medium text-left">{h}</th>)}</tr></thead>
           <tbody>{filtered.map((r,i)=>(
             <tr key={r.id} className="border-t border-gray-700 hover:bg-gray-700/40">
-              <td className="px-4 py-3 text-gray-500">{i+1}</td>
+              <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{i+1}</td>
               <td className="px-4 py-3 font-medium">{r.policy_name}</td>
               <td className="px-4 py-3 text-gray-300">{r.category??'—'}</td>
               <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded text-xs font-medium text-white ${STATUS_BADGE[r.status]??'bg-gray-600'}`}>{r.status??'draft'}</span></td>

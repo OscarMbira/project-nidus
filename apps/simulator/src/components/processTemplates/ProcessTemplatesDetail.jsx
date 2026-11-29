@@ -39,7 +39,7 @@ export default function ProcessTemplatesDetail({ roleKey, basePath }) {
           <ArrowLeft className="h-4 w-4" />
           All Process Templates
         </Link>
-        <h1 className="text-2xl font-bold text-gray-100 flex items-center gap-2">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
           <span aria-hidden>{group.emoji}</span>
           {group.label}
         </h1>

@@ -33,7 +33,7 @@ export default function MeetingDetail() {
       <div className="flex flex-wrap justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{m?.title || 'Meeting'}</h1>
-          <p className="text-sm text-gray-500">{m?.status}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{m?.status}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link

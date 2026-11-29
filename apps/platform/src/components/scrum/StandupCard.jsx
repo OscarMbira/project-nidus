@@ -76,7 +76,7 @@ function StandupCardBody({ member, standupNote, selectedDate, onSave, currentUse
           {standupNote?.is_completed ? (
             <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
           ) : (
-            <Clock className="h-5 w-5 text-gray-400 dark:text-gray-500" />
+            <Clock className="h-5 w-5 text-gray-400 dark:text-gray-400" />
           )}
           {hasBlockers && (
             <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />

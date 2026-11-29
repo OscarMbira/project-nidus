@@ -53,7 +53,7 @@ export default function ApprovalChainDisplay({ progress, chain = [], className =
                 : 'border-gray-200 dark:border-gray-700'
             }`}
           >
-            <div className="text-xs font-semibold uppercase text-gray-500 mb-2">
+            <div className="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 mb-2">
               Level {lvl.level}{lvl.label ? ` — ${lvl.label}` : ''}
             </div>
             <ul className="space-y-1">
@@ -63,7 +63,7 @@ export default function ApprovalChainDisplay({ progress, chain = [], className =
                   <li key={i} className="flex items-center gap-2 text-sm">
                     <Icon className={`h-4 w-4 ${STATUS_COLOR[a.status] || 'text-gray-400'}`} />
                     <span className="text-gray-900 dark:text-gray-100">{a.name}</span>
-                    <span className="text-gray-500 capitalize">{a.status}</span>
+                    <span className="text-gray-500 dark:text-gray-400 capitalize">{a.status}</span>
                   </li>
                 )
               })}

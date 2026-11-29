@@ -22,7 +22,7 @@ export default function WPResourceCard({ resource, mode = 'view', onEdit, onDele
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <Briefcase className="h-5 w-5 text-gray-400 dark:text-gray-500" />
+            <Briefcase className="h-5 w-5 text-gray-400 dark:text-gray-400" />
             <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
               {resource.resource_name}
             </h4>

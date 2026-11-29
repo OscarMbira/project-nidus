@@ -459,7 +459,7 @@ export default function DelayRegister({ isSim: isSimProp, readOnly: readOnlyProp
         <label data-help="exempt" className="block">
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Search</span>
           <div className="mt-1 flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2">
-            <Search className="h-4 w-4 text-gray-500" />
+            <Search className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               className="flex-1 bg-transparent outline-none text-gray-900 dark:text-gray-100"
               value={search}
@@ -568,7 +568,7 @@ export default function DelayRegister({ isSim: isSimProp, readOnly: readOnlyProp
                   <td className="px-3 py-2 capitalize whitespace-nowrap text-gray-700 dark:text-gray-200">{row.status}</td>
                   <td className="px-3 py-2 text-gray-700 dark:text-gray-200">
                     <span className="inline-flex items-center gap-1">
-                      {row.is_auto_linked && <Bot className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" aria-hidden />}
+                      {row.is_auto_linked && <Bot className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" aria-hidden />}
                       {row.source_type?.replace(/_/g, ' ')}
                     </span>
                   </td>

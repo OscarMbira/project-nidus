@@ -278,7 +278,7 @@ function OptionCardBody({ option, onEdit, onDelete, onSetRecommended, isEditing,
           
           {option.effect_on_business_case && (
             <div className="mb-2">
-              <span className="text-xs font-medium text-gray-500">Business Case Impact:</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Business Case Impact:</span>
               <p className="text-sm text-gray-700 dark:text-gray-300">{option.effect_on_business_case}</p>
             </div>
           )}

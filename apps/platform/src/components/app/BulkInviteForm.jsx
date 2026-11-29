@@ -766,7 +766,7 @@ export default function BulkInviteForm({
                 {pendingNewRoles.map((p, i) => (
                   <div key={p.rawValue} className="flex flex-col sm:flex-row sm:items-center gap-2 text-sm">
                     <span className="font-mono text-amber-800 dark:text-amber-200">{p.rawValue}</span>
-                    <span className="text-gray-500">→</span>
+                    <span className="text-gray-500 dark:text-gray-400">→</span>
                     <span className="font-mono text-xs text-gray-600 dark:text-gray-400">
                       {p.suggestedSlug || deriveRoleSlug(p.rawValue, roles.map((r) => r.role_name))}
                     </span>

@@ -60,7 +60,7 @@ export default function SimAddMemberModal({ isOpen, onClose, assignableRoles, on
         <div className="relative bg-white dark:bg-gray-900 rounded-lg shadow-xl max-w-lg w-full p-6 border border-gray-200 dark:border-gray-700">
           <div className="flex justify-between items-start mb-4">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Add member</h2>
-            <button type="button" onClick={onClose} className="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200">
+            <button type="button" onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -80,7 +80,7 @@ export default function SimAddMemberModal({ isOpen, onClose, assignableRoles, on
               className="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             />
           </div>
-          {searching && <p className="text-xs text-gray-500 mb-2">Searching…</p>}
+          {searching && <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Searching…</p>}
           <ul className="max-h-40 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg mb-4 divide-y divide-gray-200 dark:divide-gray-700">
             {results.map((u) => (
               <li key={u.id}>
@@ -92,12 +92,12 @@ export default function SimAddMemberModal({ isOpen, onClose, assignableRoles, on
                   }`}
                 >
                   <span className="text-gray-900 dark:text-white">{u.full_name || u.email}</span>
-                  <span className="block text-xs text-gray-500">{u.email}</span>
+                  <span className="block text-xs text-gray-500 dark:text-gray-400">{u.email}</span>
                 </button>
               </li>
             ))}
             {q.length >= 2 && !searching && results.length === 0 && (
-              <li className="px-3 py-2 text-sm text-gray-500">No matches</li>
+              <li className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">No matches</li>
             )}
           </ul>
 

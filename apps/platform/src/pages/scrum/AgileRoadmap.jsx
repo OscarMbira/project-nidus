@@ -48,7 +48,7 @@ export default function AgileRoadmap() {
               <div className="flex justify-between gap-4 flex-wrap">
                 <div>
                   <div className="font-semibold text-white">{r.release_name}</div>
-                  <div className="text-xs text-gray-500">{r.release_status}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">{r.release_status}</div>
                 </div>
                 <div className="text-sm text-gray-400">
                   {r.target_date ? format(new Date(r.target_date), 'MMM d, yyyy') : 'No date'}

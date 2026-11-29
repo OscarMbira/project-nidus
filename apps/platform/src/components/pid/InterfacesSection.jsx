@@ -91,7 +91,7 @@ export default function InterfacesSection({
 
       {interfaces.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-800 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
-          <LinkIcon className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-500 mb-3" />
+          <LinkIcon className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-400 mb-3" />
           <p className="text-gray-500 dark:text-gray-400">No interfaces defined yet</p>
           {!readOnly && (
             <button

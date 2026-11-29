@@ -309,7 +309,7 @@ export default function ResourceDetail() {
           <div className="text-center py-12">
             <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Assignments yet</p>
-            <p className="text-gray-400 dark:text-gray-500 text-sm">Create an assignment to get started</p>
+            <p className="text-gray-400 dark:text-gray-400 text-sm">Create an assignment to get started</p>
           </div>
         ) : (
           <div className="overflow-x-auto">

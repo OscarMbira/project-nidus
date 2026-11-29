@@ -136,7 +136,7 @@ export default function TestBulkUploadWizard({
               <tbody>
                 {validation.invalidRows.slice(0, 50).map((r) => (
                   <tr key={r.rowIndex} className="border-t border-gray-200 dark:border-gray-800">
-                    <td className="p-2 text-gray-500">{r.rowIndex}</td>
+                    <td className="p-2 text-gray-500 dark:text-gray-400">{r.rowIndex}</td>
                     <td className="p-2 text-gray-800 dark:text-gray-200">{(r.raw?.title || '').slice(0, 80)}</td>
                     <td className="p-2 text-red-600 dark:text-red-300">{r.errors.join('; ')}</td>
                   </tr>

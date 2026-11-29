@@ -710,7 +710,7 @@ function RoleAssignmentBody() {
               {organisationUsers.length === 0 ? (
                 <>
                   <p className="text-gray-600 dark:text-gray-400">No users found in your organisation</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                     Invite users to get started
                   </p>
                 </>

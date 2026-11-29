@@ -248,7 +248,7 @@ export default function BriefPrintView({ brief, project, mandate }) {
       </div>
 
       {/* Footer */}
-      <div className="mt-8 pt-4 border-t border-gray-300 text-xs text-center text-gray-500">
+      <div className="mt-8 pt-4 border-t border-gray-300 text-xs text-center text-gray-500 dark:text-gray-400">
         <p>Generated on {new Date().toLocaleString()}</p>
         <p>Project Brief Reference: {brief.brief_reference}</p>
       </div>

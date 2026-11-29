@@ -212,7 +212,7 @@ function OverviewTab({ project, businessCase, pid }) {
                 </div>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{step.description}</p>
                 {step.document && (
-                  <div className="text-xs text-gray-500 dark:text-gray-500">
+                  <div className="text-xs text-gray-500 dark:text-gray-400">
                     Created: {new Date(step.document.created_at).toLocaleDateString()}
                     {step.document.is_approved && (
                       <span className="ml-2">• Approved: {new Date(step.document.approved_at).toLocaleDateString()}</span>

@@ -372,7 +372,7 @@ export default function StakeholderRegister({
                       {stakeholder.expectations}
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400 dark:text-gray-500">—</span>
+                    <span className="text-xs text-gray-400 dark:text-gray-400">—</span>
                   )}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

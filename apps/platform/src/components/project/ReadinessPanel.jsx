@@ -12,7 +12,7 @@ const ReadinessPanel = ({ readinessData, onValidate, isValidating, projectId }) 
       <div className="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Clock className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+            <Clock className="h-6 w-6 text-gray-400 dark:text-gray-400" />
             <div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 Readiness Validation

@@ -24,7 +24,7 @@ import {
 import SignatureCaptureControl from '@nidus/ui/SignatureCaptureControl'
 
 const STATUS_BADGE = {
-  pending: { Icon: Circle, className: 'text-gray-400 dark:text-gray-500', label: 'Pending' },
+  pending: { Icon: Circle, className: 'text-gray-400 dark:text-gray-400', label: 'Pending' },
   signed: { Icon: CheckCircle2, className: 'text-green-600 dark:text-green-400', label: 'Signed' },
   declined: { Icon: XCircle, className: 'text-red-600 dark:text-red-400', label: 'Declined' },
   expired: { Icon: Lock, className: 'text-gray-500 dark:text-gray-400', label: 'Expired' },
@@ -82,7 +82,7 @@ function ReasonPrompt({ onConfirm, onCancel, busy, placeholder, confirmLabel, co
         >
           {busy ? confirmingLabel : confirmLabel}
         </button>
-        <button type="button" disabled={busy} onClick={onCancel} className="text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+        <button type="button" disabled={busy} onClick={onCancel} className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
           Cancel
         </button>
       </div>
@@ -406,7 +406,7 @@ export default function SignatoriesPanel({ db, templateNodeId, accountId, docume
   }
 
   if (!templateNodeId) return null
-  if (loading) return <p className="text-xs text-gray-400 dark:text-gray-500">Loading signatories…</p>
+  if (loading) return <p className="text-xs text-gray-400 dark:text-gray-400">Loading signatories…</p>
   if (slots.length === 0) {
     return (
       <div className="space-y-4 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
@@ -488,7 +488,7 @@ export default function SignatoriesPanel({ db, templateNodeId, accountId, docume
                     </span>
                   )}
                   <span className={`text-xs ${badge.className}`}>{badge.label}</span>
-                  {slot.display_id && <span className="text-[10px] text-gray-400 dark:text-gray-500">{slot.display_id}</span>}
+                  {slot.display_id && <span className="text-[10px] text-gray-400 dark:text-gray-400">{slot.display_id}</span>}
                 </div>
 
                 {!disabled && slot.status === 'pending' && (

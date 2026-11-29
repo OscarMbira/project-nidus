@@ -139,7 +139,7 @@ const FileUploadDropzone = memo(function FileUploadDropzone({
     if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'tiff', 'tif'].includes(extension)) {
       return <Image className="h-8 w-8 text-blue-500" />;
     }
-    return <File className="h-8 w-8 text-gray-500" />;
+    return <File className="h-8 w-8 text-gray-500 dark:text-gray-400" />;
   };
 
   return (
@@ -181,7 +181,7 @@ const FileUploadDropzone = memo(function FileUploadDropzone({
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               or click to browse
             </p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+            <p className="text-xs text-gray-400 dark:text-gray-400 mt-2">
               Maximum {maxFiles} files, 50MB per file
             </p>
           </div>
@@ -241,7 +241,7 @@ const FileUploadDropzone = memo(function FileUploadDropzone({
                       className="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors"
                       aria-label="Remove file"
                     >
-                      <X className="h-4 w-4 text-gray-500" />
+                      <X className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     </button>
                   )}
                 </div>

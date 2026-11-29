@@ -78,13 +78,13 @@ export default function PracticeControllingStage() {
                 </button>
               </div>
               {workPackages.length === 0 ? (
-                <p className="text-gray-500">No work packages found</p>
+                <p className="text-gray-500 dark:text-gray-400">No work packages found</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {workPackages.map((wp, index) => (
                     <div key={wp.id} onClick={() => navigate(`/simulator/practice-work-packages/${wp.id}?projectId=${projectId}`)} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600">
                       <h3 className="font-semibold">{wp.work_package_name}</h3>
-                      <p className="text-sm text-gray-500">{wp.status}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{wp.status}</p>
                     </div>
                   ))}
                 </div>
@@ -96,13 +96,13 @@ export default function PracticeControllingStage() {
             <div>
               <h2 className="text-xl font-semibold mb-4">Checkpoint Reports</h2>
               {checkpointReports.length === 0 ? (
-                <p className="text-gray-500">No checkpoint reports found</p>
+                <p className="text-gray-500 dark:text-gray-400">No checkpoint reports found</p>
               ) : (
                 <div className="space-y-4">
                   {checkpointReports.map((report, index) => (
                     <div key={report.id} onClick={() => navigate(`/simulator/practice-checkpoint-reports/${report.id}?projectId=${projectId}`)} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600">
                       <h3 className="font-semibold">{report.report_title || 'Checkpoint Report'}</h3>
-                      <p className="text-sm text-gray-500">Date: {report.checkpoint_date}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Date: {report.checkpoint_date}</p>
                     </div>
                   ))}
                 </div>
@@ -114,13 +114,13 @@ export default function PracticeControllingStage() {
             <div>
               <h2 className="text-xl font-semibold mb-4">Exception Reports</h2>
               {exceptionReports.length === 0 ? (
-                <p className="text-gray-500">No exception reports found</p>
+                <p className="text-gray-500 dark:text-gray-400">No exception reports found</p>
               ) : (
                 <div className="space-y-4">
                   {exceptionReports.map((report, index) => (
                     <div key={report.id} onClick={() => navigate(`/simulator/practice-exception-reports/${report.id}?projectId=${projectId}`)} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600">
                       <h3 className="font-semibold">{report.report_title}</h3>
-                      <p className="text-sm text-gray-500">Date: {report.report_date}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Date: {report.report_date}</p>
                     </div>
                   ))}
                 </div>

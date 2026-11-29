@@ -73,9 +73,19 @@ export function deriveHeaderPalette(settings) {
     hover: mixColors(s.text_color, s.bg_color, 0.1),
     border: mixColors(s.text_color, s.bg_color, 0.16),
     panel,
-    accent: s.accent_color,
+    accent: readableAccent(s.accent_color, s.cta_text_color),
     ctaText: s.cta_text_color,
   }
+}
+
+/**
+ * v1360: the CTA button's background, darkened in small steps until its label reaches AA (white on the old
+ * #E63946 Register button was 4.16:1). Settings saved before the database contrast check could still fall short.
+ */
+function readableAccent(accent, ctaText) {
+  let c = accent
+  for (let i = 0; i < 30 && !meetsAA(ctaText, c); i += 1) c = mixColors('#000000', c, 0.06)
+  return c
 }
 
 /** Headings and the current link: white or black, whichever stands out more on the background. */

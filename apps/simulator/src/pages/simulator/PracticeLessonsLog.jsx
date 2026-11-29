@@ -66,7 +66,7 @@ export default function PracticeLessonsLog() {
           )}
         </div>
       </div>
-      {loading ? <div className="text-center py-12">Loading...</div> : !log ? <div className="text-center py-12 text-gray-500">Creating lessons log...</div> : entries.length === 0 ? <div className="text-center py-12 text-gray-500">No lessons logged yet. Add your first lesson.</div> : (
+      {loading ? <div className="text-center py-12">Loading...</div> : !log ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">Creating lessons log...</div> : entries.length === 0 ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">No lessons logged yet. Add your first lesson.</div> : (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead className="bg-gray-50 dark:bg-gray-900">

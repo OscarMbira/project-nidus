@@ -157,7 +157,7 @@ const PlatformDashboard = memo(function PlatformDashboard() {
               ? 'Your login is not linked to a platform user profile yet.'
               : 'No organisation account is linked to your user yet.'}
           </p>
-          <p className="text-sm text-gray-500 dark:text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {!profileLinked
               ? 'Complete account linking, then set up or join an organisation.'
               : 'Create an organisation if you are the account owner, or ask your PMO admin to add you to a project.'}

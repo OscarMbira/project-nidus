@@ -161,13 +161,13 @@ export default function LessonsReportLessonsSection({
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="font-mono text-sm text-gray-500">
+                      <span className="font-mono text-sm text-gray-500 dark:text-gray-400">
                         {lesson?.lesson_reference || 'N/A'}
                       </span>
                       <span className={`px-2 py-1 rounded text-xs font-medium ${getSignificanceColor(reportLesson.significance_level)}`}>
                         {reportLesson.significance_level}
                       </span>
-                      <span className="text-xs text-gray-500">{reportLesson.section_in_report}</span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">{reportLesson.section_in_report}</span>
                     </div>
                     <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
                       {lesson?.lesson_title || 'Untitled Lesson'}

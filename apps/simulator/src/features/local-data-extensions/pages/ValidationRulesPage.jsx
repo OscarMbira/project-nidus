@@ -49,7 +49,7 @@ export default function ValidationRulesPage() {
     }
   }
 
-  if (loading) return <p className="text-gray-500">Loading…</p>
+  if (loading) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   return (
     <div className="space-y-4">
@@ -58,7 +58,7 @@ export default function ValidationRulesPage() {
           <div className="flex justify-between gap-4 flex-wrap items-start">
             <div>
               <div className="font-medium text-gray-900 dark:text-white">{d.label}</div>
-              <div className="text-xs text-gray-500 font-mono">{d.field_code}</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400 font-mono">{d.field_code}</div>
             </div>
             <button type="button" className="text-sm text-blue-600" onClick={() => expand(d)}>
               {expanded === d.id ? 'Collapse' : 'Edit rules'}
@@ -83,7 +83,7 @@ export default function ValidationRulesPage() {
           )}
         </div>
       ))}
-      {!defs.length && <p className="text-gray-500">No field definitions.</p>}
+      {!defs.length && <p className="text-gray-500 dark:text-gray-400">No field definitions.</p>}
     </div>
   )
 }

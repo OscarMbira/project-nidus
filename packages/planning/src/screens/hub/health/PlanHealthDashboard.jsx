@@ -99,7 +99,7 @@ export default function PlanHealthDashboard() {
                 ))}
               </div>
             )}
-            {!latest && <p className="text-gray-500 mt-4 text-sm">No score yet — run recalculate.</p>}
+            {!latest && <p className="text-gray-500 dark:text-gray-400 mt-4 text-sm">No score yet — run recalculate.</p>}
           </>
         )}
       </div>

@@ -41,9 +41,9 @@ export default function WorkAuthorisationDraftsPage() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-gray-500">Loading…</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
       ) : rows.length === 0 ? (
-        <p className="text-sm text-gray-500">No drafts. Create a new request or save one as draft.</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">No drafts. Create a new request or save one as draft.</p>
       ) : (
         <ul className="space-y-2">
           {rows.map((r) => (
@@ -52,9 +52,9 @@ export default function WorkAuthorisationDraftsPage() {
                 to={`${basePath}/${r.id}/edit`}
                 className="block rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:bg-gray-50 dark:hover:bg-gray-800/50"
               >
-                <span className="font-mono text-xs text-gray-500">{r.reference_code}</span>
+                <span className="font-mono text-xs text-gray-500 dark:text-gray-400">{r.reference_code}</span>
                 <p className="font-medium">{r.title}</p>
-                <p className="text-xs text-gray-500 mt-1">{r.action_type}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{r.action_type}</p>
               </Link>
             </li>
           ))}

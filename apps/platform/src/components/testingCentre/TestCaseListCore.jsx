@@ -97,11 +97,11 @@ export default function TestCaseListCore({ mode = 'platform', pathPrefix, viewKe
       </div>
       <div className="mb-3 flex items-center gap-2">
         <div className="flex items-center gap-1 rounded border border-gray-300 dark:border-gray-600 px-2 flex-1 max-w-md bg-white dark:bg-gray-900">
-          <Search className="w-4 h-4 text-gray-500" />
+          <Search className="w-4 h-4 text-gray-500 dark:text-gray-400" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search code, title" className="w-full py-1.5 bg-transparent outline-none text-sm" />
         </div>
       </div>
-      {loading && <p className="text-sm text-gray-500">Loading…</p>}
+      {loading && <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>}
       {!loading && viewMode === 'list' && (
         <div className="overflow-x-auto rounded border border-gray-200 dark:border-gray-800">
           <table className="min-w-full text-sm">
@@ -130,7 +130,7 @@ export default function TestCaseListCore({ mode = 'platform', pathPrefix, viewKe
                   <td className="p-2">{r.test_type}</td>
                   <td className="p-2">{r.priority}</td>
                   <td className="p-2">{r.status}</td>
-                  <td className="p-2 text-xs text-gray-500">{r.updated_at && String(r.updated_at).slice(0, 10)}</td>
+                  <td className="p-2 text-xs text-gray-500 dark:text-gray-400">{r.updated_at && String(r.updated_at).slice(0, 10)}</td>
                 </tr>
               ))}
             </tbody>
@@ -146,7 +146,7 @@ export default function TestCaseListCore({ mode = 'platform', pathPrefix, viewKe
                 <div className="min-w-0">
               <div className="text-xs text-blue-500 font-mono mb-1">{r.test_case_code}</div>
               <Link to={`${pathPrefix}/cases/${r.id}`} className="font-medium hover:underline block mb-1">{r.title}</Link>
-              <div className="text-xs text-gray-500">{r.status} · {r.priority}</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">{r.status} · {r.priority}</div>
                 </div>
               </div>
             </li>

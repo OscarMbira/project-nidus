@@ -313,7 +313,7 @@ function BusinessCaseFormBody({ data, onChange, errors = {}, projectId = null })
       )}
 
       {/* Section navigation hint */}
-      <div className="mt-6 flex justify-between items-center text-xs text-gray-400 dark:text-gray-500">
+      <div className="mt-6 flex justify-between items-center text-xs text-gray-400 dark:text-gray-400">
         {SECTIONS.findIndex(s => s.id === activeSection) > 0 && (
           <button
             type="button"

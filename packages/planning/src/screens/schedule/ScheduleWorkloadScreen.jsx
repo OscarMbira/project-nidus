@@ -16,7 +16,7 @@ const shortDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString(undefined
 function LoadCell({ cell }) {
   if (!cell) return '—'
   const over = cell.assigned > cell.capacity
-  const cls = over ? 'text-red-600 dark:text-red-400 font-semibold' : cell.assigned > 0 ? 'text-gray-900 dark:text-gray-100' : 'text-gray-400 dark:text-gray-500'
+  const cls = over ? 'text-red-600 dark:text-red-400 font-semibold' : cell.assigned > 0 ? 'text-gray-900 dark:text-gray-100' : 'text-gray-400 dark:text-gray-400'
   return <span className={cls} title={over ? 'Over capacity' : undefined}>{cell.assigned} / {cell.capacity} h</span>
 }
 

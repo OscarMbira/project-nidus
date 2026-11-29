@@ -39,7 +39,7 @@ export default function CommsHub() {
           Channels, direct messages, and meetings for your organisation.
         </p>
         {err && <p className="text-red-600 dark:text-red-400 text-sm mb-4">{err}</p>}
-        {!accountId && <p className="text-sm text-gray-500">Loading account…</p>}
+        {!accountId && <p className="text-sm text-gray-500 dark:text-gray-400">Loading account…</p>}
         <div className="flex flex-wrap gap-3">
           <Link
             to={`${basePath}/messages`}

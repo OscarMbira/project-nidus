@@ -243,12 +243,12 @@ export default function WorkAuthorisationListCore({ mode = 'platform' }) {
             >
                   <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
               <div className="flex justify-between gap-2">
-                <span className="font-mono text-xs text-gray-500">{r.reference_code}</span>
+                <span className="font-mono text-xs text-gray-500 dark:text-gray-400">{r.reference_code}</span>
                 <span className="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700">{r.status}</span>
               </div>
               <h3 className="font-medium line-clamp-2">{r.title}</h3>
               <p className="text-xs text-gray-600 dark:text-gray-400">{projectLabel(r)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-500 mt-auto">{r.action_type}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-auto">{r.action_type}</p>
               <Link
                 to={`${basePath}/${r.id}`}
                 className="text-sm text-blue-600 dark:text-blue-400 hover:underline pt-2"

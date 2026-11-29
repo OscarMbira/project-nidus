@@ -44,10 +44,22 @@ if (mode !== 'list' && env.E2E_SERVE !== 'dev' && !skipBuild) {
   await buildApps(selectedApps(['--apps', 'platform,simulator,planner']))
 }
 
+// Keep Windows awake while the run lasts (a sleeping PC broke an overnight crawl with "network suspended").
+// SetThreadExecutionState only holds while this helper runs; no power setting is changed.
+let keepAwake = null
+if (process.platform === 'win32' && mode !== 'list') {
+  const ps = "Add-Type -Name P -Namespace W -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint f);'; while ($true) { [W.P]::SetThreadExecutionState(0x80000001) | Out-Null; Start-Sleep -Seconds 50 }"
+  keepAwake = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { stdio: 'ignore', windowsHide: true })
+  keepAwake.on('error', () => { keepAwake = null })
+}
+
 const child = spawn('pnpm', ['exec', 'playwright', ...args], {
   cwd: root,
   env,
   stdio: 'inherit',
   shell: true,
 })
-child.on('exit', (code) => process.exit(code ?? 1))
+child.on('exit', (code) => {
+  keepAwake?.kill()
+  process.exit(code ?? 1)
+})

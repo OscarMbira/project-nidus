@@ -295,7 +295,7 @@ export function IndustryPlanColumnChooser({
                           <button type="button" className="text-blue-600 dark:text-blue-400 hover:underline" onClick={saveEdit}>
                             Save
                           </button>
-                          <button type="button" className="text-gray-500 hover:underline" onClick={() => setEditingId(null)}>
+                          <button type="button" className="text-gray-500 dark:text-gray-400 hover:underline" onClick={() => setEditingId(null)}>
                             Cancel
                           </button>
                         </div>
@@ -358,7 +358,7 @@ export function IndustryPlanColumnChooser({
             )}
           </div>
 
-          <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500">
+          <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-400">
             Locked columns (WBS / # / Name / Actions) stay fixed. Custom columns are saved with the template.
           </p>
         </div>

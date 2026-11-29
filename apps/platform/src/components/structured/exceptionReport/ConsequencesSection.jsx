@@ -35,7 +35,7 @@ function ConsequencesSectionBody({ formData, onChange, errors, mode }) {
         {errors.project_consequences && (
           <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.project_consequences}</p>
         )}
-        <p className="mt-1 text-xs text-gray-500">Minimum 50 characters required</p>
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Minimum 50 characters required</p>
       </div>
 
       <div>

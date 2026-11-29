@@ -87,7 +87,7 @@ export default function MenuItemPicker({
                   />
                   <span className={mi.isCategory ? 'font-semibold' : ''}>{mi.menu_label}</span>
                   {mi.isCategory && childCountByCategoryLabel.get(mi.menu_label) > 0 && (
-                    <span className="text-xs text-gray-400 dark:text-gray-500">
+                    <span className="text-xs text-gray-400 dark:text-gray-400">
                       · includes {childCountByCategoryLabel.get(mi.menu_label)} sub-item
                       {childCountByCategoryLabel.get(mi.menu_label) === 1 ? '' : 's'}
                     </span>
@@ -186,9 +186,9 @@ function MenuItemPreview({
                   className="rounded border-gray-300 dark:border-gray-600 shrink-0"
                 />
                 {item.isCategory ? (
-                  <Folder className="h-4 w-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                  <Folder className="h-4 w-4 text-gray-400 dark:text-gray-400 shrink-0" />
                 ) : (
-                  <LayoutGrid className="h-4 w-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                  <LayoutGrid className="h-4 w-4 text-gray-400 dark:text-gray-400 shrink-0" />
                 )}
                 <span className="truncate">{item.menu_label}</span>
               </label>
@@ -203,9 +203,9 @@ function MenuItemPreview({
                     disabled={!group.categoryId}
                     className="rounded border-gray-300 dark:border-gray-600 shrink-0"
                   />
-                  <Folder className="h-4 w-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                  <Folder className="h-4 w-4 text-gray-400 dark:text-gray-400 shrink-0" />
                   <span className="truncate">{group.label}</span>
-                  <ChevronDown className="h-3.5 w-3.5 text-gray-400 dark:text-gray-500 shrink-0 ml-auto" />
+                  <ChevronDown className="h-3.5 w-3.5 text-gray-400 dark:text-gray-400 shrink-0 ml-auto" />
                 </label>
                 {group.items.map((item) => (
                   <label data-help="exempt"
@@ -218,7 +218,7 @@ function MenuItemPreview({
                       onChange={() => onToggle(item.id)}
                       className="rounded border-gray-300 dark:border-gray-600 shrink-0"
                     />
-                    <LayoutGrid className="h-3.5 w-3.5 text-gray-400 dark:text-gray-500 shrink-0" />
+                    <LayoutGrid className="h-3.5 w-3.5 text-gray-400 dark:text-gray-400 shrink-0" />
                     <span className="truncate">{item.menu_label}</span>
                   </label>
                 ))}

@@ -461,7 +461,7 @@ export default function SimMyTeam() {
           />
 
           {membersLoading ? (
-            <p className="text-gray-500">Loading members…</p>
+            <p className="text-gray-500 dark:text-gray-400">Loading members…</p>
           ) : memberView === 'list' ? (
             <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
               <table className="w-full text-sm">
@@ -531,10 +531,10 @@ export default function SimMyTeam() {
                   <div className="font-medium text-gray-900 dark:text-white">{m.profile?.full_name || m.profile?.email}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">{m.profile?.email}</div>
                   <div className="mt-2 text-sm">
-                    <span className="text-gray-500">Role:</span> {m.member_role || '—'}
+                    <span className="text-gray-500 dark:text-gray-400">Role:</span> {m.member_role || '—'}
                   </div>
                   <div className="text-sm">
-                    <span className="text-gray-500">Allocation:</span> {m.allocation_percentage ?? '—'}%
+                    <span className="text-gray-500 dark:text-gray-400">Allocation:</span> {m.allocation_percentage ?? '—'}%
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
@@ -557,7 +557,7 @@ export default function SimMyTeam() {
           )}
 
           {!membersLoading && filteredMembers.length === 0 && (
-            <p className="text-center text-gray-500 py-8">No members match your search.</p>
+            <p className="text-center text-gray-500 dark:text-gray-400 py-8">No members match your search.</p>
           )}
         </div>
       )}
@@ -638,7 +638,7 @@ export default function SimMyTeam() {
           />
 
           {membersLoading ? (
-            <p className="text-gray-500">Loading roles…</p>
+            <p className="text-gray-500 dark:text-gray-400">Loading roles…</p>
           ) : roleView === 'list' ? (
             <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
               <table className="w-full text-sm">
@@ -710,7 +710,7 @@ export default function SimMyTeam() {
                   className="rounded-lg border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900"
                 >
                   <div className="font-medium text-gray-900 dark:text-white">{fr.role_label}</div>
-                  <div className="text-sm text-gray-500 mt-1">Members using: {fr._count}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">Members using: {fr._count}</div>
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
                     <div className="inline-flex items-center gap-0.5">

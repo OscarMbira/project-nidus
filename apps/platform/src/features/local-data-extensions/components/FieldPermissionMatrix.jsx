@@ -34,7 +34,7 @@ export default function FieldPermissionMatrix({ platformDb, accountId, roles = [
   }
 
   if (!roles.length || !fields.length) {
-    return <p className="text-sm text-gray-500">Need roles and fields.</p>
+    return <p className="text-sm text-gray-500 dark:text-gray-400">Need roles and fields.</p>
   }
 
   return (

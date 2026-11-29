@@ -290,7 +290,7 @@ function StageGatesBody() {
                     {gate.stage_name}
                   </p>
                   {gate.stage_description && (
-                    <p className="text-sm text-gray-500 dark:text-gray-500 mb-4">
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
                       {gate.stage_description}
                     </p>
                   )}
@@ -757,7 +757,7 @@ function GateDetailsModal({ gate, projectId, onClose, onUpdate }) {
                     <div className="flex-1">
                       <p className={`font-medium ${
                         item.is_completed
-                          ? 'text-gray-500 dark:text-gray-500 line-through'
+                          ? 'text-gray-500 dark:text-gray-400 line-through'
                           : 'text-gray-900 dark:text-white'
                       }`}>
                         {item.item_name}

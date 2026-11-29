@@ -160,10 +160,10 @@ export default function GlobalSearchModal({ open, onClose, sim = false }) {
 
         <div className="max-h-[60vh] overflow-y-auto py-2">
           {loading && (
-            <p className="px-4 py-6 text-center text-gray-500 text-sm">Searching...</p>
+            <p className="px-4 py-6 text-center text-gray-500 dark:text-gray-400 text-sm">Searching...</p>
           )}
           {!loading && flatItems.length === 0 && (
-            <p className="px-4 py-6 text-center text-gray-500 text-sm">
+            <p className="px-4 py-6 text-center text-gray-500 dark:text-gray-400 text-sm">
               {query.trim() ? 'No results found.' : 'Type to search or pick a quick action.'}
             </p>
           )}
@@ -177,13 +177,13 @@ export default function GlobalSearchModal({ open, onClose, sim = false }) {
               }`}
             >
               {item.kind === 'favourite' && <Star className="h-4 w-4 text-amber-400 shrink-0" />}
-              {item.kind === 'recent' && <Clock className="h-4 w-4 text-gray-500 shrink-0" />}
+              {item.kind === 'recent' && <Clock className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0" />}
               {!item.kind && <Search className="h-4 w-4 text-blue-400 shrink-0" />}
               {item.kind === 'action' && <Command className="h-4 w-4 text-green-400 shrink-0" />}
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium">{item.title || item.label}</div>
                 {(item.subtitle || item.entity_type) && (
-                  <div className="truncate text-xs text-gray-500">
+                  <div className="truncate text-xs text-gray-500 dark:text-gray-400">
                     {item.subtitle || item.entity_type}
                   </div>
                 )}

@@ -22,7 +22,7 @@ export default function TeamMemberCard({ teamMember, mode = 'view', onEdit, onDe
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <Users className="h-5 w-5 text-gray-400 dark:text-gray-500" />
+            <Users className="h-5 w-5 text-gray-400 dark:text-gray-400" />
             <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
               {teamMember.role_name}
             </h4>
@@ -35,7 +35,7 @@ export default function TeamMemberCard({ teamMember, mode = 'view', onEdit, onDe
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
               Assigned to: {teamMember.assigned_user.full_name}
               {teamMember.assigned_user.email && (
-                <span className="text-gray-500"> ({teamMember.assigned_user.email})</span>
+                <span className="text-gray-500 dark:text-gray-400"> ({teamMember.assigned_user.email})</span>
               )}
             </p>
           )}

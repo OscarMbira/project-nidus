@@ -118,7 +118,7 @@ export default function SimProjectTemplateCopyList() {
               className="text-left rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-800"
             >
               <p className="font-semibold">{r.title}</p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 {r.project_name} · v{r.current_version}
               </p>
             </button>

@@ -93,11 +93,11 @@ function IntelligenceRulesPageBody() {
           <table className="w-full text-sm"><thead className="bg-gray-50 dark:bg-gray-800"><tr>{['#','Name','Condition → Action','Priority','Active','Actions'].map(h=><th key={h} className="px-4 py-3 text-gray-500 dark:text-gray-400 font-medium text-left">{h}</th>)}</tr></thead>
           <tbody>{filtered.map((r,i)=>(
             <tr key={r.id} className="border-t border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700/40">
-              <td className="px-4 py-3 text-gray-500">{i+1}</td>
+              <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{i+1}</td>
               <td className="px-4 py-3 font-medium">{r.name}</td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300 text-xs">{r.trigger_condition} → {r.action}</td>
               <td className="px-4 py-3 capitalize text-xs">{r.priority}</td>
-              <td className="px-4 py-3"><button onClick={()=>toggle(r)}>{r.is_active?<ToggleRight size={18} className="text-green-400"/>:<ToggleLeft size={18} className="text-gray-500"/>}</button></td>
+              <td className="px-4 py-3"><button onClick={()=>toggle(r)}>{r.is_active?<ToggleRight size={18} className="text-green-400"/>:<ToggleLeft size={18} className="text-gray-500 dark:text-gray-400"/>}</button></td>
               <td className="px-4 py-3"><div className="flex gap-2">
                 <button onClick={()=>openEdit(r)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
                 <button onClick={()=>del(r.id)} className="text-red-400 hover:text-red-300"><Trash2 size={15}/></button>

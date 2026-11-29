@@ -71,12 +71,12 @@ export default function PracticeGovernance() {
                   <Plus className="h-4 w-4 mr-2 inline" /> Add Decision
                 </button>
               </div>
-              {decisions.length === 0 ? <p className="text-gray-500">No decisions found</p> : (
+              {decisions.length === 0 ? <p className="text-gray-500 dark:text-gray-400">No decisions found</p> : (
                 <div className="space-y-4">
                   {decisions.map((decision) => (
                     <div key={decision.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                       <h3 className="font-semibold">{decision.decision_title}</h3>
-                      <p className="text-sm text-gray-500">{decision.decision_date}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{decision.decision_date}</p>
                     </div>
                   ))}
                 </div>
@@ -87,12 +87,12 @@ export default function PracticeGovernance() {
           {activeTab === 'documents' && (
             <div>
               <h2 className="text-xl font-semibold mb-4">Document Register</h2>
-              {documents.length === 0 ? <p className="text-gray-500">No documents found</p> : (
+              {documents.length === 0 ? <p className="text-gray-500 dark:text-gray-400">No documents found</p> : (
                 <div className="space-y-4">
                   {documents.map((doc) => (
                     <div key={doc.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                       <h3 className="font-semibold">{doc.document_title}</h3>
-                      <p className="text-sm text-gray-500">Type: {doc.document_type}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Type: {doc.document_type}</p>
                     </div>
                   ))}
                 </div>

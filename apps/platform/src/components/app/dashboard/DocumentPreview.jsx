@@ -228,8 +228,8 @@ const DocumentPreview = memo(function DocumentPreview({
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3">
-            {isImage() && <ImageIcon className="h-5 w-5 text-gray-500" />}
-            {isPDF() && <FileText className="h-5 w-5 text-gray-500" />}
+            {isImage() && <ImageIcon className="h-5 w-5 text-gray-500 dark:text-gray-400" />}
+            {isPDF() && <FileText className="h-5 w-5 text-gray-500 dark:text-gray-400" />}
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white truncate">
               {document?.title || document?.file_name}
             </h2>
@@ -244,21 +244,21 @@ const DocumentPreview = memo(function DocumentPreview({
                   className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                   title="Zoom In"
                 >
-                  <ZoomIn className="h-4 w-4 text-gray-500" />
+                  <ZoomIn className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </button>
                 <button
                   onClick={() => setZoom(prev => Math.max(prev - 0.25, 0.5))}
                   className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                   title="Zoom Out"
                 >
-                  <ZoomOut className="h-4 w-4 text-gray-500" />
+                  <ZoomOut className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </button>
                 <button
                   onClick={() => setRotation(prev => (prev + 90) % 360)}
                   className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                   title="Rotate"
                 >
-                  <RotateCw className="h-4 w-4 text-gray-500" />
+                  <RotateCw className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 </button>
               </>
             )}
@@ -268,14 +268,14 @@ const DocumentPreview = memo(function DocumentPreview({
               className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
               title="Download"
             >
-              <Download className="h-4 w-4 text-gray-500" />
+              <Download className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             </button>
             
             <button
               onClick={onClose}
               className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
             >
-              <X className="h-5 w-5 text-gray-500" />
+              <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
           </div>
         </div>

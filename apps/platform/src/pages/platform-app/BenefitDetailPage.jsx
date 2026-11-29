@@ -57,7 +57,7 @@ export default function BenefitDetailPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4" />
-          <p className="text-gray-400">Loading benefit...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading benefit...</p>
         </div>
       </div>
     )
@@ -71,7 +71,7 @@ export default function BenefitDetailPage() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-600"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Benefits
           </button>
@@ -102,7 +102,7 @@ export default function BenefitDetailPage() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 text-gray-400 hover:text-gray-200"
+            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-200"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Benefits
           </button>
@@ -112,12 +112,12 @@ export default function BenefitDetailPage() {
             onClick={() => navigate(`/platform/benefits/${id}/edit`)}
           />
         </div>
-        <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <div className="flex items-center gap-3 mb-6">
             <Target className="h-8 w-8 text-blue-500" />
             <div>
-              <h1 className="text-2xl font-bold text-gray-100">{benefit.benefit_name}</h1>
-              <p className="text-gray-400 text-sm">{benefit.benefit_code}</p>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{benefit.benefit_name}</h1>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">{benefit.benefit_code}</p>
             </div>
           </div>
 
@@ -128,24 +128,24 @@ export default function BenefitDetailPage() {
           {activeTab === 'details' && (
             <>
               {benefit.benefit_description && (
-                <p className="text-gray-300 mb-4">{benefit.benefit_description}</p>
+                <p className="text-gray-700 dark:text-gray-300 mb-4">{benefit.benefit_description}</p>
               )}
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="text-gray-500">Status</dt>
-                  <dd className="text-gray-200">{benefit.benefit_status || '—'}</dd>
+                  <dt className="text-gray-500 dark:text-gray-400">Status</dt>
+                  <dd className="text-gray-800 dark:text-gray-200">{benefit.benefit_status || '—'}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Category</dt>
-                  <dd className="text-gray-200">{benefit.benefit_category || '—'}</dd>
+                  <dt className="text-gray-500 dark:text-gray-400">Category</dt>
+                  <dd className="text-gray-800 dark:text-gray-200">{benefit.benefit_category || '—'}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Expected realization</dt>
-                  <dd className="text-gray-200">{benefit.expected_realization_date ? new Date(benefit.expected_realization_date).toLocaleDateString() : '—'}</dd>
+                  <dt className="text-gray-500 dark:text-gray-400">Expected realization</dt>
+                  <dd className="text-gray-800 dark:text-gray-200">{benefit.expected_realization_date ? new Date(benefit.expected_realization_date).toLocaleDateString() : '—'}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Estimated value</dt>
-                  <dd className="text-gray-200">{benefit.estimated_value != null ? `${benefit.estimated_value} ${benefit.value_currency || ''}` : '—'}</dd>
+                  <dt className="text-gray-500 dark:text-gray-400">Estimated value</dt>
+                  <dd className="text-gray-800 dark:text-gray-200">{benefit.estimated_value != null ? `${benefit.estimated_value} ${benefit.value_currency || ''}` : '—'}</dd>
                 </div>
               </dl>
             </>

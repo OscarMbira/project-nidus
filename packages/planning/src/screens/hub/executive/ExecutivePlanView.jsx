@@ -47,7 +47,7 @@ export default function ExecutivePlanView() {
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Executive decision view</h1>
         <ProjectBar isSim={isSim} />
         {!projectId && <p className="text-amber-400/90 text-sm">Select a project.</p>}
-        {isSim && <p className="text-gray-500 text-sm mt-4">Simulator executive view uses practice project data.</p>}
+        {isSim && <p className="text-gray-500 dark:text-gray-400 text-sm mt-4">Simulator executive view uses practice project data.</p>}
         {projectId && !isSim && (
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900/50">
@@ -60,10 +60,10 @@ export default function ExecutivePlanView() {
                 {milestones.map((m, index) => (
                   <li key={m.task_name} className="flex justify-between gap-2">
                     <span className="text-gray-800 dark:text-gray-200 truncate">{m.task_name}</span>
-                    <span className="text-gray-500 shrink-0">{m.due_date || '—'}</span>
+                    <span className="text-gray-500 dark:text-gray-400 shrink-0">{m.due_date || '—'}</span>
                   </li>
                 ))}
-                {milestones.length === 0 && <li className="text-gray-500">No milestones found.</li>}
+                {milestones.length === 0 && <li className="text-gray-500 dark:text-gray-400">No milestones found.</li>}
               </ul>
             </div>
           </div>

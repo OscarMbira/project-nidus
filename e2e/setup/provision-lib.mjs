@@ -171,10 +171,10 @@ export async function flagOrganisation(cfg, accountId) {
 }
 
 /** Delete the test organisation's project data (SQL v1613), in time-limited calls until done. */
-export async function resetOrganisation(cfg, accountId, { maxCalls = 30, log = () => {} } = {}) {
+export async function resetOrganisation(cfg, accountId, { maxCalls = 120, log = () => {} } = {}) {
   let deleted = 0
   for (let i = 0; i < maxCalls; i += 1) {
-    const out = await call(cfg, '/rest/v1/rpc/e2e_reset_test_organisation', { method: 'POST', body: { p_account_id: accountId, p_budget_ms: 20000 } })
+    const out = await call(cfg, '/rest/v1/rpc/e2e_reset_test_organisation', { method: 'POST', body: { p_account_id: accountId, p_budget_ms: 5000 } }) // well under the API statement time limit
     deleted += Number(out?.deleted || 0)
     if (out?.done) return { deleted, calls: i + 1 }
     if (out?.stalled) throw new Error(`Reset cannot go on: ${JSON.stringify(out.errors)}`)

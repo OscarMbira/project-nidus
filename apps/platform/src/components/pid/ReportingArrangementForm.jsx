@@ -137,7 +137,7 @@ export default function ReportingArrangementForm({
         <button
           type="button"
           onClick={onCancel}
-          className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
+          className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
           aria-label="Close"
         >
           <X className="h-5 w-5" />

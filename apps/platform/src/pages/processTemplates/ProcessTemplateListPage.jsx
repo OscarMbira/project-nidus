@@ -213,7 +213,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -242,9 +242,9 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
       </div>
 
       {loading || projectLoading ? (
-        <p className="text-gray-500 text-sm">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400 text-sm">Loading…</p>
       ) : filtered.length === 0 ? (
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-500 dark:text-gray-400 text-sm">
           {masterCatalog ? 'No master templates yet.' : 'No templates found. Select a project to see workspace copies.'}
         </p>
       ) : view === 'card' ? (

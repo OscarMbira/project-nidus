@@ -91,7 +91,7 @@ export default function ScreenMappingPage() {
               </button>
             </li>
           ))}
-          {!maps.length && <li className="px-3 py-4 text-gray-500 text-sm">No mappings.</li>}
+          {!maps.length && <li className="px-3 py-4 text-gray-500 dark:text-gray-400 text-sm">No mappings.</li>}
         </ul>
       </div>
     </div>

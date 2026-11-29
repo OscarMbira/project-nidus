@@ -69,9 +69,9 @@ export default function ProgrammeProjectsPage() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <Layers className="h-8 w-8 text-blue-500" />
-            <h1 className="text-3xl font-bold text-gray-100">Programme Projects</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Programme Projects</h1>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             View projects assigned to each programme and their current status and priority.
           </p>
         </div>
@@ -83,31 +83,31 @@ export default function ProgrammeProjectsPage() {
         )}
 
         {/* Search and programmes table */}
-        <div className="bg-gray-800 rounded-lg border border-gray-700 p-4 mb-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
           <div className="flex items-center gap-2 mb-4">
-            <Search className="h-4 w-4 text-gray-400" />
+            <Search className="h-4 w-4 text-gray-600 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search programmes by name or code..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               aria-label="Search programmes"
             />
           </div>
           {listLoading ? (
-            <div className="text-center py-8 text-gray-400 text-sm">
+            <div className="text-center py-8 text-gray-600 dark:text-gray-400 text-sm">
               Loading programmes…
             </div>
           ) : filteredProgrammes.length === 0 ? (
-            <div className="text-center py-8 text-gray-500 text-sm">
+            <div className="text-center py-8 text-gray-500 dark:text-gray-400 text-sm">
               {programmes.length === 0 ? 'No programmes found.' : 'No programmes match your search.'}
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-gray-700">
+            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
               <table className="min-w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-400 border-b border-gray-700 bg-gray-900/50">
+                  <tr className="text-left text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/50">
                 <TableRowNumberHeader className="!normal-case" />
                     <th className="py-3 px-4">Programme name</th>
                     <th className="py-3 px-4">Code</th>
@@ -125,14 +125,14 @@ export default function ProgrammeProjectsPage() {
                       }`}
                     >
                       <td className="py-3 px-4 font-medium">{p.programme_name || '—'}</td>
-                      <td className="py-3 px-4 text-gray-400">{p.programme_code || '—'}</td>
+                      <td className="py-3 px-4 text-gray-600 dark:text-gray-400">{p.programme_code || '—'}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
             Click a row to select a programme and view its projects below.
           </p>
         </div>
@@ -140,21 +140,21 @@ export default function ProgrammeProjectsPage() {
         {/* Selected programme projects */}
         {selectedProgrammeId && (
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-gray-200 mb-3">Projects in selected programme</h2>
+            <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">Projects in selected programme</h2>
             {projectsLoading ? (
               <div className="text-center py-12">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4" />
-                <p className="text-gray-400">Loading projects…</p>
+                <p className="text-gray-600 dark:text-gray-400">Loading projects…</p>
               </div>
             ) : projects.length === 0 ? (
-              <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center text-gray-400">
+              <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-600 dark:text-gray-400">
                 No projects assigned to this programme yet.
               </div>
             ) : (
-              <div className="bg-gray-800 rounded-lg border border-gray-700 p-6 overflow-x-auto">
+              <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 overflow-x-auto">
                 <table className="min-w-full text-sm">
                   <thead>
-                    <tr className="text-left text-gray-400 border-b border-gray-700">
+                    <tr className="text-left text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
                 <TableRowNumberHeader className="!normal-case" />
                       <th className="py-2 pr-4">Project</th>
                       <th className="py-2 pr-4">Code</th>
@@ -164,20 +164,20 @@ export default function ProgrammeProjectsPage() {
                   </thead>
                   <tbody>
                     {projects.map((row, index) => (
-                      <tr key={row.id} className="border-b border-gray-800 last:border-0">
+                      <tr key={row.id} className="border-b border-gray-200 dark:border-gray-800 last:border-0">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                        <td className="py-2 pr-4 text-gray-100">
+                        <td className="py-2 pr-4 text-gray-900 dark:text-gray-100">
                           {row.project?.project_name || 'Unknown Project'}
                         </td>
-                        <td className="py-2 pr-4 text-gray-300">
+                        <td className="py-2 pr-4 text-gray-700 dark:text-gray-300">
                           {row.project?.project_code || ''}
                         </td>
                         <td className="py-2 pr-4">
-                          <span className="px-2 py-1 text-xs rounded-full bg-gray-900 text-gray-200">
+                          <span className="px-2 py-1 text-xs rounded-full bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200">
                             {row.project?.project_statuses?.status_name || 'unknown'}
                           </span>
                         </td>
-                        <td className="py-2 pr-4 text-gray-300 capitalize">
+                        <td className="py-2 pr-4 text-gray-700 dark:text-gray-300 capitalize">
                           {row.programme_priority || 'normal'}
                         </td>
                       </tr>

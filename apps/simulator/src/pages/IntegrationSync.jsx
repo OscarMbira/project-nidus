@@ -177,7 +177,7 @@ export default function IntegrationSync() {
             <div className="text-center py-12">
               <RefreshCw className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Sync History</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">Sync operations will appear here</p>
+              <p className="text-gray-400 dark:text-gray-400 text-sm">Sync operations will appear here</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -281,7 +281,7 @@ export default function IntegrationSync() {
               <div className="text-center py-12">
                 <CheckCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Mappings</p>
-                <p className="text-gray-400 dark:text-gray-500 text-sm">Item mappings will appear here after sync</p>
+                <p className="text-gray-400 dark:text-gray-400 text-sm">Item mappings will appear here after sync</p>
               </div>
             ) : (
               <div className="overflow-x-auto">

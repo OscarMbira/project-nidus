@@ -78,7 +78,7 @@ const DocumentVersionHistory = memo(function DocumentVersionHistory({
             onClick={onClose}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
-            <X className="h-5 w-5 text-gray-500" />
+            <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
@@ -170,7 +170,7 @@ const DocumentVersionHistory = memo(function DocumentVersionHistory({
                         className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
                         title="Download this version"
                       >
-                        <Download className="h-5 w-5 text-gray-500" />
+                        <Download className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                       </button>
                     )}
                   </div>

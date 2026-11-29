@@ -99,7 +99,7 @@ export default function MeetingList() {
         className="mb-4 w-full max-w-md rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm"
       />
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : viewMode === 'list' ? (
         <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
           <Table>
@@ -128,7 +128,7 @@ export default function MeetingList() {
                   <TableCell>{m.status}</TableCell>
                   <TableCell>{m.scheduled_start ? new Date(m.scheduled_start).toLocaleString() : '—'}</TableCell>
                   <TableCell>
-                    <Link to={`${basePath}/meetings/${m.id}`} className="text-cyan-600 dark:text-cyan-400 text-sm">
+                    <Link to={`${basePath}/meetings/${m.id}`} className="text-cyan-700 dark:text-cyan-400 text-sm">
                       Open
                     </Link>
                   </TableCell>
@@ -146,7 +146,7 @@ export default function MeetingList() {
               className="block rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-900 hover:border-cyan-500"
             >
               <h3 className="font-medium text-gray-900 dark:text-white">{m.title}</h3>
-              <p className="text-xs text-gray-500 mt-1">{m.status}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{m.status}</p>
             </Link>
           ))}
         </div>

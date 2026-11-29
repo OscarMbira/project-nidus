@@ -61,12 +61,12 @@ export default function RecoveryPlanningView() {
               <li key={r.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900/50">
                 <div className="font-medium text-gray-900 dark:text-white capitalize">{r.strategy?.replace(/_/g, ' ')}</div>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{r.strategy_description}</p>
-                <p className="text-xs text-gray-500 mt-2">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                   Days saved: {r.schedule_saving_days ?? 0} · Cost: {r.cost_impact ?? 0} · {r.status}
                 </p>
               </li>
             ))}
-            {rows.length === 0 && <p className="text-gray-500 text-sm">No recovery options recorded.</p>}
+            {rows.length === 0 && <p className="text-gray-500 dark:text-gray-400 text-sm">No recovery options recorded.</p>}
           </ul>
         )}
       </div>

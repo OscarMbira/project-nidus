@@ -32,8 +32,8 @@ function Body({ projectId }) {
     load()
   }, [load])
 
-  if (!projectId) return <p className="text-gray-500 text-sm">Select a project.</p>
-  if (!stats) return <p className="text-gray-500">Loading…</p>
+  if (!projectId) return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a project.</p>
+  if (!stats) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   return (
     <div className="space-y-8">

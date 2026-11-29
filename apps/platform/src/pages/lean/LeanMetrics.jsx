@@ -58,11 +58,11 @@ export default function LeanMetrics() {
       <h1 className="text-2xl font-bold text-white mb-6">Lean metrics</h1>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <div className="text-xs text-gray-500">Avg flow efficiency (from VSM)</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">Avg flow efficiency (from VSM)</div>
           <div className="text-2xl font-semibold text-emerald-400">{avgFe.toFixed(1)}%</div>
         </div>
         <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <div className="text-xs text-gray-500 mb-2">Takt time (min/unit)</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">Takt time (min/unit)</div>
           <div className="flex gap-2 text-sm">
             <input value={taktNum} onChange={(e) => setTaktNum(e.target.value)} className="w-20 rounded border border-gray-700 bg-gray-950 px-1" />
             <span>/</span>
@@ -71,7 +71,7 @@ export default function LeanMetrics() {
           <div className="text-xl font-semibold mt-2">{takt.toFixed(1)} min</div>
         </div>
         <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <div className="text-xs text-gray-500">Kaizen items</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">Kaizen items</div>
           <div className="text-2xl font-semibold">{kaizen.length}</div>
         </div>
       </div>

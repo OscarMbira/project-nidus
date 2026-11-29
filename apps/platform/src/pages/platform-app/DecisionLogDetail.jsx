@@ -138,7 +138,7 @@ export default function DecisionLogDetail() {
   if (!decision) {
     return (
       <div className="w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 flex flex-col items-center justify-center gap-4 min-h-[40vh]">
-        <AlertCircle className="h-10 w-10 text-gray-400 dark:text-gray-500" />
+        <AlertCircle className="h-10 w-10 text-gray-400 dark:text-gray-400" />
         <p className="text-gray-500 dark:text-gray-400">Decision not found.</p>
         <button type="button" onClick={() => navigate(-1)}
           className="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm text-white">Go back</button>

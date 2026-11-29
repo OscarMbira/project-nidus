@@ -219,7 +219,7 @@ function CasesBody({ projectId }) {
         )}
       </div>
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
         <div className="rounded-xl border border-gray-200 dark:border-gray-700 overflow-x-auto bg-white dark:bg-gray-800">
           <table className="min-w-full text-sm">

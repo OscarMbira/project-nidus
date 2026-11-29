@@ -319,7 +319,7 @@ export default function ResourceConflicts() {
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
           <CheckCircle className="h-12 w-12 text-green-400 mx-auto mb-4" />
           <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Conflicts Found</p>
-          <p className="text-gray-400 dark:text-gray-500 text-sm">All resources are properly allocated</p>
+          <p className="text-gray-400 dark:text-gray-400 text-sm">All resources are properly allocated</p>
         </div>
       ) : (
         <div className="space-y-4">

@@ -294,7 +294,7 @@ export default function MultiLineListInput({
                               <button
                                 type="button"
                                 onClick={cancelEdit}
-                                className="p-2 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                className="p-2 rounded text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                                 aria-label={`Cancel editing ${ariaLabelPrefix} ${index + 1}`}
                                 title="Cancel"
                               >
@@ -358,7 +358,7 @@ export default function MultiLineListInput({
         <button
           type="button"
           onClick={() => setPendingDelete('all')}
-          className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+          className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
         >
           <X className="h-4 w-4" /> Clear all
         </button>

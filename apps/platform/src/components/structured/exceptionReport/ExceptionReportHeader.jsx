@@ -118,7 +118,7 @@ function ExceptionReportHeaderBody({ formData, onChange, errors, mode, projectId
             />
           </div>
           {loading && (
-            <p className="mt-1 text-xs text-gray-500">Generating reference...</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Generating reference...</p>
           )}
         </div>
 

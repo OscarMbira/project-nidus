@@ -68,7 +68,7 @@ export default function PracticeStartingUp() {
             </div>
           ) : (
             <div>
-              <p className="text-gray-500 mb-4">No brief created yet</p>
+              <p className="text-gray-500 dark:text-gray-400 mb-4">No brief created yet</p>
               <button onClick={() => navigate(`/simulator/practice-briefs/create?projectId=${projectId}`)} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
                 Create Brief
               </button>
@@ -89,7 +89,7 @@ export default function PracticeStartingUp() {
             </div>
           ) : (
             <div>
-              <p className="text-gray-500 mb-4">No plan created yet</p>
+              <p className="text-gray-500 dark:text-gray-400 mb-4">No plan created yet</p>
               <button onClick={() => navigate(`/simulator/practice-plans/create?projectId=${projectId}`)} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
                 Create Plan
               </button>

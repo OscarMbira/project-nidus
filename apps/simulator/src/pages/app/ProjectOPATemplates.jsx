@@ -153,8 +153,8 @@ export default function ProjectOPATemplates() {
               >
                 {r.custom_title}
               </button>
-              <p className="text-xs text-gray-500">Source: {r.source?.title || '—'}</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">Source: {r.source?.title || '—'}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 {r.status} · v{r.version || '1.0'}
                 {r.is_on_hold ? ' · On hold' : ''}
               </p>
@@ -211,7 +211,7 @@ export default function ProjectOPATemplates() {
       )}
 
       {!loading && !displayRows.length && (
-        <div className="text-center text-gray-500 py-12 space-y-4">
+        <div className="text-center text-gray-500 dark:text-gray-400 py-12 space-y-4">
           <p>No tailored templates yet. Browse PMO templates and copy one into this project.</p>
           <Link to={opaBrowsePath} className="inline-flex px-4 py-2 rounded-lg bg-sky-600 text-white text-sm">
             Browse OPA templates

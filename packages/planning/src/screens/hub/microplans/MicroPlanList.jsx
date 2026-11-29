@@ -217,7 +217,7 @@ export default function MicroPlanList({ scope }) {
 
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px] max-w-md">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-gray-400" />
             <input
               type="search"
               value={search}
@@ -249,7 +249,7 @@ export default function MicroPlanList({ scope }) {
                   >
                     {p.plan_name}
                   </Link>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                     {p.plan_reference} · {p.plan_type} · {p.status} · RAG {p.overall_rag || '—'}
                   </div>
                 </div>
@@ -265,7 +265,7 @@ export default function MicroPlanList({ scope }) {
                 </div>
               </li>
             ))}
-            {filtered.length === 0 && <p className="text-gray-500 text-sm">No micro-plans match.</p>}
+            {filtered.length === 0 && <p className="text-gray-500 dark:text-gray-400 text-sm">No micro-plans match.</p>}
           </ul>
         )}
         {projectId && view === 'table' && (
@@ -316,7 +316,7 @@ export default function MicroPlanList({ scope }) {
                 ))}
               </tbody>
             </table>
-            {filtered.length === 0 && <p className="p-4 text-gray-500 text-sm">No micro-plans match.</p>}
+            {filtered.length === 0 && <p className="p-4 text-gray-500 dark:text-gray-400 text-sm">No micro-plans match.</p>}
           </div>
         )}
       </div>

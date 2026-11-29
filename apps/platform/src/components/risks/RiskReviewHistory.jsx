@@ -103,7 +103,7 @@ export default function RiskReviewHistory({ registerId, projectId }) {
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
           <Calendar className="h-12 w-12 mx-auto mb-4 text-gray-400" />
           <p className="text-gray-500 dark:text-gray-400 mb-2">No risk reviews recorded yet</p>
-          <p className="text-xs text-gray-400 dark:text-gray-500">
+          <p className="text-xs text-gray-400 dark:text-gray-400">
             Reviews are typically conducted at stage gates or on a scheduled basis
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function RiskReviewHistory({ registerId, projectId }) {
               {review.key_findings && (
                 <div className="mb-3">
                   <div className="flex items-center gap-2 mb-1">
-                    <FileText className="h-4 w-4 text-gray-500" />
+                    <FileText className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Key Findings</span>
                   </div>
                   <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap">
@@ -171,7 +171,7 @@ export default function RiskReviewHistory({ registerId, projectId }) {
               {review.actions_arising && (
                 <div className="mb-3">
                   <div className="flex items-center gap-2 mb-1">
-                    <CheckCircle className="h-4 w-4 text-gray-500" />
+                    <CheckCircle className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Actions Arising</span>
                   </div>
                   <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap">

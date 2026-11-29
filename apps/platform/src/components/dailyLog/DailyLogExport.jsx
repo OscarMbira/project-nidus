@@ -79,7 +79,7 @@ export default function DailyLogExport({ projectId, filters = {} }) {
           {exporting && exportType === 'pdf' ? 'Exporting...' : 'Export PDF'}
         </button>
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-gray-500 dark:text-gray-400">
         CSV: Download spreadsheet | PDF: Print/Save as PDF
       </p>
     </div>

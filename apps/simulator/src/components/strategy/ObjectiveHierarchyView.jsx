@@ -138,9 +138,9 @@ export default function ObjectiveHierarchyView({ onEdit, onAddHierarchy }) {
           >
             {hasChildren ? (
               isExpanded ? (
-                <ChevronDown className="h-4 w-4 text-gray-500" />
+                <ChevronDown className="h-4 w-4 text-gray-500 dark:text-gray-400" />
               ) : (
-                <ChevronRight className="h-4 w-4 text-gray-500" />
+                <ChevronRight className="h-4 w-4 text-gray-500 dark:text-gray-400" />
               )
             ) : (
               <div className="w-4 h-4" />

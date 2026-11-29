@@ -129,7 +129,7 @@ export function HoldModal({
               />
             </div>
             <div className="mt-1 text-right">
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {completion.percentage}% complete
               </span>
             </div>
@@ -157,7 +157,7 @@ export function HoldModal({
                 resize-none"
             />
             <div className="mt-1 text-right">
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {holdReason.length}/500
               </span>
             </div>

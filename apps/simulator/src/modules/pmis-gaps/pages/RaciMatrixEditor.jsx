@@ -268,7 +268,7 @@ export default function RaciMatrixEditor() {
                                   onClick={() => handleToggleCell(row, m.authUserId, role)}
                                   title={`${ROLE_TITLE[role]} — ${m.fullName}`}
                                   aria-pressed={active}
-                                  className={`h-6 w-6 rounded text-[10px] font-bold border transition-colors ${active ? ROLE_CLASS[role] : 'bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-500 border-gray-300 dark:border-gray-600 hover:border-gray-400'}`}
+                                  className={`h-6 w-6 rounded text-[10px] font-bold border transition-colors ${active ? ROLE_CLASS[role] : 'bg-white dark:bg-gray-800 text-gray-400 dark:text-gray-400 border-gray-300 dark:border-gray-600 hover:border-gray-400'}`}
                                 >
                                   {role}
                                 </button>

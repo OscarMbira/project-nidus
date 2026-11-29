@@ -142,7 +142,7 @@ export default function SimPlansDashboard() {
                 >                  <h3 className="font-semibold text-gray-900 dark:text-white">
                     Stage {plan.stage_number}: {plan.stage_title}
                   </h3>
-                  <p className="text-sm text-gray-500 mt-1 capitalize">{plan.status}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 capitalize">{plan.status}</p>
                 </div>
               ))}
             </div>

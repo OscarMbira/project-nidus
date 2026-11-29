@@ -215,7 +215,7 @@ function PortfolioProjectsBody() {
             <RefreshCw className="w-7 h-7 animate-spin text-blue-400" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">No projects found.</div>
+          <div className="text-center py-12 text-gray-500 dark:text-gray-400">No projects found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

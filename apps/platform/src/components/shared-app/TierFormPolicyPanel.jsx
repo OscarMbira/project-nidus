@@ -1033,7 +1033,7 @@ export default function TierFormPolicyPanel({
                                     return next
                                   })}
                                   disabled={busy}
-                                  className="text-xs text-gray-500 hover:text-gray-400"
+                                  className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-400"
                                 >
                                   Cancel
                                 </button>

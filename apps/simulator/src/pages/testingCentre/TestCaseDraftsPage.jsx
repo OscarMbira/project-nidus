@@ -19,7 +19,7 @@ export default function TestCaseDraftsPage({ pathPrefix = '/platform/testing-cen
     <div className="p-6 max-w-4xl mx-auto min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       <h1 className="text-xl font-semibold mb-2">Draft test cases</h1>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Cases saved with status &quot;draft&quot; (resume to complete).</p>
-      {loading && <p className="text-sm text-gray-500">Loading…</p>}
+      {loading && <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>}
       <ul className="space-y-2">
         {rows.map((r) => (
           <li
@@ -39,7 +39,7 @@ export default function TestCaseDraftsPage({ pathPrefix = '/platform/testing-cen
           </li>
         ))}
       </ul>
-      {!loading && !rows.length && <p className="text-sm text-gray-500">No drafts yet.</p>}
+      {!loading && !rows.length && <p className="text-sm text-gray-500 dark:text-gray-400">No drafts yet.</p>}
     </div>
   )
 }

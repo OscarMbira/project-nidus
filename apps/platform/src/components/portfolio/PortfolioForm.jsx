@@ -973,7 +973,7 @@ function PortfolioFormBody({ portfolio, onSave, onCancel, useModalLayout = true,
                         <button
                           type="button"
                           onClick={() => removeBudgetItem(index)}
-                          className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                          className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                           title="Remove category"
                           aria-label={`Remove budget category ${index + 1}`}
                         >

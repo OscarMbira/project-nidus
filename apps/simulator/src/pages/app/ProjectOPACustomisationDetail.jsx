@@ -45,7 +45,7 @@ export default function ProjectOPACustomisationDetail() {
       <div className="flex flex-wrap justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{row.custom_title}</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             v{row.version || '1.0'} · {row.status}
             {row.is_on_hold ? ' · On hold' : ''}
             {row.project?.project_name ? ` · ${row.project.project_name}` : ''}

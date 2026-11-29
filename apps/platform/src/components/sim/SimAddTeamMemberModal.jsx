@@ -113,7 +113,7 @@ function SimAddTeamMemberModalBody({ isOpen, onClose, practiceTeamId, practicePr
       <div className="relative bg-white dark:bg-gray-900 rounded-lg shadow-xl max-w-lg w-full p-6 border border-gray-200 dark:border-gray-700 my-8">
         <div className="flex justify-between items-start mb-4">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Add practice team member</h2>
-          <button type="button" onClick={onClose} className="text-gray-500 hover:text-gray-200">
+          <button type="button" onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-200">
             <X className="w-5 h-5" />
           </button>
         </div>

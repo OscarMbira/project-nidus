@@ -697,7 +697,7 @@ function PPDFormBody({ ppd, projectId, mandateId, onSave, onCancel }) {
                     <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
                       isActive ? 'border-blue-600 bg-blue-600 text-white' :
                       isCompleted ? 'border-green-600 bg-green-600 text-white' :
-                      'border-gray-300 dark:border-gray-600 text-gray-400 dark:text-gray-500'
+                      'border-gray-300 dark:border-gray-600 text-gray-400 dark:text-gray-400'
                     }`}>
                       {isCompleted ? (
                         <CheckCircle className="h-5 w-5" />

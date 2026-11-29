@@ -94,7 +94,7 @@ export default function MyLessonActions() {
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
           My Lesson Actions
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
           Actions assigned to you from lessons learned
         </p>
       </div>
@@ -134,7 +134,7 @@ export default function MyLessonActions() {
           {filteredActions.length === 0 ? (
             <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-lg">
               <CheckCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">No actions found</p>
+              <p className="text-gray-500 dark:text-gray-400">No actions found</p>
             </div>
           ) : (
             filteredActions.map((action, index) => (
@@ -151,7 +151,7 @@ export default function MyLessonActions() {
                         {action.status.replace('_', ' ')}
                       </span>
                       {action.lesson && (
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-gray-500 dark:text-gray-400">
                           from {action.lesson.lesson_title}
                         </span>
                       )}
@@ -160,7 +160,7 @@ export default function MyLessonActions() {
                       {action.action_description}
                     </p>
                     {action.target_date && (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
                         Target: {new Date(action.target_date).toLocaleDateString()}
                         {new Date(action.target_date) < new Date() && action.status !== 'completed' && (
                           <span className="ml-2 text-red-600">(Overdue)</span>

@@ -446,7 +446,7 @@ function EndStageReportFormBody({ projectId, boardId, report, onClose, onSuccess
                       onChange={(e) => setFormData({ ...formData, schedule_performance_index: e.target.value })}
                       className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
                     />
-                    <p className="text-xs text-gray-500 mt-1">1.0 = on schedule, &gt;1.0 = ahead, &lt;1.0 = behind</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">1.0 = on schedule, &gt;1.0 = ahead, &lt;1.0 = behind</p>
                   </div>
                 </div>
               </div>
@@ -493,7 +493,7 @@ function EndStageReportFormBody({ projectId, boardId, report, onClose, onSuccess
                       onChange={(e) => setFormData({ ...formData, cost_performance_index: e.target.value })}
                       className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
                     />
-                    <p className="text-xs text-gray-500 mt-1">1.0 = on budget, &gt;1.0 = under, &lt;1.0 = over</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">1.0 = on budget, &gt;1.0 = under, &lt;1.0 = over</p>
                   </div>
                 </div>
               </div>

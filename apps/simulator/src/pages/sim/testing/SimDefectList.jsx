@@ -53,7 +53,7 @@ function Body({ projectId }) {
     load()
   }, [load])
 
-  if (!projectId) return <p className="text-gray-500 text-sm">Select a practice project.</p>
+  if (!projectId) return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a practice project.</p>
 
   return (
     <div className="space-y-4">
@@ -97,7 +97,7 @@ function Body({ projectId }) {
         </button>
       </div>
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
         <div className="rounded-xl border border-gray-800 overflow-hidden">
           <table className="min-w-full text-sm">
@@ -130,7 +130,7 @@ function Body({ projectId }) {
               ))}
             </tbody>
           </table>
-          {rows.length === 0 && <p className="p-4 text-gray-500 text-sm">No defects for this practice project.</p>}
+          {rows.length === 0 && <p className="p-4 text-gray-500 dark:text-gray-400 text-sm">No defects for this practice project.</p>}
         </div>
       )}
     </div>

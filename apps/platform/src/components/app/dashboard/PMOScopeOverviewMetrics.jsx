@@ -171,7 +171,7 @@ function MetricTile({ label, value, hint, emphasize, themeKey, rag, dataMissing 
         {value}
       </div>
       {hint ? (
-        <div className="mt-0.5 text-[10px] sm:text-xs text-gray-600 dark:text-gray-500">{hint}</div>
+        <div className="mt-0.5 text-[10px] sm:text-xs text-gray-600 dark:text-gray-400">{hint}</div>
       ) : null}
     </div>
   );

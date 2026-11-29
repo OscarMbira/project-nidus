@@ -107,7 +107,7 @@ export default function ITTODraftsQueue({ isSim = false }) {
                     className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 flex justify-between gap-2"
                   >
                     <span className="text-gray-900 dark:text-white">{p.name}</span>
-                    <span className="text-xs text-gray-500 font-mono">{p.project_id || p.practice_project_id}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">{p.project_id || p.practice_project_id}</span>
                     <Link to={`${base}/itto/project`} className="text-sky-600 dark:text-sky-400 text-sm shrink-0">
                       Open project ITTOs
                     </Link>

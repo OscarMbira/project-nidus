@@ -48,7 +48,7 @@ export default function PendingChangesDiff({ pending, loading = false, error = n
       </div>
       <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
         <table className="min-w-full text-left text-sm">
-          <thead className="bg-gray-50 dark:bg-gray-950/80 text-xs uppercase tracking-wide text-gray-500">
+          <thead className="bg-gray-50 dark:bg-gray-950/80 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
             <tr>
               <th className="px-3 py-2 font-medium">Field</th>
               <th className="px-3 py-2 font-medium">Current (approved)</th>

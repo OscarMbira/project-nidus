@@ -95,7 +95,7 @@ export default function PlanningIntelligenceDashboard() {
               />
             </div>
             {loading ? (
-              <p className="text-gray-500">Loading…</p>
+              <p className="text-gray-500 dark:text-gray-400">Loading…</p>
             ) : viewMode === 'table' ? (
               <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
                 <table className="min-w-full text-sm">
@@ -126,7 +126,7 @@ export default function PlanningIntelligenceDashboard() {
                     <div className="flex items-start gap-2">
                       <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
                       <div className="min-w-0">
-                    <span className="text-xs uppercase text-gray-500">{r.severity}</span>
+                    <span className="text-xs uppercase text-gray-500 dark:text-gray-400">{r.severity}</span>
                     <p className="text-gray-800 dark:text-gray-200 mt-1">{r.finding_text}</p>
                       </div>
                     </div>

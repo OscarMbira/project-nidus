@@ -45,7 +45,7 @@ export default function PWAUpdatePrompt() {
         </div>
         <button
           type="button"
-          className="text-gray-500 hover:text-gray-300 p-1"
+          className="text-gray-500 dark:text-gray-400 hover:text-gray-300 p-1"
           aria-label="Dismiss"
           onClick={() => setNeedRefresh(false)}
         >

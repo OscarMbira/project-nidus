@@ -32,7 +32,7 @@ export default function RFPPrintView({ rfpService = defaultRfpService } = {}) {
   }, [id])
 
   if (loading || !rfp) {
-    return <div className="p-8 text-gray-500">Loading...</div>
+    return <div className="p-8 text-gray-500 dark:text-gray-400">Loading...</div>
   }
 
   return (
@@ -123,7 +123,7 @@ export default function RFPPrintView({ rfpService = defaultRfpService } = {}) {
         </table>
       </section>
 
-      <p className="text-xs text-gray-500 mt-8">Printed from Nidus PMO · {new Date().toLocaleString()}</p>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-8">Printed from Nidus PMO · {new Date().toLocaleString()}</p>
     </div>
   )
 }

@@ -221,7 +221,7 @@ const DocumentRegister = memo(function DocumentRegister({
     if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'tiff'].includes(extension?.toLowerCase())) {
       return <Image className="h-5 w-5 text-blue-500" />;
     }
-    return <File className="h-5 w-5 text-gray-500" />;
+    return <File className="h-5 w-5 text-gray-500 dark:text-gray-400" />;
   };
 
   if (loading) {
@@ -414,14 +414,14 @@ const DocumentRegister = memo(function DocumentRegister({
                                   className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
                                   title="Preview"
                                 >
-                                  <FileText className="h-4 w-4 text-gray-500" />
+                                  <FileText className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                                 </button>
                                 <button
                                   onClick={() => handleDownload(doc)}
                                   className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
                                   title="Download"
                                 >
-                                  <Download className="h-4 w-4 text-gray-500" />
+                                  <Download className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                                 </button>
                               </>
                             )}
@@ -430,7 +430,7 @@ const DocumentRegister = memo(function DocumentRegister({
                               className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
                               title="Version History"
                             >
-                              <History className="h-4 w-4 text-gray-500" />
+                              <History className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                             </button>
                           </div>
                         </div>

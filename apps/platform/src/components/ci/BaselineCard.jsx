@@ -58,7 +58,7 @@ export default function BaselineCard({ baseline, onClick }) {
             {baseline.baseline_identifier}
           </p>
           {baseline.baseline_type_code && (
-            <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Type: {baseline.baseline_type_code}
             </p>
           )}

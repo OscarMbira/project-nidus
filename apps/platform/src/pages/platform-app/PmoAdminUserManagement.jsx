@@ -133,7 +133,7 @@ export default function PmoAdminUserManagement() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-gray-500">
+      <div className="flex min-h-[40vh] items-center justify-center text-gray-500 dark:text-gray-400">
         Loading user management…
       </div>
     )
@@ -203,14 +203,14 @@ export default function PmoAdminUserManagement() {
       <section className="mb-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5">
         <h2 className="text-lg font-semibold mb-4">PMO Administrators</h2>
         {admins.length === 0 ? (
-          <p className="text-sm text-gray-500">No PMO administrators found.</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">No PMO administrators found.</p>
         ) : (
           <ul className="divide-y divide-gray-200 dark:divide-gray-700">
             {admins.map((admin) => (
               <li key={admin.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div>
                   <p className="font-medium text-gray-900 dark:text-white">{admin.full_name || admin.email}</p>
-                  <p className="text-xs text-gray-500">{admin.email}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{admin.email}</p>
                   <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-700 px-2 py-0.5 text-xs">
                     {admin.isAccountOwner && <Crown className="h-3 w-3 text-amber-500" />}
                     {admin.hasBillingPrivileges && !admin.isAccountOwner && <CreditCard className="h-3 w-3 text-blue-500" />}
@@ -236,7 +236,7 @@ export default function PmoAdminUserManagement() {
       {access.isOwner && admins.length > 1 && (
         <section className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-5">
           <h2 className="text-lg font-semibold mb-2">Transfer ownership</h2>
-          <p className="text-sm text-gray-500 mb-3">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
             Move legal account ownership to another PMO administrator. Billing delegates will be revoked.
           </p>
           <div className="flex flex-wrap gap-2">

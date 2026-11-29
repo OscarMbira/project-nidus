@@ -76,7 +76,7 @@ export default function SimExpenseApproval() {
                     <div className="font-medium">
                       {r.practice_projects?.project_code} — {r.amount} {r.currency}
                     </div>
-                    <div className="text-xs text-gray-500">{r.claim_status}</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400">{r.claim_status}</div>
                   </div>
                   <div className="flex gap-2 flex-wrap">
                     <button
@@ -114,7 +114,7 @@ export default function SimExpenseApproval() {
                   </div>
                 </div>
                 {historyId === r.id && (
-                  <ul className="text-xs text-gray-500 space-y-1 pl-4 border-l border-gray-700">
+                  <ul className="text-xs text-gray-500 dark:text-gray-400 space-y-1 pl-4 border-l border-gray-700">
                     {hist.map((h) => (
                       <li key={h.id}>
                         {h.action} — {h.actioned_at}
@@ -127,14 +127,14 @@ export default function SimExpenseApproval() {
                 )}
               </div>
             ))}
-            {rows.length === 0 && <p className="p-6 text-center text-gray-500">No claims waiting for your approval.</p>}
+            {rows.length === 0 && <p className="p-6 text-center text-gray-500 dark:text-gray-400">No claims waiting for your approval.</p>}
           </div>
         </section>
 
         {canManageAll && (
           <section className="space-y-2">
             <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400">Ready for payment</h2>
-            <p className="text-xs text-gray-500">Fully approved claims. Mark as paid after reimbursement.</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Fully approved claims. Mark as paid after reimbursement.</p>
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
               {paidQueue.map((r) => (
                 <div key={r.id} className="p-4 flex justify-between gap-4 flex-wrap items-center">
@@ -142,7 +142,7 @@ export default function SimExpenseApproval() {
                     <div className="font-medium">
                       {r.practice_projects?.project_code} — {r.amount} {r.currency}
                     </div>
-                    <div className="text-xs text-gray-500">fully_approved</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400">fully_approved</div>
                   </div>
                   <button
                     type="button"
@@ -154,7 +154,7 @@ export default function SimExpenseApproval() {
                 </div>
               ))}
               {paidQueue.length === 0 && (
-                <p className="p-6 text-center text-gray-500">No claims ready for payment.</p>
+                <p className="p-6 text-center text-gray-500 dark:text-gray-400">No claims ready for payment.</p>
               )}
             </div>
           </section>

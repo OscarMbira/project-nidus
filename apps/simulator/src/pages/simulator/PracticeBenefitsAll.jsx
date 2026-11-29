@@ -53,7 +53,7 @@ export default function PracticeBenefitsAll() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4" />
-          <p className="text-gray-400">Loading benefits...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading benefits...</p>
         </div>
       </div>
     )
@@ -65,9 +65,9 @@ export default function PracticeBenefitsAll() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <Target className="h-8 w-8 text-blue-500" />
-            <h1 className="text-3xl font-bold text-gray-100">All Benefits</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">All Benefits</h1>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Practice benefits from Benefits Review Plans across your practice projects.
           </p>
         </div>
@@ -80,20 +80,20 @@ export default function PracticeBenefitsAll() {
 
         <div className="mb-4 flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search by project name..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>
 
-        <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           {filtered.length === 0 ? (
-            <div className="p-12 text-center text-gray-400">
+            <div className="p-12 text-center text-gray-600 dark:text-gray-400">
               <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
               <p>No practice benefits found. Create a Benefits Review Plan from a practice project.</p>
               <button
@@ -107,28 +107,28 @@ export default function PracticeBenefitsAll() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-700/50">
+                <thead className="bg-gray-100 dark:bg-gray-700/50">
                   <tr>
                 <TableRowNumberHeader className="!normal-case" />
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase">Project</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase">Status</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase">Updated</th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-300 uppercase">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Project</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Status</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Updated</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-700">
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {filtered.map((plan, index) => (
-                    <tr key={plan.id} className="hover:bg-gray-700/30">
+                    <tr key={plan.id} className="hover:bg-gray-100 dark:hover:bg-gray-700/30">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                      <td className="px-4 py-3 text-gray-200">
+                      <td className="px-4 py-3 text-gray-800 dark:text-gray-200">
                         {plan.practice_projects?.project_name || '—'}
                       </td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-1 rounded text-xs bg-gray-600 text-gray-300">
+                        <span className="px-2 py-1 rounded text-xs bg-gray-600 text-gray-700 dark:text-gray-300">
                           {plan.status || '—'}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-gray-400 text-sm">
+                      <td className="px-4 py-3 text-gray-600 dark:text-gray-400 text-sm">
                         {plan.updated_at ? new Date(plan.updated_at).toLocaleDateString() : '—'}
                       </td>
                       <td className="px-4 py-3 text-right">

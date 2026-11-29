@@ -88,7 +88,7 @@ function PracticeBenefitsReviewPlanBody() {
 
       {!plan && !editing ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 text-center">
-          <p className="text-gray-500 mb-4">No benefits review plan found</p>
+          <p className="text-gray-500 dark:text-gray-400 mb-4">No benefits review plan found</p>
           <button onClick={() => setEditing(true)} className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg">
             <Plus className="h-4 w-4 mr-2" /> Create Plan
           </button>

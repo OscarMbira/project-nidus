@@ -144,7 +144,7 @@ export default function FormTemplateAdmin({ mode = 'platform' }) {
                       className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2"
                     >
                       <span>{field.label}</span>
-                      <span className="text-xs text-gray-400 dark:text-gray-500">({field.type})</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-400">({field.type})</span>
                     </li>
                   ))}
                 </ul>

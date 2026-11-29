@@ -59,7 +59,7 @@ export default function BoardPresentationSummary({ report, options = [], quality
               {report.time_variance_days > 0 ? '+' : ''}{report.time_variance_days} days
             </p>
           ) : (
-            <p className="text-sm text-gray-500">Not specified</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Not specified</p>
           )}
         </div>
 
@@ -77,7 +77,7 @@ export default function BoardPresentationSummary({ report, options = [], quality
               {report.cost_variance_amount >= 0 ? '+' : ''}{formatCurrency(report.cost_variance_amount)}
             </p>
           ) : (
-            <p className="text-sm text-gray-500">Not specified</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Not specified</p>
           )}
         </div>
       </div>

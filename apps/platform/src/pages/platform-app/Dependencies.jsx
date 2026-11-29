@@ -106,7 +106,7 @@ export default function Dependencies() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading dependencies...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading dependencies...</p>
         </div>
       </div>
     );
@@ -120,7 +120,7 @@ export default function Dependencies() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Link2 className="h-8 w-8 text-purple-400" />
-              <h1 className="text-3xl font-bold text-gray-100">Dependencies</h1>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Dependencies</h1>
             </div>
             <button
               onClick={() => navigate('/platform/dependencies/create')}
@@ -130,7 +130,7 @@ export default function Dependencies() {
               Create Dependency
             </button>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Manage inter-project dependencies and track their impacts
           </p>
         </div>
@@ -138,33 +138,33 @@ export default function Dependencies() {
         {/* Stats */}
         {stats && (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Network className="h-6 w-6 text-purple-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.total || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.total || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Total Dependencies</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Total Dependencies</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <AlertTriangle className="h-6 w-6 text-red-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.critical || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.critical || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Critical Dependencies</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Critical Dependencies</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <CheckCircle className="h-6 w-6 text-green-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.resolved || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.resolved || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Resolved</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Resolved</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Link2 className="h-6 w-6 text-yellow-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.active || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.active || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Active</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Active</p>
             </div>
           </div>
         )}
@@ -172,13 +172,13 @@ export default function Dependencies() {
         {/* Search */}
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search dependencies..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
           </div>
         </div>
@@ -187,7 +187,7 @@ export default function Dependencies() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading dependencies...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading dependencies...</p>
           </div>
         ) : loadError ? (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
@@ -195,10 +195,10 @@ export default function Dependencies() {
             <p className="text-gray-700 dark:text-gray-200">{loadError}</p>
           </div>
         ) : filteredDependencies.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <Link2 className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-300 mb-2">No Dependencies Found</h3>
-            <p className="text-gray-500 mb-6">
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Dependencies Found</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6">
               {searchTerm ? 'No dependencies match your search.' : 'Get started by creating your first dependency.'}
             </p>
             {!searchTerm && (
@@ -211,7 +211,7 @@ export default function Dependencies() {
             )}
           </div>
         ) : (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
               <table className="w-full table-fixed">
                 <colgroup>
                   <col className="w-10" />
@@ -222,29 +222,29 @@ export default function Dependencies() {
                   <col className="w-24" />
                   <col className="w-28" />
                 </colgroup>
-                <thead className="bg-gray-700/50">
+                <thead className="bg-gray-100 dark:bg-gray-700/50">
                   <tr>
                 <TableRowNumberHeader className="!normal-case !px-2" />
-                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-300 uppercase">Source Project</th>
-                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-300 uppercase">Target Project</th>
-                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-300 uppercase">Type</th>
-                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-300 uppercase">Status</th>
-                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-300 uppercase">Criticality</th>
-                    <th className="px-2 py-2 text-right text-xs font-medium text-gray-300 uppercase">Actions</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Source Project</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Target Project</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Type</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Status</th>
+                    <th className="px-2 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Criticality</th>
+                    <th className="px-2 py-2 text-right text-xs font-medium text-gray-700 dark:text-gray-300 uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-700">
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {filteredDependencies.map((dep, index) => (
                     <tr
                       key={dep.id}
                       onClick={() => openDependency(dep)}
-                      className="hover:bg-gray-700/30 cursor-pointer"
+                      className="hover:bg-gray-100 dark:hover:bg-gray-700/30 cursor-pointer"
                     >
                       <TableRowNumberCell number={getDisplayRowNumber(index)} className="!px-2" />
-                      <td className="px-2 py-2 text-sm text-gray-100 break-words">
+                      <td className="px-2 py-2 text-sm text-gray-900 dark:text-gray-100 break-words">
                         {dependencyPartyLabel(dep.source_project, dep.external_dependency)}
                       </td>
-                      <td className="px-2 py-2 text-sm text-gray-100 break-words">
+                      <td className="px-2 py-2 text-sm text-gray-900 dark:text-gray-100 break-words">
                         {dependencyPartyLabel(dep.target_project, dep.external_dependency)}
                       </td>
                       <td className="px-2 py-2">

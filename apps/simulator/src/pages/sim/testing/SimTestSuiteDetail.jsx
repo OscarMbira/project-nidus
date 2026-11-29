@@ -48,7 +48,7 @@ function Detail({ suiteId }) {
   }, [suiteId])
 
   if (err) return <p className="text-red-400">{err}</p>
-  if (!suite) return <p className="text-gray-500">Loading…</p>
+  if (!suite) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const cases = suite.test_cases || []
 
@@ -65,7 +65,7 @@ function Detail({ suiteId }) {
       <div className="rounded-xl border border-gray-800 p-4">
         <h2 className="text-xl font-bold text-white">{suite.name}</h2>
         <p className="text-sm text-gray-400 mt-1">{suite.description}</p>
-        <p className="text-xs text-gray-500 mt-2">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
           {suite.suite_type} · {suite.status}
         </p>
       </div>
@@ -95,7 +95,7 @@ function Detail({ suiteId }) {
         {cases.map((c) => (
           <li key={c.id} className="rounded-lg border border-gray-800 px-3 py-2 flex justify-between">
             <span className="text-gray-200">
-              <span className="text-gray-500 text-xs mr-2">{c.test_case_ref}</span>
+              <span className="text-gray-500 dark:text-gray-400 text-xs mr-2">{c.test_case_ref}</span>
               {c.title}
             </span>
             <Link to={`${SIM_TESTING_BASE}/cases/${testCaseDetailPathSegment(c)}`} className="text-emerald-400 text-sm">

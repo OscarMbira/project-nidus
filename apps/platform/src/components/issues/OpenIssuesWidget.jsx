@@ -261,9 +261,9 @@ export default function OpenIssuesWidget({ projectId, onViewRegister }) {
 
       {stats.total === 0 ? (
         <div className="text-center py-8">
-          <AlertCircle className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-500 mb-3" />
+          <AlertCircle className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-400 mb-3" />
           <p className="text-gray-500 dark:text-gray-400">No open issues</p>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">All issues are resolved</p>
+          <p className="text-sm text-gray-400 dark:text-gray-400 mt-1">All issues are resolved</p>
         </div>
       ) : displayRows.length === 0 ? (
         <div className="text-center py-8">

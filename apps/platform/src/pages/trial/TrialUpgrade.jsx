@@ -318,7 +318,7 @@ const TrialUpgrade = () => {
                   onChange={(e) => setMemberCount(parseInt(e.target.value))}
                   className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none"
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   Minimum {selectedPlan.member_limit} members included
                 </p>
               </div>

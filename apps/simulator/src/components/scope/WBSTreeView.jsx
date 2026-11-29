@@ -31,7 +31,7 @@ function Row({ node, byParent, depth, expanded, toggle, canEdit, onEdit, onDelet
         ) : (
           <span className="w-5" />
         )}
-        <span className="font-mono text-xs text-gray-500">{node.wbs_code || '—'}</span>
+        <span className="font-mono text-xs text-gray-500 dark:text-gray-400">{node.wbs_code || '—'}</span>
         <span className="flex-1 font-medium text-gray-100">{node.title}</span>
         {canEdit && (
           <span className="flex gap-1">

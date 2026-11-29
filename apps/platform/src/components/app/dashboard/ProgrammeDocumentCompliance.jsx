@@ -127,7 +127,7 @@ const ProgrammeDocumentCompliance = memo(function ProgrammeDocumentCompliance({
       {/* Storage Usage */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
         <div className="flex items-center gap-3 mb-4">
-          <HardDrive className="h-5 w-5 text-gray-500" />
+          <HardDrive className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Programme Storage Usage</h3>
         </div>
         <div className="space-y-2">
@@ -154,7 +154,7 @@ const ProgrammeDocumentCompliance = memo(function ProgrammeDocumentCompliance({
       {/* Audit Readiness */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
         <div className="flex items-center gap-3 mb-4">
-          <TrendingUp className="h-5 w-5 text-gray-500" />
+          <TrendingUp className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Audit Readiness</h3>
         </div>
         <div className="flex items-center gap-4">

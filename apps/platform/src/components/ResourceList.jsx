@@ -50,7 +50,7 @@ export default function ResourceList({ resources, onEdit, onRefresh }) {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
         <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
         <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Resources yet</p>
-        <p className="text-gray-400 dark:text-gray-500 text-sm">Create your first resource to get started</p>
+        <p className="text-gray-400 dark:text-gray-400 text-sm">Create your first resource to get started</p>
       </div>
     )
   }
@@ -97,7 +97,7 @@ export default function ResourceList({ resources, onEdit, onRefresh }) {
                       </div>
                     )}
                     {resource.resource_category && (
-                      <div className="text-xs text-gray-400 dark:text-gray-500">
+                      <div className="text-xs text-gray-400 dark:text-gray-400">
                         {resource.resource_category}
                       </div>
                     )}

@@ -72,8 +72,8 @@ export default function DirectMessages() {
           </li>
         ))}
       </ul>
-      {peers.length === 0 && <p className="text-sm text-gray-500">No project peers found yet.</p>}
-      <Link to={`${basePath}/messages`} className="inline-block mt-6 text-cyan-600 dark:text-cyan-400 text-sm">
+      {peers.length === 0 && <p className="text-sm text-gray-500 dark:text-gray-400">No project peers found yet.</p>}
+      <Link to={`${basePath}/messages`} className="inline-block mt-6 text-cyan-700 dark:text-cyan-400 text-sm">
         ← Back to hub
       </Link>
     </div>

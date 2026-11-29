@@ -60,7 +60,7 @@ export default function SimulationRunDashboard() {
     await load()
   }
 
-  if (!run) return <div className="p-8 text-center text-gray-500">Loading run…</div>
+  if (!run) return <div className="p-8 text-center text-gray-500 dark:text-gray-400">Loading run…</div>
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">

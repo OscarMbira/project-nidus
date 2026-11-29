@@ -261,8 +261,8 @@ function StakeholderRelationshipsBody({ projectId, stakeholderId = null }) {
                 </span>
                 {rel.notes && <span className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[200px]" title={rel.notes}>{rel.notes}</span>}
                 <div className="ml-auto flex gap-1">
-                  <button type="button" onClick={() => handleEdit(rel)} className="p-1.5 rounded text-gray-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Edit"><Pencil className="h-4 w-4" /></button>
-                  <button type="button" onClick={() => handleDelete(rel.id)} disabled={deletingId === rel.id} className="p-1.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-50" title="Delete"><Trash2 className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => handleEdit(rel)} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Edit"><Pencil className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => handleDelete(rel.id)} disabled={deletingId === rel.id} className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-50" title="Delete"><Trash2 className="h-4 w-4" /></button>
                 </div>
               </div>
             ))}

@@ -56,7 +56,7 @@ export default function TemplateUpdateNotifications() {
               <div>
                 <p className="font-medium text-gray-900 dark:text-white">{details[n.id] || 'Template'}</p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{n.message}</p>
-                <p className="text-xs text-gray-500 mt-2">{n.created_at ? new Date(n.created_at).toLocaleString() : ''}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">{n.created_at ? new Date(n.created_at).toLocaleString() : ''}</p>
               </div>
               <button type="button" onClick={() => dismiss(n.id)} className="self-start text-sm text-violet-600">
                 Dismiss

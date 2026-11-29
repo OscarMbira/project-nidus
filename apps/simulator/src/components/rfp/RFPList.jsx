@@ -26,11 +26,11 @@ const RFPListRow = memo(function RFPListRow({ rfp, readOnly, deletingId, onView,
       <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{rfp.loaded_date || '-'}</td>
       <td className="px-4 py-3 text-right">
         <div className="flex justify-end gap-1">
-          <button onClick={() => onView(rfp.id)} className="p-2 text-gray-500 hover:text-blue-600" title="View"><Eye className="w-4 h-4" /></button>
+          <button onClick={() => onView(rfp.id)} className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600" title="View"><Eye className="w-4 h-4" /></button>
           {!readOnly && (
             <>
-              <button onClick={() => onEdit(rfp.id)} className="p-2 text-gray-500 hover:text-blue-600" title="Edit"><Edit className="w-4 h-4" /></button>
-              <button onClick={() => onDelete(rfp.id)} disabled={deletingId === rfp.id} className="p-2 text-gray-500 hover:text-red-600 disabled:opacity-50" title="Delete"><Trash2 className="w-4 h-4" /></button>
+              <button onClick={() => onEdit(rfp.id)} className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600" title="Edit"><Edit className="w-4 h-4" /></button>
+              <button onClick={() => onDelete(rfp.id)} disabled={deletingId === rfp.id} className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 disabled:opacity-50" title="Delete"><Trash2 className="w-4 h-4" /></button>
             </>
           )}
         </div>

@@ -108,9 +108,9 @@ function Detail({ defectId, isNew, projectId }) {
     }
   }, [defectId, isNew])
 
-  if (!projectId) return <p className="text-gray-500 text-sm">Select a project.</p>
+  if (!projectId) return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a project.</p>
   if (err) return <p className="text-red-400">{err}</p>
-  if (!isNew && !row) return <p className="text-gray-500">Loading…</p>
+  if (!isNew && !row) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const record = row || {}
 
@@ -208,7 +208,7 @@ function Detail({ defectId, isNew, projectId }) {
       {!isNew && row && (
         <div className="flex flex-wrap justify-between gap-2">
           <div>
-            <p className="text-xs text-gray-500">{row.defect_ref}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{row.defect_ref}</p>
             <h2 className="text-xl font-bold text-white flex flex-wrap items-center gap-2">
               {row.title}
               <DefectStatusBadge status={row.status} />

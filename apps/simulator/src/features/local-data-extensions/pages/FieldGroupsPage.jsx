@@ -136,7 +136,7 @@ export default function FieldGroupsPage() {
       </div>
 
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
         <table className="min-w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
           <thead className="bg-gray-50 dark:bg-gray-800">
@@ -163,7 +163,7 @@ export default function FieldGroupsPage() {
             {!groups.length && (
               <tr>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                <td colSpan={4} className="p-6 text-center text-gray-500">
+                <td colSpan={4} className="p-6 text-center text-gray-500 dark:text-gray-400">
                   No groups yet.
                 </td>
               </tr>

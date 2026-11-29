@@ -132,7 +132,7 @@ export default function LessonDetailView() {
   if (!lesson) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500">Lesson not found</p>
+        <p className="text-gray-500 dark:text-gray-400">Lesson not found</p>
       </div>
     );
   }
@@ -153,7 +153,7 @@ export default function LessonDetailView() {
           </button>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="font-mono text-sm text-gray-500">
+              <span className="font-mono text-sm text-gray-500 dark:text-gray-400">
                 {lesson.lesson_reference || `#${lesson.lesson_number || ''}`}
               </span>
               <LessonTypeBadge scope={lesson.lesson_scope || 'project'} />
@@ -302,26 +302,26 @@ export default function LessonDetailView() {
             </h3>
             <div className="space-y-3 text-sm">
               <div>
-                <span className="text-gray-500">Category:</span>
+                <span className="text-gray-500 dark:text-gray-400">Category:</span>
                 <span className="ml-2 font-medium text-gray-900 dark:text-white">
                   {lesson.lesson_category || 'N/A'}
                 </span>
               </div>
               <div>
-                <span className="text-gray-500">Priority:</span>
+                <span className="text-gray-500 dark:text-gray-400">Priority:</span>
                 <span className="ml-2 font-medium text-gray-900 dark:text-white capitalize">
                   {lesson.priority || 'N/A'}
                 </span>
               </div>
               <div>
-                <span className="text-gray-500">Date:</span>
+                <span className="text-gray-500 dark:text-gray-400">Date:</span>
                 <span className="ml-2 font-medium text-gray-900 dark:text-white">
                   {lesson.lesson_date ? new Date(lesson.lesson_date).toLocaleDateString() : 'N/A'}
                 </span>
               </div>
               {lesson.related_product_name && (
                 <div>
-                  <span className="text-gray-500">Product:</span>
+                  <span className="text-gray-500 dark:text-gray-400">Product:</span>
                   <span className="ml-2 font-medium text-gray-900 dark:text-white">
                     {lesson.related_product_name}
                   </span>
@@ -329,7 +329,7 @@ export default function LessonDetailView() {
               )}
               {lesson.created_by_user && (
                 <div>
-                  <span className="text-gray-500">Created by:</span>
+                  <span className="text-gray-500 dark:text-gray-400">Created by:</span>
                   <span className="ml-2 font-medium text-gray-900 dark:text-white">
                     {lesson.created_by_user.full_name}
                   </span>

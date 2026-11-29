@@ -151,7 +151,7 @@ export default function CustomFieldAdminBuilder({
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
             {initial?.id ? 'Edit field' : 'New field'}
           </h2>
-          <button type="button" className="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200" onClick={onClose}>
+          <button type="button" className="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200" onClick={onClose}>
             ✕
           </button>
         </div>
@@ -263,7 +263,7 @@ export default function CustomFieldAdminBuilder({
                 onChange={(opts) => setForm((f) => ({ ...f, options: opts }))}
               />
             ) : (
-              <p className="text-sm text-gray-500">Options apply to dropdown / multi-select types only.</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Options apply to dropdown / multi-select types only.</p>
             ))}
           {tab === 'preview' && <FieldPreviewPanel draft={draftPreview} />}
           {tab === 'audit' && (

@@ -19,7 +19,7 @@ export default function PlanHealthScoreCard({ score, loading, onRecalculate }) {
       <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">Schedule health</div>
       <div className="flex items-baseline justify-between gap-2">
         <span className={`text-3xl font-semibold tabular-nums ${color}`}>{v ?? '—'}</span>
-        <span className="text-sm text-gray-500">{label}</span>
+        <span className="text-sm text-gray-500 dark:text-gray-400">{label}</span>
       </div>
       {onRecalculate && (
         <button

@@ -327,7 +327,7 @@ export default function PowerInterestMatrix({ projectId, stakeholders = [], refr
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); onEditAnalysis({ projectId, stakeholderId, analysisRecord: hasAnalysis ? item : null }); }}
-                          className="flex-shrink-0 p-1 rounded text-gray-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
+                          className="flex-shrink-0 p-1 rounded text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
                           title="Edit analysis"
                         >
                           <Edit2 className="h-3.5 w-3.5" />

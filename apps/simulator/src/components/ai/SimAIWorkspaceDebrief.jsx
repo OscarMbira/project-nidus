@@ -20,7 +20,7 @@ export default function SimAIWorkspaceDebrief({
 
   if (!debrief && !runSummary) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-gray-500 p-8">
+      <div className="flex flex-col items-center justify-center h-full text-gray-500 dark:text-gray-400 p-8">
         <FileText className="w-12 h-12 mb-3 opacity-50" />
         <p className="text-sm">Select a debrief from the left or complete a simulation.</p>
       </div>

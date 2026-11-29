@@ -166,27 +166,27 @@ export default function OPADetail() {
       ) : (
       <dl className="grid sm:grid-cols-2 gap-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
         <div>
-          <dt className="text-xs uppercase text-gray-500">Type</dt>
+          <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">Type</dt>
           <dd className="text-gray-900 dark:text-white">{row.opa_type}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase text-gray-500">Status</dt>
+          <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">Status</dt>
           <dd className="text-gray-900 dark:text-white">{row.status}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase text-gray-500">Version</dt>
+          <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">Version</dt>
           <dd className="text-gray-900 dark:text-white">{row.version || '—'}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase text-gray-500">Category</dt>
+          <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">Category</dt>
           <dd className="text-gray-900 dark:text-white">{row.category?.name || '—'}</dd>
         </div>
         <div className="sm:col-span-2">
-          <dt className="text-xs uppercase text-gray-500">Description</dt>
+          <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">Description</dt>
           <dd className="text-gray-900 dark:text-white whitespace-pre-wrap">{row.description || '—'}</dd>
         </div>
         <div className="sm:col-span-2">
-          <dt className="text-xs uppercase text-gray-500">Notes</dt>
+          <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">Notes</dt>
           <dd className="text-gray-900 dark:text-white whitespace-pre-wrap">{row.notes || '—'}</dd>
         </div>
       </dl>

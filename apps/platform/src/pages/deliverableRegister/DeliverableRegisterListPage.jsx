@@ -154,7 +154,7 @@ export default function DeliverableRegisterListPage() {
       </div>
 
       <div className="mb-3 relative max-w-md">
-        <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-500" />
+        <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-500 dark:text-gray-400" />
         <input
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1) }}

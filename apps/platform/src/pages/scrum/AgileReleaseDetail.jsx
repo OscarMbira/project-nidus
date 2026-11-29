@@ -130,13 +130,13 @@ export default function AgileReleaseDetail() {
       <>
       <div className="grid grid-cols-2 gap-4 mb-6 max-w-lg">
         <div className="rounded border border-gray-800 bg-gray-900 p-3">
-          <div className="text-xs text-gray-500">Points done / total</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">Points done / total</div>
           <div className="text-xl font-semibold">
             {donePts} / {totalPts}
           </div>
         </div>
         <div className="rounded border border-gray-800 bg-gray-900 p-3">
-          <div className="text-xs text-gray-500">Stories</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">Stories</div>
           <div className="text-xl font-semibold">{stories.length}</div>
         </div>
       </div>

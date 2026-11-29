@@ -59,7 +59,7 @@ export default function ProjectProfitability() {
             </Link>
             <div>
               <h1 className="text-xl font-bold">Profitability</h1>
-              <p className="text-sm text-gray-500">{project?.project_code} — {project?.project_name}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{project?.project_code} — {project?.project_name}</p>
             </div>
           </div>
           <ExportListMenu
@@ -74,15 +74,15 @@ export default function ProjectProfitability() {
         </div>
         <div className="grid sm:grid-cols-3 gap-3">
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-            <div className="text-xs text-gray-500">Total revenue</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Total revenue</div>
             <div className="text-2xl font-semibold tabular-nums">{revTotal.toFixed(2)}</div>
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-            <div className="text-xs text-gray-500">Total cost (actuals)</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Total cost (actuals)</div>
             <div className="text-2xl font-semibold tabular-nums">{costTotal.toFixed(2)}</div>
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-            <div className="text-xs text-gray-500">Gross profit / margin</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Gross profit / margin</div>
             <div className="text-2xl font-semibold tabular-nums">{gp.toFixed(2)} {margin != null ? `(${margin.toFixed(1)}%)` : ''}</div>
           </div>
         </div>

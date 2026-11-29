@@ -92,19 +92,19 @@ export default function SprintMetricsDashboard() {
       {forecast && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-            <p className="text-xs text-gray-500 uppercase">Avg velocity (last {forecast.sprintCount} sprints)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Avg velocity (last {forecast.sprintCount} sprints)</p>
             <p className="text-2xl font-semibold text-emerald-400">{forecast.avgVelocity}</p>
           </div>
           <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-            <p className="text-xs text-gray-500 uppercase">Remaining backlog (pts)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Remaining backlog (pts)</p>
             <p className="text-2xl font-semibold text-white">{forecast.remainingPoints}</p>
           </div>
           <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-            <p className="text-xs text-gray-500 uppercase">Sprints to clear (est.)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Sprints to clear (est.)</p>
             <p className="text-2xl font-semibold text-amber-400">
               {forecast.sprintsRemaining === null ? '—' : forecast.sprintsRemaining}
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Range {forecast.minVelocity}–{forecast.maxVelocity} pts/sprint
             </p>
           </div>
@@ -124,7 +124,7 @@ export default function SprintMetricsDashboard() {
                   style={{ height: `${h}%` }}
                   title={`${s.sprint_name}: ${v} pts`}
                 />
-                <span className="text-[10px] text-gray-500 truncate w-full text-center">{s.sprint_name}</span>
+                <span className="text-[10px] text-gray-500 dark:text-gray-400 truncate w-full text-center">{s.sprint_name}</span>
               </div>
             )
           })}
@@ -155,7 +155,7 @@ export default function SprintMetricsDashboard() {
           <div className="overflow-x-auto text-sm">
             <table className="w-full text-left">
               <thead>
-                <tr className="text-gray-500 border-b border-gray-800">
+                <tr className="text-gray-500 dark:text-gray-400 border-b border-gray-800">
                 <TableRowNumberHeader className="!normal-case" />
                   <th className="py-2">Sprint</th>
                   <th className="py-2">Committed</th>

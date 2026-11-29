@@ -31,7 +31,7 @@ const TypeTableRow = memo(function TypeTableRow({ type, onEdit, onDelete }) {
   return (
     <tr className="hover:bg-gray-750">
       <td className="px-6 py-4 whitespace-nowrap">
-        <span className="text-sm font-mono text-gray-300">{type.type_code}</span>
+        <span className="text-sm font-mono text-gray-700 dark:text-gray-300">{type.type_code}</span>
       </td>
       <td className="px-6 py-4">
         <div className="flex items-center gap-2">
@@ -41,11 +41,11 @@ const TypeTableRow = memo(function TypeTableRow({ type, onEdit, onDelete }) {
               style={{ backgroundColor: type.type_color }}
             ></div>
           )}
-          <span className="text-sm text-gray-100">{type.type_name}</span>
+          <span className="text-sm text-gray-900 dark:text-gray-100">{type.type_name}</span>
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <span className="text-sm text-gray-400">{type.type_category || '—'}</span>
+        <span className="text-sm text-gray-600 dark:text-gray-400">{type.type_category || '—'}</span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
         <span
@@ -234,15 +234,15 @@ function ProjectTypesBody() {
     <div className="mb-8">
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-gray-400 hover:text-gray-300 mb-4"
+        className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-300 mb-4"
       >
         <ArrowLeft className="h-5 w-5" />
         Back to PMO Admin
       </button>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-100">Project Types</h1>
-          <p className="mt-2 text-gray-400">Manage project type definitions</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Project Types</h1>
+          <p className="mt-2 text-gray-600 dark:text-gray-400">Manage project type definitions</p>
         </div>
         <button
           onClick={handleAdd}
@@ -260,7 +260,7 @@ function ProjectTypesBody() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
-          <p className="mt-4 text-gray-400">Loading project types...</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading project types...</p>
         </div>
       </div>
     );
@@ -274,15 +274,15 @@ function ProjectTypesBody() {
 
         {/* Form */}
         {showForm && (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-6 mb-6">
-            <h2 className="text-xl font-semibold text-gray-100 mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 mb-6">
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
               {editingType ? 'Edit Project Type' : 'Add Project Type'}
             </h2>
             <DetailAuditTabList activeTab={formTab} onChange={setFormTab} />
             {formTab === 'audit' ? (
               <div className="mt-4">
                 {!editingType ? (
-                  <p className="text-sm text-gray-400">Audit details appear after this project type is saved.</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Audit details appear after this project type is saved.</p>
                 ) : (
                   <AuditDetailsPanel description="Who created or changed this project type.">
                     <AuditCard title="Identity" description="How this type is labelled.">
@@ -306,27 +306,27 @@ function ProjectTypesBody() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.project_types.type_code" className="block text-sm font-medium text-gray-300 mb-2" required>
+                  <FieldLabelWithHelp helpKey="public.project_types.type_code" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
                     Type Code *
                   </FieldLabelWithHelp>
                   <input
                     type="text"
                     value={formData.type_code}
                     onChange={(e) => handleFormChange('type_code', e.target.value.toUpperCase().replace(/\s+/g, '_'))}
-                    className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="e.g., INTERNAL, CLIENT, R&D"
                     required
                   />
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.project_types.type_name" className="block text-sm font-medium text-gray-300 mb-2" required>
+                  <FieldLabelWithHelp helpKey="public.project_types.type_name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
                     Type Name *
                   </FieldLabelWithHelp>
                   <input
                     type="text"
                     value={formData.type_name}
                     onChange={(e) => handleFormChange('type_name', e.target.value)}
-                    className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="e.g., Internal Project, Client Project"
                     required
                   />
@@ -334,13 +334,13 @@ function ProjectTypesBody() {
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.project_types.type_description" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.project_types.type_description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Description
                 </FieldLabelWithHelp>
                 <textarea
                   value={formData.type_description}
                   onChange={(e) => handleFormChange('type_description', e.target.value)}
-                  className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   rows="3"
                   placeholder="Description of this project type"
                 />
@@ -348,37 +348,37 @@ function ProjectTypesBody() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.project_types.type_color" className="block text-sm font-medium text-gray-300 mb-2">
+                  <FieldLabelWithHelp helpKey="public.project_types.type_color" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Color
                   </FieldLabelWithHelp>
                   <input
                     type="color"
                     value={formData.type_color}
                     onChange={(e) => handleFormChange('type_color', e.target.value)}
-                    className="w-full h-10 bg-gray-700 border border-gray-600 rounded-lg cursor-pointer"
+                    className="w-full h-10 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer"
                   />
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.project_types.type_icon" className="block text-sm font-medium text-gray-300 mb-2">
+                  <FieldLabelWithHelp helpKey="public.project_types.type_icon" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Icon (Icon Name)
                   </FieldLabelWithHelp>
                   <input
                     type="text"
                     value={formData.type_icon}
                     onChange={(e) => handleFormChange('type_icon', e.target.value)}
-                    className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="e.g., folder, briefcase"
                   />
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.project_types.type_category" className="block text-sm font-medium text-gray-300 mb-2">
+                  <FieldLabelWithHelp helpKey="public.project_types.type_category" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Category
                   </FieldLabelWithHelp>
                   <input
                     type="text"
                     value={formData.type_category}
                     onChange={(e) => handleFormChange('type_category', e.target.value)}
-                    className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="e.g., internal, external, client"
                   />
                 </div>
@@ -390,9 +390,9 @@ function ProjectTypesBody() {
                   id="is_active"
                   checked={formData.is_active}
                   onChange={(e) => handleFormChange('is_active', e.target.checked)}
-                  className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-500"
+                  className="w-4 h-4 text-blue-600 bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500"
                 />
-                <FieldLabelWithHelp helpKey="public.project_types.is_active" htmlFor="is_active" className="text-sm text-gray-300">
+                <FieldLabelWithHelp helpKey="public.project_types.is_active" htmlFor="is_active" className="text-sm text-gray-700 dark:text-gray-300">
                   Active
                 </FieldLabelWithHelp>
               </div>
@@ -409,7 +409,7 @@ function ProjectTypesBody() {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg transition-colors"
                 >
                   <X className="h-4 w-4" />
                   Cancel
@@ -421,24 +421,24 @@ function ProjectTypesBody() {
         )}
 
         {/* Table */}
-        <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-700">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
               <thead className="bg-gray-750">
                 <tr>
                 <TableRowNumberHeader className="!normal-case" />
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Code</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Category</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Code</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Name</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Category</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
-              <tbody className="bg-gray-800 divide-y divide-gray-700">
+              <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {sortedTypes.length === 0 ? (
                   <tr>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td colSpan="5" className="px-6 py-8 text-center text-gray-400">
+                    <td colSpan="5" className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
                       No project types found. Click "Add Project Type" to create one.
                     </td>
                   </tr>

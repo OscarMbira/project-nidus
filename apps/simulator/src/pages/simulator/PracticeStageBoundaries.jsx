@@ -56,13 +56,13 @@ export default function PracticeStageBoundaries() {
           </button>
         </div>
         {reports.length === 0 ? (
-          <p className="text-gray-500">No end stage reports found</p>
+          <p className="text-gray-500 dark:text-gray-400">No end stage reports found</p>
         ) : (
           <div className="space-y-4">
             {reports.map((report) => (
               <div key={report.id} onClick={() => navigate(`/simulator/practice-end-stage-reports/${report.id}?projectId=${projectId}`)} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600">
                 <h3 className="font-semibold">{report.report_title}</h3>
-                <p className="text-sm text-gray-500">Date: {report.report_date}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Date: {report.report_date}</p>
               </div>
             ))}
           </div>

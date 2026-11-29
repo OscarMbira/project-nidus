@@ -61,26 +61,26 @@ export default function ProgrammeReportsPage() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <FileText className="h-8 w-8 text-blue-500" />
-            <h1 className="text-3xl font-bold text-gray-100">Programme Reports</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Programme Reports</h1>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Review formal reports generated for each programme, including status and approval details.
           </p>
         </div>
 
         {/* Selector & Filters */}
-        <div className="bg-gray-800 rounded-lg border border-gray-700 p-4 mb-6 space-y-3">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6 space-y-3">
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-gray-400" />
-              <span className="text-sm font-medium text-gray-200">
+              <Filter className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
                 Select Programme
               </span>
             </div>
             <select
               value={selectedProgrammeId}
               onChange={(e) => setSelectedProgrammeId(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm min-w-[240px]"
+              className="px-3 py-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm min-w-[240px]"
             >
               <option value="">Choose a programme…</option>
               {programmes.map((p) => (
@@ -94,7 +94,7 @@ export default function ProgrammeReportsPage() {
             <select
               value={filters.report_type}
               onChange={(e) => setFilters(f => ({ ...f, report_type: e.target.value }))}
-              className="px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm min-w-[180px]"
+              className="px-3 py-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm min-w-[180px]"
             >
               <option value="">All Report Types</option>
               <option value="highlight">Highlight</option>
@@ -105,7 +105,7 @@ export default function ProgrammeReportsPage() {
             <select
               value={filters.status}
               onChange={(e) => setFilters(f => ({ ...f, status: e.target.value }))}
-              className="px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm min-w-[160px]"
+              className="px-3 py-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm min-w-[160px]"
             >
               <option value="">All Statuses</option>
               <option value="draft">Draft</option>
@@ -125,21 +125,21 @@ export default function ProgrammeReportsPage() {
         {loading && selectedProgrammeId ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4" />
-            <p className="text-gray-400">Loading programme reports...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading programme reports...</p>
           </div>
         ) : !selectedProgrammeId ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center text-gray-400">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-600 dark:text-gray-400">
             Select a programme to see its reports.
           </div>
         ) : reports.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center text-gray-400">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-600 dark:text-gray-400">
             No reports found for the selected filters.
           </div>
         ) : (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-6 overflow-x-auto">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 overflow-x-auto">
             <table className="min-w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-400 border-b border-gray-700">
+                <tr className="text-left text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
                 <TableRowNumberHeader className="!normal-case" />
                   <th className="py-2 pr-4">Date</th>
                   <th className="py-2 pr-4">Type</th>
@@ -150,21 +150,21 @@ export default function ProgrammeReportsPage() {
               </thead>
               <tbody>
                 {reports.map((r, index) => (
-                  <tr key={r.id} className="border-b border-gray-800 last:border-0">
+                  <tr key={r.id} className="border-b border-gray-200 dark:border-gray-800 last:border-0">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td className="py-2 pr-4 text-gray-300">
+                    <td className="py-2 pr-4 text-gray-700 dark:text-gray-300">
                       {r.report_date || '—'}
                     </td>
-                    <td className="py-2 pr-4 text-gray-100 capitalize">
+                    <td className="py-2 pr-4 text-gray-900 dark:text-gray-100 capitalize">
                       {r.report_type || '—'}
                     </td>
-                    <td className="py-2 pr-4 text-gray-300 capitalize">
+                    <td className="py-2 pr-4 text-gray-700 dark:text-gray-300 capitalize">
                       {r.report_status || '—'}
                     </td>
-                    <td className="py-2 pr-4 text-gray-300">
+                    <td className="py-2 pr-4 text-gray-700 dark:text-gray-300">
                       {r.generated_by?.full_name || r.generated_by?.email || '—'}
                     </td>
-                    <td className="py-2 pr-4 text-gray-300">
+                    <td className="py-2 pr-4 text-gray-700 dark:text-gray-300">
                       {r.approved_by?.full_name || r.approved_by?.email || '—'}
                     </td>
                   </tr>

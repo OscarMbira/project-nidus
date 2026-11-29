@@ -111,7 +111,7 @@ export default function PracticeCommunicationPlans() {
         </select>
       </div>
 
-      {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div> : !selectedProjectId ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">Select a project.</div> : tab === 'plans' ? (plans.length === 0 ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">No communication plans yet.</div> : (
+      {loading ? <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div> : !selectedProjectId ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">Select a project.</div> : tab === 'plans' ? (plans.length === 0 ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">No communication plans yet.</div> : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border overflow-hidden">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead className="bg-gray-50 dark:bg-gray-700">
@@ -132,7 +132,7 @@ export default function PracticeCommunicationPlans() {
             </tbody>
           </table>
         </div>
-      )) : (log.length === 0 ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">No communication log yet.</div> : (
+      )) : (log.length === 0 ? <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">No communication log yet.</div> : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border overflow-hidden">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead className="bg-gray-50 dark:bg-gray-700">

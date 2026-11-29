@@ -20,7 +20,7 @@ export default function DependencyCard({ dependency, mode = 'view', onEdit, onDe
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <Link className="h-5 w-5 text-gray-400 dark:text-gray-500 shrink-0" aria-hidden />
+            <Link className="h-5 w-5 text-gray-400 dark:text-gray-400 shrink-0" aria-hidden />
             <h4 className="text-lg font-semibold text-gray-900 dark:text-white truncate">
               {dependency.dependency_name}
             </h4>
@@ -69,7 +69,7 @@ export default function DependencyCard({ dependency, mode = 'view', onEdit, onDe
               <button
                 type="button"
                 onClick={onEdit}
-                className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                 aria-label="Edit dependency"
               >
                 <Edit2 className="h-4 w-4" />

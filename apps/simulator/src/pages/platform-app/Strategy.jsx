@@ -92,7 +92,7 @@ export default function Strategy() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading strategy...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading strategy...</p>
         </div>
       </div>
     );
@@ -105,7 +105,7 @@ export default function Strategy() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Compass className="h-8 w-8 text-purple-400" />
-              <h1 className="text-3xl font-bold text-gray-100">Strategy</h1>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Strategy</h1>
             </div>
             <button
               onClick={() => navigate('/platform/strategy/create')}
@@ -115,18 +115,18 @@ export default function Strategy() {
               Create Objective
             </button>
           </div>
-          <p className="text-gray-400">Strategic planning and portfolio alignment</p>
+          <p className="text-gray-600 dark:text-gray-400">Strategic planning and portfolio alignment</p>
         </div>
 
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search objectives..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
           </div>
         </div>
@@ -134,13 +134,13 @@ export default function Strategy() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading objectives...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading objectives...</p>
           </div>
         ) : objectives.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <Compass className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-300 mb-2">No Strategic Objectives</h3>
-            <p className="text-gray-500 mb-6">
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Strategic Objectives</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6">
               {searchTerm ? 'No objectives match your search.' : 'Get started by creating your first strategic objective.'}
             </p>
             {!searchTerm && (
@@ -158,10 +158,10 @@ export default function Strategy() {
               <div
                 key={objective.id}
                 onClick={() => navigate(`/platform/strategy/${objective.id}`)}
-                className="bg-gray-800 rounded-lg border border-gray-700 p-6 hover:border-purple-500 transition-colors cursor-pointer"
+                className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:border-purple-500 transition-colors cursor-pointer"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-lg font-semibold text-gray-100">{objective.objective_name}</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{objective.objective_name}</h3>
                   {objective.objective_type && (
                     <span className="px-2 py-1 text-xs bg-cyan-900/30 text-cyan-300 rounded">
                       {objective.objective_type}
@@ -169,9 +169,9 @@ export default function Strategy() {
                   )}
                 </div>
                 {objective.objective_description && (
-                  <p className="text-gray-400 mb-4 line-clamp-2 text-sm">{objective.objective_description}</p>
+                  <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">{objective.objective_description}</p>
                 )}
-                <div className="flex items-center justify-between text-sm text-gray-500">
+                <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
                   <span className={objective.objective_status === 'active' ? 'text-green-400' : 'text-gray-600'}>
                     {objective.objective_status || 'Unknown'}
                   </span>

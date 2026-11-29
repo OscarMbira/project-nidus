@@ -286,7 +286,7 @@ export default function BenefitsReviewPlanList({ projectId: projectIdProp }) {
                           {viewPath ? (
                             <button
                               onClick={() => navigate(viewPath)}
-                              className="p-1.5 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
+                              className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                               title="View"
                             >
                               <Eye className="w-4 h-4" />

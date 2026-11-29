@@ -152,7 +152,7 @@ export default function ResourceCalendarOverviewPage() {
                           )}
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-400 dark:text-gray-500">Fully available</span>
+                        <span className="text-xs text-gray-400 dark:text-gray-400">Fully available</span>
                       )}
                     </td>
                     <td className="p-3">

@@ -139,7 +139,7 @@ export default function PWAInstallPrompt() {
                   <li>Scroll and tap &quot;Add to Home Screen&quot;.</li>
                   <li>Confirm the name, then tap Add.</li>
                 </ol>
-                <p className="text-gray-500">{iosInstructions.safari}</p>
+                <p className="text-gray-500 dark:text-gray-400">{iosInstructions.safari}</p>
               </div>
             ) : isAndroid ? (
               <div className="text-xs text-gray-400 mb-3 space-y-2">
@@ -184,7 +184,7 @@ export default function PWAInstallPrompt() {
           <button
             type="button"
             onClick={handleDismiss}
-            className="flex-shrink-0 text-gray-500 hover:text-gray-300"
+            className="flex-shrink-0 text-gray-500 dark:text-gray-400 hover:text-gray-300"
             aria-label="Close"
           >
             <X className="h-4 w-4" />

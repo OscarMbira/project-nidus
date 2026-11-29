@@ -205,7 +205,7 @@ function ResourceSkillsBody({ resourceId, onClose, onSave }) {
             <div className="text-center py-12">
               <Award className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Skills yet</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm mb-4">Add skills to track competencies</p>
+              <p className="text-gray-400 dark:text-gray-400 text-sm mb-4">Add skills to track competencies</p>
               <button
                 onClick={handleCreate}
                 className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2 mx-auto"

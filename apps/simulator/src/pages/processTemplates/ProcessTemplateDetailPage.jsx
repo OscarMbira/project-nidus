@@ -91,8 +91,8 @@ export default function ProcessTemplateDetailPage({ roleKey: roleKeyProp, sim: s
     return <div className="p-6 text-gray-400">Template not found.</div>
   }
 
-  if (loading) return <p className="p-6 text-gray-500">Loading…</p>
-  if (!row) return <p className="p-6 text-gray-500">Record not found.</p>
+  if (loading) return <p className="p-6 text-gray-500 dark:text-gray-400">Loading…</p>
+  if (!row) return <p className="p-6 text-gray-500 dark:text-gray-400">Record not found.</p>
 
   const isProcurementPlan = slug === 'procurement-management-plan'
   const recordKey = row.reference_code || row.id
@@ -195,19 +195,19 @@ export default function ProcessTemplateDetailPage({ roleKey: roleKeyProp, sim: s
       {activeTab === 'details' && (
       <dl className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/50 divide-y divide-gray-200 dark:divide-gray-800">
         <div className="px-4 py-3 grid grid-cols-3 gap-2">
-          <dt className="text-sm text-gray-500">Status</dt>
+          <dt className="text-sm text-gray-500 dark:text-gray-400">Status</dt>
           <dd className="col-span-2 text-sm text-gray-900 dark:text-gray-100 capitalize">{row.status}</dd>
         </div>
         <div className="px-4 py-3 grid grid-cols-3 gap-2">
-          <dt className="text-sm text-gray-500">Type</dt>
+          <dt className="text-sm text-gray-500 dark:text-gray-400">Type</dt>
           <dd className="col-span-2 text-sm text-gray-900 dark:text-gray-100">{row.is_master ? 'Master template' : 'Workspace copy'}</dd>
         </div>
         <div className="px-4 py-3 grid grid-cols-3 gap-2">
-          <dt className="text-sm text-gray-500">Description</dt>
+          <dt className="text-sm text-gray-500 dark:text-gray-400">Description</dt>
           <dd className="col-span-2 text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap">{row.description || '—'}</dd>
         </div>
         <div className="px-4 py-3 grid grid-cols-3 gap-2">
-          <dt className="text-sm text-gray-500">{isProcurementPlan ? 'Additional notes' : 'Document notes'}</dt>
+          <dt className="text-sm text-gray-500 dark:text-gray-400">{isProcurementPlan ? 'Additional notes' : 'Document notes'}</dt>
           <dd className="col-span-2 text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap">{row.document_data?.notes || '—'}</dd>
         </div>
       </dl>

@@ -67,7 +67,7 @@ export default function ProjectBudgetBaseline() {
           </Link>
           <div>
             <h1 className="text-xl font-bold">Budget baseline</h1>
-            <p className="text-sm text-gray-500">{project?.project_code} — {project?.project_name}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{project?.project_code} — {project?.project_name}</p>
           </div>
         </div>
         {canManage && !readOnlyExecutive && (
@@ -82,12 +82,12 @@ export default function ProjectBudgetBaseline() {
             <div key={r.id} className="p-4 flex justify-between gap-4">
               <div>
                 <div className="font-medium">{r.baseline_name} (v{r.version_number})</div>
-                <div className="text-xs text-gray-500">{r.locked_at ? `Locked ${r.locked_at}` : 'Not locked'}</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">{r.locked_at ? `Locked ${r.locked_at}` : 'Not locked'}</div>
               </div>
               <div className="text-sm text-gray-600 dark:text-gray-300 max-w-md truncate">{JSON.stringify(r.categories_snapshot)}</div>
             </div>
           ))}
-          {rows.length === 0 && <p className="p-6 text-center text-gray-500">No baselines yet.</p>}
+          {rows.length === 0 && <p className="p-6 text-center text-gray-500 dark:text-gray-400">No baselines yet.</p>}
         </div>
       </div>
     </div>

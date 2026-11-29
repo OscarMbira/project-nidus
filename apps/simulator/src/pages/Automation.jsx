@@ -196,7 +196,7 @@ export default function Automation() {
           <div className="text-center py-12">
             <Zap className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Automation Rules</p>
-            <p className="text-gray-400 dark:text-gray-500 text-sm mb-4">Create your first automation rule</p>
+            <p className="text-gray-400 dark:text-gray-400 text-sm mb-4">Create your first automation rule</p>
             <button
               onClick={() => navigate('/automation/create')}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2 mx-auto"

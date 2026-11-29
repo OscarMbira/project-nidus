@@ -78,7 +78,7 @@ export default function ValueStreamMap() {
         </button>
       </div>
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-4 h-64 relative">
-        <p className="text-xs text-gray-500 mb-2">Simplified canvas — extend nodes in map_data (JSON).</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Simplified canvas — extend nodes in map_data (JSON).</p>
         <div className="flex gap-8">
           <div className="border border-gray-700 rounded p-4 w-32 text-center text-sm">Request</div>
           <span className="self-center text-gray-600">→</span>

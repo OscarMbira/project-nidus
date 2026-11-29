@@ -81,7 +81,7 @@ export default function PushNotificationToggle() {
           {subscribed ? (
             <Bell className="h-5 w-5 text-blue-400 shrink-0" aria-hidden />
           ) : (
-            <BellOff className="h-5 w-5 text-gray-500 shrink-0" aria-hidden />
+            <BellOff className="h-5 w-5 text-gray-500 dark:text-gray-400 shrink-0" aria-hidden />
           )}
           <div>
             <p className="text-sm font-medium">Browser push</p>

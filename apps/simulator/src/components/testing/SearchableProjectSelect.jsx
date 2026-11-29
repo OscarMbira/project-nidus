@@ -62,7 +62,7 @@ export default function SearchableProjectSelect({
 
   return (
     <div ref={rootRef} className={`relative ${className}`}>
-      <label data-help="exempt" htmlFor={id} className="text-xs text-gray-500">
+      <label data-help="exempt" htmlFor={id} className="text-xs text-gray-500 dark:text-gray-400">
         {label}
       </label>
       <button
@@ -84,7 +84,7 @@ export default function SearchableProjectSelect({
           aria-label={label}
         >
           <div className="p-2 border-b border-gray-700 flex items-center gap-2">
-            <Search className="h-4 w-4 text-gray-500 shrink-0" aria-hidden />
+            <Search className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0" aria-hidden />
             <input
               id={searchId}
               type="search"
@@ -112,7 +112,7 @@ export default function SearchableProjectSelect({
               </button>
             </li>
             {filtered.length === 0 && (
-              <li className="px-3 py-2 text-sm text-gray-500">No projects match your search.</li>
+              <li className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">No projects match your search.</li>
             )}
             {filtered.map((p) => {
               const isSel = p.id === value

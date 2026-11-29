@@ -47,7 +47,7 @@ export default function GovernanceFrameworkList() {
           <table className="w-full text-sm"><thead className="bg-gray-800"><tr>{['#','Name','Version','Status','Created','Actions'].map(h=><th key={h} className="px-4 py-3 text-gray-400 font-medium text-left">{h}</th>)}</tr></thead>
           <tbody>{filtered.map((r,i)=>(
             <tr key={r.id} className="border-t border-gray-700 hover:bg-gray-700/40">
-              <td className="px-4 py-3 text-gray-500">{i+1}</td>
+              <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{i+1}</td>
               <td className="px-4 py-3 font-medium">{r.name}</td>
               <td className="px-4 py-3 text-gray-300">{r.version??'1.0'}</td>
               <td className="px-4 py-3 capitalize">{r.status??'active'}</td>

@@ -22,7 +22,7 @@ export default function ChannelSidebar({ basePath, channels, activeChannelId, ti
             <span className="truncate">{ch.name || ch.channel_type || 'Channel'}</span>
           </Link>
         ))}
-        {(!channels || !channels.length) && <p className="text-xs text-gray-500 px-2">No channels yet.</p>}
+        {(!channels || !channels.length) && <p className="text-xs text-gray-500 dark:text-gray-400 px-2">No channels yet.</p>}
       </nav>
     </aside>
   )

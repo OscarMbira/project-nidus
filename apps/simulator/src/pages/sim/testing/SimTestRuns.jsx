@@ -55,7 +55,7 @@ function Body({ projectId }) {
     load()
   }, [load])
 
-  if (!projectId) return <p className="text-gray-500 text-sm">Select a practice project.</p>
+  if (!projectId) return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a practice project.</p>
 
   return (
     <div className="space-y-4">
@@ -71,7 +71,7 @@ function Body({ projectId }) {
         <ExportListMenu columns={COLS} data={rows} baseFilename="practice_test_runs" disabled={!rows.length} />
       </div>
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
         <div className="rounded-xl border border-gray-800 overflow-x-auto">
           <table className="min-w-full text-sm">

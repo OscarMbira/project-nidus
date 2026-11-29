@@ -81,7 +81,7 @@ const VerifyOrganisation = () => {
               Please wait while we verify your organisation.
             </p>
             <div className="mt-6">
-              <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
+              <div className="flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                 <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
                 <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse delay-75" />
                 <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse delay-150" />
@@ -172,7 +172,7 @@ const VerifyOrganisation = () => {
               </button>
             </div>
 
-            <p className="text-xs text-gray-500 mt-6">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-6">
               Need help? Contact{' '}
               <a href="mailto:support@projectnidus.com" className="text-blue-400 hover:underline">
                 support@projectnidus.com

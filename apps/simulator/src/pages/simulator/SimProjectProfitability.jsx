@@ -75,15 +75,15 @@ export default function SimProjectProfitability() {
         </div>
         <div className="grid sm:grid-cols-3 gap-3 text-sm">
           <div className="border border-gray-800 rounded p-3">
-            <div className="text-xs text-gray-500">Revenue</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Revenue</div>
             <div className="text-xl font-semibold tabular-nums">{total.toFixed(2)}</div>
           </div>
           <div className="border border-gray-800 rounded p-3">
-            <div className="text-xs text-gray-500">Cost (actuals)</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Cost (actuals)</div>
             <div className="text-xl font-semibold tabular-nums">{cost.toFixed(2)}</div>
           </div>
           <div className="border border-gray-800 rounded p-3">
-            <div className="text-xs text-gray-500">Gross profit / margin</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Gross profit / margin</div>
             <div className="text-xl font-semibold tabular-nums">{gp.toFixed(2)} {margin != null ? `(${margin.toFixed(1)}%)` : ''}</div>
           </div>
         </div>

@@ -208,7 +208,7 @@ const OrganisationVerificationNotice = () => {
 
         {/* Additional Info */}
         <div className="mt-8 pt-6 border-t border-gray-700">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             The verification link will expire in 24 hours.
             <br />
             Make sure to verify your organisation before the link expires.

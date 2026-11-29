@@ -230,7 +230,7 @@ export default function StakeholderEngagementPage() {
       </div>
 
       {!projectId ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500">Select a project.</div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500 dark:text-gray-400">Select a project.</div>
       ) : view === 'board' ? (
         <>
           <div className="mb-6 flex flex-wrap items-center gap-3">

@@ -386,6 +386,7 @@ function AssignRolesToProjectsBody() {
                   </Link>
                 </div>
                 <select
+                  aria-label="Person"
                   value={selectedUser}
                   onChange={(e) => setSelectedUser(e.target.value)}
                   required

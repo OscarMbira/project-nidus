@@ -147,7 +147,7 @@ export default function ProductStatusAccountList({ projectId, routeKey, onCreate
       {/* Status Accounts Grid */}
       {filteredPSAs.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Package className="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
+          <Package className="w-16 h-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
             No Product Status Accounts Found
           </h3>

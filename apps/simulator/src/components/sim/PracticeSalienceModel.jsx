@@ -131,11 +131,11 @@ export default function PracticeSalienceModel({ practiceProjectId }) {
             <h4 className="font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-1">
               <Users className="h-4 w-4" />
               {SALIENCE_LABELS[cls] || cls}
-              <span className="text-xs font-normal text-gray-500">({(byClass[cls] || []).length})</span>
+              <span className="text-xs font-normal text-gray-500 dark:text-gray-400">({(byClass[cls] || []).length})</span>
             </h4>
             <ul className="space-y-1 text-sm text-gray-700 dark:text-gray-300">
               {(byClass[cls] || []).length === 0 ? (
-                <li className="italic text-gray-500">None</li>
+                <li className="italic text-gray-500 dark:text-gray-400">None</li>
               ) : (
                 (byClass[cls] || []).map((rec) => (
                   <li key={rec.id}>{rec.practice_stakeholder?.stakeholder_name || rec.practice_stakeholder_id || '—'}</li>

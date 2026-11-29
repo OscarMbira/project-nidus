@@ -80,7 +80,7 @@ export default function BurnupChart({
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="text-gray-400 dark:text-gray-500"
+          className="text-gray-400 dark:text-gray-400"
           strokeDasharray="4 2"
         />
         <path d={donePath} fill="none" stroke="currentColor" strokeWidth="2" className="text-emerald-500" />

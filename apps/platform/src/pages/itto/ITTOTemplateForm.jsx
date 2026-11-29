@@ -312,7 +312,7 @@ function ITTOTemplateFormBody({
               {inputs.map((row, idx) => (
                 <div key={row.id} className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-gray-500">Input {idx + 1}</span>
+                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Input {idx + 1}</span>
                     <button
                       type="button"
                       onClick={() => setInputs((prev) => prev.filter((_, i) => i !== idx))}
@@ -367,7 +367,7 @@ function ITTOTemplateFormBody({
               {tools.map((row, idx) => (
                 <div key={row.id} className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-gray-500">Item {idx + 1}</span>
+                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Item {idx + 1}</span>
                     <button
                       type="button"
                       onClick={() => setTools((prev) => prev.filter((_, i) => i !== idx))}
@@ -422,7 +422,7 @@ function ITTOTemplateFormBody({
               {outputs.map((row, idx) => (
                 <div key={row.id} className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-gray-500">Output {idx + 1}</span>
+                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Output {idx + 1}</span>
                     <button
                       type="button"
                       onClick={() => setOutputs((prev) => prev.filter((_, i) => i !== idx))}

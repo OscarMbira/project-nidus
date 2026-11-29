@@ -302,7 +302,7 @@ export default function QualityInspections() {
                           </div>
                         )}
                         {inspection.project && (
-                          <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                          <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                             {inspection.project.project_name}
                           </div>
                         )}

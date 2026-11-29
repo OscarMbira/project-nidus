@@ -59,7 +59,7 @@ export default function AIPlanGenerator() {
       <div className="max-w-2xl mx-auto">
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">AI plan generator</h1>
         <ProjectBar isSim={isSim} />
-        <p className="text-gray-500 text-sm mt-2">
+        <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
           Uses Edge Function <code className="text-gray-500 dark:text-gray-400">plan-ai-generate</code> when deployed. Sessions are stored for review.
         </p>
         {!projectId && <p className="text-amber-400/90 text-sm mt-4">Select a project.</p>}

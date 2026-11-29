@@ -355,7 +355,7 @@ export default function ITTOTemplateList({ isSim = false }) {
                           : col === 'created_at'
                             ? 'Created'
                             : col.replace('_', ' ')}
-                      <span className="text-xs text-gray-500" aria-hidden>
+                      <span className="text-xs text-gray-500 dark:text-gray-400" aria-hidden>
                         {getSortDirectionForColumn(col) === 'asc'
                           ? '↑'
                           : getSortDirectionForColumn(col) === 'desc'
@@ -378,8 +378,8 @@ export default function ITTOTemplateList({ isSim = false }) {
                   </td>
                   <td className="p-3 text-gray-700 dark:text-gray-300">{r.knowledge_area}</td>
                   <td className="p-3 text-gray-600 dark:text-gray-400">{r.status}</td>
-                  <td className="p-3 text-gray-500 dark:text-gray-500 text-xs">{r.created_at?.slice?.(0, 10) || '—'}</td>
-                  <td className="p-3 text-gray-500 dark:text-gray-500 text-xs">{r.updated_at?.slice?.(0, 10) || '—'}</td>
+                  <td className="p-3 text-gray-500 dark:text-gray-400 text-xs">{r.created_at?.slice?.(0, 10) || '—'}</td>
+                  <td className="p-3 text-gray-500 dark:text-gray-400 text-xs">{r.updated_at?.slice?.(0, 10) || '—'}</td>
                   <td className="p-3 text-right space-x-2">
                     {showCopy && (
                       <button type="button" className="text-sky-600 dark:text-sky-400" onClick={() => copyTemplateIdForProject(r)}>

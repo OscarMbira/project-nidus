@@ -105,7 +105,7 @@ export default function Benefits() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading benefits...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading benefits...</p>
         </div>
       </div>
     );
@@ -119,7 +119,7 @@ export default function Benefits() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Target className="h-8 w-8 text-blue-500" />
-              <h1 className="text-3xl font-bold text-gray-100">Benefits</h1>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Benefits</h1>
             </div>
             <button
               onClick={() => navigate('/platform/benefits/create')}
@@ -129,7 +129,7 @@ export default function Benefits() {
               Create Benefit
             </button>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Track and measure benefits realization across projects and programmes
           </p>
         </div>
@@ -137,33 +137,33 @@ export default function Benefits() {
         {/* Stats */}
         {stats && (
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Target className="h-6 w-6 text-blue-500" />
-                <span className="text-2xl font-bold text-gray-100">{stats.total_benefits || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.total_benefits || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Total Benefits</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Total Benefits</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <CheckCircle className="h-6 w-6 text-green-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.realized_benefits || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.realized_benefits || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Realized</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Realized</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <TrendingUp className="h-6 w-6 text-blue-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.in_progress_benefits || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.in_progress_benefits || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">In Progress</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">In Progress</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Clock className="h-6 w-6 text-yellow-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.planned_benefits || 0}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.planned_benefits || 0}</span>
               </div>
-              <p className="text-sm text-gray-400">Planned</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Planned</p>
             </div>
           </div>
         )}
@@ -171,13 +171,13 @@ export default function Benefits() {
         {/* Search */}
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search benefits..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>
@@ -186,13 +186,13 @@ export default function Benefits() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading benefits...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading benefits...</p>
           </div>
         ) : filteredBenefits.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <Target className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-300 mb-2">No Benefits Found</h3>
-            <p className="text-gray-500 mb-6">
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Benefits Found</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6">
               {searchTerm ? 'No benefits match your search.' : 'Get started by creating your first benefit.'}
             </p>
             {!searchTerm && (
@@ -210,10 +210,10 @@ export default function Benefits() {
               <div
                 key={benefit.id}
                 onClick={() => navigate(`/platform/benefits/${benefit.id}`)}
-                className="bg-gray-800 rounded-lg border border-gray-700 p-6 hover:border-blue-500 transition-colors cursor-pointer"
+                className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-500 transition-colors cursor-pointer"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-lg font-semibold text-gray-100 flex-1">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex-1">
                     {benefit.benefit_name}
                   </h3>
                   {benefit.benefit_type && (
@@ -223,7 +223,7 @@ export default function Benefits() {
                   )}
                 </div>
                 {benefit.benefit_description && (
-                  <p className="text-gray-400 mb-4 line-clamp-2 text-sm">
+                  <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">
                     {benefit.benefit_description}
                   </p>
                 )}
@@ -236,7 +236,7 @@ export default function Benefits() {
                     {benefit.benefit_status || 'Planned'}
                   </span>
                   {benefit.target_value && (
-                    <span className="text-gray-400">
+                    <span className="text-gray-600 dark:text-gray-400">
                       Target: {benefit.target_value}
                     </span>
                   )}

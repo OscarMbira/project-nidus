@@ -162,7 +162,7 @@ function LessonsReportAppendicesSectionBody({
                     <h4 className="font-semibold text-gray-900 dark:text-white">
                       {appendix.appendix_title}
                     </h4>
-                    <span className="text-xs text-gray-500 capitalize">
+                    <span className="text-xs text-gray-500 dark:text-gray-400 capitalize">
                       {appendix.appendix_type}
                     </span>
                   </div>

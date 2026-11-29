@@ -135,7 +135,7 @@ export default function StrategicObjectivesManager({ objectives = [], onEdit, on
                           </div>
                         )}
                         {objective.parent_objective && (
-                          <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                          <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                             Parent: {objective.parent_objective.objective_name}
                           </div>
                         )}

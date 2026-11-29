@@ -181,7 +181,7 @@ export default function RoleSelection() {
             Choose the role(s) that best describe your responsibilities in projects
           </p>
           {userEmail && (
-            <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
               Setting up account for: <span className="font-medium">{userEmail}</span>
             </p>
           )}

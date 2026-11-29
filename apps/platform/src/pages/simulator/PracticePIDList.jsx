@@ -48,7 +48,7 @@ export default function PracticePIDList() {
           </button>
         </div>
       </div>
-      {loading ? <div className="text-center py-12">Loading...</div> : pids.length === 0 ? <div className="text-center py-12 text-gray-500">No PIDs found</div> : (
+      {loading ? <div className="text-center py-12">Loading...</div> : pids.length === 0 ? <div className="text-center py-12 text-gray-500 dark:text-gray-400">No PIDs found</div> : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pids.map((pid, index) => (
             <div key={pid.id} onClick={() => navigate(`/simulator/practice-pids/${pid.id}?projectId=${projectId}`)} className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 cursor-pointer hover:shadow-lg">

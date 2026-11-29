@@ -288,7 +288,7 @@ function HighlightReportFormBody({
           )}
         </div>
         {!embedded && (
-          <button type="button" onClick={onCancel} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+          <button type="button" onClick={onCancel} className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
             <X className="h-5 w-5" />
           </button>
         )}

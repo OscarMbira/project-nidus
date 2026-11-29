@@ -160,7 +160,7 @@ export default function StakeholderAnalysisPage() {
       </div>
 
       {!projectId ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500">Select a project.</div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500 dark:text-gray-400">Select a project.</div>
       ) : view === 'matrix' ? (
         <PowerInterestMatrix
           projectId={projectId}
@@ -240,7 +240,7 @@ export default function StakeholderAnalysisPage() {
               ))}
             </tbody>
           </table>
-          {analysis.length === 0 && <div className="p-8 text-center text-gray-500">No analysis records. Add one from the button above.</div>}
+          {analysis.length === 0 && <div className="p-8 text-center text-gray-500 dark:text-gray-400">No analysis records. Add one from the button above.</div>}
         </div>
       )}
 

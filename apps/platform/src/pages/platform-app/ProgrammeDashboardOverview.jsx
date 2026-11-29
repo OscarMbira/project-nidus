@@ -15,7 +15,7 @@ function MetricCard({ title, value, subtitle, icon: Icon, iconBg, iconColor, onC
         <>
           {value}
           {subtitle != null && subtitle !== '' && (
-            <span className="block text-xs font-normal text-gray-500 mt-1">{subtitle}</span>
+            <span className="block text-xs font-normal text-gray-500 dark:text-gray-400 mt-1">{subtitle}</span>
           )}
         </>
       }
@@ -115,7 +115,7 @@ export default function ProgrammeDashboardOverview() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4" />
-          <p className="text-gray-400">Loading programme dashboard...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading programme dashboard...</p>
         </div>
       </div>
     )
@@ -134,9 +134,9 @@ export default function ProgrammeDashboardOverview() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <BarChart3 className="h-8 w-8 text-purple-400" />
-            <h1 className="text-3xl font-bold text-gray-100">Programme Dashboard</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Programme Dashboard</h1>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Portfolio-level overview of programme health, progress, and benefits realization.
           </p>
         </div>
@@ -220,19 +220,19 @@ export default function ProgrammeDashboardOverview() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4" />
-            <p className="text-gray-400">Loading programme breakdown...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading programme breakdown...</p>
           </div>
         ) : rollups.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-8 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-8 text-center">
             <Layers className="h-12 w-12 text-gray-600 mx-auto mb-3" />
-            <h3 className="text-lg font-semibold text-gray-300 mb-1">No Programmes Yet</h3>
-            <p className="text-gray-500 text-sm">
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-1">No Programmes Yet</h3>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">
               Create programmes and link projects to see per-programme breakdown and aggregated insights here.
             </p>
           </div>
         ) : (
           <>
-            <h2 id="programme-breakdown" className="text-lg font-semibold text-gray-200 mb-4 flex items-center gap-2">
+            <h2 id="programme-breakdown" className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
               <GitBranch className="h-5 w-5 text-purple-400" />
               By Programme
             </h2>
@@ -240,10 +240,10 @@ export default function ProgrammeDashboardOverview() {
               {rollups.map((row, index) => (
                 <div
                   key={row.programme_id}
-                  className="bg-gray-800 rounded-lg border border-gray-700 p-6 hover:border-blue-500 transition-colors"
+                  className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-500 transition-colors"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-semibold text-gray-100">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                       {row.programme_name || 'Unnamed Programme'}
                     </h3>
                     {row.programme_code && (
@@ -252,17 +252,17 @@ export default function ProgrammeDashboardOverview() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 mb-4">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
                     {row.total_projects || 0} projects • {row.active_projects || 0} active
                   </p>
-                  <div className="space-y-2 text-sm text-gray-300">
+                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                     <div className="flex items-center justify-between">
                       <span>Progress</span>
                       <span className="font-semibold">
                         {Math.round(row.average_progress_percentage ?? row.progress_percentage ?? 0)}%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                       <div
                         className="h-2 bg-green-500 rounded-full"
                         style={{ width: `${Math.min(100, Math.max(0, row.average_progress_percentage ?? row.progress_percentage ?? 0))}%` }}
@@ -276,7 +276,7 @@ export default function ProgrammeDashboardOverview() {
                           : 0}%
                       </span>
                     </div>
-                    <div className="flex items-center justify-between mt-1 text-xs text-gray-400">
+                    <div className="flex items-center justify-between mt-1 text-xs text-gray-600 dark:text-gray-400">
                       <span>Health score</span>
                       <span>{Math.round(Number(row.overall_health_score) || (row.total_projects > 0 ? ((row.green_projects ?? 0) / row.total_projects) * 100 : 0))}%</span>
                     </div>

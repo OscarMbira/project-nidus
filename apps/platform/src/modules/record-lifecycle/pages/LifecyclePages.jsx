@@ -422,9 +422,9 @@ export function AuthorisationReviewPage({ service }) {
         Review the record, then approve or reject with a mandatory justification.
       </p>
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : !row ? (
-        <p className="text-gray-500">This authorisation request was not found.</p>
+        <p className="text-gray-500 dark:text-gray-400">This authorisation request was not found.</p>
       ) : (
         <div className="space-y-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-6">
           <ApprovalChainDisplay progress={progress} />
@@ -475,7 +475,7 @@ export function MySubmittedRecordsPage({ service, title = 'My Submitted Records'
   return (
     <div className="p-4 md:p-6 max-w-6xl mx-auto">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">{title}</h1>
-      {!items.length && <p className="text-gray-500">No submitted records.</p>}
+      {!items.length && <p className="text-gray-500 dark:text-gray-400">No submitted records.</p>}
       <div className="space-y-6">
         {items.map((row) => (
           <div key={row.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900">
@@ -504,12 +504,12 @@ export function LifecycleDashboardPage({ service, title = 'Lifecycle Dashboard' 
         {configs.map((c) => (
           <div key={c.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900">
             <div className="font-medium text-gray-900 dark:text-white">{c.table_name}</div>
-            <p className="text-sm text-gray-500 mt-1">Approval: {c.approval_enabled ? 'On' : 'Off'}</p>
-            <p className="text-sm text-gray-500">Mode: {c.level_approval_mode}</p>
-            <p className="text-sm text-gray-500">History retention: {c.history_retention_days ?? 'Indefinite'} days</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Approval: {c.approval_enabled ? 'On' : 'Off'}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Mode: {c.level_approval_mode}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">History retention: {c.history_retention_days ?? 'Indefinite'} days</p>
           </div>
         ))}
-        {!configs.length && <p className="text-gray-500">No lifecycle rules configured yet.</p>}
+        {!configs.length && <p className="text-gray-500 dark:text-gray-400">No lifecycle rules configured yet.</p>}
       </div>
     </div>
   )
@@ -604,7 +604,7 @@ export function ApprovalChainsOverviewPage({ service, title = 'Approval Chains' 
           }))} />
         </div>
       ))}
-      {!rows.length && <p className="text-gray-500">No approval chains configured.</p>}
+      {!rows.length && <p className="text-gray-500 dark:text-gray-400">No approval chains configured.</p>}
     </div>
   )
 }
@@ -629,7 +629,7 @@ export function ArchiveRetentionRulesPage({ service, title = 'Archive Retention 
       <div className="overflow-x-auto">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="text-left text-gray-500 border-b border-gray-200 dark:border-gray-700">
+            <tr className="text-left text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
               <th className="py-2 pr-4">Table</th>
               <th className="py-2 pr-4">History days</th>
               <th className="py-2 pr-4">Regulatory ref</th>
@@ -647,7 +647,7 @@ export function ArchiveRetentionRulesPage({ service, title = 'Archive Retention 
             ))}
           </tbody>
         </table>
-        {!overrides.length && <p className="text-gray-500 mt-4">No archive overrides configured.</p>}
+        {!overrides.length && <p className="text-gray-500 dark:text-gray-400 mt-4">No archive overrides configured.</p>}
       </div>
     </div>
   )
@@ -677,7 +677,7 @@ export function ArchiveVaultPage({ service, title = 'Archive Vault' }) {
       {results.map((r) => (
         <div key={r.tableName} className="mb-4 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
           <div className="font-medium text-gray-900 dark:text-white">{r.label}</div>
-          <p className="text-sm text-gray-500">{r.records?.length || 0} archived records</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{r.records?.length || 0} archived records</p>
         </div>
       ))}
     </div>

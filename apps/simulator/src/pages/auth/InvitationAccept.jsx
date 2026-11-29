@@ -549,7 +549,7 @@ function InvitationAcceptBody() {
                     No further action is required. If this was a mistake, contact the person who invited you and ask them to send a new invitation.
                   </p>
                   {invitationId && (
-                    <p className="text-xs text-gray-500 dark:text-gray-500">Invitation ID: {invitationId}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Invitation ID: {invitationId}</p>
                   )}
                   <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
                     <Link to="/login" className="inline-flex justify-center px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-sm font-medium transition-colors">
@@ -565,7 +565,7 @@ function InvitationAcceptBody() {
           ) : (
             <div className="max-w-md w-full mx-auto text-center space-y-6">
               {invitationId && (
-                <p className="text-xs text-gray-500 dark:text-gray-500">Invitation ID: {invitationId}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Invitation ID: {invitationId}</p>
               )}
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link to="/login" className="inline-flex justify-center px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-sm font-medium transition-colors">

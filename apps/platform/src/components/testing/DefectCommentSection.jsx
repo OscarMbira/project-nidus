@@ -58,7 +58,7 @@ export default function DefectCommentSection({
           {comments.map((c) => (
             <li key={c.id} className="text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
               <p className="text-gray-700 dark:text-gray-200 whitespace-pre-wrap">{c.comment}</p>
-              <p className="text-[11px] text-gray-500 dark:text-gray-500 mt-1">{new Date(c.created_at).toLocaleString()}</p>
+              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">{new Date(c.created_at).toLocaleString()}</p>
             </li>
           ))}
         </ul>

@@ -49,7 +49,7 @@ export default function TestRunDetailPage({ mode }) {
         </AuditDetailsPanel>
       ) : (
       <>
-      <p className="text-sm text-gray-500 mb-4">Auto defects: {pack.run?.auto_defects_created ?? 0}</p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Auto defects: {pack.run?.auto_defects_created ?? 0}</p>
       <h2 className="font-medium mb-2">Results</h2>
       <ul className="text-sm space-y-1">
         {(pack.results || []).map((x) => (

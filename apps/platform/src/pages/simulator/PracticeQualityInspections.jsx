@@ -145,9 +145,9 @@ export default function PracticeQualityInspections() {
       {loading ? (
         <div className="flex justify-center py-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" /></div>
       ) : !selectedProjectId ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500">Select a practice project to view inspections.</div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500 dark:text-gray-400">Select a practice project to view inspections.</div>
       ) : inspections.length === 0 ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500">No practice quality inspections yet.</div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500 dark:text-gray-400">No practice quality inspections yet.</div>
       ) : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
@@ -168,7 +168,7 @@ export default function PracticeQualityInspections() {
                   <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-6 py-4">
                     <div className="text-sm font-medium text-gray-900 dark:text-white">{i.inspection_title}</div>
-                    {i.inspection_reference && <div className="text-xs text-gray-500">{i.inspection_reference}</div>}
+                    {i.inspection_reference && <div className="text-xs text-gray-500 dark:text-gray-400">{i.inspection_reference}</div>}
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-900 dark:text-white capitalize">{i.inspection_type?.replace('-', ' ') || '—'}</td>
                   <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">{i.inspection_date ? new Date(i.inspection_date).toLocaleDateString() : '—'}</td>

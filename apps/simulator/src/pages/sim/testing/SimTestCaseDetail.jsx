@@ -79,7 +79,7 @@ function Detail({ caseId, projectId }) {
     })()
   }, [projectId])
 
-  if (loading) return <p className="text-gray-500">Loading…</p>
+  if (loading) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
   if (err) return <p className="text-red-400">{err}</p>
   if (notFound || !tc) {
     return (
@@ -158,7 +158,7 @@ function Detail({ caseId, projectId }) {
       ) : (
         <>
           <div className="rounded-xl border border-gray-800 p-4 space-y-2">
-            <p className="text-xs text-gray-500">{tc.test_case_ref}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{tc.test_case_ref}</p>
             <h2 className="text-xl font-bold text-white">{tc.title}</h2>
             <p className="text-sm text-gray-300 whitespace-pre-wrap">{tc.description}</p>
           </div>
@@ -169,7 +169,7 @@ function Detail({ caseId, projectId }) {
                 <li key={s.id} className="border border-gray-800 rounded-lg p-2">
                   <span className="text-emerald-500 font-medium">{s.step_number}.</span> {s.action}
                   {s.expected_result && (
-                    <p className="text-xs text-gray-500 mt-1">Expect: {s.expected_result}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Expect: {s.expected_result}</p>
                   )}
                 </li>
               ))}

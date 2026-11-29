@@ -119,7 +119,7 @@ export default function SimMandateList() {
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
           <GraduationCap className="w-16 h-16 text-gray-400 mx-auto mb-4" />
           <p className="text-gray-600 dark:text-gray-400 mb-2">No practice mandates found</p>
-          <p className="text-sm text-gray-500 dark:text-gray-500 mb-4">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             Start learning by creating your first practice mandate
           </p>
           <button

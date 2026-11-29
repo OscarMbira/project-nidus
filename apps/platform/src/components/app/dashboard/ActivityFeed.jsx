@@ -142,7 +142,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
                   {activity.description && (
                     <p className="text-sm text-gray-400 mt-1">{activity.description}</p>
                   )}
-                  <div className="flex items-center gap-1 mt-2 text-xs text-gray-500">
+                  <div className="flex items-center gap-1 mt-2 text-xs text-gray-500 dark:text-gray-400">
                     <Clock className="w-3 h-3" />
                     <span>
                       {formatDistanceToNow(new Date(activity.created_at), { addSuffix: true })}

@@ -12,7 +12,7 @@ export default function ProcessTemplatesLogPanel({ groupId, roleKey }) {
         Logs
       </h2>
       {items.length === 0 ? (
-        <p className="text-sm text-gray-500">No additional logs for this group.</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">No additional logs for this group.</p>
       ) : (
         <ul className="space-y-1">
           {items.map((item) => {
@@ -27,7 +27,7 @@ export default function ProcessTemplatesLogPanel({ groupId, roleKey }) {
                     {item.label}
                   </Link>
                 ) : (
-                  <span className="block px-3 py-2 text-sm text-gray-500">{item.label}</span>
+                  <span className="block px-3 py-2 text-sm text-gray-500 dark:text-gray-400">{item.label}</span>
                 )}
               </li>
             )

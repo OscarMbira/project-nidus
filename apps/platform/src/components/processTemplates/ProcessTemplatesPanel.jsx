@@ -35,7 +35,7 @@ export default function ProcessTemplatesPanel({ groupId, roleKey, hubBase }) {
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     {t.kind === 'existing' || t.kind === 'partial' ? (
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-gray-500" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-gray-500 dark:text-gray-400" />
                     ) : (
                       <FileText className="h-3.5 w-3.5 shrink-0 text-blue-400" />
                     )}
@@ -46,14 +46,14 @@ export default function ProcessTemplatesPanel({ groupId, roleKey, hubBase }) {
                   </span>
                 </Link>
               ) : (
-                <span className="flex items-center gap-2 px-3 py-2 text-sm text-gray-500">{t.label}</span>
+                <span className="flex items-center gap-2 px-3 py-2 text-sm text-gray-500 dark:text-gray-400">{t.label}</span>
               )}
             </li>
           )
         })}
       </ul>
       {!canCreate && (
-        <p className="mt-3 text-xs text-gray-500 flex items-center gap-1">
+        <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
           <Copy className="h-3 w-3" />
           Open a template list to copy masters into your workspace.
         </p>

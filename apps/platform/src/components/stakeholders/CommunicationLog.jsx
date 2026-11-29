@@ -173,13 +173,13 @@ function CommunicationLogBody({ projectId }) {
                 </td>
                 <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
                   {log.next_action ? <span className="max-w-[140px] truncate block" title={log.next_action}>{log.next_action}</span> : '—'}
-                  {log.next_action_due_date && <div className="text-xs text-gray-500">{new Date(log.next_action_due_date).toLocaleDateString()}</div>}
+                  {log.next_action_due_date && <div className="text-xs text-gray-500 dark:text-gray-400">{new Date(log.next_action_due_date).toLocaleDateString()}</div>}
                 </td>
                 <td className="px-4 py-3 text-right">
                   <button
                     type="button"
                     onClick={() => openEdit(log)}
-                    className="p-1.5 rounded text-gray-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
+                    className="p-1.5 rounded text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
                     title="Edit response & effectiveness"
                   >
                     <Pencil className="h-4 w-4" />

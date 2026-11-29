@@ -154,7 +154,7 @@ export default function ProfilePictureSection({ db, accountId, initials, authUse
           Copy an image, click this box, then press Ctrl+V (or Cmd+V).
         </div>
       )}
-      <p className="mt-2 text-[11px] text-gray-400 dark:text-gray-500">PNG, JPEG, GIF, or WEBP — up to 2MB.</p>
+      <p className="mt-2 text-[11px] text-gray-400 dark:text-gray-400">PNG, JPEG, GIF, or WEBP — up to 2MB.</p>
     </div>
   )
 }

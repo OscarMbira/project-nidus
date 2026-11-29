@@ -95,7 +95,7 @@ export default function VendorListPage({ basePath = '/pm/procurement/vendors' })
     <div className="w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button aria-label="Back" onClick={() => navigate(-1)} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+          <button aria-label="Back" onClick={() => navigate(-1)} className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <Truck className="h-6 w-6 text-blue-600 dark:text-blue-400" />
@@ -148,7 +148,7 @@ export default function VendorListPage({ basePath = '/pm/procurement/vendors' })
                     <td className="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">
                       {row.vendor_name}
                       {row.is_active === false && (
-                        <span className="ml-2 text-xs text-gray-400 dark:text-gray-500">(inactive)</span>
+                        <span className="ml-2 text-xs text-gray-400 dark:text-gray-400">(inactive)</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-200">{row.category || '—'}</td>

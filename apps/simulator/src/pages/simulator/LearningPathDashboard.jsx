@@ -72,7 +72,7 @@ export default function LearningPathDashboard() {
             <div className="mt-3 h-2 rounded-full bg-gray-200 dark:bg-gray-700 max-w-md">
               <div className="h-full bg-blue-600 rounded-full" style={{ width: `${completion}%` }} />
             </div>
-            <p className="text-xs text-gray-500 mt-1">{completion}% complete · ~{path.estimated_hours}h estimated</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{completion}% complete · ~{path.estimated_hours}h estimated</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {modules.map((mod) => {
@@ -80,7 +80,7 @@ export default function LearningPathDashboard() {
               const status = row?.status || 'not_started';
               return (
                 <div key={mod.id} className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-                  <p className="text-xs text-gray-500 uppercase">{status.replace('_', ' ')}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">{status.replace('_', ' ')}</p>
                   <h3 className="font-semibold text-gray-900 dark:text-white">{mod.title}</h3>
                   <button
                     type="button"

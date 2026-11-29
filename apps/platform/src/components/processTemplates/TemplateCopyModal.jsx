@@ -45,21 +45,21 @@ export default function TemplateCopyModal({ open, onClose, slug, master, project
       <div
         role="dialog"
         aria-labelledby="copy-modal-title"
-        className="w-full max-w-md rounded-xl border border-gray-700 bg-gray-900 p-5 shadow-xl"
+        className="w-full max-w-md rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 shadow-xl"
       >
         <div className="flex items-start justify-between gap-2 mb-4">
-          <h2 id="copy-modal-title" className="text-lg font-semibold text-gray-100 flex items-center gap-2">
+          <h2 id="copy-modal-title" className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
             <Copy className="h-5 w-5 text-blue-400" />
             Copy template to workspace
           </h2>
-          <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-200" aria-label="Close">
+          <button type="button" onClick={onClose} className="text-gray-600 dark:text-gray-400 hover:text-gray-200" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <p className="text-sm text-gray-300 mb-1">
+        <p className="text-sm text-gray-700 dark:text-gray-300 mb-1">
           Master: <strong>{master.title || master.reference_code || master.id}</strong>
         </p>
-        <p className="text-xs text-gray-500 mb-4">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
           A draft copy will be created for your project. You can edit your copy without changing the master.
         </p>
         {!projectIdProp && (
@@ -71,7 +71,7 @@ export default function TemplateCopyModal({ open, onClose, slug, master, project
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm text-gray-300 hover:bg-gray-800"
+            className="px-4 py-2 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             Cancel
           </button>

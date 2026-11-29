@@ -35,7 +35,7 @@ export default function ConstraintValueInput({
 
   if (!category) {
     return (
-      <div className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 text-sm">
+      <div className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 text-sm">
         Select a category first
       </div>
     );
@@ -70,7 +70,7 @@ export default function ConstraintValueInput({
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                 {unit || units[0]}
               </span>
-              <ChevronDown className="w-3 h-3 text-gray-500" />
+              <ChevronDown className="w-3 h-3 text-gray-500 dark:text-gray-400" />
             </button>
 
             {unitDropdownOpen && (

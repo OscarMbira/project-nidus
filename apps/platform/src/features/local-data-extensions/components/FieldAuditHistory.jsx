@@ -24,7 +24,7 @@ export default function FieldAuditHistory({ platformDb, accountId }) {
     }
   }, [platformDb, accountId])
 
-  if (loading) return <p className="text-sm text-gray-500">Loading…</p>
+  if (loading) return <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
 
   return (
     <ul className="divide-y divide-gray-200 dark:divide-gray-700 text-sm">
@@ -36,7 +36,7 @@ export default function FieldAuditHistory({ platformDb, accountId }) {
           </span>
         </li>
       ))}
-      {!rows.length && <li className="py-4 text-gray-500">No audit entries.</li>}
+      {!rows.length && <li className="py-4 text-gray-500 dark:text-gray-400">No audit entries.</li>}
     </ul>
   )
 }

@@ -209,7 +209,7 @@ export default function PracticeStakeholderAssessmentMatrixPage() {
           <div className="flex-1 min-w-[200px] max-w-md">
             <label data-help="exempt" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search</label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
               <input
                 type="search"
                 value={search}
@@ -222,7 +222,7 @@ export default function PracticeStakeholderAssessmentMatrixPage() {
       </div>
 
       {!projectId ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border p-12 text-center text-gray-500 dark:text-gray-400">
           Select a practice project.
         </div>
       ) : view === 'matrix' ? (

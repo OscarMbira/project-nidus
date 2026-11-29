@@ -18,9 +18,9 @@ export default function SimAIWorkspaceHistory({ debriefs, selectedDebriefId, onS
         </button>
       </div>
       <div className="flex-1 overflow-y-auto p-2">
-        <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Debriefs</p>
+        <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-2">Debriefs</p>
         {!debriefs?.length ? (
-          <p className="text-xs text-gray-500 px-2">No debriefs yet. Complete a simulation to see them here.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 px-2">No debriefs yet. Complete a simulation to see them here.</p>
         ) : (
           <div className="space-y-1">
             {debriefs.map((d) => (

@@ -214,7 +214,7 @@ function MenuRows({
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                   <label data-help="exempt" className="flex cursor-pointer items-center gap-1 text-sm text-gray-700 dark:text-gray-300">
-                    <Eye className="h-4 w-4 text-gray-500" />
+                    <Eye className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     <input
                       type="checkbox"
                       aria-label={`Can see ${node.menu_label || node.label || "this menu"}`}
@@ -225,7 +225,7 @@ function MenuRows({
                     />
                   </label>
                   <label data-help="exempt" className="flex cursor-pointer items-center gap-1 text-sm text-gray-700 dark:text-gray-300">
-                    <MousePointer2 className="h-4 w-4 text-gray-500" />
+                    <MousePointer2 className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     <input
                       type="checkbox"
                       aria-label={`Can use ${node.menu_label || node.label || "this menu"}`}

@@ -51,7 +51,7 @@ function Section({ title, children, className = '' }) {
 
 function ProseBlock({ text }) {
   if (!text || !String(text).trim()) {
-    return <p className="text-sm text-gray-400 dark:text-gray-500 italic">Not specified</p>
+    return <p className="text-sm text-gray-400 dark:text-gray-400 italic">Not specified</p>
   }
   return <div className="text-sm leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{text}</div>
 }
@@ -235,7 +235,7 @@ export default function TestCaseDetailPage({ pathPrefix, mode }) {
 
         <Section title="Test steps">
           {steps.length === 0 ? (
-            <p className="text-sm text-gray-400 dark:text-gray-500 italic">No steps recorded</p>
+            <p className="text-sm text-gray-400 dark:text-gray-400 italic">No steps recorded</p>
           ) : (
             <ol className="space-y-3">
               {steps.map((s, idx) => (
@@ -272,7 +272,7 @@ export default function TestCaseDetailPage({ pathPrefix, mode }) {
 
         <Section title="Test data">
           {!testData || (typeof testData === 'object' && Object.keys(testData).length === 0) ? (
-            <p className="text-sm text-gray-400 dark:text-gray-500 italic">No structured test data</p>
+            <p className="text-sm text-gray-400 dark:text-gray-400 italic">No structured test data</p>
           ) : (
             <pre className="text-xs font-mono p-3 rounded-lg bg-gray-100 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 overflow-x-auto whitespace-pre-wrap break-words">
               {typeof testData === 'string' ? testData : JSON.stringify(testData, null, 2)}
@@ -293,14 +293,14 @@ export default function TestCaseDetailPage({ pathPrefix, mode }) {
             {row.vitest_spec_path && <MetaItem label="Vitest">{row.vitest_spec_path}</MetaItem>}
             {row.database_test_path && <MetaItem label="Database test">{row.database_test_path}</MetaItem>}
             {!row.automation_key && !row.playwright_spec_path && !row.vitest_spec_path && !row.database_test_path && (
-              <p className="text-sm text-gray-400 dark:text-gray-500 italic">No automation paths set</p>
+              <p className="text-sm text-gray-400 dark:text-gray-400 italic">No automation paths set</p>
             )}
           </dl>
         </Section>
 
         <Section title="Tags">
           {tags.length === 0 ? (
-            <p className="text-sm text-gray-400 dark:text-gray-500 italic">No tags</p>
+            <p className="text-sm text-gray-400 dark:text-gray-400 italic">No tags</p>
           ) : (
             <ul className="flex flex-wrap gap-1.5">
               {tags.map((t) => (

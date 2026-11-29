@@ -133,7 +133,7 @@ function ScheduleManagementPlanBody() {
     }
   }
 
-  if (!projectId) return <p className="p-6 text-gray-500">Missing project.</p>
+  if (!projectId) return <p className="p-6 text-gray-500 dark:text-gray-400">Missing project.</p>
   if (loading) return <div className="flex min-h-[40vh] items-center justify-center">Loading…</div>
 
   const exportPayload = { ...form }

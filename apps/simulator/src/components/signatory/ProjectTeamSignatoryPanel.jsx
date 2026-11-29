@@ -39,7 +39,7 @@ function slotsForSave(slots) {
 }
 
 function ReadOnlySummary({ label, config, loading }) {
-  if (loading) return <p className="text-xs text-gray-400 dark:text-gray-500">Loading…</p>
+  if (loading) return <p className="text-xs text-gray-400 dark:text-gray-400">Loading…</p>
   if (!config) return null
   const { mode, slots } = config
   return (
@@ -193,7 +193,7 @@ function ScopeEditor({ title, icon: Icon, scopeType, scopeId, accountId, documen
         </p>
       )}
       {loading ? (
-        <p className="text-xs text-gray-400 dark:text-gray-500">Loading…</p>
+        <p className="text-xs text-gray-400 dark:text-gray-400">Loading…</p>
       ) : mode === 'custom' ? (
         <>
           <ul className="space-y-2">

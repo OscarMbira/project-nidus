@@ -119,7 +119,7 @@ export default function ProgrammeEVMLandingPage() {
             </tbody>
           </table>
           {selected && rollup.length === 0 && (
-            <p className="p-6 text-center text-gray-500">No EVM data for projects in this programme.</p>
+            <p className="p-6 text-center text-gray-500 dark:text-gray-400">No EVM data for projects in this programme.</p>
           )}
         </div>
       </div>

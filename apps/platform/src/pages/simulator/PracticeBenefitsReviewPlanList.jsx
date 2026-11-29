@@ -164,7 +164,7 @@ export default function PracticeBenefitsReviewPlanList() {
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-10 text-center">
           <FileText className="w-12 h-12 text-gray-400 mx-auto mb-3" />
           <p className="text-gray-600 dark:text-gray-400 mb-2">No practice benefits review plans found</p>
-          <p className="text-sm text-gray-500 dark:text-gray-500 mb-4">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             Create your first plan to get started.
           </p>
           <button
@@ -226,7 +226,7 @@ export default function PracticeBenefitsReviewPlanList() {
                                 : `/simulator/practice-benefits-review-plans/${p.id}`
                             )
                           }
-                          className="p-1.5 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
+                          className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                           title="View"
                         >
                           <Eye className="w-4 h-4" />
@@ -239,7 +239,7 @@ export default function PracticeBenefitsReviewPlanList() {
                                 : `/simulator/practice-benefits-review-plans/${p.id}/edit`
                             )
                           }
-                          className="p-1.5 text-gray-500 hover:text-green-600 dark:hover:text-green-400"
+                          className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400"
                           title="Edit"
                         >
                           <Edit className="w-4 h-4" />
@@ -247,7 +247,7 @@ export default function PracticeBenefitsReviewPlanList() {
                         <button
                           onClick={() => handleDelete(p.id)}
                           disabled={deleting === p.id}
-                          className="p-1.5 text-gray-500 hover:text-red-600 dark:hover:text-red-400 disabled:opacity-40"
+                          className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 disabled:opacity-40"
                           title="Delete"
                         >
                           <Trash2 className="w-4 h-4" />

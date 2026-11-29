@@ -64,7 +64,7 @@ function Detail({ runId }) {
   }, [runId])
 
   if (err) return <p className="text-red-400">{err}</p>
-  if (!run) return <p className="text-gray-500">Loading…</p>
+  if (!run) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const sections = [
     {
@@ -137,7 +137,7 @@ function Detail({ runId }) {
               {x.test_cases?.test_case_ref || x.test_case?.test_case_ref} —{' '}
               {x.test_cases?.title || x.test_case?.title}
             </span>
-            <span className="text-gray-500">{x.status}</span>
+            <span className="text-gray-500 dark:text-gray-400">{x.status}</span>
           </li>
         ))}
       </ul>

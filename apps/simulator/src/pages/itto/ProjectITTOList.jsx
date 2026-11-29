@@ -432,7 +432,7 @@ export default function ProjectITTOList({ isSim = false }) {
                           : col === 'created_at'
                             ? 'Created'
                             : col.replace('_', ' ')}
-                      <span className="text-xs text-gray-500" aria-hidden>
+                      <span className="text-xs text-gray-500 dark:text-gray-400" aria-hidden>
                         {getSortDirectionForColumn(col) === 'asc'
                           ? '↑'
                           : getSortDirectionForColumn(col) === 'desc'
@@ -455,8 +455,8 @@ export default function ProjectITTOList({ isSim = false }) {
                   </td>
                   <td className="p-3 text-gray-700 dark:text-gray-300">{r.knowledge_area}</td>
                   <td className="p-3 text-gray-600 dark:text-gray-400">{r.status}</td>
-                  <td className="p-3 text-gray-500 dark:text-gray-500 text-xs">{r.created_at?.slice?.(0, 10) || '—'}</td>
-                  <td className="p-3 text-gray-500 dark:text-gray-500 text-xs">{r.updated_at?.slice?.(0, 10) || '—'}</td>
+                  <td className="p-3 text-gray-500 dark:text-gray-400 text-xs">{r.created_at?.slice?.(0, 10) || '—'}</td>
+                  <td className="p-3 text-gray-500 dark:text-gray-400 text-xs">{r.updated_at?.slice?.(0, 10) || '—'}</td>
                   <td className="p-3 text-right space-x-2">
                     {canWriteProjectIto && (
                       <RowActionButton
@@ -506,7 +506,7 @@ export default function ProjectITTOList({ isSim = false }) {
                     className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-900 dark:text-white"
                   >
                     {t.name}{' '}
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-gray-500 dark:text-gray-400">
                       ({t.process_group} · {t.knowledge_area})
                     </span>
                   </button>

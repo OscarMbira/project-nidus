@@ -116,7 +116,7 @@ export default function EscalateToIssueDialog({ risk, onClose, onSuccess }) {
           {/* Escalation Notes */}
           <div>
             <FieldLabelWithHelp helpKey="public.risks.escalation_notes" htmlFor="fh-risks-escalation-notes" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Escalation Notes <span className="text-gray-500">(Optional)</span>
+              Escalation Notes <span className="text-gray-500 dark:text-gray-400">(Optional)</span>
             </FieldLabelWithHelp>
             <textarea id="fh-risks-escalation-notes"
               value={notes}

@@ -120,7 +120,7 @@ export default function MicroPlanDetail() {
                 <ClipboardList className="h-6 w-6 text-indigo-400" />
                 {plan.plan_name}
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                 {plan.plan_reference} · {plan.plan_type} · {plan.status} · RAG {plan.overall_rag || '—'}
               </p>
             </div>
@@ -161,13 +161,13 @@ export default function MicroPlanDetail() {
                       <td className="px-3 py-2 text-gray-800 dark:text-gray-200">{a.activity_name}</td>
                       <td className="px-3 py-2 text-gray-500 dark:text-gray-400">{a.status}</td>
                       <td className="px-3 py-2 text-gray-500 dark:text-gray-400">{a.progress_pct ?? 0}%</td>
-                      <td className="px-3 py-2 text-gray-500">{a.planned_end_date || '—'}</td>
+                      <td className="px-3 py-2 text-gray-500 dark:text-gray-400">{a.planned_end_date || '—'}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               {(!plan.activities || plan.activities.length === 0) && (
-                <p className="p-4 text-gray-500 text-sm">No activities.</p>
+                <p className="p-4 text-gray-500 dark:text-gray-400 text-sm">No activities.</p>
               )}
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function MicroPlanDetail() {
                 </li>
               ))}
             </ul>
-            {(!plan.versions || plan.versions.length === 0) && <p className="text-gray-500 text-sm">No versions yet.</p>}
+            {(!plan.versions || plan.versions.length === 0) && <p className="text-gray-500 dark:text-gray-400 text-sm">No versions yet.</p>}
           </div>
         </div>
       </div>

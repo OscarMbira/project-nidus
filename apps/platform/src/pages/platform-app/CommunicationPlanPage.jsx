@@ -190,7 +190,7 @@ export default function CommunicationPlanPage() {
       )}
 
       {!projectId ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500">Select a project.</div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center text-gray-500 dark:text-gray-400">Select a project.</div>
       ) : tab === 'plans' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
@@ -236,7 +236,7 @@ export default function CommunicationPlanPage() {
               ))}
             </tbody>
           </table>
-          {plans.length === 0 && <div className="p-8 text-center text-gray-500">No plans. Add one above.</div>}
+          {plans.length === 0 && <div className="p-8 text-center text-gray-500 dark:text-gray-400">No plans. Add one above.</div>}
         </div>
       ) : (
         <CommunicationLog projectId={projectId} />

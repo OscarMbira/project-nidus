@@ -581,7 +581,7 @@ const GanttChart = ({
     return (
       <div className="bg-gray-50 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-12">
         <div className="text-center">
-          <svg className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
           <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-gray-100">No tasks</h3>
@@ -623,7 +623,7 @@ const GanttChart = ({
                     {r.task_id ? `Task` : r.milestone_id ? `Milestone` : 'Project'} ·{' '}
                     {r.confidence_pct ?? '—'}%
                   </span>
-                  {r.likely_date && <span className="flex-shrink-0 text-gray-500">{r.likely_date}</span>}
+                  {r.likely_date && <span className="flex-shrink-0 text-gray-500 dark:text-gray-400">{r.likely_date}</span>}
                 </li>
               ))}
             </ul>

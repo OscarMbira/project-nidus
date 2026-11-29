@@ -119,12 +119,12 @@ export default function LessonCard({ lesson, onView, onEdit, onDelete, onPromote
               </span>
             ))}
             {lesson.tags.length > 3 && (
-              <span className="text-xs text-gray-500">+{lesson.tags.length - 3} more</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">+{lesson.tags.length - 3} more</span>
             )}
           </div>
         )}
         {lesson.related_product_name && (
-          <span className="flex items-center gap-1 text-xs text-gray-500">
+          <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
             <Package className="w-4 h-4" />
             {lesson.related_product_name}
           </span>
@@ -139,7 +139,7 @@ export default function LessonCard({ lesson, onView, onEdit, onDelete, onPromote
 
       {/* Stats and Actions */}
       <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
-        <div className="flex items-center gap-4 text-sm text-gray-500">
+        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
           {lesson.is_corporate_lesson && (
             <span className="flex items-center gap-1">
               <Star className="w-4 h-4 text-yellow-500" />

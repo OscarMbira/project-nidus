@@ -29,7 +29,7 @@ function modelBadge(m) {
   }
   return m ? (
     <span className={`${map[m] || 'bg-gray-600 text-gray-200'} text-xs px-2 py-0.5 rounded-full`}>{m}</span>
-  ) : <span className="text-gray-500 text-xs">—</span>
+  ) : <span className="text-gray-500 dark:text-gray-400 text-xs">—</span>
 }
 
 const EMPTY_EDIT = {
@@ -191,7 +191,7 @@ function PortfolioGovernanceBody() {
         {loading ? (
           <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-teal-400" /></div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">No governance records found.</div>
+          <div className="text-center py-12 text-gray-500 dark:text-gray-400">No governance records found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

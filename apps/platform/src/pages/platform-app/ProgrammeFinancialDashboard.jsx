@@ -76,7 +76,7 @@ export default function ProgrammeFinancialDashboard() {
             </Link>
             <div>
               <h1 className="text-xl font-bold">Programme financial dashboard</h1>
-              <p className="text-sm text-gray-500">{programme?.programme_code} — {programme?.programme_name}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{programme?.programme_code} — {programme?.programme_name}</p>
             </div>
           </div>
           <ExportListMenu

@@ -65,12 +65,12 @@ function docStatusBadge(info) {
     return { label: 'Inherits', className: 'text-amber-600 dark:text-amber-400', count: '—' }
   }
   if (info.mode === 'none') {
-    return { label: 'No', className: 'text-gray-400 dark:text-gray-500', count: 0 }
+    return { label: 'No', className: 'text-gray-400 dark:text-gray-400', count: 0 }
   }
   const count = info.count || 0
   return {
     label: count > 0 ? 'Yes' : 'No',
-    className: count > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400 dark:text-gray-500',
+    className: count > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400 dark:text-gray-400',
     count,
   }
 }
@@ -719,7 +719,7 @@ function SignatoryRequirementsPageBody() {
           placeholder="Search document types…"
           className="mb-2 w-full rounded border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100"
         />
-        <div className="mb-1 flex max-w-md items-center gap-2 px-1 text-[11px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">
+        <div className="mb-1 flex max-w-md items-center gap-2 px-1 text-[11px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-400">
           <span className="flex-1">Document type</span>
           <span className="w-16 shrink-0 text-center">Defined</span>
           <span className="w-10 shrink-0 text-center">Count</span>
@@ -747,7 +747,7 @@ function SignatoryRequirementsPageBody() {
             )
           })}
           {filteredDocTables.length === 0 && (
-            <li className="px-1 py-2 text-xs text-gray-400 dark:text-gray-500">No document types match.</li>
+            <li className="px-1 py-2 text-xs text-gray-400 dark:text-gray-400">No document types match.</li>
           )}
         </ul>
         {selectedTables.length > 0 && (
@@ -776,7 +776,7 @@ function SignatoryRequirementsPageBody() {
         </div>
 
         {loading && selectedTables.length === 1 ? (
-          <p className="text-xs text-gray-400 dark:text-gray-500">Loading…</p>
+          <p className="text-xs text-gray-400 dark:text-gray-400">Loading…</p>
         ) : (
           <div className={`min-h-0 flex-1 overflow-y-auto ${!slotsEditable ? 'pointer-events-none opacity-60' : ''}`}>
             {slots.length === 0 && (

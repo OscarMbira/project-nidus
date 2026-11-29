@@ -220,7 +220,7 @@ export default function Tasks() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading tasks...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading tasks...</p>
         </div>
       </div>
     );
@@ -234,12 +234,12 @@ export default function Tasks() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <ListChecks className="h-8 w-8 text-purple-400" />
-              <h1 className="text-3xl font-bold text-gray-100">Tasks</h1>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Tasks</h1>
             </div>
             <div className="flex gap-3">
               <button
                 onClick={() => navigate('/platform/tasks/board')}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-lg transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-colors"
               >
                 <LayoutGrid className="h-5 w-5" />
                 Board
@@ -247,7 +247,7 @@ export default function Tasks() {
               <ExportListMenu columns={TASK_COLUMNS} data={displayTasks} baseFilename="Tasks" disabled={!displayTasks.length} />
               <button
                 onClick={() => navigate('/platform/tasks/calendar')}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-lg transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-colors"
               >
                 <Calendar className="h-5 w-5" />
                 Calendar
@@ -261,7 +261,7 @@ export default function Tasks() {
               </button>
             </div>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Manage and track all your tasks
           </p>
         </div>
@@ -269,7 +269,7 @@ export default function Tasks() {
         {/* Tabs and Controls */}
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="border-b border-gray-700">
+            <div className="border-b border-gray-200 dark:border-gray-700">
               <nav className="flex space-x-8">
                 <button
                   onClick={() => setActiveView('my')}
@@ -298,13 +298,13 @@ export default function Tasks() {
           <div className="flex items-center gap-4">
             {/* Search */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder="Search tasks..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 w-64"
+                className="pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 w-64"
               />
             </div>
 
@@ -323,7 +323,7 @@ export default function Tasks() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
             >
               <option value="all">All Statuses</option>
               {taskStatuses.map((status, index) => (
@@ -340,7 +340,7 @@ export default function Tasks() {
                 userChangedFilter.current = true;
                 setFilterProject(e.target.value);
               }}
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
             >
               <option value="all">All Projects</option>
               {projects.map((project, index) => (
@@ -356,13 +356,13 @@ export default function Tasks() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading tasks...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading tasks...</p>
           </div>
         ) : displayTasks.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <ListChecks className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-300 mb-2">No Tasks Found</h3>
-            <p className="text-gray-500 mb-6">
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Tasks Found</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6">
               {searchTerm ? 'No tasks match your search.' : 'Get started by creating your first task.'}
             </p>
             {!searchTerm && (
@@ -380,12 +380,12 @@ export default function Tasks() {
               <div
                 key={task.id}
                 onClick={() => navigate(`/platform/tasks/${task.id}`)}
-                className="bg-gray-800 rounded-lg border border-gray-700 p-6 hover:border-purple-500 transition-colors cursor-pointer"
+                className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:border-purple-500 transition-colors cursor-pointer"
               >
                 <div className="flex items-start justify-between mb-4 gap-2">
                   <div className="flex items-start gap-2 flex-1 min-w-0">
                     <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
-                    <h3 className="text-lg font-semibold text-gray-100">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                       {task.task_name}
                     </h3>
                   </div>
@@ -397,7 +397,7 @@ export default function Tasks() {
                 </div>
 
                 {task.task_description && (
-                  <p className="text-gray-400 mb-4 line-clamp-2 text-sm">
+                  <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">
                     {task.task_description}
                   </p>
                 )}
@@ -405,20 +405,20 @@ export default function Tasks() {
                 <div className="flex flex-wrap gap-2 mb-4">
                   {task.task_statuses && (
                     <span
-                      className="px-2 py-1 text-xs rounded text-white"
+                      className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
                       style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
                     >
                       {task.task_statuses.status_name}
                     </span>
                   )}
                   {task.projects && (
-                    <span className="px-2 py-1 text-xs bg-gray-700 text-gray-300 rounded">
+                    <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded">
                       {task.projects.project_name}
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between text-sm text-gray-500">
+                <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
                   {task.due_date && (
                     <span>{new Date(task.due_date).toLocaleDateString()}</span>
                   )}
@@ -432,10 +432,10 @@ export default function Tasks() {
             ))}
           </div>
         ) : (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-700/50">
+                <thead className="bg-gray-100 dark:bg-gray-700/50">
                   <tr>
                     <TableRowNumberHeader className="!text-gray-300 !normal-case !px-6" />
                     <TableHeaderCell
@@ -488,29 +488,29 @@ export default function Tasks() {
                     </TableHeaderCell>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-700">
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {displayTasks.map((task, index) => (
                     <tr
                       key={task.id}
                       onClick={() => navigate(`/platform/tasks/${task.id}`)}
-                      className="hover:bg-gray-700/30 cursor-pointer"
+                      className="hover:bg-gray-100 dark:hover:bg-gray-700/30 cursor-pointer"
                     >
                       <TableRowNumberCell number={getDisplayRowNumber(index)} className="!px-6" />
                       <td className="px-6 py-4">
                         <div>
-                          <div className="text-gray-100 font-medium">{task.task_name}</div>
+                          <div className="text-gray-900 dark:text-gray-100 font-medium">{task.task_name}</div>
                           {task.task_description && (
-                            <div className="text-sm text-gray-400 line-clamp-1">{task.task_description}</div>
+                            <div className="text-sm text-gray-600 dark:text-gray-400 line-clamp-1">{task.task_description}</div>
                           )}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-gray-400">
+                      <td className="px-6 py-4 text-gray-600 dark:text-gray-400">
                         {task.projects?.project_name || '-'}
                       </td>
                       <td className="px-6 py-4">
                         {task.task_statuses && (
                           <span
-                            className="px-2 py-1 text-xs rounded text-white"
+                            className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
                             style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
                           >
                             {task.task_statuses.status_name}
@@ -524,22 +524,22 @@ export default function Tasks() {
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-400">
+                      <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
                         {task.due_date ? new Date(task.due_date).toLocaleDateString() : '-'}
                       </td>
                       <td className="px-6 py-4">
                         {task.percentage_complete !== null ? (
                           <div className="flex items-center gap-2">
-                            <div className="flex-1 bg-gray-700 rounded-full h-2">
+                            <div className="flex-1 bg-gray-100 dark:bg-gray-700 rounded-full h-2">
                               <div
                                 className="bg-blue-500 h-2 rounded-full"
                                 style={{ width: `${task.percentage_complete}%` }}
                               ></div>
                             </div>
-                            <span className="text-sm text-gray-400 w-12 text-right">{task.percentage_complete}%</span>
+                            <span className="text-sm text-gray-600 dark:text-gray-400 w-12 text-right">{task.percentage_complete}%</span>
                           </div>
                         ) : (
-                          <span className="text-gray-500">-</span>
+                          <span className="text-gray-500 dark:text-gray-400">-</span>
                         )}
                       </td>
                     </tr>

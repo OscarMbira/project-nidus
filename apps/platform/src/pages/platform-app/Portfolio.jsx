@@ -149,7 +149,7 @@ export default function Portfolio() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading portfolios...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading portfolios...</p>
         </div>
       </div>
     );
@@ -169,7 +169,7 @@ export default function Portfolio() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Briefcase className="h-8 w-8 text-blue-500" />
-              <h1 className="text-3xl font-bold text-gray-100">Portfolio</h1>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Portfolio</h1>
             </div>
             <div className="flex items-center gap-2">
               <ExportListMenu
@@ -187,7 +187,7 @@ export default function Portfolio() {
               </button>
             </div>
           </div>
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Portfolio-level project oversight and strategic alignment
           </p>
         </div>
@@ -195,13 +195,13 @@ export default function Portfolio() {
         {/* Search */}
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search portfolios..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               aria-label="Search portfolios"
             />
           </div>
@@ -211,13 +211,13 @@ export default function Portfolio() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading portfolios...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading portfolios...</p>
           </div>
         ) : filteredPortfolios.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <Briefcase className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-300 mb-2">No Portfolios Found</h3>
-            <p className="text-gray-500 mb-6">
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Portfolios Found</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6">
               {searchInput ? 'No portfolios match your search.' : 'Get started by creating your first portfolio.'}
             </p>
             {!searchInput && (
@@ -235,13 +235,13 @@ export default function Portfolio() {
               <div
                 key={portfolio.id}
                 onClick={() => navigate(`/platform/portfolio/edit/${portfolio.id}`, { state: { viewOnly: true } })}
-                className="bg-gray-800 rounded-lg border border-gray-700 p-6 hover:border-blue-500 transition-colors cursor-pointer"
+                className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-500 transition-colors cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-2 mb-4">
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-lg font-semibold text-gray-100 mb-1 truncate">{portfolio.portfolio_name}</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 truncate">{portfolio.portfolio_name}</h3>
                     {portfolio.portfolio_code && (
-                      <p className="text-sm text-gray-400">{portfolio.portfolio_code}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">{portfolio.portfolio_code}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-1 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
@@ -253,7 +253,7 @@ export default function Portfolio() {
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); navigate(`/platform/portfolio/edit/${portfolio.id}`, { state: { viewOnly: true } }); }}
-                      className="p-2 rounded-lg text-gray-400 hover:text-blue-400 hover:bg-gray-700"
+                      className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                       title="View"
                       aria-label="View portfolio"
                     >
@@ -262,7 +262,7 @@ export default function Portfolio() {
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); navigate(`/platform/portfolio/edit/${portfolio.id}`, { state: { viewOnly: false } }); }}
-                      className="p-2 rounded-lg text-gray-400 hover:text-amber-400 hover:bg-gray-700"
+                      className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-amber-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                       title="Edit"
                       aria-label="Edit portfolio"
                     >
@@ -271,7 +271,7 @@ export default function Portfolio() {
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); navigate(`/platform/portfolio/${portfolio.id}/members`); }}
-                      className="p-2 rounded-lg text-gray-400 hover:text-emerald-400 hover:bg-gray-700"
+                      className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-emerald-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                       title="Members"
                       aria-label="Manage portfolio members"
                     >
@@ -281,7 +281,7 @@ export default function Portfolio() {
                       type="button"
                       onClick={(e) => handleDelete(e, portfolio)}
                       disabled={deletingId === portfolio.id}
-                      className="p-2 rounded-lg text-gray-400 hover:text-red-400 hover:bg-gray-700 disabled:opacity-50"
+                      className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-50"
                       title="Delete"
                       aria-label="Delete portfolio"
                     >
@@ -290,14 +290,14 @@ export default function Portfolio() {
                   </div>
                 </div>
                 {portfolio.portfolio_description && (
-                  <p className="text-gray-400 mb-4 line-clamp-2 text-sm">{portfolio.portfolio_description}</p>
+                  <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm">{portfolio.portfolio_description}</p>
                 )}
-                <div className="flex items-center justify-between text-sm text-gray-500">
+                <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
                   <span className={portfolio.portfolio_status === 'active' ? 'text-green-400' : 'text-gray-600'}>
                     {portfolio.portfolio_status || 'Unknown'}
                   </span>
                   {portfolio.portfolio_owner && (
-                    <span className="text-gray-400 truncate ml-2">Owner: {portfolio.portfolio_owner.full_name || portfolio.portfolio_owner.email}</span>
+                    <span className="text-gray-600 dark:text-gray-400 truncate ml-2">Owner: {portfolio.portfolio_owner.full_name || portfolio.portfolio_owner.email}</span>
                   )}
                 </div>
               </div>
@@ -308,33 +308,33 @@ export default function Portfolio() {
         {/* Quick Stats */}
         {filteredPortfolios.length > 0 && (
           <div className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Briefcase className="h-6 w-6 text-blue-500" />
-                <span className="text-2xl font-bold text-gray-100">{stats.total}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.total}</span>
               </div>
-              <p className="text-sm text-gray-400">Total Portfolios</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Total Portfolios</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <BarChart3 className="h-6 w-6 text-blue-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.active}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.active}</span>
               </div>
-              <p className="text-sm text-gray-400">Active Portfolios</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Active Portfolios</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <TrendingUp className="h-6 w-6 text-green-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.planning}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.planning}</span>
               </div>
-              <p className="text-sm text-gray-400">In Planning</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">In Planning</p>
             </div>
-            <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Target className="h-6 w-6 text-yellow-400" />
-                <span className="text-2xl font-bold text-gray-100">{stats.onHold}</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.onHold}</span>
               </div>
-              <p className="text-sm text-gray-400">On Hold</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">On Hold</p>
             </div>
           </div>
         )}

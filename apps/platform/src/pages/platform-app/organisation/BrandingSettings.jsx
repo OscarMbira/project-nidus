@@ -368,7 +368,7 @@ function BrandingSettingsBody() {
               Live Preview
             </p>
             <BrandingPreview branding={form} />
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-2 text-center">
+            <p className="text-xs text-gray-400 dark:text-gray-400 mt-2 text-center">
               Preview updates in real-time. Click Save to apply.
             </p>
           </div>

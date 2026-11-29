@@ -423,7 +423,7 @@ function SortableFieldCard({
             value={field.options || []}
             onChange={(options) => updateField(sectionIndex, fieldIndex, { options })}
           />
-          <p className="mt-1 text-xs text-gray-500 dark:text-gray-500">
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
             Add each choice project managers will see in the dropdown. Use a custom stored value only when the saved code must differ from the label.
           </p>
         </div>
@@ -583,7 +583,7 @@ function SortableFieldTableRow({
               aria-label="Min chars"
             />
           ) : (
-            <span className="text-xs text-gray-400 dark:text-gray-500">—</span>
+            <span className="text-xs text-gray-400 dark:text-gray-400">—</span>
           )}
         </td>
         <td className="px-1.5 py-1.5">
@@ -598,7 +598,7 @@ function SortableFieldTableRow({
               aria-label="Max chars"
             />
           ) : (
-            <span className="text-xs text-gray-400 dark:text-gray-500">—</span>
+            <span className="text-xs text-gray-400 dark:text-gray-400">—</span>
           )}
         </td>
         <td className="px-1.5 py-1.5 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
@@ -1992,7 +1992,7 @@ function FormTemplateBuilderBody({ mode = 'platform' }) {
                                 return next
                               })}
                               disabled={saving}
-                              className="text-xs text-gray-500 hover:text-gray-400"
+                              className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-400"
                             >
                               Cancel
                             </button>
@@ -2080,7 +2080,7 @@ function FormTemplateBuilderBody({ mode = 'platform' }) {
                                   return next
                                 })}
                                 disabled={deleting}
-                                className="text-xs text-gray-500 hover:text-gray-400"
+                                className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-400"
                               >
                                 Cancel
                               </button>

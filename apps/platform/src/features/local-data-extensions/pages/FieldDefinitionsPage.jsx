@@ -81,7 +81,7 @@ export default function FieldDefinitionsPage() {
       </div>
 
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
           <table className="min-w-full text-sm">
@@ -116,7 +116,7 @@ export default function FieldDefinitionsPage() {
               {!displayed.length && (
                 <tr>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                  <td colSpan={5} className="p-6 text-center text-gray-500">
+                  <td colSpan={5} className="p-6 text-center text-gray-500 dark:text-gray-400">
                     No fields yet.
                   </td>
                 </tr>

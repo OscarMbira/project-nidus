@@ -136,12 +136,12 @@ export default function RiskCard({ risk, onEdit, onDelete, onEscalate, rowNumber
               </span>
             ))}
             {risk.tags.length > 3 && (
-              <span className="text-xs text-gray-500">+{risk.tags.length - 3} more</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">+{risk.tags.length - 3} more</span>
             )}
           </div>
         )}
         {risk.related_product_name && (
-          <span className="flex items-center gap-1 text-xs text-gray-500">
+          <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
             <Package className="w-4 h-4" />
             {risk.related_product_name}
           </span>
@@ -150,7 +150,7 @@ export default function RiskCard({ risk, onEdit, onDelete, onEscalate, rowNumber
 
       {/* Stats and Actions */}
       <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
-        <div className="flex items-center gap-4 text-sm text-gray-500">
+        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
           {risk.response_category && (
             <span className="text-xs">
               Response: {risk.response_category}

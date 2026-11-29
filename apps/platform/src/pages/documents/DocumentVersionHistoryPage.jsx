@@ -94,7 +94,7 @@ export default function DocumentVersionHistoryPage() {
   return (
     <div className="w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 space-y-4">
       <div className="flex items-center gap-3">
-        <button aria-label="Back" onClick={() => navigate(-1)} className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+        <button aria-label="Back" onClick={() => navigate(-1)} className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
           <ArrowLeft className="h-5 w-5" />
         </button>
         <History className="h-6 w-6 text-blue-600 dark:text-blue-400" />

@@ -356,7 +356,7 @@ export default function LessonsReportsList() {
                     <span className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(report.report_status)}`}>
                       {report.report_status?.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-xs text-gray-500 capitalize">{report.report_type}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 capitalize">{report.report_type}</span>
                   </div>
                   <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-3">
                     <span className="flex items-center gap-1">

@@ -122,8 +122,8 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
     return <div className="p-6 text-gray-400">Template not found.</div>
   }
 
-  if (loading) return <p className="p-6 text-gray-500">Loading…</p>
-  if (!row) return <p className="p-6 text-gray-500">Record not found.</p>
+  if (loading) return <p className="p-6 text-gray-500 dark:text-gray-400">Loading…</p>
+  if (!row) return <p className="p-6 text-gray-500 dark:text-gray-400">Record not found.</p>
 
   if (!canEditMasterTemplate(roleKey, row, userId)) {
     return (

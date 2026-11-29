@@ -44,7 +44,7 @@ export default function ProgrammeEVMPage() {
           </Link>
           <div>
             <h1 className="text-xl font-bold">Programme EVM roll-up</h1>
-            <p className="text-sm text-gray-500">{programme?.programme_code} — {programme?.programme_name}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{programme?.programme_code} — {programme?.programme_name}</p>
           </div>
         </div>
         <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
@@ -76,7 +76,7 @@ export default function ProgrammeEVMPage() {
               ))}
             </tbody>
           </table>
-          {rollup.length === 0 && <p className="p-6 text-center text-gray-500">No EVM snapshots for projects in this programme.</p>}
+          {rollup.length === 0 && <p className="p-6 text-center text-gray-500 dark:text-gray-400">No EVM snapshots for projects in this programme.</p>}
         </div>
       </div>
     </div>

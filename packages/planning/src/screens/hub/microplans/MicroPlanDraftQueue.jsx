@@ -44,13 +44,13 @@ export default function MicroPlanDraftQueue() {
           {rows.map((p) => (
             <li key={p.id} className="rounded-lg border border-amber-900/50 bg-amber-950/20 p-3">
               <div className="font-medium">{p.plan_name}</div>
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-gray-500 dark:text-gray-400">
                 {p.plan_reference} · expires {p.draft_expires_at || '—'}
               </div>
             </li>
           ))}
         </ul>
-        {rows.length === 0 && <p className="text-gray-500 text-sm">No drafts on hold.</p>}
+        {rows.length === 0 && <p className="text-gray-500 dark:text-gray-400 text-sm">No drafts on hold.</p>}
       </div>
     </div>
   )

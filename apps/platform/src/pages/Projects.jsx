@@ -47,21 +47,21 @@ function ProjectListSkeleton({ viewMode }) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
         {[1, 2, 3, 4, 5, 6].map((k) => (
-          <div key={k} className="bg-gray-800 rounded-lg border border-gray-700 p-6 h-48" />
+          <div key={k} className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 h-48" />
         ))}
       </div>
     );
   }
   return (
-    <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden animate-pulse">
-      <div className="h-10 bg-gray-700/50 flex">
+    <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden animate-pulse">
+      <div className="h-10 bg-gray-100 dark:bg-gray-700/50 flex">
         <div className="flex-1" />
         <div className="w-28 shrink-0" />
       </div>
       {[1, 2, 3, 4, 5].map((k) => (
-        <div key={k} className="h-14 border-t border-gray-700 bg-gray-800/80 flex">
+        <div key={k} className="h-14 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 flex">
           <div className="flex-1" />
-          <div className="w-28 shrink-0 bg-gray-700/30" />
+          <div className="w-28 shrink-0 bg-gray-100 dark:bg-gray-700/30" />
         </div>
       ))}
     </div>
@@ -384,7 +384,7 @@ export default function Projects() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400 mx-auto mb-4" />
-          <p className="text-gray-400">Loading projects...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading projects...</p>
         </div>
       </div>
     );
@@ -400,7 +400,7 @@ export default function Projects() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <FolderKanban className="h-8 w-8 text-purple-400" />
-              <h1 className="text-3xl font-bold text-gray-100">Projects</h1>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Projects</h1>
             </div>
             <button
               type="button"
@@ -411,7 +411,7 @@ export default function Projects() {
               Create Project
             </button>
           </div>
-          <p className="text-gray-400">Manage and view all your projects</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage and view all your projects</p>
         </div>
 
         <RecordLifecycleListHeader
@@ -423,7 +423,7 @@ export default function Projects() {
 
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="border-b border-gray-700">
+            <div className="border-b border-gray-200 dark:border-gray-700">
               <nav className="flex space-x-8" aria-label="Project scope">
                 <button
                   type="button"
@@ -464,14 +464,14 @@ export default function Projects() {
               disabled={displayProjects.length === 0}
             />
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400 pointer-events-none" />
               <input
                 type="search"
                 placeholder="Search projects..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 autoComplete="off"
-                className="pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 w-64 max-w-full"
+                className="pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 w-64 max-w-full"
               />
             </div>
 
@@ -487,10 +487,10 @@ export default function Projects() {
         {showListSkeleton ? (
           <ProjectListSkeleton viewMode={viewMode} />
         ) : displayProjects.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg border border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
             <FolderKanban className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-300 mb-2">No Projects Found</h3>
-            <p className="text-gray-500 mb-6">
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Projects Found</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-6">
               {searchTerm ? 'No projects match your search.' : 'Get started by creating your first project.'}
             </p>
             {!searchTerm && (
@@ -525,7 +525,7 @@ export default function Projects() {
           >
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-700/50">
+                <thead className="bg-gray-100 dark:bg-gray-700/50">
                   <tr>
                     <TableRowNumberHeader className="!text-gray-300 !normal-case !px-6" />
                     <TableHeaderCell
@@ -584,14 +584,14 @@ export default function Projects() {
                     </TableHeaderCell>
                     <TableHeaderCell
                       sortable={false}
-                      className="!text-gray-300 !normal-case text-right sticky right-0 bg-gray-700/50 z-[1] shadow-[-8px_0_12px_-8px_rgba(0,0,0,0.35)]"
+                      className="!text-gray-300 !normal-case text-right sticky right-0 bg-gray-100 dark:bg-gray-700/50 z-[1] shadow-[-8px_0_12px_-8px_rgba(0,0,0,0.35)]"
                       scope="col"
                     >
                       Actions
                     </TableHeaderCell>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-700">
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {displayProjects.map((project, index) => (
                     <ProjectListRow
                       key={project.id}

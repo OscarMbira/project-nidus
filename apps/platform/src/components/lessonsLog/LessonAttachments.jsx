@@ -208,7 +208,7 @@ export default function LessonAttachments({ lessonId }) {
                   <p className="text-sm font-medium text-gray-900 dark:text-white">
                     {attachment.file_name}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     {formatFileSize(attachment.file_size)} • {new Date(attachment.uploaded_at).toLocaleDateString()}
                   </p>
                 </div>
