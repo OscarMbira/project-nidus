@@ -85,7 +85,7 @@ function ExceptionReportHeaderBody({ formData, onChange, errors, mode, projectId
             Report Date *
           </FieldLabelWithHelp>
           <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <RegionalDateInput eventStyle
               value={formData.report_date || ''}
               onChange={(e) => onChange('report_date', e.target.value)}
@@ -109,7 +109,7 @@ function ExceptionReportHeaderBody({ formData, onChange, errors, mode, projectId
             Document Reference
           </FieldLabelWithHelp>
           <div className="relative">
-            <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               value={formData.document_ref || ''}
@@ -160,7 +160,7 @@ function ExceptionReportHeaderBody({ formData, onChange, errors, mode, projectId
             Author *
           </FieldLabelWithHelp>
           <div className="relative">
-            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <select
               value={formData.author_id || ''}
               onChange={(e) => onChange('author_id', e.target.value || null)}
@@ -188,7 +188,7 @@ function ExceptionReportHeaderBody({ formData, onChange, errors, mode, projectId
             Owner
           </FieldLabelWithHelp>
           <div className="relative">
-            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <select
               value={formData.owner_id || ''}
               onChange={(e) => onChange('owner_id', e.target.value || null)}
@@ -210,7 +210,7 @@ function ExceptionReportHeaderBody({ formData, onChange, errors, mode, projectId
             Client
           </FieldLabelWithHelp>
           <div className="relative">
-            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <select
               value={formData.client_id || ''}
               onChange={(e) => onChange('client_id', e.target.value || null)}

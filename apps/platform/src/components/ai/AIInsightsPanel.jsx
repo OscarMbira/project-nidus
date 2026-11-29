@@ -90,7 +90,7 @@ const AIInsightsPanel = memo(function AIInsightsPanel({ onAskAbout, orgId = null
         <button
           onClick={handleRefresh}
           disabled={refreshing}
-          className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+          className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
           title="Refresh insights"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
@@ -99,7 +99,7 @@ const AIInsightsPanel = memo(function AIInsightsPanel({ onAskAbout, orgId = null
 
       {/* Insight cards */}
       {insights.length === 0 ? (
-        <p className="text-xs text-gray-400 dark:text-gray-400 text-center py-4">
+        <p className="text-xs text-gray-500 dark:text-gray-400 text-center py-4">
           No insights available. Click refresh to generate.
         </p>
       ) : (
@@ -127,7 +127,7 @@ const AIInsightsPanel = memo(function AIInsightsPanel({ onAskAbout, orgId = null
         </div>
       )}
 
-      <p className="text-xs text-gray-400 dark:text-gray-400 mt-3 text-center">
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
         Rule-based from your data. Optional summary may use Google Gemini.
       </p>
     </div>

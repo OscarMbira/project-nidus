@@ -262,7 +262,7 @@ export default function PracticeBusinessCaseCreate() {
                     <button
                       type="button"
                       onClick={() => removeOption(i)}
-                      className="text-red-400 hover:text-red-600 text-xs"
+                      className="text-red-700 dark:text-red-400 hover:text-red-600 text-xs"
                     >
                       Remove
                     </button>

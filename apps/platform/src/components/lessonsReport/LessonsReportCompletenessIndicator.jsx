@@ -67,7 +67,7 @@ export default function LessonsReportCompletenessIndicator({ completeness }) {
               ) : section.completeness_percentage > 0 ? (
                 <AlertCircle className="w-4 h-4 text-orange-500" />
               ) : (
-                <XCircle className="w-4 h-4 text-gray-400" />
+                <XCircle className="w-4 h-4 text-gray-500 dark:text-gray-400" />
               )}
               <span className="text-gray-700 dark:text-gray-300">{section.section_name}</span>
             </div>

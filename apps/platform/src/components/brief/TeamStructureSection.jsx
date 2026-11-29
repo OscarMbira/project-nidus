@@ -182,7 +182,7 @@ export default function TeamStructureSection({ formData, onChange, errors = {}, 
             />
           </div>
         ) : (
-          <p className="mb-3 text-xs text-gray-400 dark:text-gray-400">No diagram saved yet.</p>
+          <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">No diagram saved yet.</p>
         )}
         {!readOnly && (
           <>
@@ -236,7 +236,7 @@ export default function TeamStructureSection({ formData, onChange, errors = {}, 
                 Copy a diagram image, click this box, then press Ctrl+V (or Cmd+V).
               </div>
             )}
-            <p className="mt-2 text-[11px] text-gray-400 dark:text-gray-400">
+            <p className="mt-2 text-[11px] text-gray-500 dark:text-gray-400">
               PNG, JPEG, GIF, SVG, or WEBP — up to 2MB.
             </p>
           </>

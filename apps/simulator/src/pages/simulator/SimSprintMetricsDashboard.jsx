@@ -5,7 +5,7 @@ export default function SimSprintMetricsDashboard() {
   const { projectId } = useParams()
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
-      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-400">
+      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-700 dark:text-blue-400">
         ← Practice project
       </Link>
       <h1 className="text-xl font-bold mt-4 mb-2">Sprint metrics (simulator)</h1>

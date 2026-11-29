@@ -37,7 +37,7 @@ export default function ProcessTemplatesPanel({ groupId, roleKey, hubBase }) {
                     {t.kind === 'existing' || t.kind === 'partial' ? (
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 text-gray-500 dark:text-gray-400" />
                     ) : (
-                      <FileText className="h-3.5 w-3.5 shrink-0 text-blue-400" />
+                      <FileText className="h-3.5 w-3.5 shrink-0 text-blue-700 dark:text-blue-400" />
                     )}
                     <span className="truncate">{t.label}</span>
                   </span>

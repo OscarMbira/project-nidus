@@ -67,7 +67,7 @@ export default function StoryMap() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Story map</h1>
@@ -100,7 +100,7 @@ export default function StoryMap() {
                 .map((i) => (
                   <li key={i.id} className="flex justify-between gap-2 rounded border border-gray-200 dark:border-gray-800 p-2 text-sm">
                     <span>{i.title}</span>
-                    <button type="button" className="text-red-400 text-xs" onClick={() => remove(i.id)}>
+                    <button type="button" className="text-red-700 dark:text-red-400 text-xs" onClick={() => remove(i.id)}>
                       ✕
                     </button>
                   </li>

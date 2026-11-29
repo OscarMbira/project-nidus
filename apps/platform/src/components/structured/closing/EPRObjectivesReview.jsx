@@ -155,7 +155,7 @@ function EPRObjectivesReviewBody({ reportId, objectivesReviews, onObjectivesRevi
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <Icon className="h-5 w-5 text-gray-400" />
+                          <Icon className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                           <h4 className="font-semibold text-gray-900 dark:text-white capitalize">
                             {review.objective_area}
                           </h4>

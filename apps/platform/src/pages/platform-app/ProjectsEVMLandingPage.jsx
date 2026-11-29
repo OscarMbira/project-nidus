@@ -74,7 +74,7 @@ export default function ProjectsEVMLandingPage() {
                 <tr key={project.id} className="border-t border-gray-100 dark:border-gray-800">
                   <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2">
-                    <Link className="text-blue-400 hover:underline" to={`/platform/projects/${project.id}/evm`}>
+                    <Link className="text-blue-700 dark:text-blue-400 hover:underline" to={`/platform/projects/${project.id}/evm`}>
                       {project.project_code} — {project.project_name}
                     </Link>
                   </td>

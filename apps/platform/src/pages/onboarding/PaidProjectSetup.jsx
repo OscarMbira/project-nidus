@@ -167,7 +167,7 @@ const PaidProjectSetup = () => {
         <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-blue-600/20 text-blue-400 px-4 py-2 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 bg-blue-600/20 text-blue-700 dark:text-blue-400 px-4 py-2 rounded-full mb-4">
             <Zap className="w-5 h-5" />
             <span className="font-semibold">FULL ACCESS</span>
           </div>
@@ -236,7 +236,7 @@ const PaidProjectSetup = () => {
                   </span>
                 </div>
                 {plan.billing_cycle === 'yearly' && (
-                  <p className="text-xs text-green-400">
+                  <p className="text-xs text-green-700 dark:text-green-400">
                     Save ${((plan.price / 10) * 12 - plan.price).toFixed(0)} per year
                   </p>
                 )}
@@ -252,7 +252,7 @@ const PaidProjectSetup = () => {
               <ul className="space-y-2 mb-6">
                 {plan.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -261,8 +261,8 @@ const PaidProjectSetup = () => {
               {/* Select Indicator */}
               {selectedPlan?.id === plan.id && (
                 <div className="bg-blue-600/20 border border-blue-500 rounded-lg p-2 text-center">
-                  <CheckCircle className="w-5 h-5 text-blue-400 mx-auto" />
-                  <span className="text-xs text-blue-400 font-medium">Selected</span>
+                  <CheckCircle className="w-5 h-5 text-blue-700 dark:text-blue-400 mx-auto" />
+                  <span className="text-xs text-blue-700 dark:text-blue-400 font-medium">Selected</span>
                 </div>
               )}
             </div>
@@ -362,7 +362,7 @@ const PaidProjectSetup = () => {
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   Minimum {selectedPlan.member_limit} members included in plan
                   {memberCount > selectedPlan.member_limit && (
-                    <span className="text-blue-400">
+                    <span className="text-blue-700 dark:text-blue-400">
                       {' '}• +{memberCount - selectedPlan.member_limit} additional members
                     </span>
                   )}
@@ -413,7 +413,7 @@ const PaidProjectSetup = () => {
               {pricingSummary && (
                 <div className="bg-gradient-to-br from-blue-900/30 to-purple-900/30 border border-blue-600/50 rounded-lg p-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <DollarSign className="w-5 h-5 text-blue-400" />
+                    <DollarSign className="w-5 h-5 text-blue-700 dark:text-blue-400" />
                     <h3 className="text-lg font-bold text-gray-900 dark:text-white">Pricing Summary</h3>
                   </div>
 
@@ -439,9 +439,9 @@ const PaidProjectSetup = () => {
               )}
 
               {/* Benefits */}
-              <div className="bg-green-900/20 border border-green-600/50 rounded-lg p-4">
+              <div className="bg-green-100 dark:bg-green-900/20 border border-green-600/50 rounded-lg p-4">
                 <div className="flex items-start gap-3">
-                  <Shield className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Shield className="w-5 h-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                   <div className="text-sm text-green-200">
                     <strong className="block mb-1">What You Get:</strong>
                     <ul className="space-y-1">

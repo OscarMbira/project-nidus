@@ -126,7 +126,7 @@ function VersionHistoryDropdown({ attachment, db, onRestore, onPreview, onClose 
     <div className="absolute z-20 mt-1 w-64 rounded border border-gray-200 bg-white p-2 shadow-lg dark:border-gray-700 dark:bg-gray-800">
       <div className="mb-1 flex items-center justify-between">
         <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">Version history</span>
-        <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+        <button type="button" onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
           <X className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -193,7 +193,7 @@ function AttachmentThumbnail({ attachment, db, disabled, onOpenPreview, onReplac
       <p className="truncate text-[11px] text-gray-600 dark:text-gray-300" title={attachment.file_name}>
         {attachment.file_name}
       </p>
-      <p className="text-[10px] text-gray-400 dark:text-gray-400">
+      <p className="text-[10px] text-gray-500 dark:text-gray-400">
         {attachment.display_id || 'v' + attachment.version_number} · {formatFileSizeLabel(attachment.file_size)}
       </p>
       {disabled ? (
@@ -221,7 +221,7 @@ function AttachmentThumbnail({ attachment, db, disabled, onOpenPreview, onReplac
           <button
             type="button"
             onClick={() => setHistoryOpen((o) => !o)}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             title="Version history"
           >
             <History className="h-3.5 w-3.5" />
@@ -238,7 +238,7 @@ function AttachmentThumbnail({ attachment, db, disabled, onOpenPreview, onReplac
         </div>
         {!disabled && (
           <div className="flex items-center gap-2">
-            <label data-help="exempt" className="cursor-pointer text-gray-400 hover:text-blue-500" title="Replace">
+            <label data-help="exempt" className="cursor-pointer text-gray-500 dark:text-gray-400 hover:text-blue-500" title="Replace">
               <RefreshCw className="h-3.5 w-3.5" />
               <input
                 type="file"
@@ -250,7 +250,7 @@ function AttachmentThumbnail({ attachment, db, disabled, onOpenPreview, onReplac
                 }}
               />
             </label>
-            <button type="button" onClick={onDelete} className="text-gray-400 hover:text-red-500" title="Delete">
+            <button type="button" onClick={onDelete} className="text-gray-500 dark:text-gray-400 hover:text-red-500" title="Delete">
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -468,15 +468,15 @@ function AttachmentsPanelBody({
                 }}
               />
             </label>
-            <span className="text-gray-400 dark:text-gray-400">
+            <span className="text-gray-500 dark:text-gray-400">
               or drag & drop, or paste (Ctrl+V) here · {attachments.length}/{maxFiles}
             </span>
           </div>
         )}
 
-        {loading && <p className="text-xs text-gray-400 dark:text-gray-400">Loading attachments…</p>}
+        {loading && <p className="text-xs text-gray-500 dark:text-gray-400">Loading attachments…</p>}
         {!loading && attachments.length === 0 && disabled && (
-          <p className="text-xs text-gray-400 dark:text-gray-400">No attachments.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">No attachments.</p>
         )}
         {error && <p className="text-xs text-red-500">{error}</p>}
       </div>

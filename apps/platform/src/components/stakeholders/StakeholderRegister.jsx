@@ -103,7 +103,7 @@ export default function StakeholderRegister({
   if (!stakeholders.length) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Users className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <Users className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         {loadError ? (
           <>
             <h3 className="text-xl font-semibold text-red-600 dark:text-red-400 mb-2">
@@ -325,7 +325,7 @@ export default function StakeholderRegister({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center gap-1 text-sm text-gray-900 dark:text-white">
-                    <Building className="h-3 w-3 text-gray-400" />
+                    <Building className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                     {stakeholder.stakeholder_organization || 'N/A'}
                   </div>
                   {stakeholder.stakeholder_department && (
@@ -338,19 +338,19 @@ export default function StakeholderRegister({
                   <div className="space-y-1">
                     {stakeholder.email && (
                       <div className="flex items-center gap-1 text-sm text-gray-900 dark:text-white">
-                        <Mail className="h-3 w-3 text-gray-400" />
+                        <Mail className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                         <span className="text-xs truncate max-w-[200px]">{stakeholder.email}</span>
                       </div>
                     )}
                     {stakeholder.phone && (
                       <div className="flex items-center gap-1 text-sm text-gray-900 dark:text-white">
-                        <Phone className="h-3 w-3 text-gray-400" />
+                        <Phone className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                         <span className="text-xs">{stakeholder.phone}</span>
                       </div>
                     )}
                     {stakeholder.office_location && (
                       <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-                        <MapPin className="h-3 w-3 text-gray-400" />
+                        <MapPin className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                         <span className="truncate max-w-[150px]">{stakeholder.office_location}</span>
                       </div>
                     )}
@@ -372,7 +372,7 @@ export default function StakeholderRegister({
                       {stakeholder.expectations}
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400 dark:text-gray-400">—</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">—</span>
                   )}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

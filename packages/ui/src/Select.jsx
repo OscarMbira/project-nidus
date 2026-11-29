@@ -63,7 +63,7 @@ const Select = forwardRef(({
           {hasError ? (
             <AlertCircle className="h-5 w-5 text-red-500" aria-hidden="true" />
           ) : (
-            <ChevronDown className="h-5 w-5 text-gray-400 dark:text-gray-400" aria-hidden="true" />
+            <ChevronDown className="h-5 w-5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
           )}
         </div>
       </div>

@@ -113,7 +113,7 @@ export default function CMSList({ filters = {} }) {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex items-center gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search by reference or project name..."
@@ -123,7 +123,7 @@ export default function CMSList({ filters = {} }) {
             />
           </div>
           <div className="flex items-center gap-2">
-            <Filter className="h-5 w-5 text-gray-400" />
+            <Filter className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
@@ -143,7 +143,7 @@ export default function CMSList({ filters = {} }) {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
         {cmsList.length === 0 ? (
           <div className="p-12 text-center">
-            <FileText className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+            <FileText className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               No Communication Management Strategies Found
             </h3>
@@ -182,7 +182,7 @@ export default function CMSList({ filters = {} }) {
                     </p>
                   </div>
                   <div className="ml-4">
-                    <FileText className="h-6 w-6 text-gray-400" />
+                    <FileText className="h-6 w-6 text-gray-500 dark:text-gray-400" />
                   </div>
                 </div>
               </div>

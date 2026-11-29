@@ -161,7 +161,7 @@ export default function ProgrammeAssignmentSection({ programmeId, onChange, sele
             {open && (
               <>
                 <div className="relative min-w-0 flex-1 basis-full sm:basis-48 sm:min-w-[14rem]">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-gray-400" />
                   <input
                     type="text"
                     value={search}
@@ -215,7 +215,7 @@ export default function ProgrammeAssignmentSection({ programmeId, onChange, sele
                         p.id === programmeId ? 'bg-blue-50 dark:bg-blue-900/20' : ''
                       }`}
                     >
-                      <Network className="h-4 w-4 shrink-0 text-gray-400" />
+                      <Network className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" />
                       <div>
                         <p className="text-sm font-medium text-gray-900 dark:text-white">{p.programme_name}</p>
                         <p className="font-mono text-xs text-gray-500 dark:text-gray-400">{p.programme_code}</p>

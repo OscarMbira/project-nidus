@@ -554,7 +554,7 @@ export default function ExceptionReportFormEnhanced({
                     <span className="text-sm font-medium">{step.label}</span>
                   </button>
                   {index < FORM_STEPS.length - 1 && (
-                    <ArrowRight className="h-4 w-4 text-gray-400 mx-2 flex-shrink-0" />
+                    <ArrowRight className="h-4 w-4 text-gray-500 dark:text-gray-400 mx-2 flex-shrink-0" />
                   )}
                 </div>
               )

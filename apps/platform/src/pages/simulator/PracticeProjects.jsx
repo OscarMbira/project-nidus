@@ -123,7 +123,7 @@ function PracticeProjectTableRow({ project, onSelect }) {
             {status.status_name}
           </span>
         ) : (
-          <span className="text-gray-400">—</span>
+          <span className="text-gray-500 dark:text-gray-400">—</span>
         )}
       </td>
       <td className="px-4 py-3">
@@ -238,7 +238,7 @@ export default function PracticeProjects() {
 
   if (loading && !userId) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-400">
+      <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400">
         Loading...
       </div>
     )
@@ -273,7 +273,7 @@ export default function PracticeProjects() {
 
       <div className="mb-6 flex flex-wrap items-center gap-4 justify-between">
         <div className="relative flex-1 min-w-[200px] max-w-md">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400 pointer-events-none" />
           <input
             type="search"
             placeholder="Search projects..."
@@ -292,7 +292,7 @@ export default function PracticeProjects() {
       </div>
 
       {showUpdating && (
-        <p className="text-xs text-purple-400 mb-3 animate-pulse" aria-live="polite">
+        <p className="text-xs text-purple-700 dark:text-purple-400 mb-3 animate-pulse" aria-live="polite">
           Updating list…
         </p>
       )}
@@ -314,7 +314,7 @@ export default function PracticeProjects() {
         )
       ) : filteredProjects.length === 0 ? (
         <div className="text-center py-12 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-          <FolderKanban className="mx-auto h-12 w-12 text-gray-400" />
+          <FolderKanban className="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" />
           <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No practice projects</h3>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {searchTerm.trim()

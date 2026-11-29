@@ -400,14 +400,14 @@ export default function LocalRegisterDetailPage() {
           {shownTab === DETAILS_TAB && (
             <>
               <div>
-                <p className="text-xs uppercase text-gray-400 mb-1">Status</p>
+                <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Status</p>
                 <span className="inline-flex px-2 py-1 rounded-full text-xs font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300">
                   {statusLabel}
                 </span>
               </div>
               {record.description && (
                 <div className="md:col-span-2">
-                  <p className="text-xs uppercase text-gray-400 mb-1">Description</p>
+                  <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Description</p>
                   <p className="text-sm text-gray-700 dark:text-gray-300">{record.description}</p>
                 </div>
               )}
@@ -424,7 +424,7 @@ export default function LocalRegisterDetailPage() {
           )}
           {visibleFields.map((field) => (
             <div key={field.id} className={['multi_line', 'long_text', 'table', 'linked_records'].includes(field.field_type) ? 'md:col-span-2' : ''}>
-              <FieldLabelWithHelp as="p" helpKey={field.is_custom ? `custom:${field.definition_id}` : registerFieldHelpKey(register?.register_key, field.field_key)} help={field.is_custom ? inlineHelpFromDefinition({ label: field.field_label, help_purpose: field.help_purpose, help_example: field.help_example, help_format: field.help_format }) : null} className="text-xs uppercase text-gray-400 mb-1">{field.field_label}</FieldLabelWithHelp>
+              <FieldLabelWithHelp as="p" helpKey={field.is_custom ? `custom:${field.definition_id}` : registerFieldHelpKey(register?.register_key, field.field_key)} help={field.is_custom ? inlineHelpFromDefinition({ label: field.field_label, help_purpose: field.help_purpose, help_example: field.help_example, help_format: field.help_format }) : null} className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">{field.field_label}</FieldLabelWithHelp>
               {field.field_type === 'linked_records' ? (
                 <LinkedRecordsView
                   linked={linked.data[field.field_key] || null}

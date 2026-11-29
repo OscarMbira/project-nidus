@@ -66,7 +66,7 @@ export default function PlanVarianceAnalysis({ planId }) {
               ) : isNegative ? (
                 <TrendingDown className="w-5 h-5 text-green-600 dark:text-green-400" />
               ) : (
-                <Minus className="w-5 h-5 text-gray-400" />
+                <Minus className="w-5 h-5 text-gray-500 dark:text-gray-400" />
               )}
             </div>
             <div className="grid grid-cols-3 gap-4 text-sm">

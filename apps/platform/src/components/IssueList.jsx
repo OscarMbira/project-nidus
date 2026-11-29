@@ -159,7 +159,7 @@ export default function IssueList({ issues, onEdit, onRefresh, projectId, viewMo
   if (issues.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <AlertCircle className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+        <AlertCircle className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Issues yet
         </h3>

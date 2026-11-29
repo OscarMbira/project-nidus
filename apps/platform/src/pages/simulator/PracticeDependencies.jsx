@@ -146,7 +146,7 @@ export default function PracticeDependencies() {
               </p>
               <div className="flex flex-wrap gap-2">
                   <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
-                <span className="px-2 py-1 text-xs rounded bg-blue-900/40 text-blue-200 border border-blue-700/50">{dep.dependency_category}</span>
+                <span className="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/40 text-blue-200 border border-blue-700/50">{dep.dependency_category}</span>
                 <span className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">{dep.status}</span>
               </div>
             </article>

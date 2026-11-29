@@ -227,7 +227,7 @@ export default function RegistrationEntryChoice({ target = 'platform' }) {
                     Email address
                   </FieldLabelWithHelp>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                     <input
                       id="invited-email"
                       type="email"
@@ -242,7 +242,7 @@ export default function RegistrationEntryChoice({ target = 'platform' }) {
 
                 {lookupError && (
                   <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4 flex gap-3">
-                    <AlertCircle className="h-5 w-5 text-red-400 flex-shrink-0" />
+                    <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400 flex-shrink-0" />
                     <p className="text-sm text-red-800 dark:text-red-200">{lookupError}</p>
                   </div>
                 )}

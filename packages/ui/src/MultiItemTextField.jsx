@@ -127,7 +127,7 @@ function ItemRows({
               type="button"
               disabled={disabled}
               onClick={() => onRemove(idx)}
-              className="mt-1.5 shrink-0 rounded p-1.5 text-gray-400 hover:bg-gray-100 hover:text-red-600 disabled:opacity-40 dark:hover:bg-gray-800 dark:hover:text-red-400"
+              className="mt-1.5 shrink-0 rounded p-1.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 hover:text-red-600 disabled:opacity-40 dark:hover:bg-gray-800 dark:hover:text-red-400"
               title="Remove item"
               aria-label={`Remove ${ariaPrefix.toLowerCase()} ${idx + 1}`}
             >

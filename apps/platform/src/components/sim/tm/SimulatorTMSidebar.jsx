@@ -102,7 +102,7 @@ export default function SimulatorTMSidebar({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="lg:hidden text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+            className="lg:hidden text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" />

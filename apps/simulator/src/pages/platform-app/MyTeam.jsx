@@ -299,7 +299,7 @@ export default function MyTeam() {
 
   if (loading) {
     return (
-      <div className="min-h-[40vh] flex items-center justify-center text-gray-400 dark:text-gray-400">
+      <div className="min-h-[40vh] flex items-center justify-center text-gray-500 dark:text-gray-400">
         Loading…
       </div>
     )
@@ -449,7 +449,7 @@ export default function MyTeam() {
         <div className="space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" />
               <input
                 value={searchMembers}
                 onChange={(e) => setSearchMembers(e.target.value)}
@@ -629,7 +629,7 @@ export default function MyTeam() {
 
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" />
               <input
                 value={searchRoles}
                 onChange={(e) => setSearchRoles(e.target.value)}

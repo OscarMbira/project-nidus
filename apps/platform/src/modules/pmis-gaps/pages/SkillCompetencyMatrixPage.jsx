@@ -114,7 +114,7 @@ export default function SkillCompetencyMatrixPage({ basePath = '/pm/resources/sk
                               <option key={l.value} value={l.value}>{l.value}</option>
                             ))}
                           </select>
-                          {savingKey === key && <Loader className="h-3 w-3 animate-spin text-gray-400" />}
+                          {savingKey === key && <Loader className="h-3 w-3 animate-spin text-gray-500 dark:text-gray-400" />}
                         </div>
                       </td>
                     )

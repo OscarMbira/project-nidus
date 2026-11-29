@@ -163,10 +163,10 @@ export default function ChangeLogAttachments({ logEntryId, readOnly = false }) {
 
       {loading ? (
         <div className="flex items-center justify-center py-6">
-          <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+          <Loader2 className="h-5 w-5 animate-spin text-gray-500 dark:text-gray-400" />
         </div>
       ) : attachments.length === 0 ? (
-        <p className="text-sm text-gray-400 dark:text-gray-400 text-center py-4">
+        <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-4">
           No attachments yet
         </p>
       ) : (
@@ -262,7 +262,7 @@ export default function ChangeLogAttachments({ logEntryId, readOnly = false }) {
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Remove this file permanently?</p>
             <p className="text-sm font-medium text-gray-900 dark:text-white break-all">{deleteTarget.file_name}</p>
             {deleteTarget.file_size && (
-              <p className="text-xs text-gray-400 mt-0.5">{formatSize(deleteTarget.file_size)}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{formatSize(deleteTarget.file_size)}</p>
             )}
             <div className="flex justify-end gap-3 mt-5">
               <button onClick={() => setDeleteTarget(null)}
@@ -295,7 +295,7 @@ function AttachmentRow({ att, readOnly, downloading, onDownload, onDelete }) {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{att.file_name}</p>
-        <p className="text-xs text-gray-400 dark:text-gray-400">
+        <p className="text-xs text-gray-500 dark:text-gray-400">
           {formatSize(att.file_size)}
           {att.uploaded_by_user?.full_name && ` · ${att.uploaded_by_user.full_name}`}
           {att.created_at && ` · ${new Date(att.created_at).toLocaleDateString()}`}

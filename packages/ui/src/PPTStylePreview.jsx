@@ -94,7 +94,7 @@ export default function PPTStylePreview({
           <div className="flex-1 flex flex-col justify-center px-10">
             <h1 className="text-2xl font-bold" style={{ color: headerColor }}>{titleInfo.title}</h1>
             {titleInfo.ref && <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">{titleInfo.ref}</p>}
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">Exported: {new Date().toLocaleDateString()}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Exported: {new Date().toLocaleDateString()}</p>
           </div>
         ) : (
           <>
@@ -122,7 +122,7 @@ export default function PPTStylePreview({
                     <div key={field.key}>
                       <p className="text-xs font-bold text-gray-700 dark:text-gray-300">{numberedLabel}:</p>
                       {guidance.map((line, i) => (
-                        <p key={i} className="text-[11px] italic text-gray-400 dark:text-gray-400">{line}</p>
+                        <p key={i} className="text-[11px] italic text-gray-500 dark:text-gray-400">{line}</p>
                       ))}
                       {fieldAssets.length === 0 ? (
                         <p className="text-xs text-gray-600 dark:text-gray-400">{blankPlaceholder}</p>
@@ -161,7 +161,7 @@ export default function PPTStylePreview({
                   <div key={field.key}>
                     <p className="text-xs font-bold text-gray-700 dark:text-gray-300">{numberedLabel}:</p>
                     {guidance.map((line, i) => (
-                      <p key={i} className="text-[11px] italic text-gray-400 dark:text-gray-400">{line}</p>
+                      <p key={i} className="text-[11px] italic text-gray-500 dark:text-gray-400">{line}</p>
                     ))}
                     {layoutTable ? (
                       <>
@@ -208,7 +208,7 @@ export default function PPTStylePreview({
             </div>
           </>
         )}
-        <div className="px-6 py-1 text-[10px] text-gray-400 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800">
+        <div className="px-6 py-1 text-[10px] text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800">
           {footerText}
         </div>
       </div>

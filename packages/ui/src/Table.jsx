@@ -97,7 +97,7 @@ const TableHeaderCell = forwardRef(({
     <th
       ref={ref}
       scope={scope}
-      className={`px-6 py-3 min-h-[44px] text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider ${className} ${
+      className={`px-6 py-3 min-h-[44px] text-left text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider ${className} ${
         sortable ? 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 select-none' : ''
       }`}
       onClick={sortable && onSort ? () => onSort() : undefined}

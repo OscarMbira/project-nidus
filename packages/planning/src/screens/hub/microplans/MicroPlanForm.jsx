@@ -39,7 +39,7 @@ function Field({ label, children, required }) {
   return (
     <div className="flex flex-col gap-1">
       <label data-help="exempt" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-red-700 dark:text-red-400 ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -186,7 +186,7 @@ export default function MicroPlanForm() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <FileText className="h-5 w-5 text-blue-400" />
+          <FileText className="h-5 w-5 text-blue-700 dark:text-blue-400" />
           <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
             {isEdit ? 'Edit Plan' : 'Create New Plan'}
           </h1>

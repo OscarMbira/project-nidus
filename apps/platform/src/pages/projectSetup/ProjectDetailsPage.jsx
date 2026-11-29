@@ -88,7 +88,7 @@ function Row({ label, children }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-2 border-b border-gray-100 dark:border-gray-700/60 last:border-0">
       <dt className="text-sm text-gray-500 dark:text-gray-400">{label}</dt>
-      <dd className="sm:col-span-2 text-sm text-gray-900 dark:text-gray-100">{children || <span className="text-gray-400 dark:text-gray-400">Not set</span>}</dd>
+      <dd className="sm:col-span-2 text-sm text-gray-900 dark:text-gray-100">{children || <span className="text-gray-500 dark:text-gray-400">Not set</span>}</dd>
     </div>
   )
 }

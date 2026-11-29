@@ -36,7 +36,7 @@ export function MenuPageSearchView({ pageIndex = [], packNames = [], onOpen }) {
   return (
     <div className="relative mb-3">
       <label data-help="exempt" htmlFor="sidebar-page-search" className="sr-only">Go to page</label>
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-400" aria-hidden="true" />
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-gray-400" aria-hidden="true" />
       <input
         id="sidebar-page-search"
         type="search"
@@ -55,7 +55,7 @@ export function MenuPageSearchView({ pageIndex = [], packNames = [], onOpen }) {
         <button
           type="button"
           onClick={() => { setQuery(''); setActive(0) }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
           aria-label="Clear search"
         >
           <X className="h-3.5 w-3.5" />

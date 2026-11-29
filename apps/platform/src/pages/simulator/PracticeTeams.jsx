@@ -402,7 +402,7 @@ function PracticeTeamsBody() {
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {memberSkills.map((row, index) => (
                     <tr key={row.id}>
-                      <td className="px-3 py-3 text-sm text-gray-400">{getDisplayRowNumber(index)}</td>
+                      <td className="px-3 py-3 text-sm text-gray-500 dark:text-gray-400">{getDisplayRowNumber(index)}</td>
                       <td className="px-3 py-3 text-sm text-gray-900 dark:text-gray-100">{row.member?.fullName || 'Unknown'}</td>
                       <td className="px-3 py-3 text-sm text-gray-600 dark:text-gray-300">{row.skill?.skill_name || '—'}</td>
                       <td className="px-3 py-3 text-sm text-gray-600 dark:text-gray-300">{row.competency_level} / 5</td>
@@ -472,7 +472,7 @@ function PracticeTeamsBody() {
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {capacitySettings.map((row, index) => (
                     <tr key={row.id}>
-                      <td className="px-3 py-3 text-sm text-gray-400">{getDisplayRowNumber(index)}</td>
+                      <td className="px-3 py-3 text-sm text-gray-500 dark:text-gray-400">{getDisplayRowNumber(index)}</td>
                       <td className="px-3 py-3 text-sm text-gray-900 dark:text-gray-100">{row.member?.fullName || 'Unknown'}</td>
                       <td className="px-3 py-3 text-sm text-gray-600 dark:text-gray-300">{row.hours_per_day}</td>
                       <td className="px-3 py-3 text-sm text-gray-600 dark:text-gray-300">{row.hours_per_week}</td>
@@ -542,7 +542,7 @@ function PracticeTeamsBody() {
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {leaveEntries.map((row, index) => (
                     <tr key={row.id}>
-                      <td className="px-3 py-3 text-sm text-gray-400">{getDisplayRowNumber(index)}</td>
+                      <td className="px-3 py-3 text-sm text-gray-500 dark:text-gray-400">{getDisplayRowNumber(index)}</td>
                       <td className="px-3 py-3 text-sm text-gray-900 dark:text-gray-100">{row.member?.fullName || 'Unknown'}</td>
                       <td className="px-3 py-3 text-sm text-gray-600 dark:text-gray-300 capitalize">{row.leave_type?.replace('_', ' ')}</td>
                       <td className="px-3 py-3 text-sm text-gray-600 dark:text-gray-300">{row.start_date}</td>

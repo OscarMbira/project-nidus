@@ -47,14 +47,14 @@ export default function SimOPADetail() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-gray-400 mb-4 inline-block">
+      <button type="button" onClick={() => navigate(-1)} className="text-gray-500 dark:text-gray-400 mb-4 inline-block">
         Back
       </button>
       <h1 className="text-2xl font-bold text-white mb-4">{row.title}</h1>
       {provenance && (
         <Link
           to={`/simulator/pmo/template-library/preview/${provenance.id}`}
-          className="mb-4 inline-block text-sm text-emerald-400 hover:underline"
+          className="mb-4 inline-block text-sm text-emerald-700 dark:text-emerald-400 hover:underline"
         >
           Copied from Global Template: {provenance.name} →
         </Link>

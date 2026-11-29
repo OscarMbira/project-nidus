@@ -107,7 +107,7 @@ function SortableSlotRow({
         {...listeners}
         title="Drag to reorder"
         aria-label={`Drag to reorder slot ${index + 1}`}
-        className="shrink-0 cursor-grab touch-none text-gray-400 hover:text-gray-600 active:cursor-grabbing dark:hover:text-gray-200"
+        className="shrink-0 cursor-grab touch-none text-gray-500 dark:text-gray-400 hover:text-gray-600 active:cursor-grabbing dark:hover:text-gray-200"
       >
         <GripVertical className="h-4 w-4" />
       </button>
@@ -137,13 +137,13 @@ function SortableSlotRow({
         />
         Mandatory
       </label>
-      <button type="button" onClick={() => moveSlot(index, -1)} disabled={index === 0} className="shrink-0 rounded p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move up">
+      <button type="button" onClick={() => moveSlot(index, -1)} disabled={index === 0} className="shrink-0 rounded p-1 text-gray-500 dark:text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move up">
         <ChevronUp className="h-4 w-4" />
       </button>
-      <button type="button" onClick={() => moveSlot(index, 1)} disabled={index === slotsLength - 1} className="shrink-0 rounded p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move down">
+      <button type="button" onClick={() => moveSlot(index, 1)} disabled={index === slotsLength - 1} className="shrink-0 rounded p-1 text-gray-500 dark:text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move down">
         <ChevronDown className="h-4 w-4" />
       </button>
-      <button type="button" onClick={() => removeSlot(index)} className="shrink-0 rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40" title="Remove">
+      <button type="button" onClick={() => removeSlot(index)} className="shrink-0 rounded p-1 text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40" title="Remove">
         <Trash2 className="h-4 w-4" />
       </button>
     </li>
@@ -719,7 +719,7 @@ function SignatoryRequirementsPageBody() {
           placeholder="Search document types…"
           className="mb-2 w-full rounded border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-950 dark:text-gray-100"
         />
-        <div className="mb-1 flex max-w-md items-center gap-2 px-1 text-[11px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-400">
+        <div className="mb-1 flex max-w-md items-center gap-2 px-1 text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
           <span className="flex-1">Document type</span>
           <span className="w-16 shrink-0 text-center">Defined</span>
           <span className="w-10 shrink-0 text-center">Count</span>
@@ -747,7 +747,7 @@ function SignatoryRequirementsPageBody() {
             )
           })}
           {filteredDocTables.length === 0 && (
-            <li className="px-1 py-2 text-xs text-gray-400 dark:text-gray-400">No document types match.</li>
+            <li className="px-1 py-2 text-xs text-gray-500 dark:text-gray-400">No document types match.</li>
           )}
         </ul>
         {selectedTables.length > 0 && (
@@ -776,7 +776,7 @@ function SignatoryRequirementsPageBody() {
         </div>
 
         {loading && selectedTables.length === 1 ? (
-          <p className="text-xs text-gray-400 dark:text-gray-400">Loading…</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Loading…</p>
         ) : (
           <div className={`min-h-0 flex-1 overflow-y-auto ${!slotsEditable ? 'pointer-events-none opacity-60' : ''}`}>
             {slots.length === 0 && (

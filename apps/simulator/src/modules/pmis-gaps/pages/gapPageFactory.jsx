@@ -54,7 +54,7 @@ export { default as SimCrossRunAnalyticsPage } from '../pages/sim/SimCrossRunAna
 
 export function GapPagePlaceholder({ title }) {
   return (
-    <div className="min-h-[50vh] flex items-center justify-center text-gray-400">
+    <div className="min-h-[50vh] flex items-center justify-center text-gray-500 dark:text-gray-400">
       {title} — loading module...
     </div>
   )

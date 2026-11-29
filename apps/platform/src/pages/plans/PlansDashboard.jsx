@@ -135,7 +135,7 @@ export default function PlansDashboard() {
               <ProjectPlanCard plan={projectPlan} projectId={projectId} routeKey={routeKey} />
             ) : (
               <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                <FileText className="w-12 h-12 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+                <FileText className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 dark:text-gray-400 mb-4">No project plan created yet</p>
                 <button
                   onClick={() => navigate(platformProjectPath(routeKey, 'plans', 'project-plan', 'create'))}
@@ -159,7 +159,7 @@ export default function PlansDashboard() {
               </div>
             ) : (
               <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                <Calendar className="w-12 h-12 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+                <Calendar className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 dark:text-gray-400 mb-4">No stage plans created yet</p>
                 <button
                   onClick={() => navigate(platformProjectPath(routeKey, 'plans', 'stage-plan', 'create'))}

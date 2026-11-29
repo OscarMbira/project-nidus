@@ -124,7 +124,7 @@ export default function CheckpointReportList() {
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search reports..."
@@ -134,7 +134,7 @@ export default function CheckpointReportList() {
             />
           </div>
           <div className="relative">
-            <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
             <select
               value={statusFilter}
               onChange={(e) => {
@@ -171,7 +171,7 @@ export default function CheckpointReportList() {
         </div>
       ) : filteredReports.length === 0 ? (
         <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-lg shadow">
-          <FileText className="h-16 w-16 mx-auto mb-4 text-gray-400" />
+          <FileText className="h-16 w-16 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
           <p className="text-gray-600 dark:text-gray-400 mb-4">No checkpoint reports found</p>
           <button
             onClick={goToCreate}

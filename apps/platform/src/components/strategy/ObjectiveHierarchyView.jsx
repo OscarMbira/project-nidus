@@ -210,7 +210,7 @@ export default function ObjectiveHierarchyView({ onEdit, onAddHierarchy }) {
                     className="flex items-center gap-2 mb-1"
                     style={{ marginLeft: `${(level + 1) * 24 + 24}px` }}
                   >
-                    <GitBranch className="h-3 w-3 text-gray-400" />
+                    <GitBranch className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                     <span className="text-xs text-gray-500 dark:text-gray-400">
                       {hierarchy.hierarchy_type?.replace('_', ' ')} • {Math.round(hierarchy.contribution_percentage || 100)}%
                     </span>
@@ -246,7 +246,7 @@ export default function ObjectiveHierarchyView({ onEdit, onAddHierarchy }) {
   if (treeNodes.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Strategic Objectives
         </h3>

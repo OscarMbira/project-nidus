@@ -110,7 +110,7 @@ export default function PracticeBusinessCaseList() {
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-4">
         <div className="flex items-center gap-2 flex-1">
-          <Search className="w-4 h-4 text-gray-400" />
+          <Search className="w-4 h-4 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             value={search}
@@ -154,7 +154,7 @@ export default function PracticeBusinessCaseList() {
       {/* Empty */}
       {!loading && filtered.length === 0 && (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-10 text-center">
-          <FileText className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+          <FileText className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-3" />
           <p className="text-gray-600 dark:text-gray-400 mb-2">No practice business cases found</p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             Create your first practice business case to get started.

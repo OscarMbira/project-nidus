@@ -82,7 +82,7 @@ export default function BenefitsRegister({ benefits = [], onEdit, onRefresh }) {
   if (benefits.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Benefits Registered
         </h3>
@@ -162,7 +162,7 @@ export default function BenefitsRegister({ benefits = [], onEdit, onRefresh }) {
                           <div className="text-xs">Project: {benefit.project.project_name}</div>
                         )}
                         {!benefit.portfolio && !benefit.programme && !benefit.project && (
-                          <span className="text-xs text-gray-400">No context</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">No context</span>
                         )}
                       </div>
                     </td>

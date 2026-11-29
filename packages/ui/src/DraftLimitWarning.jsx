@@ -121,7 +121,7 @@ export function DraftLimitWarning({
             <div className="mt-3">
               <Link
                 to="/app/drafts"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 hover:text-amber-300"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 dark:text-amber-400 hover:text-amber-300"
               >
                 <Folder className="w-4 h-4" />
                 <span>Manage Drafts</span>

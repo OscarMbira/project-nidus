@@ -198,7 +198,7 @@ export function IndustryPlanColumnChooser({
               </p>
               <ul className="max-h-36 space-y-0.5 overflow-y-auto rounded border border-gray-200 dark:border-gray-700 p-1">
                 {shown.length === 0 && (
-                  <li className="px-2 py-1.5 text-xs text-gray-400">No optional columns</li>
+                  <li className="px-2 py-1.5 text-xs text-gray-500 dark:text-gray-400">No optional columns</li>
                 )}
                 {shown.map((key) => (
                   <li
@@ -224,7 +224,7 @@ export function IndustryPlanColumnChooser({
                     </span>
                     <button
                       type="button"
-                      className="shrink-0 text-gray-400 hover:text-red-500"
+                      className="shrink-0 text-gray-500 dark:text-gray-400 hover:text-red-500"
                       aria-label={`Hide ${labelFor(key)}`}
                       onClick={() => onHide?.(key)}
                     >
@@ -240,7 +240,7 @@ export function IndustryPlanColumnChooser({
               </p>
               <ul className="max-h-36 space-y-0.5 overflow-y-auto rounded border border-gray-200 dark:border-gray-700 p-1">
                 {available.length === 0 && (
-                  <li className="px-2 py-1.5 text-xs text-gray-400">All columns shown</li>
+                  <li className="px-2 py-1.5 text-xs text-gray-500 dark:text-gray-400">All columns shown</li>
                 )}
                 {available.map((key) => (
                   <li key={key}>
@@ -304,7 +304,7 @@ export function IndustryPlanColumnChooser({
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate">
                           {def.label}
-                          <span className="ml-1 text-gray-400">({TYPE_LABELS[def.type] || def.type})</span>
+                          <span className="ml-1 text-gray-500 dark:text-gray-400">({TYPE_LABELS[def.type] || def.type})</span>
                         </span>
                         <span className="shrink-0 flex gap-2">
                           <RowActionButton variant="edit" label="Edit custom column" onClick={() => startEdit(def)} />
@@ -351,14 +351,14 @@ export function IndustryPlanColumnChooser({
                 </div>
               </div>
             ) : (
-              <p className="text-[11px] text-gray-400">Maximum of {MAX_CUSTOM_COLUMNS} custom columns reached.</p>
+              <p className="text-[11px] text-gray-500 dark:text-gray-400">Maximum of {MAX_CUSTOM_COLUMNS} custom columns reached.</p>
             )}
             {formError && (
               <p className="mt-1 text-[11px] text-red-600 dark:text-red-400">{formError}</p>
             )}
           </div>
 
-          <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-400">
+          <p className="mt-2 text-[10px] text-gray-500 dark:text-gray-400">
             Locked columns (WBS / # / Name / Actions) stay fixed. Custom columns are saved with the template.
           </p>
         </div>

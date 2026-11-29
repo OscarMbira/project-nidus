@@ -92,21 +92,21 @@ export default function ExpenseApproval() {
                     </button>
                     <button
                       type="button"
-                      className="px-3 py-1 rounded border border-red-800 text-red-400 text-sm"
+                      className="px-3 py-1 rounded border border-red-800 text-red-700 dark:text-red-400 text-sm"
                       onClick={() => rejectStep(r.id, 'Rejected').then(load)}
                     >
                       Reject
                     </button>
                     <button
                       type="button"
-                      className="text-xs text-blue-400"
+                      className="text-xs text-blue-700 dark:text-blue-400"
                       onClick={() => setHistoryId(historyId === r.id ? null : r.id)}
                     >
                       History
                     </button>
                     <button
                       type="button"
-                      className="text-xs text-blue-400"
+                      className="text-xs text-blue-700 dark:text-blue-400"
                       onClick={() => setItemsOpenId(itemsOpenId === r.id ? null : r.id)}
                     >
                       Items

@@ -20,9 +20,9 @@ export default function ProcessTemplatesDetail({ roleKey, basePath }) {
 
   if (!group) {
     return (
-      <div className="p-6 text-center text-gray-400">
+      <div className="p-6 text-center text-gray-500 dark:text-gray-400">
         <p>Unknown process group.</p>
-        <Link to={hubBase} className="text-blue-400 hover:underline mt-2 inline-block">
+        <Link to={hubBase} className="text-blue-700 dark:text-blue-400 hover:underline mt-2 inline-block">
           Back to Process Templates
         </Link>
       </div>
@@ -34,7 +34,7 @@ export default function ProcessTemplatesDetail({ roleKey, basePath }) {
       <header>
         <Link
           to={hubBase}
-          className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-gray-200 mb-3"
+          className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-200 mb-3"
         >
           <ArrowLeft className="h-4 w-4" />
           All Process Templates
@@ -43,7 +43,7 @@ export default function ProcessTemplatesDetail({ roleKey, basePath }) {
           <span aria-hidden>{group.emoji}</span>
           {group.label}
         </h1>
-        <p className="text-sm text-gray-400 mt-1">{group.description}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{group.description}</p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

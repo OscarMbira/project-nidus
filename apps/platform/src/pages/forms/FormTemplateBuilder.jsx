@@ -293,7 +293,7 @@ function SortableFieldCard({
             {...attributes}
             {...listeners}
             title="Drag to reorder field"
-            className="mt-1 cursor-move touch-none text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="mt-1 cursor-move touch-none text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             aria-label="Drag to reorder field"
           >
             <GripVertical className="h-4 w-4" />
@@ -516,7 +516,7 @@ function SortableFieldTableRow({
             {...attributes}
             {...listeners}
             title="Drag to reorder field"
-            className="cursor-move touch-none text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="cursor-move touch-none text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             aria-label="Drag to reorder field"
           >
             <GripVertical className="h-4 w-4" />
@@ -583,7 +583,7 @@ function SortableFieldTableRow({
               aria-label="Min chars"
             />
           ) : (
-            <span className="text-xs text-gray-400 dark:text-gray-400">—</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">—</span>
           )}
         </td>
         <td className="px-1.5 py-1.5">
@@ -598,7 +598,7 @@ function SortableFieldTableRow({
               aria-label="Max chars"
             />
           ) : (
-            <span className="text-xs text-gray-400 dark:text-gray-400">—</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">—</span>
           )}
         </td>
         <td className="px-1.5 py-1.5 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">

@@ -209,7 +209,7 @@ export default function StrategicReportBuilder({ portfolioId = null, projectId =
         </div>
       ) : reports.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <FileText className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Strategic Reports
           </h3>
@@ -288,7 +288,7 @@ export default function StrategicReportBuilder({ portfolioId = null, projectId =
                             <span>{report.project.project_name}</span>
                           </div>
                         ) : (
-                          <span className="text-gray-400">N/A</span>
+                          <span className="text-gray-500 dark:text-gray-400">N/A</span>
                         )}
                       </div>
                     </td>
@@ -316,7 +316,7 @@ export default function StrategicReportBuilder({ portfolioId = null, projectId =
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                       {report.report_date && new Date(report.report_date).toLocaleDateString()}
                       {report.generated_by && (
-                        <div className="text-xs text-gray-400 mt-1">
+                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                           by {report.generated_by.full_name || report.generated_by.email}
                         </div>
                       )}

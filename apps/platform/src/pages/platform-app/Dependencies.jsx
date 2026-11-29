@@ -119,7 +119,7 @@ export default function Dependencies() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <Link2 className="h-8 w-8 text-purple-400" />
+              <Link2 className="h-8 w-8 text-purple-700 dark:text-purple-400" />
               <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Dependencies</h1>
             </div>
             <button
@@ -140,28 +140,28 @@ export default function Dependencies() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <Network className="h-6 w-6 text-purple-400" />
+                <Network className="h-6 w-6 text-purple-700 dark:text-purple-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.total || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Total Dependencies</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <AlertTriangle className="h-6 w-6 text-red-400" />
+                <AlertTriangle className="h-6 w-6 text-red-700 dark:text-red-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.critical || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Critical Dependencies</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <CheckCircle className="h-6 w-6 text-green-400" />
+                <CheckCircle className="h-6 w-6 text-green-700 dark:text-green-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.resolved || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Resolved</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <Link2 className="h-6 w-6 text-yellow-400" />
+                <Link2 className="h-6 w-6 text-yellow-700 dark:text-yellow-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.active || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Active</p>
@@ -248,7 +248,7 @@ export default function Dependencies() {
                         {dependencyPartyLabel(dep.target_project, dep.external_dependency)}
                       </td>
                       <td className="px-2 py-2">
-                        <span className="inline-block px-1.5 py-0.5 text-xs bg-purple-900/30 text-purple-300 rounded break-words">
+                        <span className="inline-block px-1.5 py-0.5 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded break-words">
                           {dep.dependency_type || 'Unknown'}
                         </span>
                       </td>

@@ -89,7 +89,7 @@ function HistoryRow({ record, onRevert }) {
               : <><RotateCcw className="h-3 w-3" />Revert to this</>
             }
           </button>
-          {expanded ? <ChevronDown className="h-4 w-4 text-gray-400" /> : <ChevronRight className="h-4 w-4 text-gray-400" />}
+          {expanded ? <ChevronDown className="h-4 w-4 text-gray-500 dark:text-gray-400" /> : <ChevronRight className="h-4 w-4 text-gray-500 dark:text-gray-400" />}
         </div>
       </div>
 

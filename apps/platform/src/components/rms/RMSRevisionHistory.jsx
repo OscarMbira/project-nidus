@@ -50,7 +50,7 @@ export default function RMSRevisionHistory({ rmsId }) {
   if (history.length === 0) {
     return (
       <div className="text-center py-8 text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900 rounded-lg">
-        <Clock className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+        <Clock className="h-12 w-12 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
         <p>No revision history available</p>
       </div>
     )
@@ -76,7 +76,7 @@ export default function RMSRevisionHistory({ rmsId }) {
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <FileText className="w-5 h-5 text-gray-400" />
+                  <FileText className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                   <span className="font-semibold text-gray-900 dark:text-white">
                     Version {revision.version_number || 'N/A'}
                   </span>

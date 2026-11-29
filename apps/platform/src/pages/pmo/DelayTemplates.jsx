@@ -263,7 +263,7 @@ export default function DelayTemplates({ isSim = false }) {
                           label="Edit delay template"
                           onClick={() => { setEditRow(r); setFormOpen(true); }}
                         />
-                        <button type="button" className="text-red-400" onClick={() => archiveRow(r)}>
+                        <button type="button" className="text-red-700 dark:text-red-400" onClick={() => archiveRow(r)}>
                           Archive
                         </button>
                       </>

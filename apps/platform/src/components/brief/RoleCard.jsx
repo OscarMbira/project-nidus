@@ -22,7 +22,7 @@ export default function RoleCard({ role, onEdit, onDelete, readOnly = false }) {
       <div className="flex justify-between items-start mb-3">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
-            <User className="w-5 h-5 text-gray-400" />
+            <User className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
               {role.role_name}
             </h3>

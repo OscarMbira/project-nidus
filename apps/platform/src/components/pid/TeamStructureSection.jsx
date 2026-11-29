@@ -78,7 +78,7 @@ export default function TeamStructureSection({
 
       {teamMembers.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-800 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
-          <Users className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-400 mb-3" />
+          <Users className="h-12 w-12 mx-auto text-gray-500 dark:text-gray-400 mb-3" />
           <p className="text-gray-500 dark:text-gray-400">No team members defined yet</p>
           {!readOnly && (
             <button

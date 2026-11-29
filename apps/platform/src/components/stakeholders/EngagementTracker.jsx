@@ -290,7 +290,7 @@ function EngagementTrackerBody({ projectId, stakeholders = [] }) {
                             {latestEngagement.engagement_level}
                           </span>
                         ) : (
-                          <span className="text-sm text-gray-400">Not recorded</span>
+                          <span className="text-sm text-gray-500 dark:text-gray-400">Not recorded</span>
                         )}
                       </div>
 
@@ -305,7 +305,7 @@ function EngagementTrackerBody({ projectId, stakeholders = [] }) {
                             </span>
                           </div>
                         ) : (
-                          <span className="text-sm text-gray-400">Not recorded</span>
+                          <span className="text-sm text-gray-500 dark:text-gray-400">Not recorded</span>
                         )}
                       </div>
 
@@ -318,7 +318,7 @@ function EngagementTrackerBody({ projectId, stakeholders = [] }) {
                             {latestEngagement.support_level?.replace('-', ' ')}
                           </span>
                         ) : (
-                          <span className="text-sm text-gray-400">Not recorded</span>
+                          <span className="text-sm text-gray-500 dark:text-gray-400">Not recorded</span>
                         )}
                       </div>
 

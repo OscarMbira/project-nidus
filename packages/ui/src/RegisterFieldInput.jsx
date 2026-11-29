@@ -39,7 +39,7 @@ export default function RegisterFieldInput({ field, value, onChange, settings = 
       >
         {text
           ? <span className="font-medium tabular-nums text-gray-900 dark:text-gray-100">{text}</span>
-          : <span className="text-gray-400 dark:text-gray-400">Calculated when saved</span>}
+          : <span className="text-gray-500 dark:text-gray-400">Calculated when saved</span>}
         {text && <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">Calculated</span>}
       </div>
     )

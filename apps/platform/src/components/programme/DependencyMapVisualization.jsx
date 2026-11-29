@@ -4,7 +4,7 @@ export default function DependencyMapVisualization({ dependencies = [] }) {
   if (!dependencies || dependencies.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 text-center">
-        <Network className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+        <Network className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-3" />
         <p className="text-gray-500 dark:text-gray-400">No dependencies defined</p>
       </div>
     );
@@ -43,7 +43,7 @@ export default function DependencyMapVisualization({ dependencies = [] }) {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Dependency Map
         </h3>
-        <Network className="h-5 w-5 text-gray-400" />
+        <Network className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       {/* Dependency Stats */}

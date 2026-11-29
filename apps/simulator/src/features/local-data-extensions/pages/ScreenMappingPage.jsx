@@ -84,7 +84,7 @@ export default function ScreenMappingPage() {
             <li key={m.id} className="flex justify-between items-center px-3 py-2 text-sm">
               <span>
                 {m.system_screens?.screen_name || m.screen_id}{' '}
-                <span className="text-gray-400">({m.system_screens?.screen_code})</span>
+                <span className="text-gray-500 dark:text-gray-400">({m.system_screens?.screen_code})</span>
               </span>
               <button type="button" className="text-red-600 text-xs" onClick={() => detach(m.id)}>
                 Remove

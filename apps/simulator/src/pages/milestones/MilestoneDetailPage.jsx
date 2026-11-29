@@ -91,31 +91,31 @@ export default function MilestoneDetailPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 space-y-4">
           {milestone.description && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Description</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Description</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{milestone.description}</p>
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Target Date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Target Date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{milestone.target_date || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Forecast Date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Forecast Date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{milestone.forecast_date || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Actual Date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Actual Date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{milestone.actual_date || '—'}</p>
             </div>
           </div>
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Owner</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Owner</p>
             <p className="text-sm text-gray-700 dark:text-gray-300">{milestone.owner?.full_name || '—'}</p>
           </div>
           {milestone.notes && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Notes</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Notes</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{milestone.notes}</p>
             </div>
           )}

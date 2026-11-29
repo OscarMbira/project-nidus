@@ -85,7 +85,7 @@ export default function ConstraintListItem({
     <div className={`flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 ${draggable ? 'cursor-move' : ''}`}>
       {/* Drag handle */}
       {draggable && !readOnly && (
-        <div className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+        <div className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
           <GripVertical className="w-4 h-4" />
         </div>
       )}

@@ -208,7 +208,7 @@ export default function MicroPlanList({ scope }) {
             </Link>
             <Link
               to={projectId ? `${base}/microplans/drafts?projectId=${projectId}` : `${base}/microplans/drafts`}
-              className="text-sm text-blue-400 hover:text-blue-300"
+              className="text-sm text-blue-700 dark:text-blue-400 hover:text-blue-300"
             >
               Draft queue
             </Link>

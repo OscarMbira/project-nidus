@@ -373,7 +373,7 @@ export default function ProjectMemberInvitation() {
 
           {projectMembers.length === 0 ? (
             <div className="text-center py-12">
-              <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <Users className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
               <p className="text-gray-600 dark:text-gray-400">No members yet</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                 Invite team members to get started

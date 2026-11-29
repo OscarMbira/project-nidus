@@ -35,7 +35,7 @@ export default function TemplatePreviewPanel({ messageBody, sampleContext }) {
       {show && (
         <div className="mt-3 rounded-xl border border-gray-200 dark:border-gray-600 overflow-hidden text-sm shadow-sm">
           {/* Email header */}
-          <div className="bg-blue-800 px-6 py-5">
+          <div className="bg-blue-100 dark:bg-blue-800 px-6 py-5">
             <p className="text-white font-bold text-lg leading-tight">Project Nidus</p>
             <p className="text-blue-200 text-xs mt-1">Project Management Platform</p>
           </div>
@@ -108,7 +108,7 @@ export default function TemplatePreviewPanel({ messageBody, sampleContext }) {
 
             {/* Sender block — always appended, anti-spam */}
             <div className="rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-4 py-4 space-y-1">
-              <p className="text-gray-400 dark:text-gray-400 text-xs uppercase tracking-widest font-semibold mb-2">
+              <p className="text-gray-500 dark:text-gray-400 text-xs uppercase tracking-widest font-semibold mb-2">
                 Invitation sent by
               </p>
               <div className="grid grid-cols-[90px_1fr] gap-y-1 text-xs">
@@ -128,7 +128,7 @@ export default function TemplatePreviewPanel({ messageBody, sampleContext }) {
 
           {/* Email footer */}
           <div className="bg-gray-100 dark:bg-gray-800 px-6 py-3 text-center">
-            <p className="text-gray-400 text-xs">
+            <p className="text-gray-500 dark:text-gray-400 text-xs">
               © {new Date().getFullYear()} Project Nidus. All rights reserved.
             </p>
           </div>

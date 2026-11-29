@@ -685,7 +685,7 @@ function RoleAssignmentBody() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
                 <input
                   type="search"
                   value={search}
@@ -706,7 +706,7 @@ function RoleAssignmentBody() {
 
           {displayUsers.length === 0 ? (
             <div className="text-center py-12">
-              <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <Users className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
               {organisationUsers.length === 0 ? (
                 <>
                   <p className="text-gray-600 dark:text-gray-400">No users found in your organisation</p>

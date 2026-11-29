@@ -632,7 +632,7 @@ export default function IssueDetailView() {
                   <div className="space-y-2">
                     {issue.related_product && (
                       <div className="flex items-center gap-2">
-                        <Package className="h-4 w-4 text-gray-400" />
+                        <Package className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                         <span className="text-gray-700 dark:text-gray-300">
                           Product: {issue.related_product.product_name || issue.related_product_name}
                         </span>
@@ -640,7 +640,7 @@ export default function IssueDetailView() {
                     )}
                     {issue.change_request && (
                       <div className="flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-gray-400" />
+                        <FileText className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                         <span className="text-gray-700 dark:text-gray-300">
                           Change Request: {issue.change_request.change_title}
                         </span>
@@ -648,7 +648,7 @@ export default function IssueDetailView() {
                     )}
                     {issue.transferred_to_risk && (
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="h-4 w-4 text-orange-400" />
+                        <AlertTriangle className="h-4 w-4 text-orange-700 dark:text-orange-400" />
                         <span className="text-gray-700 dark:text-gray-300">
                           Transferred to Risk: {issue.transferred_to_risk.risk_title}
                         </span>
@@ -656,7 +656,7 @@ export default function IssueDetailView() {
                     )}
                     {issue.escalated_from_risk && (
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="h-4 w-4 text-red-400" />
+                        <AlertTriangle className="h-4 w-4 text-red-700 dark:text-red-400" />
                         <span className="text-gray-700 dark:text-gray-300">
                           Escalated from Risk: {issue.escalated_from_risk.risk_title}
                         </span>

@@ -67,7 +67,7 @@ export default function BenefitDetailPage() {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8">
         <div className="max-w-2xl mx-auto">
-          <p className="text-red-400 mb-4">{error || 'Benefit not found.'}</p>
+          <p className="text-red-700 dark:text-red-400 mb-4">{error || 'Benefit not found.'}</p>
           <button
             type="button"
             onClick={() => navigate(-1)}

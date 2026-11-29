@@ -124,7 +124,7 @@ export default function CancellationReasonModal({
               />
             </div>
 
-            {error && <p className="text-sm text-red-400">{error}</p>}
+            {error && <p className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
             <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center pt-2">
               <button

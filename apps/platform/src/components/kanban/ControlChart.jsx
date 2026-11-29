@@ -90,7 +90,7 @@ export default function ControlChart({ points, title, unitLabel = 'days', percen
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
-              className="text-sky-400"
+              className="text-sky-700 dark:text-sky-400"
             />
           )}
 

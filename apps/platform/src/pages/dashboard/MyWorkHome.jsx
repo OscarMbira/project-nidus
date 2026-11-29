@@ -133,7 +133,7 @@ export default function MyWorkHome() {
                     {project.projectCode ? `${project.projectCode} · ` : ''}{project.roles.join(', ') || 'Member'}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                <ArrowRight className="h-4 w-4 text-gray-500 dark:text-gray-400 flex-shrink-0" />
               </button>
             ))}
           </div>
@@ -147,7 +147,7 @@ export default function MyWorkHome() {
             <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
           ) : raidItems.length === 0 ? (
             <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2">
-              <ListChecks className="h-4 w-4 text-gray-400" />
+              <ListChecks className="h-4 w-4 text-gray-500 dark:text-gray-400" />
               No open risks, issues, assumptions, or dependencies are assigned to you right now.
             </p>
           ) : (

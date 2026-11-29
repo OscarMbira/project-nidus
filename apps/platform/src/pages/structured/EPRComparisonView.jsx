@@ -66,10 +66,10 @@ export default function EPRComparisonView() {
   }
 
   const getVarianceIcon = (varianceValue) => {
-    if (!varianceValue) return <Minus className="h-4 w-4 text-gray-400" />
+    if (!varianceValue) return <Minus className="h-4 w-4 text-gray-500 dark:text-gray-400" />
     if (varianceValue > 0) return <TrendingUp className="h-4 w-4 text-green-600" />
     if (varianceValue < 0) return <TrendingDown className="h-4 w-4 text-red-600" />
-    return <Minus className="h-4 w-4 text-gray-400" />
+    return <Minus className="h-4 w-4 text-gray-500 dark:text-gray-400" />
   }
 
   const getVarianceColor = (varianceValue) => {

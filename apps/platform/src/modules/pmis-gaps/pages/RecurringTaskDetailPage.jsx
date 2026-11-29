@@ -74,19 +74,19 @@ export default function RecurringTaskDetailPage() {
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <p className="text-xs uppercase text-gray-400 mb-1">Entity type</p>
+                <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Entity type</p>
                 <p className="text-sm text-gray-700 dark:text-gray-300 capitalize">{template.entity_type?.replace(/_/g, ' ')}</p>
               </div>
               <div>
-                <p className="text-xs uppercase text-gray-400 mb-1">Recurrence pattern</p>
+                <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Recurrence pattern</p>
                 <p className="text-sm text-gray-700 dark:text-gray-300 capitalize">{template.recurrence_pattern}</p>
               </div>
               <div>
-                <p className="text-xs uppercase text-gray-400 mb-1">Next run</p>
+                <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Next run</p>
                 <p className="text-sm text-gray-700 dark:text-gray-300">{template.schedule?.next_run_at ? new Date(template.schedule.next_run_at).toLocaleString() : '—'}</p>
               </div>
               <div>
-                <p className="text-xs uppercase text-gray-400 mb-1">Status</p>
+                <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Status</p>
                 <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${template.is_active ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
                   {template.is_active ? 'Active' : 'Inactive'}
                 </span>
@@ -102,7 +102,7 @@ export default function RecurringTaskDetailPage() {
               <div className="overflow-x-auto">
                 <table className="min-w-full text-sm">
                   <thead>
-                    <tr className="text-left text-xs uppercase text-gray-400">
+                    <tr className="text-left text-xs uppercase text-gray-500 dark:text-gray-400">
                       <th className="py-2 pr-4">Scheduled for</th>
                       <th className="py-2 pr-4">Status</th>
                       <th className="py-2 pr-4">Generated entity</th>

@@ -89,7 +89,7 @@ function Body({ projectId }) {
                 <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="p-3">
-                    <Link className="text-emerald-400 hover:underline" to={`${SIM_TESTING_BASE}/runs/${r.id}`}>
+                    <Link className="text-emerald-700 dark:text-emerald-400 hover:underline" to={`${SIM_TESTING_BASE}/runs/${r.id}`}>
                       {r.run_name}
                     </Link>
                   </td>

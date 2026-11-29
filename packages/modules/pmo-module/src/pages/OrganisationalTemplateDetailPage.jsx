@@ -996,7 +996,7 @@ function OrganisationalTemplateDetailPageBody() {
                       <label data-help="exempt" className={labelClass}>
                         {humanizeKey(key)}
                         {useList && (
-                          <span className="ml-1 text-xs font-normal text-gray-400">
+                          <span className="ml-1 text-xs font-normal text-gray-500 dark:text-gray-400">
                             (one item per line)
                           </span>
                         )}

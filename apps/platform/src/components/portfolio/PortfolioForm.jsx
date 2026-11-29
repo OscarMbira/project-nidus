@@ -370,7 +370,7 @@ function PortfolioFormBody({ portfolio, onSave, onCancel, useModalLayout = true,
       </div>
       <button
         onClick={onCancel}
-        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+        className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
       >
         <X className="h-6 w-6" />
       </button>
@@ -729,7 +729,7 @@ function PortfolioFormBody({ portfolio, onSave, onCancel, useModalLayout = true,
           {activeSection === 'ownership' && (
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-2">
-              <User className="h-5 w-5 text-gray-400" />
+              <User className="h-5 w-5 text-gray-500 dark:text-gray-400" />
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 Ownership & Management
               </h3>

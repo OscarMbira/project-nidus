@@ -264,7 +264,7 @@ function BrandingSettingsBody() {
               <div>
                 <FieldLabelWithHelp helpKey="public.organisation_branding.app_display_name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   App Display Name
-                  <span className="ml-2 text-xs text-gray-400">({(form.app_display_name || '').length}/100)</span>
+                  <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">({(form.app_display_name || '').length}/100)</span>
                 </FieldLabelWithHelp>
                 <input
                   type="text"
@@ -280,7 +280,7 @@ function BrandingSettingsBody() {
               <div>
                 <FieldLabelWithHelp helpKey="public.organisation_branding.app_tagline" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Tagline
-                  <span className="ml-2 text-xs text-gray-400">({(form.app_tagline || '').length}/200)</span>
+                  <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">({(form.app_tagline || '').length}/200)</span>
                 </FieldLabelWithHelp>
                 <input
                   type="text"
@@ -368,7 +368,7 @@ function BrandingSettingsBody() {
               Live Preview
             </p>
             <BrandingPreview branding={form} />
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-2 text-center">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
               Preview updates in real-time. Click Save to apply.
             </p>
           </div>

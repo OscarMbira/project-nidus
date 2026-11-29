@@ -25,7 +25,7 @@ export default function PlanHealthScoreCard({ score, loading, onRecalculate }) {
         <button
           type="button"
           onClick={onRecalculate}
-          className="mt-3 text-xs text-blue-400 hover:text-blue-300"
+          className="mt-3 text-xs text-blue-700 dark:text-blue-400 hover:text-blue-300"
         >
           Recalculate
         </button>

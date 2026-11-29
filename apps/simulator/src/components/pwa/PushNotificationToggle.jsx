@@ -79,7 +79,7 @@ export default function PushNotificationToggle() {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           {subscribed ? (
-            <Bell className="h-5 w-5 text-blue-400 shrink-0" aria-hidden />
+            <Bell className="h-5 w-5 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden />
           ) : (
             <BellOff className="h-5 w-5 text-gray-500 dark:text-gray-400 shrink-0" aria-hidden />
           )}
@@ -100,7 +100,7 @@ export default function PushNotificationToggle() {
           {subscribed ? 'Turn off' : 'Turn on'}
         </button>
       </div>
-      {error ? <p className="text-xs text-red-400 mt-2">{error}</p> : null}
+      {error ? <p className="text-xs text-red-700 dark:text-red-400 mt-2">{error}</p> : null}
     </div>
   )
 }

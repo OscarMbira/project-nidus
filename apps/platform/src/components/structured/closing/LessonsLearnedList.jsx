@@ -43,7 +43,7 @@ export default function LessonsLearnedList({ lessons, onEdit, onRefresh, onAdd }
   if (!lessons || lessons.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Lightbulb className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+        <Lightbulb className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Lessons Learned Yet
         </h3>

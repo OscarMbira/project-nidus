@@ -65,8 +65,8 @@ function PoliciesComplianceFormBody() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6 max-w-2xl">
       <button onClick={()=>navigate(-1)} className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-200 text-sm mb-5"><ArrowLeft size={15}/>Back</button>
-      <div className="flex items-center gap-3 mb-6"><FileCheck size={22} className="text-blue-400"/><h1 className="text-2xl font-bold">{isEdit?'Edit':'New'} Policy</h1></div>
-      {saved && <div className="mb-5 rounded-lg bg-green-900/50 border border-green-700 px-4 py-3 text-green-300 text-sm">Policy <strong>{saved.id}</strong> {saved.operation.toLowerCase()} successfully.<button onClick={()=>navigate(-1)} className="ml-3 underline">Back to list</button></div>}
+      <div className="flex items-center gap-3 mb-6"><FileCheck size={22} className="text-blue-700 dark:text-blue-400"/><h1 className="text-2xl font-bold">{isEdit?'Edit':'New'} Policy</h1></div>
+      {saved && <div className="mb-5 rounded-lg bg-green-100 dark:bg-green-900/50 border border-green-700 px-4 py-3 text-green-700 dark:text-green-300 text-sm">Policy <strong>{saved.id}</strong> {saved.operation.toLowerCase()} successfully.<button onClick={()=>navigate(-1)} className="ml-3 underline">Back to list</button></div>}
       <div className="mb-4"><DetailAuditTabList activeTab={formTab} onChange={setFormTab} /></div>
       {formTab === 'audit' ? (
         <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
@@ -93,7 +93,7 @@ function PoliciesComplianceFormBody() {
         </div>
       ) : (
       <form onSubmit={handleSave} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 space-y-4">
-        <div><FieldLabelWithHelp helpKey="public.policies_compliance.policy_name" className={lbl} required>Policy Name <span className="text-red-400">*</span></FieldLabelWithHelp><input className={inp} value={form.policy_name} onChange={set('policy_name')} required/></div>
+        <div><FieldLabelWithHelp helpKey="public.policies_compliance.policy_name" className={lbl} required>Policy Name <span className="text-red-700 dark:text-red-400">*</span></FieldLabelWithHelp><input className={inp} value={form.policy_name} onChange={set('policy_name')} required/></div>
         <div className="grid grid-cols-2 gap-4">
           <div><FieldLabelWithHelp helpKey="public.policies_compliance.category" className={lbl}>Category</FieldLabelWithHelp><input className={inp} value={form.category} onChange={set('category')} placeholder="e.g. Security, HR, Finance"/></div>
           <div><FieldLabelWithHelp helpKey="public.policies_compliance.status" className={lbl}>Status</FieldLabelWithHelp><select className={inp} value={form.status} onChange={set('status')}>{['draft','active','archived'].map(s=><option key={s} value={s}>{s}</option>)}</select></div>

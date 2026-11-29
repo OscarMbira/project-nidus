@@ -204,7 +204,7 @@ export default function TeamWorkPlanGrid({ projectId }) {
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                 Review — {memberNames[reviewingPlan.user_id]}'s Work Plan
               </h3>
-              <button type="button" onClick={() => setReviewingPlan(null)} className="text-gray-400 hover:text-gray-600 dark:hover:text-slate-200">
+              <button type="button" onClick={() => setReviewingPlan(null)} className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-slate-200">
                 <X className="h-4 w-4" />
               </button>
             </div>

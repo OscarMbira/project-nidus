@@ -184,7 +184,7 @@ export default function TeamCharterPage() {
           </div>
         ) : !charter ? (
           <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-12 text-center">
-            <AlertCircle className="h-10 w-10 text-gray-400 mx-auto mb-3" />
+            <AlertCircle className="h-10 w-10 text-gray-500 dark:text-gray-400 mx-auto mb-3" />
             <p className="text-gray-600 dark:text-gray-300 text-sm">
               No team charter has been created yet.
             </p>

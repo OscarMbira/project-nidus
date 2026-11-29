@@ -57,7 +57,7 @@ export default function ToleranceStatusSection({ reportId, formData, onChange, w
       case 'exceeded':
         return <AlertCircle className="h-5 w-5 text-red-500" />
       default:
-        return <TrendingUp className="h-5 w-5 text-gray-400" />
+        return <TrendingUp className="h-5 w-5 text-gray-500 dark:text-gray-400" />
     }
   }
 

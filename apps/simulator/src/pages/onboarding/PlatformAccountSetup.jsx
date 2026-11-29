@@ -600,7 +600,7 @@ function PlatformAccountSetupBody() {
                         {step.title}
                       </p>
                       {step.optional && (
-                        <p className="text-xs text-gray-400 dark:text-gray-400">(Optional)</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">(Optional)</p>
                       )}
                     </div>
                   </div>

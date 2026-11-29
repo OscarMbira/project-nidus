@@ -184,7 +184,7 @@ export default function IssueCommentsSection({ issueId, comments, onRefresh }) {
             >
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <User className="h-5 w-5 text-gray-400" />
+                  <User className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   <span className="font-medium text-gray-900 dark:text-white">
                     {comment.user?.full_name || comment.user?.email || 'Unknown'}
                   </span>
@@ -207,13 +207,13 @@ export default function IssueCommentsSection({ issueId, comments, onRefresh }) {
                   )}
                   <button
                     onClick={() => handleEdit(comment)}
-                    className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                    className="p-1 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   >
                     <Edit2 className="h-3 w-3" />
                   </button>
                   <button
                     onClick={() => handleDelete(comment.id)}
-                    className="p-1 text-gray-400 hover:text-red-600 dark:hover:text-red-400"
+                    className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>

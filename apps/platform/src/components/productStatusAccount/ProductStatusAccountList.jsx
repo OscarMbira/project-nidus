@@ -90,7 +90,7 @@ export default function ProductStatusAccountList({ projectId, routeKey, onCreate
 
       {/* Report Date Selector */}
       <div className="flex items-center gap-2">
-        <Calendar className="w-4 h-4 text-gray-400" />
+        <Calendar className="w-4 h-4 text-gray-500 dark:text-gray-400" />
         <RegionalDateInput eventStyle
           value={currentReportDate}
           onChange={(e) => setCurrentReportDate(e.target.value)}
@@ -101,7 +101,7 @@ export default function ProductStatusAccountList({ projectId, routeKey, onCreate
       {/* Filters */}
       <div className="flex items-center gap-4">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             value={searchTerm}
@@ -111,7 +111,7 @@ export default function ProductStatusAccountList({ projectId, routeKey, onCreate
           />
         </div>
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-gray-400" />
+          <Filter className="w-4 h-4 text-gray-500 dark:text-gray-400" />
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -147,7 +147,7 @@ export default function ProductStatusAccountList({ projectId, routeKey, onCreate
       {/* Status Accounts Grid */}
       {filteredPSAs.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Package className="w-16 h-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+          <Package className="w-16 h-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
             No Product Status Accounts Found
           </h3>

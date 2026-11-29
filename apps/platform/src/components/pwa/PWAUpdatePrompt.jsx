@@ -18,7 +18,7 @@ export default function PWAUpdatePrompt() {
       className="fixed bottom-0 left-0 right-0 z-[100] md:left-auto md:right-4 md:bottom-4 md:max-w-md p-4"
     >
       <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-xl p-4 flex gap-3 items-start">
-        <RefreshCw className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" aria-hidden />
+        <RefreshCw className="h-5 w-5 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" aria-hidden />
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold">New version available</p>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">

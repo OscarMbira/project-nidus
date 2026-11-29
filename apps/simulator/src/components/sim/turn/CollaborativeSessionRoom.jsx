@@ -216,7 +216,7 @@ export default function CollaborativeSessionRoom() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8 text-gray-900 dark:text-gray-100">
-      <button type="button" onClick={() => navigate('/simulator/collaborative/lobby')} className="mb-2 text-xs text-gray-400 hover:text-gray-200">
+      <button type="button" onClick={() => navigate('/simulator/collaborative/lobby')} className="mb-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-200">
         ← Back to sessions
       </button>
       <h1 className="text-2xl font-bold mb-1">{session.scenarios?.name || 'PMO Practice session'}</h1>

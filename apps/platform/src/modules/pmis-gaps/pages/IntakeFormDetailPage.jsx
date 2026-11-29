@@ -82,17 +82,17 @@ export default function IntakeFormDetailPage({ sim = false }) {
         <div className="space-y-4">
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Creates a</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Creates a</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 capitalize">{form.target_entity_type}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Status</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Status</p>
               <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${form.is_active ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'}`}>
                 {form.is_active ? 'Active' : 'Inactive'}
               </span>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Active window</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Active window</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{form.active_from || '—'} to {form.active_to || '—'}</p>
             </div>
           </div>

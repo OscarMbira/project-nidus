@@ -119,7 +119,7 @@ export default function ProjectOrgStructurePage() {
                       to={teamsHref}
                       className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
                     >
-                      <User className="h-4 w-4 text-gray-400 shrink-0" />
+                      <User className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0" />
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
                           {m.users?.full_name || m.users?.email || 'Unknown'}

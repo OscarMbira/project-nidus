@@ -115,7 +115,7 @@ function Body({ projectId }) {
                 <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="p-3">
-                    <Link to={`${SIM_TESTING_BASE}/defects/${r.id}`} className="text-emerald-400 hover:underline">
+                    <Link to={`${SIM_TESTING_BASE}/defects/${r.id}`} className="text-emerald-700 dark:text-emerald-400 hover:underline">
                       {r.defect_ref || r.id}
                     </Link>
                   </td>

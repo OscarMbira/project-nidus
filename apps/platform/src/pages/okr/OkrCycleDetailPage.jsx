@@ -67,20 +67,20 @@ export default function OkrCycleDetailPage({ sim = false }) {
       {activeTab === 'details' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 space-y-4">
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Status</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Status</p>
             <p className="text-sm text-gray-700 dark:text-gray-300 capitalize">{cycle.status}</p>
           </div>
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Period type</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Period type</p>
             <p className="text-sm text-gray-700 dark:text-gray-300 capitalize">{(cycle.period_type || '').replace('_', ' ')}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Start date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Start date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{cycle.start_date}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">End date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">End date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{cycle.end_date}</p>
             </div>
           </div>

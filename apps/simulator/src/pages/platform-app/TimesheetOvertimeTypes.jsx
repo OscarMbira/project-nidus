@@ -364,7 +364,7 @@ function TimesheetOvertimeTypesBody() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right">
                         {type.is_system ? (
-                          <span className="text-xs text-gray-400 dark:text-gray-400">Not editable</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">Not editable</span>
                         ) : (
                           <div className="flex items-center justify-end gap-2">
                             <RowActionButton variant="edit" label="Edit overtime type" onClick={() => handleEdit(type)} />

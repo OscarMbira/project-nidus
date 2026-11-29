@@ -112,7 +112,7 @@ export default function TimesheetApproverQueuePage() {
 
         <div className="mb-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               type="search"
               value={search}
@@ -219,7 +219,7 @@ export default function TimesheetApproverQueuePage() {
             {sorted.map((row, index) => (
               <div key={row.id} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 space-y-2">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs text-gray-400">#{getDisplayRowNumber(index)}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">#{getDisplayRowNumber(index)}</span>
                   <span className="text-xs capitalize text-amber-600 dark:text-amber-400">{row.approval_status.replace(/_/g, ' ')}</span>
                 </div>
                 <p className="font-medium text-gray-900 dark:text-white">{row.week_start_date} → {row.week_end_date}</p>

@@ -131,7 +131,7 @@ export default function AssignManagerModal({
             Search managers
           </label>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" aria-hidden />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" aria-hidden />
             <input
               id="mgr-search"
               type="search"

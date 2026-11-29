@@ -26,7 +26,7 @@ export default function BenefitsRealizationChart({ benefits = [] }) {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Benefits Realization
         </h3>
-        <Target className="h-5 w-5 text-gray-400" />
+        <Target className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       {totalBenefits === 0 ? (

@@ -215,9 +215,9 @@ export default function Integrations() {
           </div>
         ) : integrations.length === 0 ? (
           <div className="text-center py-12">
-            <Plug className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <Plug className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Integrations</p>
-            <p className="text-gray-400 dark:text-gray-400 text-sm mb-4">Add your first integration</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">Add your first integration</p>
             <button
               onClick={() => navigate('/simulator/integrations/create')}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2 mx-auto"

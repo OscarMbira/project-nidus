@@ -130,7 +130,7 @@ export default function SimulatorDashboard() {
         </h3>
         {recentScenarios.length === 0 ? (
           <div className="text-center py-12">
-            <Play className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <Play className="w-16 h-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 mb-4">No scenarios started yet</p>
             <button
               onClick={() => navigate('/simulator/scenarios')}

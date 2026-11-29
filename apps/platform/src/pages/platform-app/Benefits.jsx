@@ -146,21 +146,21 @@ export default function Benefits() {
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <CheckCircle className="h-6 w-6 text-green-400" />
+                <CheckCircle className="h-6 w-6 text-green-700 dark:text-green-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.realized_benefits || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Realized</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <TrendingUp className="h-6 w-6 text-blue-400" />
+                <TrendingUp className="h-6 w-6 text-blue-700 dark:text-blue-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.in_progress_benefits || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">In Progress</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <Clock className="h-6 w-6 text-yellow-400" />
+                <Clock className="h-6 w-6 text-yellow-700 dark:text-yellow-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.planned_benefits || 0}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Planned</p>
@@ -217,7 +217,7 @@ export default function Benefits() {
                     {benefit.benefit_name}
                   </h3>
                   {benefit.benefit_type && (
-                    <span className="px-2 py-1 text-xs bg-blue-900/30 text-blue-300 rounded">
+                    <span className="px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded">
                       {benefit.benefit_type}
                     </span>
                   )}

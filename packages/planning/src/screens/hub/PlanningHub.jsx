@@ -127,7 +127,7 @@ export default function PlanningHub() {
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-2">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <LayoutDashboard className="w-7 h-7 text-blue-400" />
+              <LayoutDashboard className="w-7 h-7 text-blue-700 dark:text-blue-400" />
               Planning hub
             </h1>
             <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
@@ -176,24 +176,24 @@ export default function PlanningHub() {
             />
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/80 p-4">
               <div className="text-sm text-gray-500 dark:text-gray-400">Open findings</div>
-              <div className="text-2xl font-semibold text-amber-400">{findingsOpen}</div>
+              <div className="text-2xl font-semibold text-amber-700 dark:text-amber-400">{findingsOpen}</div>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/80 p-4">
               <div className="text-sm text-gray-500 dark:text-gray-400">Active scenarios</div>
-              <div className="text-2xl font-semibold text-blue-400">{scenarios}</div>
+              <div className="text-2xl font-semibold text-blue-700 dark:text-blue-400">{scenarios}</div>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/80 p-4">
               <div className="text-sm text-gray-500 dark:text-gray-400">Governance attention</div>
-              <div className="text-2xl font-semibold text-red-400">{govPending}</div>
+              <div className="text-2xl font-semibold text-red-700 dark:text-red-400">{govPending}</div>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/80 p-4">
               <div className="text-sm text-gray-500 dark:text-gray-400">Team micro-plans</div>
-              <div className="text-2xl font-semibold text-emerald-400">{microCount}</div>
+              <div className="text-2xl font-semibold text-emerald-700 dark:text-emerald-400">{microCount}</div>
             </div>
             {collisionCount != null && (
               <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/80 p-4">
                 <div className="text-sm text-gray-500 dark:text-gray-400">Open collisions (org)</div>
-                <div className="text-2xl font-semibold text-orange-400">{collisionCount}</div>
+                <div className="text-2xl font-semibold text-orange-700 dark:text-orange-400">{collisionCount}</div>
               </div>
             )}
           </div>
@@ -212,7 +212,7 @@ export default function PlanningHub() {
               to={projectId ? `${to}?projectId=${projectId}` : to}
               className="flex gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 hover:border-blue-600/60 hover:bg-gray-50 dark:hover:bg-gray-900 p-4 transition-colors"
             >
-              <Icon className="w-8 h-8 text-blue-400 shrink-0 mt-0.5" />
+              <Icon className="w-8 h-8 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
               <div>
                 <div className="font-medium text-gray-900 dark:text-white">{label}</div>
                 <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{desc}</div>

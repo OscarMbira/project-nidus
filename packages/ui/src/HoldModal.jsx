@@ -87,7 +87,7 @@ export function HoldModal({
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-amber-500/20 rounded-lg">
-              <PauseCircle className="w-5 h-5 text-amber-400" />
+              <PauseCircle className="w-5 h-5 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -167,7 +167,7 @@ export function HoldModal({
           <div className="grid grid-cols-2 gap-3">
             {/* Expiry Info */}
             <div className="flex items-start gap-2 bg-white dark:bg-gray-900/50 rounded-lg p-3">
-              <Clock className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+              <Clock className="w-4 h-4 text-blue-700 dark:text-blue-400 mt-0.5 flex-shrink-0" />
               <div>
                 <p className="text-xs font-medium text-gray-700 dark:text-gray-300">Expires in</p>
                 <p className="text-sm text-gray-900 dark:text-white">{expiryDays} days</p>

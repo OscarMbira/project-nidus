@@ -210,12 +210,12 @@ function OkrObjectiveDetailPageBody({ sim = false }) {
           </div>
           {objective.objective_description && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Description</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Description</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{objective.objective_description}</p>
             </div>
           )}
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Scope</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Scope</p>
             <p className="text-sm text-gray-700 dark:text-gray-300 capitalize">{objective.scope_level}</p>
           </div>
         </div>

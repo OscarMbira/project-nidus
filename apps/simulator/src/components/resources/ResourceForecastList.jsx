@@ -28,7 +28,7 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
   if (forecasts.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <TrendingUp className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <TrendingUp className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Resource Forecasts yet
         </h3>
@@ -73,7 +73,7 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <Calendar className="h-5 w-5 text-gray-400 mr-3" />
+                      <Calendar className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-3" />
                       <div>
                         <div className="text-sm font-medium text-gray-900 dark:text-white">
                           {forecast.forecast_start_date ? new Date(forecast.forecast_start_date).toLocaleDateString() : 'N/A'}

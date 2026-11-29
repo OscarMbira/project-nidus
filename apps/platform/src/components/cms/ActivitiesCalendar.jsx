@@ -142,7 +142,7 @@ export default function ActivitiesCalendar({ cmsId }) {
     if (sortedActivities.length === 0) {
       return (
         <div className="text-center py-12 text-gray-500 dark:text-gray-400">
-          <CalendarIcon className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+          <CalendarIcon className="w-16 h-16 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
           <p>No upcoming activities scheduled</p>
         </div>
       )

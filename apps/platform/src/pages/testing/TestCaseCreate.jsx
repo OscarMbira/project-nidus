@@ -41,7 +41,7 @@ function CreateBody({ projectId }) {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-1 text-sm text-emerald-400 hover:underline"
+        className="inline-flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-400 hover:underline"
       >
         <ChevronLeft className="h-4 w-4" />
         Back to test cases

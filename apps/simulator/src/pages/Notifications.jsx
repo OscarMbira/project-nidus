@@ -229,7 +229,7 @@ export default function Notifications() {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 flex-1">
-            <Search className="h-5 w-5 text-gray-400" />
+            <Search className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search notifications..."
@@ -240,7 +240,7 @@ export default function Notifications() {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -248,7 +248,7 @@ export default function Notifications() {
           </div>
           <ViewToggle value={viewMode} onChange={setViewMode} ariaLabel="Notification layout" />
           <div className="flex items-center gap-2">
-            <Filter className="h-5 w-5 text-gray-400" />
+            <Filter className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
@@ -273,9 +273,9 @@ export default function Notifications() {
           </div>
         ) : filteredNotifications.length === 0 ? (
           <div className="text-center py-12">
-            <Bell className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <Bell className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Notifications</p>
-            <p className="text-gray-400 dark:text-gray-400 text-sm">
+            <p className="text-gray-500 dark:text-gray-400 text-sm">
               {searchQuery ? 'No notifications match your search' : "You're all caught up!"}
             </p>
           </div>
@@ -323,7 +323,7 @@ export default function Notifications() {
                           <button
                             type="button"
                             onClick={() => handleMarkAsRead(notification.id)}
-                            className="p-1 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                            className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                             title="Mark as read"
                             aria-label="Mark as read"
                           >
@@ -387,7 +387,7 @@ export default function Notifications() {
                               e.stopPropagation()
                               handleMarkAsRead(notification.id)
                             }}
-                            className="p-1 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                            className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                             title="Mark as read"
                           >
                             <Check className="h-4 w-4" />
@@ -398,7 +398,7 @@ export default function Notifications() {
                             e.stopPropagation()
                             handleDelete(notification.id)
                           }}
-                          className="p-1 text-gray-400 hover:text-red-600 dark:hover:text-red-400"
+                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400"
                           title="Delete"
                         >
                           <X className="h-4 w-4" />

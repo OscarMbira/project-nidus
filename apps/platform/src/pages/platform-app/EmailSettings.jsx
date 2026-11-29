@@ -275,15 +275,15 @@ function EmailSettingsBody() {
       <div className="max-w-2xl mx-auto space-y-6">
 
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-blue-900/40 rounded-lg">
-            <Mail className="w-5 h-5 text-blue-400" />
+          <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+            <Mail className="w-5 h-5 text-blue-700 dark:text-blue-400" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Email Settings</h1>
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Configure Resend or SMTP for invitations, organisation verification, and other transactional emails.
               Map per–project-type senders in{' '}
-              <Link to="/platform/admin/email-sender-profiles" className="text-blue-400 hover:underline inline-flex items-center gap-1">
+              <Link to="/platform/admin/email-sender-profiles" className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
                 <AtSign className="w-3.5 h-3.5" />
                 Sender Profiles
               </Link>
@@ -307,7 +307,7 @@ function EmailSettingsBody() {
 
         {loading && (
           <div className="flex items-center justify-center gap-2 py-6 text-sm text-gray-600 dark:text-gray-400">
-            <Loader2 className="w-5 h-5 animate-spin text-blue-400" />
+            <Loader2 className="w-5 h-5 animate-spin text-blue-700 dark:text-blue-400" />
             Loading settings…
           </div>
         )}
@@ -335,9 +335,9 @@ function EmailSettingsBody() {
                 <Zap className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                 <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Resend API</h2>
               </div>
-              <div className="bg-blue-900/20 border border-blue-800/50 rounded-lg p-3 text-xs text-blue-200 space-y-1">
+              <div className="bg-blue-100 dark:bg-blue-900/20 border border-blue-800/50 rounded-lg p-3 text-xs text-blue-200 space-y-1">
                 <p className="font-medium text-blue-100">Verified domain: {RESEND_DEFAULT_FROM_DOMAIN}</p>
-                <p>Use a From address on this domain (e.g. {RESEND_DEFAULT_FROM_EMAIL}). Emails are sent via the Supabase <code className="text-blue-300">send-email</code> Edge Function.</p>
+                <p>Use a From address on this domain (e.g. {RESEND_DEFAULT_FROM_EMAIL}). Emails are sent via the Supabase <code className="text-blue-700 dark:text-blue-300">send-email</code> Edge Function.</p>
               </div>
               <div className="space-y-1">
                 <FieldLabelWithHelp helpKey="public.email_configurations.api_key" className="text-xs font-medium text-gray-600 dark:text-gray-400" required>Resend API Key *</FieldLabelWithHelp>
@@ -458,7 +458,7 @@ function EmailSettingsBody() {
           <div>
             {existingId && (
               <button type="button" onClick={handleDelete} disabled={deleting || formDisabled}
-                className="flex items-center gap-2 px-4 py-2 bg-red-900/30 hover:bg-red-900/50 border border-red-700 text-red-400 rounded-lg text-sm transition-colors disabled:opacity-50">
+                className="flex items-center gap-2 px-4 py-2 bg-red-100 dark:bg-red-900/30 hover:bg-red-900/50 border border-red-700 text-red-700 dark:text-red-400 rounded-lg text-sm transition-colors disabled:opacity-50">
                 {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 Remove
               </button>
@@ -493,7 +493,7 @@ function EmailSettingsBody() {
         )}
 
         {!existingId && (
-          <div className="bg-amber-900/20 border border-amber-700/50 rounded-lg p-4 text-sm text-amber-200">
+          <div className="bg-amber-100 dark:bg-amber-900/20 border border-amber-700/50 rounded-lg p-4 text-sm text-amber-200">
             <p className="font-medium text-amber-100 mb-1">Setup checklist</p>
             <ol className="list-decimal list-inside space-y-1 text-amber-200/90">
               <li>Paste your Resend API key and save.</li>

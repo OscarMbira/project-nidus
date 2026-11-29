@@ -148,7 +148,7 @@ export default function ProductDescriptionTemplates() {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Shield className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+          <Shield className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Organization Found
           </h3>
@@ -174,7 +174,7 @@ export default function ProductDescriptionTemplates() {
       {/* Search and Filter */}
       <div className="mb-6 flex flex-col sm:flex-row gap-4">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             placeholder="Search templates..."
@@ -184,7 +184,7 @@ export default function ProductDescriptionTemplates() {
           />
         </div>
         <div className="flex items-center gap-2">
-          <Filter className="h-5 w-5 text-gray-400" />
+          <Filter className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
@@ -209,7 +209,7 @@ export default function ProductDescriptionTemplates() {
       {/* Templates List */}
       {filteredTemplates.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <FileText className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+          <FileText className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Templates Found
           </h3>

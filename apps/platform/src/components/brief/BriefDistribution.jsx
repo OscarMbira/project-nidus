@@ -269,7 +269,7 @@ export default function BriefDistribution({ briefId, readOnly = false }) {
               <div className="flex justify-between items-start">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <Mail className="w-4 h-4 text-gray-400" />
+                    <Mail className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                     <span className="font-medium text-gray-900 dark:text-white">
                       {dist.recipient_name || dist.recipient?.full_name || 'Unknown'}
                     </span>

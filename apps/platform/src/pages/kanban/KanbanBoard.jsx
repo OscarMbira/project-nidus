@@ -181,7 +181,7 @@ function DroppableColumn({ column, cards, onCardClick, onCreateCard, wipLimit })
             />
           ))}
           {cards.length === 0 && (
-            <div className="text-center py-8 text-gray-400 dark:text-gray-400 text-sm">
+            <div className="text-center py-8 text-gray-500 dark:text-gray-400 text-sm">
               Drop cards here
             </div>
           )}
@@ -740,7 +740,7 @@ function CardForm({ columnId, onSave, onClose }) {
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
           >
             ✕
           </button>

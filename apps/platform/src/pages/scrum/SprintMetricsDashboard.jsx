@@ -78,7 +78,7 @@ export default function SprintMetricsDashboard() {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="text-sm text-blue-400 mb-4"
+        className="text-sm text-blue-700 dark:text-blue-400 mb-4"
       >
         ← Back
       </button>
@@ -93,7 +93,7 @@ export default function SprintMetricsDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Avg velocity (last {forecast.sprintCount} sprints)</p>
-            <p className="text-2xl font-semibold text-emerald-400">{forecast.avgVelocity}</p>
+            <p className="text-2xl font-semibold text-emerald-700 dark:text-emerald-400">{forecast.avgVelocity}</p>
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Remaining backlog (pts)</p>
@@ -101,7 +101,7 @@ export default function SprintMetricsDashboard() {
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Sprints to clear (est.)</p>
-            <p className="text-2xl font-semibold text-amber-400">
+            <p className="text-2xl font-semibold text-amber-700 dark:text-amber-400">
               {forecast.sprintsRemaining === null ? '—' : forecast.sprintsRemaining}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">

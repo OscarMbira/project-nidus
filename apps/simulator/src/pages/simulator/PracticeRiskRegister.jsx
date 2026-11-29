@@ -178,7 +178,7 @@ export default function PracticeRiskRegister() {
                 >
                   {risk.risk_level}
                 </span>
-                <span className="px-2 py-1 text-xs rounded bg-blue-900/40 text-blue-200">{risk.status}</span>
+                <span className="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/40 text-blue-200">{risk.status}</span>
                 <span className="text-gray-500 dark:text-gray-400">Score: {risk.risk_score ?? '—'}</span>
               </div>
             </button>

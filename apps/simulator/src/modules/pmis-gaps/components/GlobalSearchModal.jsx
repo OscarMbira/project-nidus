@@ -176,10 +176,10 @@ export default function GlobalSearchModal({ open, onClose, sim = false }) {
                 idx === selectedIndex ? 'bg-blue-600/20 text-white' : 'text-gray-300 hover:bg-gray-800'
               }`}
             >
-              {item.kind === 'favourite' && <Star className="h-4 w-4 text-amber-400 shrink-0" />}
+              {item.kind === 'favourite' && <Star className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />}
               {item.kind === 'recent' && <Clock className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0" />}
-              {!item.kind && <Search className="h-4 w-4 text-blue-400 shrink-0" />}
-              {item.kind === 'action' && <Command className="h-4 w-4 text-green-400 shrink-0" />}
+              {!item.kind && <Search className="h-4 w-4 text-blue-700 dark:text-blue-400 shrink-0" />}
+              {item.kind === 'action' && <Command className="h-4 w-4 text-green-700 dark:text-green-400 shrink-0" />}
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium">{item.title || item.label}</div>
                 {(item.subtitle || item.entity_type) && (

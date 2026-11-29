@@ -14,7 +14,7 @@ export default function AutoDefectAlert({ defect, defectDetailBasePath = '/platf
         </p>
         <Link
           to={`${defectDetailBasePath.replace(/\/$/, '')}/${defect.id}`}
-          className="inline-block mt-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+          className="inline-block mt-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-300"
         >
           Open defect →
         </Link>

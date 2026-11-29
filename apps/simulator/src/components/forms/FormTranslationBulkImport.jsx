@@ -199,7 +199,7 @@ export default function FormTranslationBulkImport({
               </>
             ) : (
               <>
-                <Upload className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+                <Upload className="w-12 h-12 mx-auto text-gray-500 dark:text-gray-400 mb-4" />
                 <p className="text-gray-600 dark:text-gray-400">
                   {languageCode ? 'Drop file here or click to select' : 'Choose a language first'}
                 </p>

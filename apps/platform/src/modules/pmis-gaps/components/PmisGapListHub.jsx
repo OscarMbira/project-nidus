@@ -133,7 +133,7 @@ export default function PmisGapListHub({
         <div className="mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              {Icon && <Icon className="h-8 w-8 text-blue-400" />}
+              {Icon && <Icon className="h-8 w-8 text-blue-700 dark:text-blue-400" />}
               <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{title}</h1>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -153,7 +153,7 @@ export default function PmisGapListHub({
 
         <div className="mb-6 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-xl">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
             <input
               type="search"
               value={search}
@@ -192,7 +192,7 @@ export default function PmisGapListHub({
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-900/30 text-red-200">{error}</div>
+          <div className="mb-4 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-200">{error}</div>
         )}
 
         {loading ? (
@@ -216,7 +216,7 @@ export default function PmisGapListHub({
                       onClick={() => handleSort(col.key)}
                     >
                       {col.label}{' '}
-                      <span className="text-gray-400">
+                      <span className="text-gray-500 dark:text-gray-400">
                         {sortKey === col.key ? sortIndicator(sortDir) : '⇅'}
                       </span>
                     </th>

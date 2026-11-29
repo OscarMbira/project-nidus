@@ -91,7 +91,7 @@ export default function ExceptionReportDistribution({ reportId }) {
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <User className="h-4 w-4 text-gray-400" />
+                    <User className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                     <h4 className="font-semibold text-gray-900 dark:text-white">
                       {item.recipient_name || item.recipient?.full_name || item.recipient?.email || 'Unknown'}
                     </h4>

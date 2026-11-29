@@ -132,7 +132,7 @@ export default function WorkAuthorisationListCore({ mode = 'platform' }) {
 
       <div className="flex flex-col sm:flex-row gap-3 mb-4 sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" />
           <input
             type="search"
             placeholder="Search reference, title, action…"

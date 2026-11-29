@@ -93,7 +93,7 @@ function ActionBadge({ type }) {
 }
 
 function SoftBadge({ value, colourMap }) {
-  if (!value) return <span className="text-gray-400 dark:text-gray-400">—</span>
+  if (!value) return <span className="text-gray-500 dark:text-gray-400">—</span>
   const key = String(value).toLowerCase()
   const cls = (colourMap && colourMap[key])
     || 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
@@ -125,7 +125,7 @@ function formatLogId(entryOrId) {
 }
 
 function SortIcon({ col, sort }) {
-  if (sort.col !== col) return <ChevronsUpDown className="h-3 w-3 text-gray-400 ml-1 inline" />
+  if (sort.col !== col) return <ChevronsUpDown className="h-3 w-3 text-gray-500 dark:text-gray-400 ml-1 inline" />
   return sort.dir === 'asc'
     ? <ChevronUp className="h-3 w-3 text-blue-500 ml-1 inline" />
     : <ChevronDown className="h-3 w-3 text-blue-500 ml-1 inline" />
@@ -821,7 +821,7 @@ export default function ChangeLog({ projectId: propProjectId = null, changeReque
           {/* Top row: search + view toggle + export + add */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 value={filters.search}
@@ -856,7 +856,7 @@ export default function ChangeLog({ projectId: propProjectId = null, changeReque
 
           {/* Filters */}
           <div className="flex items-center gap-2 mb-3">
-            <Filter className="h-4 w-4 text-gray-400 flex-shrink-0" />
+            <Filter className="h-4 w-4 text-gray-500 dark:text-gray-400 flex-shrink-0" />
             <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide">Filters</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -900,7 +900,7 @@ export default function ChangeLog({ projectId: propProjectId = null, changeReque
       {/* Results panel */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
         <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
-          <FileText className="h-5 w-5 text-gray-400" />
+          <FileText className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           <h3 className="text-base font-semibold text-gray-900 dark:text-white">
             Change Request Log
             {entries.length > 0 && (
@@ -974,7 +974,7 @@ export default function ChangeLog({ projectId: propProjectId = null, changeReque
                     <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
                       {entry.old_value && entry.new_value ? (
                         <span>
-                          <span className="text-gray-400">{entry.old_value}</span>
+                          <span className="text-gray-500 dark:text-gray-400">{entry.old_value}</span>
                           <span className="mx-1">→</span>
                           <span className="font-medium text-gray-700 dark:text-gray-300">{entry.new_value}</span>
                         </span>
@@ -1029,7 +1029,7 @@ export default function ChangeLog({ projectId: propProjectId = null, changeReque
                       <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{entry.log_date ? new Date(entry.log_date).toLocaleString() : '—'}</span>
                       {!propProjectId && entry.change_request?.project?.project_name && <span>{entry.change_request.project.project_name}</span>}
                       {entry.old_value && entry.new_value && (
-                        <span><span className="text-gray-400">{entry.old_value}</span><span className="mx-1">→</span><span className="font-medium">{entry.new_value}</span></span>
+                        <span><span className="text-gray-500 dark:text-gray-400">{entry.old_value}</span><span className="mx-1">→</span><span className="font-medium">{entry.new_value}</span></span>
                       )}
                     </div>
                   </div>

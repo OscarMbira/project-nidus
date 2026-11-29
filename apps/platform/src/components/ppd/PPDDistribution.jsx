@@ -52,7 +52,7 @@ export default function PPDDistribution({ ppdId, mode = 'view' }) {
   if (distribution.length === 0) {
     return (
       <div className="bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Mail className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+        <Mail className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
           No Distribution List
         </h3>
@@ -75,7 +75,7 @@ export default function PPDDistribution({ ppdId, mode = 'view' }) {
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <Mail className="h-5 w-5 text-gray-400 dark:text-gray-400" />
+                  <Mail className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-white">
                       {dist.recipient?.full_name || dist.recipient_name || 'Unknown'}

@@ -355,7 +355,7 @@ export default function TierFieldCustomisationPanel({
                 className="flex items-center justify-between rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm"
               >
                 <span className="text-gray-900 dark:text-gray-100">
-                  {f.label} <span className="text-gray-400">({f.field_type})</span>
+                  {f.label} <span className="text-gray-500 dark:text-gray-400">({f.field_type})</span>
                 </span>
                 <button
                   type="button"

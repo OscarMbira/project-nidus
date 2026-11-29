@@ -72,7 +72,7 @@ const SubscriptionAccessGate = ({ children, requiredFeature, requiredRole, scena
   return (
     <div className="max-w-2xl mx-auto">
       <div className={`rounded-xl p-8 text-center ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-lg`}>
-        <Lock className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+        <Lock className="w-16 h-16 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
         <h2 className="text-2xl font-bold mb-2">Subscription Required</h2>
         
         {statusSummary?.inGracePeriod ? (

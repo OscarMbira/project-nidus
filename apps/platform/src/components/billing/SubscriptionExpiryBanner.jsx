@@ -55,12 +55,12 @@ export default function SubscriptionExpiryBanner() {
       role="status"
       className="mb-4 flex items-start gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100"
     >
-      <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" aria-hidden />
+      <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400 mt-0.5" aria-hidden />
       <div className="flex-1 min-w-0">
         <p>{alert.message}</p>
         <Link
           to="/platform/subscription"
-          className="mt-1 inline-block font-medium text-amber-300 underline hover:text-amber-200"
+          className="mt-1 inline-block font-medium text-amber-700 dark:text-amber-300 underline hover:text-amber-200"
         >
           Manage billing →
         </Link>
@@ -68,7 +68,7 @@ export default function SubscriptionExpiryBanner() {
       <button
         type="button"
         aria-label="Dismiss renewal notice"
-        className="shrink-0 text-amber-400 hover:text-amber-200"
+        className="shrink-0 text-amber-700 dark:text-amber-400 hover:text-amber-200"
         onClick={() => {
           sessionStorage.setItem(DISMISS_KEY, alert.dismissId)
           setDismissed(true)

@@ -5,7 +5,7 @@ export default function ProgrammeMilestoneTracker({ milestones = [] }) {
   if (!milestones || milestones.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 text-center">
-        <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+        <Calendar className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-3" />
         <p className="text-gray-500 dark:text-gray-400">No milestones defined</p>
       </div>
     );
@@ -62,7 +62,7 @@ export default function ProgrammeMilestoneTracker({ milestones = [] }) {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Milestone Tracker
         </h3>
-        <Calendar className="h-5 w-5 text-gray-400" />
+        <Calendar className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       {/* Milestone Stats */}
@@ -153,7 +153,7 @@ export default function ProgrammeMilestoneTracker({ milestones = [] }) {
                     )}
                     {milestone.milestone_date && (
                       <div className="flex items-center gap-2 mt-2">
-                        <Calendar className="h-3 w-3 text-gray-400" />
+                        <Calendar className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                         <span className="text-xs text-gray-500 dark:text-gray-400">
                           {format(parseISO(milestone.milestone_date), 'MMM dd, yyyy')}
                         </span>

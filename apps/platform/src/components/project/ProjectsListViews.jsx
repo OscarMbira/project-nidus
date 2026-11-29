@@ -98,7 +98,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({
         <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 gap-2">
           {dateLabel && <span>{dateLabel}</span>}
           {project.percentage_complete != null && (
-            <span className="text-purple-400 font-medium whitespace-nowrap">
+            <span className="text-purple-700 dark:text-purple-400 font-medium whitespace-nowrap">
               {project.percentage_complete}% Complete
             </span>
           )}

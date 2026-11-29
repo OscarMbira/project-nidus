@@ -55,7 +55,7 @@ export default function SimProjectProfitability() {
       <div className="max-w-5xl mx-auto space-y-4">
         <div className="flex flex-wrap justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link to={`/simulator/practice-projects/${projectId}`} className="inline-flex items-center gap-2 text-sm text-blue-400">
+            <Link to={`/simulator/practice-projects/${projectId}`} className="inline-flex items-center gap-2 text-sm text-blue-700 dark:text-blue-400">
               <ArrowLeft className="h-4 w-4" /> Back
             </Link>
             <div>

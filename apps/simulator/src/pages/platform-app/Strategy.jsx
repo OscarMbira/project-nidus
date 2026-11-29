@@ -104,7 +104,7 @@ export default function Strategy() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <Compass className="h-8 w-8 text-purple-400" />
+              <Compass className="h-8 w-8 text-purple-700 dark:text-purple-400" />
               <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Strategy</h1>
             </div>
             <button
@@ -163,7 +163,7 @@ export default function Strategy() {
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{objective.objective_name}</h3>
                   {objective.objective_type && (
-                    <span className="px-2 py-1 text-xs bg-cyan-900/30 text-cyan-300 rounded">
+                    <span className="px-2 py-1 text-xs bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 rounded">
                       {objective.objective_type}
                     </span>
                   )}

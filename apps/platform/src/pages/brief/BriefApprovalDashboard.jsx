@@ -100,7 +100,7 @@ export default function BriefApprovalDashboard() {
 
       {approvals.length === 0 ? (
         <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-          <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-4" />
+          <CheckCircle className="w-12 h-12 text-green-700 dark:text-green-400 mx-auto mb-4" />
           <p className="text-gray-600 dark:text-gray-400">No pending approvals</p>
         </div>
       ) : (

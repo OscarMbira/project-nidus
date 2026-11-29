@@ -178,7 +178,7 @@ export default function TestExecutionRow({
               aria-label="Attach evidence files"
             />
           </label>
-          <span className="text-gray-400 dark:text-gray-400">or click here and paste (Ctrl+V) / drop a file</span>
+          <span className="text-gray-500 dark:text-gray-400">or click here and paste (Ctrl+V) / drop a file</span>
         </div>
         {evidence.length > 0 && (
           <ul className="space-y-1">

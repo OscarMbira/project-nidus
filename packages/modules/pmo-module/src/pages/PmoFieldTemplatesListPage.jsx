@@ -82,7 +82,7 @@ export default function PmoFieldTemplatesListPage() {
             className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-900"
           >
             <div>
-              <span className="mr-2 text-xs text-gray-400">#{index + 1}</span>
+              <span className="mr-2 text-xs text-gray-500 dark:text-gray-400">#{index + 1}</span>
               <Link
                 to={`/app/pmo/field-templates/${row.id}`}
                 className="font-medium text-blue-600 hover:underline dark:text-blue-400"
@@ -94,7 +94,7 @@ export default function PmoFieldTemplatesListPage() {
                 {row.is_system_synced ? ' · system-synced' : ''}
               </p>
             </div>
-            <span className="text-xs text-gray-400">{row.category || '—'}</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{row.category || '—'}</span>
           </li>
         ))}
       </ul>

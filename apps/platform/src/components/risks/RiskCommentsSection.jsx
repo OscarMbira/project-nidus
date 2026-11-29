@@ -159,7 +159,7 @@ export default function RiskCommentsSection({ riskId }) {
         </div>
       ) : comments.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-          <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+          <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
           <p className="text-gray-500 dark:text-gray-400">No comments yet. Be the first to comment!</p>
         </div>
       ) : (
@@ -186,7 +186,7 @@ export default function RiskCommentsSection({ riskId }) {
                         {formatDate(comment.created_at)}
                       </span>
                       {comment.updated_at !== comment.created_at && (
-                        <span className="text-xs text-gray-400 dark:text-gray-400">(edited)</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">(edited)</span>
                       )}
                     </div>
 

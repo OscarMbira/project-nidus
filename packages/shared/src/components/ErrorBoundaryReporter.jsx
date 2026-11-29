@@ -24,7 +24,7 @@ export function createErrorBoundaryReporter(reportFn) {
             <p className="text-gray-700 dark:text-gray-300">Something went wrong. Our team has been notified.</p>
             <button
               type="button"
-              className="mt-4 text-sm text-blue-400 hover:underline"
+              className="mt-4 text-sm text-blue-700 dark:text-blue-400 hover:underline"
               onClick={() => this.setState({ hasError: false })}
             >
               Try again

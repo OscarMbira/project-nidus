@@ -29,7 +29,7 @@ export default function PoliciesComplianceList() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3"><FileCheck size={22} className="text-blue-400"/><div><h1 className="text-2xl font-bold">Policies & Compliance</h1><p className="text-gray-600 dark:text-gray-400 text-sm">Manage organisational policies and compliance records.</p></div></div>
+        <div className="flex items-center gap-3"><FileCheck size={22} className="text-blue-700 dark:text-blue-400"/><div><h1 className="text-2xl font-bold">Policies & Compliance</h1><p className="text-gray-600 dark:text-gray-400 text-sm">Manage organisational policies and compliance records.</p></div></div>
         <button onClick={()=>navigate('/platform/governance/policies/create')} className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium"><Plus size={15}/>New Policy</button>
       </div>
       <div className="relative mb-5 max-w-sm">
@@ -49,9 +49,9 @@ export default function PoliciesComplianceList() {
               <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded text-xs font-medium text-white ${STATUS_BADGE[r.status]??'bg-gray-600'}`}>{r.status??'draft'}</span></td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.review_date?new Date(r.review_date).toLocaleDateString():'—'}</td>
               <td className="px-4 py-3"><div className="flex gap-2">
-                <button onClick={()=>navigate(`/platform/governance/policies/${r.id}`)} className="text-blue-400 hover:text-blue-300"><Eye size={15}/></button>
-                <button onClick={()=>navigate(`/platform/governance/policies/${r.id}/edit`)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
-                <button onClick={()=>del(r.id)} className="text-red-400 hover:text-red-300"><Trash2 size={15}/></button>
+                <button onClick={()=>navigate(`/platform/governance/policies/${r.id}`)} className="text-blue-700 dark:text-blue-400 hover:text-blue-300"><Eye size={15}/></button>
+                <button onClick={()=>navigate(`/platform/governance/policies/${r.id}/edit`)} className="text-yellow-700 dark:text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
+                <button onClick={()=>del(r.id)} className="text-red-700 dark:text-red-400 hover:text-red-300"><Trash2 size={15}/></button>
               </div></td>
             </tr>
           ))}</tbody></table>

@@ -118,7 +118,7 @@ export default function WorkPackagesListView() {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
         <div className="flex items-center gap-4 flex-wrap">
           <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-            <Search className="h-4 w-4 text-gray-400" />
+            <Search className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search work packages..."
@@ -163,7 +163,7 @@ export default function WorkPackagesListView() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-          <Layers className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+          <Layers className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <p className="text-gray-500 dark:text-gray-400">No work packages found.</p>
         </div>
       ) : viewMode === 'list' ? (

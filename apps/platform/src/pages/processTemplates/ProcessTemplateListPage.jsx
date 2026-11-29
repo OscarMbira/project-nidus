@@ -158,7 +158,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
     return (
       <div className="p-6 text-gray-600 dark:text-gray-400">
         Template not found or not available for CRUD.
-        <Link to={hubBase} className="block text-blue-400 mt-2">Back to hub</Link>
+        <Link to={hubBase} className="block text-blue-700 dark:text-blue-400 mt-2">Back to hub</Link>
       </div>
     )
   }
@@ -259,7 +259,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
               <p className="text-xs capitalize text-gray-700 dark:text-gray-200 mt-1">{row.status}{row.is_master ? ' · Master' : ''}</p>
               <div className="flex flex-wrap gap-2 mt-3">
                 {canCopy && row.is_master && (
-                  <button type="button" onClick={() => setCopyMaster(row)} className="text-xs text-blue-400 flex items-center gap-1">
+                  <button type="button" onClick={() => setCopyMaster(row)} className="text-xs text-blue-700 dark:text-blue-400 flex items-center gap-1">
                     <Copy className="h-3 w-3" /> Copy
                   </button>
                 )}
@@ -301,12 +301,12 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
                   <td className="px-3 py-2 text-gray-900 dark:text-gray-100">{row.is_master ? 'Master' : 'Copy'}</td>
                   <td className="px-3 py-2 text-right space-x-2">
                     {canCopy && row.is_master && (
-                      <button type="button" onClick={() => setCopyMaster(row)} className="text-blue-400 text-xs">Copy</button>
+                      <button type="button" onClick={() => setCopyMaster(row)} className="text-blue-700 dark:text-blue-400 text-xs">Copy</button>
                     )}
                     {canEditMasterTemplate(roleKey, row, userId) && (
                       <RowActionButton variant="edit" label="Edit template" onClick={() => navigate(`${listBase}/${encodeURIComponent(row.reference_code || row.id)}/edit`)} />
                     )}
-                    <button type="button" onClick={() => handleHold(row)} className="text-amber-400 text-xs inline-flex items-center gap-0.5">
+                    <button type="button" onClick={() => handleHold(row)} className="text-amber-700 dark:text-amber-400 text-xs inline-flex items-center gap-0.5">
                       <Pause className="h-3 w-3" /> Hold
                     </button>
                     {canDeleteTemplate(roleKey, row, userId) && (

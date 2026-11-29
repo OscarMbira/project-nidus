@@ -494,7 +494,7 @@ export default function BulkInviteForm({
                 if (f) applyFile(f)
               }}
             >
-              <Upload className="h-10 w-10 mx-auto text-gray-400 mb-2" />
+              <Upload className="h-10 w-10 mx-auto text-gray-500 dark:text-gray-400 mb-2" />
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                 Drop CSV or Excel here, or choose a file
               </p>

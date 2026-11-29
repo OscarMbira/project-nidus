@@ -146,7 +146,7 @@ const DocumentPreview = memo(function DocumentPreview({
       return (
         <div className="flex items-center justify-center h-full">
           <div className="text-center">
-            <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <FileText className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
             <button
               onClick={loadPreview}
@@ -163,7 +163,7 @@ const DocumentPreview = memo(function DocumentPreview({
       return (
         <div className="flex items-center justify-center h-full">
           <div className="text-center">
-            <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <FileText className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400">No preview available</p>
           </div>
         </div>
@@ -206,7 +206,7 @@ const DocumentPreview = memo(function DocumentPreview({
     return (
       <div className="flex items-center justify-center h-full">
         <div className="text-center">
-          <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+          <FileText className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <p className="text-gray-500 dark:text-gray-400 mb-4">
             Preview not available for this file type
           </p>

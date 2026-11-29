@@ -562,7 +562,7 @@ const GanttChart = ({
       <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
         <div className="flex">
           <div className="flex-shrink-0">
-            <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+            <svg className="h-5 w-5 text-red-700 dark:text-red-400" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
             </svg>
           </div>
@@ -581,7 +581,7 @@ const GanttChart = ({
     return (
       <div className="bg-gray-50 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-12">
         <div className="text-center">
-          <svg className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
           <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-gray-100">No tasks</h3>
@@ -603,13 +603,13 @@ const GanttChart = ({
               <button
                 type="button"
                 onClick={() => setShowConfidenceStrip((s) => !s)}
-                className="text-xs text-blue-400 hover:text-blue-300"
+                className="text-xs text-blue-700 dark:text-blue-400 hover:text-blue-300"
               >
                 {showConfidenceStrip ? 'Hide' : 'Show'}
               </button>
               <Link
                 to={`/pm/planning/confidence?projectId=${encodeURIComponent(projectId)}`}
-                className="text-xs text-blue-400 hover:text-blue-300"
+                className="text-xs text-blue-700 dark:text-blue-400 hover:text-blue-300"
               >
                 Edit forecasts
               </Link>

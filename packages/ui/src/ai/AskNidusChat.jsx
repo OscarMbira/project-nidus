@@ -260,7 +260,7 @@ export default function AskNidusChat({
                 </>
               )}
             </div>
-            {m.role === 'user' && <User className="mt-1 h-5 w-5 shrink-0 text-gray-400" aria-hidden="true" />}
+            {m.role === 'user' && <User className="mt-1 h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400" aria-hidden="true" />}
           </div>
         ))}
 
@@ -306,7 +306,7 @@ export default function AskNidusChat({
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </button>
         </div>
-        <p className="mt-1 text-center text-[11px] text-gray-400 dark:text-gray-400">
+        <p className="mt-1 text-center text-[11px] text-gray-500 dark:text-gray-400">
           Answers use only data you can already see. AI can make mistakes — check important figures.
         </p>
       </div>

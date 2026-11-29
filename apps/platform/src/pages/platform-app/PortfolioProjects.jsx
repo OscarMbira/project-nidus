@@ -157,14 +157,14 @@ function PortfolioProjectsBody() {
 
       {/* Success Toast */}
       {success && (
-        <div className="flex items-center gap-3 p-3 bg-green-900/40 border border-green-700 rounded-lg text-green-300 text-sm">
+        <div className="flex items-center gap-3 p-3 bg-green-100 dark:bg-green-900/40 border border-green-700 rounded-lg text-green-700 dark:text-green-300 text-sm">
           <span>{success}</span>
         </div>
       )}
 
       {/* Error */}
       {error && (
-        <div className="flex items-center gap-3 p-4 bg-red-900/30 border border-red-700 rounded-lg text-red-300">
+        <div className="flex items-center gap-3 p-4 bg-red-100 dark:bg-red-900/30 border border-red-700 rounded-lg text-red-700 dark:text-red-300">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <span>{error}</span>
           <button onClick={load} className="ml-auto text-sm underline">Retry</button>
@@ -212,7 +212,7 @@ function PortfolioProjectsBody() {
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40">
-            <RefreshCw className="w-7 h-7 animate-spin text-blue-400" />
+            <RefreshCw className="w-7 h-7 animate-spin text-blue-700 dark:text-blue-400" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-12 text-gray-500 dark:text-gray-400">No projects found.</div>
@@ -242,7 +242,7 @@ function PortfolioProjectsBody() {
                       {r.assignment_status === 'active' && (
                         <button
                           onClick={() => setRemoveTarget({ portfolio_id: r.portfolio_id, project_id: r.project_id, name: r.project?.project_name })}
-                          className="text-red-400 hover:text-red-300 p-1 rounded"
+                          className="text-red-700 dark:text-red-400 hover:text-red-300 p-1 rounded"
                           title="Remove from portfolio"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -267,7 +267,7 @@ function PortfolioProjectsBody() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            {addError && <p className="text-red-400 text-sm">{addError}</p>}
+            {addError && <p className="text-red-700 dark:text-red-400 text-sm">{addError}</p>}
             <div className="space-y-3">
               <div>
                 <FieldLabelWithHelp helpKey="public.portfolio_projects.portfolio_id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>

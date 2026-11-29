@@ -59,7 +59,7 @@ export default function StageGateList() {
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <Flag size={22} className="text-blue-400" />
+          <Flag size={22} className="text-blue-700 dark:text-blue-400" />
           <div>
             <h1 className="text-2xl font-bold">Stage Gate Reviews</h1>
             <p className="text-gray-600 dark:text-gray-400 text-sm">Formal go/no-go decision gates between project stages.</p>
@@ -116,9 +116,9 @@ export default function StageGateList() {
                   <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.decision_date ? new Date(r.decision_date).toLocaleDateString() : '—'}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
-                      <button onClick={() => navigate(`/platform/stage-gates/${r.id}`)} className="text-blue-400 hover:text-blue-300"><Eye size={15} /></button>
-                      <button onClick={() => navigate(`/platform/stage-gates/${r.id}/edit`)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15} /></button>
-                      <button onClick={() => handleDelete(r.id)} disabled={deleting === r.id} className="text-red-400 hover:text-red-300 disabled:opacity-50"><Trash2 size={15} /></button>
+                      <button onClick={() => navigate(`/platform/stage-gates/${r.id}`)} className="text-blue-700 dark:text-blue-400 hover:text-blue-300"><Eye size={15} /></button>
+                      <button onClick={() => navigate(`/platform/stage-gates/${r.id}/edit`)} className="text-yellow-700 dark:text-yellow-400 hover:text-yellow-300"><Edit2 size={15} /></button>
+                      <button onClick={() => handleDelete(r.id)} disabled={deleting === r.id} className="text-red-700 dark:text-red-400 hover:text-red-300 disabled:opacity-50"><Trash2 size={15} /></button>
                     </div>
                   </td>
                 </tr>

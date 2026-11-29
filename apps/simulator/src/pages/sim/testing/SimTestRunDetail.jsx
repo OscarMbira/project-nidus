@@ -63,7 +63,7 @@ function Detail({ runId }) {
     })()
   }, [runId])
 
-  if (err) return <p className="text-red-400">{err}</p>
+  if (err) return <p className="text-red-700 dark:text-red-400">{err}</p>
   if (!run) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const sections = [
@@ -82,7 +82,7 @@ function Detail({ runId }) {
 
   return (
     <div className="space-y-4">
-      <Link to={`${SIM_TESTING_BASE}/runs`} className="text-sm text-emerald-400 hover:underline">
+      <Link to={`${SIM_TESTING_BASE}/runs`} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
         ← All runs
       </Link>
       <div className="flex flex-wrap justify-between gap-2">

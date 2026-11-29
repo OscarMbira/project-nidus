@@ -29,7 +29,7 @@ export default function SimAgileReleases() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
-      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-400">
+      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-700 dark:text-blue-400">
         ← Back
       </Link>
       <h1 className="text-xl font-bold mt-4 mb-4">Releases (sim)</h1>
@@ -43,7 +43,7 @@ export default function SimAgileReleases() {
         {rows.map((r) => (
           <li key={r.id} className="border border-gray-200 dark:border-gray-800 rounded p-3 flex justify-between">
             <span>{r.release_name}</span>
-            <Link to={`/simulator/practice-projects/${projectId}/scrum/releases/${r.id}`} className="text-blue-400 text-sm">
+            <Link to={`/simulator/practice-projects/${projectId}/scrum/releases/${r.id}`} className="text-blue-700 dark:text-blue-400 text-sm">
               Open
             </Link>
           </li>

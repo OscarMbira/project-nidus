@@ -109,9 +109,9 @@ export default function TeamStructureChart({ briefId, readOnly = false }) {
         >
           {hasChildren ? (
             isExpanded ? (
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <ChevronDown className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             ) : (
-              <ChevronRight className="w-4 h-4 text-gray-400" />
+              <ChevronRight className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             )
           ) : (
             <div className="w-4" />

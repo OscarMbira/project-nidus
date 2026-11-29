@@ -73,12 +73,12 @@ export default function CompletenessIndicator({ validation, showDetails = false 
               {section.is_complete ? (
                 <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" />
               ) : (
-                <XCircle className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                <XCircle className="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0" />
               )}
               <span className={section.is_complete ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}>
                 {section.section_name}
                 {section.missing_items && section.missing_items.length > 0 && (
-                  <span className="ml-2 text-xs text-gray-400">
+                  <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">
                     (Missing: {section.missing_items.join(', ')})
                   </span>
                 )}

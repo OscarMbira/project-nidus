@@ -399,7 +399,7 @@ export default function Projects() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <FolderKanban className="h-8 w-8 text-purple-400" />
+              <FolderKanban className="h-8 w-8 text-purple-700 dark:text-purple-400" />
               <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Projects</h1>
             </div>
             <button

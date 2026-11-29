@@ -25,7 +25,7 @@ export default function VersionCard({ version }) {
     <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
-          <GitBranch className="h-5 w-5 text-gray-400" />
+          <GitBranch className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           <div>
             <div className="flex items-center gap-2">
               <span className="font-semibold text-gray-900 dark:text-white">

@@ -73,7 +73,7 @@ export default function PortfolioFormPage() {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 text-center">
-          <p className="text-red-400 mb-4">{error}</p>
+          <p className="text-red-700 dark:text-red-400 mb-4">{error}</p>
           <button
             onClick={() => navigate(-1)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg"

@@ -78,22 +78,22 @@ export default function CostActualDetailPage() {
       {activeTab === 'details' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 space-y-4">
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Transaction Date</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Transaction Date</p>
             <p className="text-sm text-gray-700 dark:text-gray-300">{entry.transaction_date ? new Date(entry.transaction_date).toLocaleDateString() : '—'}</p>
           </div>
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Category</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Category</p>
             <p className="text-sm text-gray-700 dark:text-gray-300">{entry.category || '—'}</p>
           </div>
           {entry.description && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Description</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Description</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{entry.description}</p>
             </div>
           )}
           {entry.notes && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Notes</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Notes</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{entry.notes}</p>
             </div>
           )}

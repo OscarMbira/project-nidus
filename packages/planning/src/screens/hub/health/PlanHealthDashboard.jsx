@@ -84,7 +84,7 @@ export default function PlanHealthDashboard() {
             </button>
             {latest && (
               <div className="mt-6 space-y-3">
-                <div className="text-4xl font-bold text-emerald-400">{latest.overall_score}</div>
+                <div className="text-4xl font-bold text-emerald-700 dark:text-emerald-400">{latest.overall_score}</div>
                 {DIMS.map(([k, label]) => (
                   <div key={k} className="flex items-center gap-3">
                     <span className="text-gray-500 dark:text-gray-400 w-48 text-sm">{label}</span>

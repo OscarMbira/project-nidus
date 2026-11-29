@@ -75,7 +75,7 @@ export default function BoardDecisionPanel({ reportId, onDecisionRecorded, mode 
               Decision Date *
             </FieldLabelWithHelp>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
               <RegionalDateInput id="fh-exception-reports-board-decision-date" eventStyle
                 value={formData.board_decision_date}
                 onChange={(e) => setFormData(prev => ({ ...prev, board_decision_date: e.target.value }))}
@@ -90,7 +90,7 @@ export default function BoardDecisionPanel({ reportId, onDecisionRecorded, mode 
               Decision Reference
             </FieldLabelWithHelp>
             <div className="relative">
-              <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
               <input id="fh-exception-reports-board-decision-reference"
                 type="text"
                 value={formData.decision_reference}

@@ -168,7 +168,7 @@ export default function QualityActivityBulkImport({ onImportComplete }) {
             className="flex-1 px-4 py-3 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <Upload className="h-5 w-5 text-gray-400" />
+              <Upload className="h-5 w-5 text-gray-500 dark:text-gray-400" />
               <span className="text-gray-700 dark:text-gray-300">
                 {file ? file.name : 'Click to select CSV file or drag and drop'}
               </span>

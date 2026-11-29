@@ -122,7 +122,7 @@ function EPRFollowOnActionsBody({ reportId, followOnActions, onFollowOnActionsCh
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <LinkIcon className="h-5 w-5 text-gray-400" />
+                    <LinkIcon className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                     <h4 className="font-semibold text-gray-900 dark:text-white">
                       {link.follow_on_action?.action_title || 'Follow-On Action'}
                     </h4>

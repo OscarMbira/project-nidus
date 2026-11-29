@@ -55,7 +55,7 @@ function isWideValue(value) {
 
 /** Renders a document_data (or nested) value as prose/bullets/nested fields — never raw JSON braces. */
 function FieldValue({ value }) {
-  if (value == null || value === '') return <span className="text-gray-400 dark:text-gray-400">—</span>
+  if (value == null || value === '') return <span className="text-gray-500 dark:text-gray-400">—</span>
   if (Array.isArray(value)) {
     return (
       <ul className="list-disc space-y-1 pl-4">
@@ -285,7 +285,7 @@ export default function TemplatePreviewPage() {
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                     {(section.fields || []).map((field) => (
                       <FieldGroup key={field.key} label={`${field.label}${field.required ? ' *' : ''}`}>
-                        <span className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-400">
+                        <span className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                           {field.type}
                         </span>
                         {field.type === 'select' && Array.isArray(field.options) && field.options.length > 0 && (

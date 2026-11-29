@@ -125,7 +125,7 @@ export default function PlatformPricing() {
         {/* Header */}
         <div className="text-center mb-12 bg-gradient-to-r from-slate-700 via-slate-600 to-slate-700 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 rounded-2xl p-8 md:p-12 shadow-xl border border-slate-500/20">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Choose Your <span className="text-blue-300">Platform</span> Plan
+            Choose Your <span className="text-blue-700 dark:text-blue-300">Platform</span> Plan
           </h1>
           <p className="text-xl text-gray-800 dark:text-slate-200 max-w-2xl mx-auto mb-2">
             Select the perfect plan for your team's project management needs

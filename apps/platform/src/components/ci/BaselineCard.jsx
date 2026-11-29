@@ -44,7 +44,7 @@ export default function BaselineCard({ baseline, onClick }) {
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-1">
-            <Layers className="h-5 w-5 text-gray-400" />
+            <Layers className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             <h4 className="font-semibold text-gray-900 dark:text-white">
               {baseline.baseline_name}
             </h4>

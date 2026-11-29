@@ -90,7 +90,7 @@ export default function MilestoneQuickCaptureSection({ rows = [], onAdd, onRemov
           </button>
         </div>
       )}
-      <p className="text-xs text-gray-400 dark:text-gray-400">
+      <p className="text-xs text-gray-500 dark:text-gray-400">
         For full milestone management (forecast/actual dates, status tracking) use the Milestone Register once the project is saved.
       </p>
     </div>

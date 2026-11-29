@@ -108,7 +108,7 @@ function Detail({ defectId, isNew, projectId }) {
   }, [defectId, isNew])
 
   if (!projectId) return <p className="text-gray-500 dark:text-gray-400 text-sm">Select a project.</p>
-  if (err) return <p className="text-red-400">{err}</p>
+  if (err) return <p className="text-red-700 dark:text-red-400">{err}</p>
   if (!isNew && !row) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const record = row || {}

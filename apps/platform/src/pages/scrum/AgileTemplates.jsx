@@ -68,7 +68,7 @@ function AgileTemplatesBody() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Agile templates (DoD / DoR)</h1>
@@ -110,7 +110,7 @@ function AgileTemplatesBody() {
           ))}
           <button
             type="button"
-            className="text-xs text-blue-400"
+            className="text-xs text-blue-700 dark:text-blue-400"
             onClick={() => setDraft({ ...draft, items: [...draft.items, { text: '', order: draft.items.length, is_required: true }] })}
           >
             + Add item
@@ -126,7 +126,7 @@ function AgileTemplatesBody() {
         {rows.map((r) => (
           <li key={r.id} className="rounded border border-gray-200 dark:border-gray-800 p-3 bg-white dark:bg-gray-900">
             <span className="uppercase text-gray-500 dark:text-gray-400">{r.template_type}</span> — {Array.isArray(r.items) ? r.items.length : 0} items
-            {r.auto_apply_to_new_stories && <span className="ml-2 text-emerald-400">auto-apply</span>}
+            {r.auto_apply_to_new_stories && <span className="ml-2 text-emerald-700 dark:text-emerald-400">auto-apply</span>}
           </li>
         ))}
       </ul>

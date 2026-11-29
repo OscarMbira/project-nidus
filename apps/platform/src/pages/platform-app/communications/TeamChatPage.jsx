@@ -104,7 +104,7 @@ export default function TeamChatPage() {
       <div className="px-4 pt-4 pb-2">
         <PlanningProjectBar />
         <h1 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2 mt-3">
-          <MessageCircle className="h-5 w-5 text-blue-400" />
+          <MessageCircle className="h-5 w-5 text-blue-700 dark:text-blue-400" />
           Team Chat
         </h1>
       </div>
@@ -113,7 +113,7 @@ export default function TeamChatPage() {
       <div className="flex-1 overflow-y-auto px-4 py-2 space-y-1">
         {loading && (
           <div className="flex justify-center py-8">
-            <Loader2 className="h-6 w-6 text-blue-400 animate-spin" />
+            <Loader2 className="h-6 w-6 text-blue-700 dark:text-blue-400 animate-spin" />
           </div>
         )}
 
@@ -143,7 +143,7 @@ export default function TeamChatPage() {
                   : 'bg-slate-800 text-slate-100 rounded-bl-sm'
               }`}>
                 {!isOwn && (
-                  <p className="text-xs font-semibold text-blue-300 mb-0.5 font-mono">
+                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-0.5 font-mono">
                     {item.sender_id?.slice(0, 8)}
                   </p>
                 )}

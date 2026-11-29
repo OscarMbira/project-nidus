@@ -97,7 +97,7 @@ export default function RegisterOpenItemsWidget({
 
       {total > 0 && searchFields.length > 0 && (
         <div className="flex items-center gap-2 mb-4">
-          <Search className="h-4 w-4 text-gray-400 shrink-0" />
+          <Search className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0" />
           <input
             type="search"
             placeholder={`Search ${title.toLowerCase()}...`}

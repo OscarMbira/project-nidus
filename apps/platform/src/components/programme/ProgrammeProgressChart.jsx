@@ -25,7 +25,7 @@ export default function ProgrammeProgressChart({ progress = 0, projects = [] }) 
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Programme Progress
         </h3>
-        <TrendingUp className="h-5 w-5 text-gray-400" />
+        <TrendingUp className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       <div className="flex items-center gap-8">

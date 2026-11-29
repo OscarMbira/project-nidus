@@ -92,7 +92,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Recent Activity</h3>
-        <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-red-400">
+        <div className="bg-red-100 dark:bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-red-700 dark:text-red-400">
           Error loading activity feed: {error}
         </div>
       </div>
@@ -106,7 +106,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
           <Activity className="w-5 h-5" />
           Recent Activity
         </h3>
-        <button className="text-sm text-blue-400 hover:text-blue-300 transition-colors">
+        <button className="text-sm text-blue-700 dark:text-blue-400 hover:text-blue-300 transition-colors">
           View All
         </button>
       </div>
@@ -159,7 +159,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
         <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
           <button
             onClick={() => loadActivities()}
-            className="w-full text-sm text-blue-400 hover:text-blue-300 transition-colors"
+            className="w-full text-sm text-blue-700 dark:text-blue-400 hover:text-blue-300 transition-colors"
           >
             Refresh
           </button>

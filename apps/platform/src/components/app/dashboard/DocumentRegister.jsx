@@ -259,7 +259,7 @@ const DocumentRegister = memo(function DocumentRegister({
           {/* Search */}
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder="Search documents..."
@@ -340,9 +340,9 @@ const DocumentRegister = memo(function DocumentRegister({
               >
                 <div className="flex items-center gap-3">
                   {isExpanded ? (
-                    <ChevronDown className="h-5 w-5 text-gray-400" />
+                    <ChevronDown className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   ) : (
-                    <ChevronRight className="h-5 w-5 text-gray-400" />
+                    <ChevronRight className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   )}
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                     {stage.stage_name}

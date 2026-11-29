@@ -39,7 +39,7 @@ function slotsForSave(slots) {
 }
 
 function ReadOnlySummary({ label, config, loading }) {
-  if (loading) return <p className="text-xs text-gray-400 dark:text-gray-400">Loading…</p>
+  if (loading) return <p className="text-xs text-gray-500 dark:text-gray-400">Loading…</p>
   if (!config) return null
   const { mode, slots } = config
   return (
@@ -52,7 +52,7 @@ function ReadOnlySummary({ label, config, loading }) {
           {slots.map((s, i) => (
             <li key={`${s.role_label}-${i}`}>
               {i + 1}. {s.role_label}
-              {s.is_mandatory === false && <span className="ml-1 text-xs text-gray-400">(optional)</span>}
+              {s.is_mandatory === false && <span className="ml-1 text-xs text-gray-500 dark:text-gray-400">(optional)</span>}
             </li>
           ))}
         </ol>
@@ -90,13 +90,13 @@ function SlotRow({ index, slot, slotsLength, roleOptions, updateSlot, setSlotMan
         />
         Mandatory
       </FieldLabelWithHelp>
-      <button type="button" onClick={() => moveSlot(index, -1)} disabled={index === 0} className="shrink-0 rounded p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move up">
+      <button type="button" onClick={() => moveSlot(index, -1)} disabled={index === 0} className="shrink-0 rounded p-1 text-gray-500 dark:text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move up">
         <ChevronUp className="h-4 w-4" />
       </button>
-      <button type="button" onClick={() => moveSlot(index, 1)} disabled={index === slotsLength - 1} className="shrink-0 rounded p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move down">
+      <button type="button" onClick={() => moveSlot(index, 1)} disabled={index === slotsLength - 1} className="shrink-0 rounded p-1 text-gray-500 dark:text-gray-400 hover:bg-gray-200 hover:text-gray-700 disabled:opacity-30 dark:hover:bg-gray-700 dark:hover:text-gray-200" title="Move down">
         <ChevronDown className="h-4 w-4" />
       </button>
-      <button type="button" onClick={() => removeSlot(index)} className="shrink-0 rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40" title="Remove">
+      <button type="button" onClick={() => removeSlot(index)} className="shrink-0 rounded p-1 text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40" title="Remove">
         <Trash2 className="h-4 w-4" />
       </button>
     </li>
@@ -193,7 +193,7 @@ function ScopeEditor({ title, icon: Icon, scopeType, scopeId, accountId, documen
         </p>
       )}
       {loading ? (
-        <p className="text-xs text-gray-400 dark:text-gray-400">Loading…</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400">Loading…</p>
       ) : mode === 'custom' ? (
         <>
           <ul className="space-y-2">

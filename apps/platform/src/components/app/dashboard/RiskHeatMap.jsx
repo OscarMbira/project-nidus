@@ -71,7 +71,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Risk Heat Map</h3>
-        <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-red-400">
+        <div className="bg-red-100 dark:bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-red-700 dark:text-red-400">
           Error loading risk heat map: {error}
         </div>
       </div>
@@ -102,7 +102,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
     <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-yellow-400" />
+          <AlertTriangle className="w-5 h-5 text-yellow-700 dark:text-yellow-400" />
           Risk Heat Map
         </h3>
         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">{totalRisks} Risks</div>
@@ -119,16 +119,16 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
         <>
           {/* Summary Cards */}
           <div className="grid grid-cols-3 gap-4 mb-6">
-            <div className="text-center p-3 bg-red-900/20 rounded-lg border border-red-500/30">
-              <div className="text-2xl font-bold text-red-400">{riskData.summary.high}</div>
+            <div className="text-center p-3 bg-red-100 dark:bg-red-900/20 rounded-lg border border-red-500/30">
+              <div className="text-2xl font-bold text-red-700 dark:text-red-400">{riskData.summary.high}</div>
               <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">High Risk</div>
             </div>
-            <div className="text-center p-3 bg-yellow-900/20 rounded-lg border border-yellow-500/30">
-              <div className="text-2xl font-bold text-yellow-400">{riskData.summary.medium}</div>
+            <div className="text-center p-3 bg-yellow-100 dark:bg-yellow-900/20 rounded-lg border border-yellow-500/30">
+              <div className="text-2xl font-bold text-yellow-700 dark:text-yellow-400">{riskData.summary.medium}</div>
               <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Medium Risk</div>
             </div>
-            <div className="text-center p-3 bg-green-900/20 rounded-lg border border-green-500/30">
-              <div className="text-2xl font-bold text-green-400">{riskData.summary.low}</div>
+            <div className="text-center p-3 bg-green-100 dark:bg-green-900/20 rounded-lg border border-green-500/30">
+              <div className="text-2xl font-bold text-green-700 dark:text-green-400">{riskData.summary.low}</div>
               <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Low Risk</div>
             </div>
           </div>

@@ -148,7 +148,7 @@ export default function VendorListPage({ basePath = '/pm/procurement/vendors' })
                     <td className="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">
                       {row.vendor_name}
                       {row.is_active === false && (
-                        <span className="ml-2 text-xs text-gray-400 dark:text-gray-400">(inactive)</span>
+                        <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">(inactive)</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-200">{row.category || '—'}</td>

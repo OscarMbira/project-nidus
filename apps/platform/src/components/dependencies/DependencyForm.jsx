@@ -369,7 +369,7 @@ function DependencyFormBody({ dependency, onSave, onCancel, onEdit, usePageLayou
   if (lookupError) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-red-800 p-6 text-center">
-        <AlertTriangle className="h-12 w-12 text-red-400 mx-auto mb-3" />
+        <AlertTriangle className="h-12 w-12 text-red-700 dark:text-red-400 mx-auto mb-3" />
         <p className="text-red-200 mb-4">{lookupError}</p>
         <button
           type="button"
@@ -434,7 +434,7 @@ function DependencyFormBody({ dependency, onSave, onCancel, onEdit, usePageLayou
             <button
               type="button"
               onClick={onCancel}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
               aria-label="Close"
             >
               <X className="h-6 w-6" />

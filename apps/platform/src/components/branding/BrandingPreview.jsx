@@ -62,7 +62,7 @@ export default function BrandingPreview({ branding }) {
           <div>
             <p className="text-white text-xs font-bold leading-tight">{displayName}</p>
             {app_tagline && (
-              <p className="text-gray-400 text-[10px] leading-tight">{app_tagline}</p>
+              <p className="text-gray-500 dark:text-gray-400 text-[10px] leading-tight">{app_tagline}</p>
             )}
           </div>
         </div>

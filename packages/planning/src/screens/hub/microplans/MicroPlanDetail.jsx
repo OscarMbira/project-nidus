@@ -90,7 +90,7 @@ export default function MicroPlanDetail() {
     return (
       <div className="text-gray-900 dark:text-gray-100 px-4 py-6">
         <p className="text-gray-500 dark:text-gray-400">Micro-plan not found.</p>
-        <Link to={projectId ? `${base}/microplans?projectId=${projectId}` : base} className="text-blue-400 mt-2 inline-block">
+        <Link to={projectId ? `${base}/microplans?projectId=${projectId}` : base} className="text-blue-700 dark:text-blue-400 mt-2 inline-block">
           ← Back to list
         </Link>
       </div>
@@ -105,7 +105,7 @@ export default function MicroPlanDetail() {
       <div className="max-w-4xl mx-auto">
         <Link
           to={`${base}/microplans${q}`}
-          className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 mb-4"
+          className="inline-flex items-center gap-2 text-sm text-blue-700 dark:text-blue-400 hover:text-blue-300 mb-4"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to micro-plans
@@ -117,7 +117,7 @@ export default function MicroPlanDetail() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <ClipboardList className="h-6 w-6 text-indigo-400" />
+                <ClipboardList className="h-6 w-6 text-indigo-700 dark:text-indigo-400" />
                 {plan.plan_name}
               </h1>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -190,7 +190,7 @@ export default function MicroPlanDetail() {
                     type="button"
                     disabled={restoring}
                     onClick={() => handleRestore(v.id)}
-                    className="text-amber-400 hover:text-amber-300 text-xs disabled:opacity-50"
+                    className="text-amber-700 dark:text-amber-400 hover:text-amber-300 text-xs disabled:opacity-50"
                   >
                     Restore snapshot
                   </button>

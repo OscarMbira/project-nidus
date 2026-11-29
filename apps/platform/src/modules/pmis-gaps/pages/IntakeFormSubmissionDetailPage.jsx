@@ -67,11 +67,11 @@ export default function IntakeFormSubmissionDetailPage({ sim = false }) {
         <div className="space-y-4">
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Submitter email</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Submitter email</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{submission.submitter_email || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Submitted</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Submitted</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{submission.submitted_at ? new Date(submission.submitted_at).toLocaleString() : '—'}</p>
             </div>
           </div>

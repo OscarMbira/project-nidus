@@ -71,7 +71,7 @@ export default function PDTemplateSelector({ onSelect, selectedTemplateId = null
   if (loading) {
     return (
       <div className="flex items-center justify-center py-8">
-        <Loader className="w-5 h-5 animate-spin text-gray-400" />
+        <Loader className="w-5 h-5 animate-spin text-gray-500 dark:text-gray-400" />
         <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">Loading templates...</span>
       </div>
     )
@@ -80,7 +80,7 @@ export default function PDTemplateSelector({ onSelect, selectedTemplateId = null
   if (templates.length === 0) {
     return (
       <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-        <FileText className="w-12 h-12 mx-auto mb-3 text-gray-400" />
+        <FileText className="w-12 h-12 mx-auto mb-3 text-gray-500 dark:text-gray-400" />
         <p>No templates available</p>
         <p className="text-sm mt-1">PMO Admins can create templates in the template management page</p>
       </div>
@@ -134,7 +134,7 @@ export default function PDTemplateSelector({ onSelect, selectedTemplateId = null
                   </p>
                 )}
               </div>
-              <FileText className="w-5 h-5 text-gray-400" />
+              <FileText className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </div>
           </button>
         ))}

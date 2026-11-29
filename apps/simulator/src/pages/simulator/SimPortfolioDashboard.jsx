@@ -72,12 +72,12 @@ export default function SimPortfolioDashboard() {
     : n >= 1_000 ? `$${(n / 1_000).toFixed(0)}K` : `$${n}`
 
   if (loading) {
-    return <div className="flex items-center justify-center h-64"><RefreshCw className="w-8 h-8 animate-spin text-blue-400" /></div>
+    return <div className="flex items-center justify-center h-64"><RefreshCw className="w-8 h-8 animate-spin text-blue-700 dark:text-blue-400" /></div>
   }
 
   if (error) {
     return (
-      <div className="flex items-center gap-3 p-4 bg-red-900/30 border border-red-700 rounded-lg text-red-300 m-6">
+      <div className="flex items-center gap-3 p-4 bg-red-100 dark:bg-red-900/30 border border-red-700 rounded-lg text-red-700 dark:text-red-300 m-6">
         <AlertCircle className="w-5 h-5 shrink-0" />
         <span>{error}</span>
         <button onClick={load} className="ml-auto text-sm underline">Retry</button>

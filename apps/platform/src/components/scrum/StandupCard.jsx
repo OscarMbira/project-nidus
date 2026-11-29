@@ -76,7 +76,7 @@ function StandupCardBody({ member, standupNote, selectedDate, onSave, currentUse
           {standupNote?.is_completed ? (
             <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
           ) : (
-            <Clock className="h-5 w-5 text-gray-400 dark:text-gray-400" />
+            <Clock className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           )}
           {hasBlockers && (
             <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
@@ -168,7 +168,7 @@ function StandupCardBody({ member, standupNote, selectedDate, onSave, currentUse
               What did I do yesterday?
             </h4>
             <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap">
-              {standupNote?.what_did_i_do_yesterday || <span className="italic text-gray-400">Not provided</span>}
+              {standupNote?.what_did_i_do_yesterday || <span className="italic text-gray-500 dark:text-gray-400">Not provided</span>}
             </p>
           </div>
 
@@ -177,7 +177,7 @@ function StandupCardBody({ member, standupNote, selectedDate, onSave, currentUse
               What will I do today?
             </h4>
             <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap">
-              {standupNote?.what_will_i_do_today || <span className="italic text-gray-400">Not provided</span>}
+              {standupNote?.what_will_i_do_today || <span className="italic text-gray-500 dark:text-gray-400">Not provided</span>}
             </p>
           </div>
 
@@ -186,7 +186,7 @@ function StandupCardBody({ member, standupNote, selectedDate, onSave, currentUse
               Any blockers?
             </h4>
             <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap">
-              {standupNote?.any_blockers || <span className="italic text-gray-400">None</span>}
+              {standupNote?.any_blockers || <span className="italic text-gray-500 dark:text-gray-400">None</span>}
             </p>
           </div>
 

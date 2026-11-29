@@ -91,7 +91,7 @@ const Home = () => {
       <header className="sticky top-0 z-50 bg-white dark:bg-gray-800/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
-            <Zap className="h-8 w-8 text-blue-400" />
+            <Zap className="h-8 w-8 text-blue-700 dark:text-blue-400" />
             <span className="text-4xl font-bold">
               <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 Project
@@ -387,7 +387,7 @@ const Home = () => {
                   <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center font-bold text-white -ml-2">I</div>
                 </div>
                 <div>
-                  <span className="text-blue-300 font-semibold">Project</span>
+                  <span className="text-blue-700 dark:text-blue-300 font-semibold">Project</span>
                   <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-bold"> Nidus</span>
                 </div>
               </div>

@@ -203,7 +203,7 @@ export default function FeedbackWidget() {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Send Feedback</h3>
         <button
           onClick={() => setIsOpen(false)}
-          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
           aria-label="Close feedback widget"
         >
           <X className="h-5 w-5" />

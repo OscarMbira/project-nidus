@@ -29,7 +29,7 @@ export default function DelayCard({ row, onEdit, readOnly, rowNumber }) {
         )}
       </div>
       {auto && (
-        <div className="mt-2 flex items-center gap-1 text-xs text-cyan-400">
+        <div className="mt-2 flex items-center gap-1 text-xs text-cyan-700 dark:text-cyan-400">
           <Bot className="h-3.5 w-3.5" aria-hidden />
           <span>{src.replace(/_/g, ' ')}</span>
         </div>
@@ -39,7 +39,7 @@ export default function DelayCard({ row, onEdit, readOnly, rowNumber }) {
           <button
             type="button"
             onClick={() => onEdit(row)}
-            className="text-sm text-blue-400 hover:underline"
+            className="text-sm text-blue-700 dark:text-blue-400 hover:underline"
           >
             View / edit
           </button>

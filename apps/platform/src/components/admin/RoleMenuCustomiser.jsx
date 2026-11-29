@@ -147,7 +147,7 @@ function EditableMenuLabel({ node, canEdit, onRenamed }) {
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="rounded p-0.5 text-gray-400 hover:bg-gray-100 hover:text-indigo-600 dark:hover:bg-gray-800 dark:hover:text-indigo-400"
+        className="rounded p-0.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 hover:text-indigo-600 dark:hover:bg-gray-800 dark:hover:text-indigo-400"
         title="Rename menu label"
         aria-label={`Rename ${node.menu_label}`}
       >
@@ -190,7 +190,7 @@ function MenuRows({
                   {hasChildren ? (
                     <Folder className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" />
                   ) : (
-                    <ChevronRight className="h-4 w-4 shrink-0 text-gray-400 opacity-60" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400 opacity-60" />
                   )}
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -546,7 +546,7 @@ export default function RoleMenuCustomiser({ variant }) {
             Filter
           </label>
           <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               value={filter}
               onChange={(e) => setFilter(e.target.value)}

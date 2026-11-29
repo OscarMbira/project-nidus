@@ -77,7 +77,7 @@ export default function IssueReportApprovalWorkflow({ reportId, readOnly = false
       case 'deferred':
         return <Clock className="w-5 h-5 text-yellow-500" />
       default:
-        return <Clock className="w-5 h-5 text-gray-400" />
+        return <Clock className="w-5 h-5 text-gray-500 dark:text-gray-400" />
     }
   }
 

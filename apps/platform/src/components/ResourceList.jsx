@@ -48,9 +48,9 @@ export default function ResourceList({ resources, onEdit, onRefresh }) {
   if (resources.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+        <Users className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <p className="text-gray-500 dark:text-gray-400 text-lg mb-2">No Resources yet</p>
-        <p className="text-gray-400 dark:text-gray-400 text-sm">Create your first resource to get started</p>
+        <p className="text-gray-500 dark:text-gray-400 text-sm">Create your first resource to get started</p>
       </div>
     )
   }
@@ -97,7 +97,7 @@ export default function ResourceList({ resources, onEdit, onRefresh }) {
                       </div>
                     )}
                     {resource.resource_category && (
-                      <div className="text-xs text-gray-400 dark:text-gray-400">
+                      <div className="text-xs text-gray-500 dark:text-gray-400">
                         {resource.resource_category}
                       </div>
                     )}
@@ -119,20 +119,20 @@ export default function ResourceList({ resources, onEdit, onRefresh }) {
                 <td className="px-6 py-4 whitespace-nowrap">
                   {resource.user ? (
                     <div className="flex items-center gap-2">
-                      <User className="h-4 w-4 text-gray-400" />
+                      <User className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                       <span className="text-sm text-gray-900 dark:text-white">
                         {resource.user.full_name || resource.user.email}
                       </span>
                     </div>
                   ) : resource.team ? (
                     <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-gray-400" />
+                      <Users className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                       <span className="text-sm text-gray-900 dark:text-white">
                         {resource.team.team_name}
                       </span>
                     </div>
                   ) : (
-                    <span className="text-sm text-gray-400">Not linked</span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400">Not linked</span>
                   )}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

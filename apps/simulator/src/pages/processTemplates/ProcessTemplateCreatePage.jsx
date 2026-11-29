@@ -187,7 +187,7 @@ function ProcessTemplateCreatePageBody({ roleKey: roleKeyProp, basePath, sim: si
           <button
             type="button"
             onClick={handleHold}
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-amber-600 text-amber-300 text-sm hover:bg-amber-900/30"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-amber-600 text-amber-700 dark:text-amber-300 text-sm hover:bg-amber-900/30"
           >
             <Pause className="h-4 w-4" />
             Put on hold {saveStatus === 'saving' ? '…' : ''}

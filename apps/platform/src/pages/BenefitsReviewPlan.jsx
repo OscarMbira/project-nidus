@@ -272,7 +272,7 @@ export default function BenefitsReviewPlan() {
           Back to Benefits Review Plans
         </button>
         <div className="text-center py-12">
-          <FileText className="h-12 w-12 mx-auto mb-3 text-gray-400 dark:text-gray-400" />
+          <FileText className="h-12 w-12 mx-auto mb-3 text-gray-500 dark:text-gray-400" />
           <p className="text-gray-700 dark:text-gray-300 font-medium">Project not found</p>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {projectIdError === 'not_found'

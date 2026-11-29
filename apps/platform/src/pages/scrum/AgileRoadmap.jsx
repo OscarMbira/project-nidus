@@ -36,7 +36,7 @@ export default function AgileRoadmap() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Release roadmap</h1>
@@ -54,7 +54,7 @@ export default function AgileRoadmap() {
                   {r.target_date ? format(new Date(r.target_date), 'MMM d, yyyy') : 'No date'}
                 </div>
               </div>
-              <Link to={platformProjectPath(routeKey, 'scrum', 'releases', r.id)} className="text-blue-400 text-sm mt-2 inline-block">
+              <Link to={platformProjectPath(routeKey, 'scrum', 'releases', r.id)} className="text-blue-700 dark:text-blue-400 text-sm mt-2 inline-block">
                 Details
               </Link>
             </div>

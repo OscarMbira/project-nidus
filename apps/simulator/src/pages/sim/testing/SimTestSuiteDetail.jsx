@@ -47,7 +47,7 @@ function Detail({ suiteId }) {
     })()
   }, [suiteId])
 
-  if (err) return <p className="text-red-400">{err}</p>
+  if (err) return <p className="text-red-700 dark:text-red-400">{err}</p>
   if (!suite) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const cases = suite.test_cases || []
@@ -55,10 +55,10 @@ function Detail({ suiteId }) {
   return (
     <div className="space-y-4">
       <div className="flex justify-between flex-wrap gap-2">
-        <Link to={`${SIM_TESTING_BASE}/suites`} className="text-sm text-emerald-400 hover:underline">
+        <Link to={`${SIM_TESTING_BASE}/suites`} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
           ← All suites
         </Link>
-        <Link to={`${SIM_TESTING_BASE}/cases?suite=${suite.id}`} className="text-sm text-emerald-400 hover:underline">
+        <Link to={`${SIM_TESTING_BASE}/cases?suite=${suite.id}`} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
           View cases in list →
         </Link>
       </div>
@@ -98,7 +98,7 @@ function Detail({ suiteId }) {
               <span className="text-gray-500 dark:text-gray-400 text-xs mr-2">{c.test_case_ref}</span>
               {c.title}
             </span>
-            <Link to={`${SIM_TESTING_BASE}/cases/${testCaseDetailPathSegment(c)}`} className="text-emerald-400 text-sm">
+            <Link to={`${SIM_TESTING_BASE}/cases/${testCaseDetailPathSegment(c)}`} className="text-emerald-700 dark:text-emerald-400 text-sm">
               Open
             </Link>
           </li>

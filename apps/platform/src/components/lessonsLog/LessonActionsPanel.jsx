@@ -92,7 +92,7 @@ export default function LessonActionsPanel({ lessonId }) {
       case 'cancelled':
         return <XCircle className="w-4 h-4 text-red-600" />;
       default:
-        return <Clock className="w-4 h-4 text-gray-400" />;
+        return <Clock className="w-4 h-4 text-gray-500 dark:text-gray-400" />;
     }
   };
 

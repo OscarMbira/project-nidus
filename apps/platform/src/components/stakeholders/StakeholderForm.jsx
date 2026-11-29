@@ -597,7 +597,7 @@ export default function StakeholderForm({ stakeholder, projectId, onSave, onCanc
         <button
           type="button"
           onClick={onCancel}
-          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-2"
+          className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-2"
           aria-label="Close"
         >
           <X className="h-6 w-6" />

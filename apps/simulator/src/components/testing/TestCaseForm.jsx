@@ -223,7 +223,7 @@ function TestCaseFormBody({
               {/* Title */}
               <div>
                 <FieldLabelWithHelp helpKey="sim.test_cases.title" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1" required>
-                  Title <span className="text-red-400">*</span>
+                  Title <span className="text-red-700 dark:text-red-400">*</span>
                 </FieldLabelWithHelp>
                 <input
                   value={form.title}
@@ -231,7 +231,7 @@ function TestCaseFormBody({
                   className={inputCls(errors.title)}
                   placeholder="e.g. User can log in with valid credentials"
                 />
-                {errors.title && <p className="text-red-400 text-xs mt-1">{errors.title}</p>}
+                {errors.title && <p className="text-red-700 dark:text-red-400 text-xs mt-1">{errors.title}</p>}
               </div>
 
               {/* Suite + Type */}

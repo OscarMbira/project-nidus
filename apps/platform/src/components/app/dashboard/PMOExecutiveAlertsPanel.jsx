@@ -70,7 +70,7 @@ const PMOExecutiveAlertsPanel = memo(function PMOExecutiveAlertsPanel({
         className="mb-8 rounded-xl border border-emerald-800/60 bg-emerald-950/25 px-4 py-3 flex flex-wrap items-center gap-3 text-emerald-100 dark:text-emerald-200"
         aria-label="Executive alerts"
       >
-        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
+        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
         <p className="text-sm font-medium">No executive exceptions on the current snapshot.</p>
         <RagStatusBadge rag="green" size="sm" className="shrink-0" />
       </section>

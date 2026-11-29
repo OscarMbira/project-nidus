@@ -215,7 +215,7 @@ export default function GovernanceMeetingCalendarPage() {
                   <div>
                     <p className="font-medium flex items-center gap-1.5">
                       <RowNumberBadge number={getDisplayRowNumber(index)} />
-                      <Video className="h-4 w-4 text-gray-400" />
+                      <Video className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                       <button type="button" onClick={() => openMeeting(m, 'view')} className="hover:underline text-left">
                         {m.title}
                       </button>

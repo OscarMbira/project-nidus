@@ -685,7 +685,7 @@ export function IndustryPlanWbsGrid({
       >
         {colState.layout.map((key) => {
           if (key === '_actions') {
-            return <td key={key} className="px-2 py-1.5 text-right text-gray-400">Edit</td>
+            return <td key={key} className="px-2 py-1.5 text-right text-gray-500 dark:text-gray-400">Edit</td>
           }
           if (key === 'wbs') {
             return (
@@ -775,7 +775,7 @@ export function IndustryPlanWbsGrid({
                   >
                     {colState.layout.map((key) => {
                       if (key === '_actions') {
-                        return <td key={key} className="px-2 py-1.5 text-right text-gray-400">Edit</td>
+                        return <td key={key} className="px-2 py-1.5 text-right text-gray-500 dark:text-gray-400">Edit</td>
                       }
                       if (key === 'wbs') {
                         return (
@@ -804,7 +804,7 @@ export function IndustryPlanWbsGrid({
                           <td key={key} className="px-2 py-1.5 font-medium text-gray-900 dark:text-gray-100">
                             <span className="inline-flex items-center font-semibold">
                               {g.phase?.phase_name || '—'}
-                              <span className="ml-2 text-gray-400 font-normal">({childCount})</span>
+                              <span className="ml-2 text-gray-500 dark:text-gray-400 font-normal">({childCount})</span>
                             </span>
                           </td>
                         )
@@ -973,7 +973,7 @@ export function IndustryPlanFlatEntityGrid({
                   }
                   if (key === '_actions') {
                     return (
-                      <td key={key} className="px-2 py-1.5 text-right text-gray-400">
+                      <td key={key} className="px-2 py-1.5 text-right text-gray-500 dark:text-gray-400">
                         Edit
                       </td>
                     )

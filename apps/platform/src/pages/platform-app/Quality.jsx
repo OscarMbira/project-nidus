@@ -66,7 +66,7 @@ export default function Quality() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <Award className="h-8 w-8 text-purple-400" />
+            <Award className="h-8 w-8 text-purple-700 dark:text-purple-400" />
             <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Quality</h1>
           </div>
           <p className="text-gray-600 dark:text-gray-400">Quality management and assurance processes</p>
@@ -74,24 +74,24 @@ export default function Quality() {
 
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12">
           <div className="text-center max-w-2xl mx-auto">
-            <Award className="h-20 w-20 text-purple-400 mx-auto mb-4 opacity-50" />
+            <Award className="h-20 w-20 text-purple-700 dark:text-purple-400 mx-auto mb-4 opacity-50" />
             <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">Quality Module</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
               Quality management features are being enhanced. Basic functionality is available through project quality registers.
             </p>
             <div className="grid md:grid-cols-3 gap-4 text-left mt-8">
               <div className="bg-gray-100 dark:bg-gray-700/50 rounded-lg p-4 border border-gray-300 dark:border-gray-600">
-                <Award className="h-6 w-6 text-orange-400 mb-2" />
+                <Award className="h-6 w-6 text-orange-700 dark:text-orange-400 mb-2" />
                 <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-1">Quality Standards</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Define and enforce quality standards</p>
               </div>
               <div className="bg-gray-100 dark:bg-gray-700/50 rounded-lg p-4 border border-gray-300 dark:border-gray-600">
-                <CheckCircle className="h-6 w-6 text-orange-400 mb-2" />
+                <CheckCircle className="h-6 w-6 text-orange-700 dark:text-orange-400 mb-2" />
                 <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-1">Quality Assurance</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Plan and conduct QA reviews</p>
               </div>
               <div className="bg-gray-100 dark:bg-gray-700/50 rounded-lg p-4 border border-gray-300 dark:border-gray-600">
-                <FileCheck className="h-6 w-6 text-orange-400 mb-2" />
+                <FileCheck className="h-6 w-6 text-orange-700 dark:text-orange-400 mb-2" />
                 <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-1">Defect Tracking</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Track quality issues and defects</p>
               </div>

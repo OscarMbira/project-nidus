@@ -210,7 +210,7 @@ export default function OpenIssuesWidget({ projectId, onViewRegister }) {
       {stats.total > 0 && (
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <div className="flex items-center gap-2 flex-1 min-w-[180px]">
-            <Search className="h-4 w-4 text-gray-400 shrink-0" />
+            <Search className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0" />
             <input
               type="search"
               placeholder="Search open issues..."
@@ -261,9 +261,9 @@ export default function OpenIssuesWidget({ projectId, onViewRegister }) {
 
       {stats.total === 0 ? (
         <div className="text-center py-8">
-          <AlertCircle className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-400 mb-3" />
+          <AlertCircle className="h-12 w-12 mx-auto text-gray-500 dark:text-gray-400 mb-3" />
           <p className="text-gray-500 dark:text-gray-400">No open issues</p>
-          <p className="text-sm text-gray-400 dark:text-gray-400 mt-1">All issues are resolved</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">All issues are resolved</p>
         </div>
       ) : displayRows.length === 0 ? (
         <div className="text-center py-8">

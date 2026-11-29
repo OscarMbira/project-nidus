@@ -25,7 +25,7 @@ export default function ScenarioAdmin() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3"><Map size={22} className="text-blue-400"/><div><h1 className="text-2xl font-bold">Scenario Management</h1><p className="text-gray-600 dark:text-gray-400 text-sm">Create, publish, and analyse simulator scenarios.</p></div></div>
+        <div className="flex items-center gap-3"><Map size={22} className="text-blue-700 dark:text-blue-400"/><div><h1 className="text-2xl font-bold">Scenario Management</h1><p className="text-gray-600 dark:text-gray-400 text-sm">Create, publish, and analyse simulator scenarios.</p></div></div>
         <button onClick={()=>navigate('/simulator/admin/scenarios/create')} className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium"><Plus size={15}/>New Scenario</button>
       </div>
       <div className="relative mb-5 max-w-sm">
@@ -44,10 +44,10 @@ export default function ScenarioAdmin() {
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300 capitalize">{s.methodology??'—'}</td>
               <td className="px-4 py-3">{s.run_count??0}</td>
               <td className="px-4 py-3">{s.avg_score!=null?`${Math.round(s.avg_score)}%`:'—'}</td>
-              <td className="px-4 py-3"><button onClick={()=>toggle(s)}>{s.is_published?<ToggleRight size={18} className="text-green-400"/>:<ToggleLeft size={18} className="text-gray-500 dark:text-gray-400"/>}</button></td>
+              <td className="px-4 py-3"><button onClick={()=>toggle(s)}>{s.is_published?<ToggleRight size={18} className="text-green-700 dark:text-green-400"/>:<ToggleLeft size={18} className="text-gray-500 dark:text-gray-400"/>}</button></td>
               <td className="px-4 py-3"><div className="flex gap-2">
-                <button onClick={()=>navigate(`/simulator/admin/scenarios/${s.id}/analytics`)} className="text-blue-400 hover:text-blue-300"><Eye size={15}/></button>
-                <button onClick={()=>navigate(`/simulator/admin/scenarios/${s.id}/edit`)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
+                <button onClick={()=>navigate(`/simulator/admin/scenarios/${s.id}/analytics`)} className="text-blue-700 dark:text-blue-400 hover:text-blue-300"><Eye size={15}/></button>
+                <button onClick={()=>navigate(`/simulator/admin/scenarios/${s.id}/edit`)} className="text-yellow-700 dark:text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
               </div></td>
             </tr>
           ))}</tbody></table>

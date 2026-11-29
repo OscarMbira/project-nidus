@@ -36,7 +36,7 @@ export default function DefectHistoryTimeline({ defectId, getHistory = getDefect
               {r.old_value != null && r.new_value != null && (
                 <span className="text-gray-600 dark:text-gray-400">
                   : <span className="line-through text-red-300/80">{r.old_value}</span> →{' '}
-                  <span className="text-emerald-300">{r.new_value}</span>
+                  <span className="text-emerald-700 dark:text-emerald-300">{r.new_value}</span>
                 </span>
               )}
             </p>

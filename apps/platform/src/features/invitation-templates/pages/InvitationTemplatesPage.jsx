@@ -231,7 +231,7 @@ export default function InvitationTemplatesPage() {
       <div className="flex flex-col lg:flex-row gap-6 mb-6">
         <div className="flex-1 space-y-3">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" aria-hidden />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" aria-hidden />
             <input
               type="search"
               value={search}

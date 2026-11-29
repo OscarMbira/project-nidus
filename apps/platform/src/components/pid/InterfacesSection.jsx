@@ -91,7 +91,7 @@ export default function InterfacesSection({
 
       {interfaces.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-800 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
-          <LinkIcon className="h-12 w-12 mx-auto text-gray-400 dark:text-gray-400 mb-3" />
+          <LinkIcon className="h-12 w-12 mx-auto text-gray-500 dark:text-gray-400 mb-3" />
           <p className="text-gray-500 dark:text-gray-400">No interfaces defined yet</p>
           {!readOnly && (
             <button
@@ -127,13 +127,13 @@ export default function InterfacesSection({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleEditClick(iface)}
-                      className="p-1 text-gray-400 hover:text-blue-600"
+                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600"
                     >
                       <Edit2 className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => handleDelete(iface.id)}
-                      className="p-1 text-gray-400 hover:text-red-600"
+                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

@@ -60,7 +60,7 @@ export default function RelatedProjectsStatus({ projects = [] }) {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Related Projects Status
         </h3>
-        <FolderKanban className="h-5 w-5 text-gray-400" />
+        <FolderKanban className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       <div className="space-y-3">

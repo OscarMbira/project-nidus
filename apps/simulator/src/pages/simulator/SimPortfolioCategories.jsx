@@ -312,14 +312,14 @@ function SimPortfolioCategoriesBody() {
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => handleEdit(row)}
-                        className="text-blue-400 hover:text-blue-300 p-1"
+                        className="text-blue-700 dark:text-blue-400 hover:text-blue-300 p-1"
                         title="Edit"
                       >
                         <Edit className="h-4 w-4 inline" />
                       </button>
                       <button
                         onClick={() => handleDelete(row)}
-                        className="text-red-400 hover:text-red-300 p-1 ml-2"
+                        className="text-red-700 dark:text-red-400 hover:text-red-300 p-1 ml-2"
                         title="Delete"
                       >
                         <Trash2 className="h-4 w-4 inline" />

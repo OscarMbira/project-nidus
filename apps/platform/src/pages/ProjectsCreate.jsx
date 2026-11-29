@@ -1261,8 +1261,8 @@ export default function ProjectsCreate() {
 
       {/* Mandate pre-fill banner */}
       {fromMandate && (
-        <div className="mb-6 flex items-start gap-3 rounded-lg border border-green-500 bg-green-900/20 px-4 py-3 text-green-300">
-          <span className="mt-0.5 shrink-0 text-green-400">&#10003;</span>
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-green-500 bg-green-100 dark:bg-green-900/20 px-4 py-3 text-green-700 dark:text-green-300">
+          <span className="mt-0.5 shrink-0 text-green-700 dark:text-green-400">&#10003;</span>
           <p className="text-sm">
             <span className="font-semibold">Creating project from Mandate: {fromMandate.mandateReference}</span>
             {' '}— key fields have been pre-filled from the approved mandate. Review and complete any remaining required fields below.

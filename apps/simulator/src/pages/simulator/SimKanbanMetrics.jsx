@@ -8,7 +8,7 @@ export default function SimKanbanMetrics() {
   const { projectId } = useParams()
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
-      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-400">
+      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-700 dark:text-blue-400">
         ← Back
       </Link>
       <h1 className="text-xl font-bold mt-4 mb-2">Kanban metrics (simulator)</h1>

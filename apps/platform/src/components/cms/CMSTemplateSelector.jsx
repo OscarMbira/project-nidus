@@ -44,7 +44,7 @@ export default function CMSTemplateSelector({ onSelect, selectedTemplateId = nul
   if (loading) {
     return (
       <div className="flex items-center justify-center py-8">
-        <Loader className="w-5 h-5 animate-spin text-gray-400" />
+        <Loader className="w-5 h-5 animate-spin text-gray-500 dark:text-gray-400" />
         <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">Loading templates...</span>
       </div>
     )
@@ -53,7 +53,7 @@ export default function CMSTemplateSelector({ onSelect, selectedTemplateId = nul
   if (templates.length === 0) {
     return (
       <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-        <FileText className="w-12 h-12 mx-auto mb-3 text-gray-400" />
+        <FileText className="w-12 h-12 mx-auto mb-3 text-gray-500 dark:text-gray-400" />
         <p>No approved templates available</p>
         <p className="text-sm mt-1">Create a new CMS or use approved strategies as templates</p>
       </div>
@@ -85,7 +85,7 @@ export default function CMSTemplateSelector({ onSelect, selectedTemplateId = nul
                   Version {template.version_number || '1.0'} • {new Date(template.created_at).toLocaleDateString()}
                 </p>
               </div>
-              <FileText className="w-5 h-5 text-gray-400" />
+              <FileText className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </div>
           </button>
         ))}

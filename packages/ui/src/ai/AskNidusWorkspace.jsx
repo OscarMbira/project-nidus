@@ -194,7 +194,7 @@ export default function AskNidusWorkspace({ settingsPath = null, showBack = fals
                 <button type="button" onClick={() => selectConversation(c.id)} className="min-w-0 flex-1 truncate px-2 py-1.5 text-left text-sm text-gray-700 dark:text-gray-200">
                   {c.title || 'Conversation'}
                 </button>
-                <button type="button" onClick={() => remove(c.id)} className="p-1.5 text-gray-400 opacity-0 hover:text-red-600 group-hover:opacity-100 focus:opacity-100" aria-label="Delete conversation" title="Delete conversation">
+                <button type="button" onClick={() => remove(c.id)} className="p-1.5 text-gray-500 dark:text-gray-400 opacity-0 hover:text-red-600 group-hover:opacity-100 focus:opacity-100" aria-label="Delete conversation" title="Delete conversation">
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>

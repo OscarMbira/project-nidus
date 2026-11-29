@@ -219,10 +219,10 @@ export default function BundlePricing() {
         {/* Header */}
         <div className="text-center mb-12 bg-gradient-to-r from-slate-700 via-slate-600 to-slate-700 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 rounded-2xl p-8 md:p-12 shadow-xl border border-slate-500/20">
           <div className="inline-flex items-center justify-center p-3 bg-white/10 dark:bg-white/5 rounded-full mb-4">
-            <Gift className="h-10 w-10 text-purple-300" />
+            <Gift className="h-10 w-10 text-purple-700 dark:text-purple-300" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Choose Your <span className="text-purple-300">Bundle</span> Plan
+            Choose Your <span className="text-purple-700 dark:text-purple-300">Bundle</span> Plan
           </h1>
           <p className="text-xl text-gray-800 dark:text-slate-200 max-w-2xl mx-auto mb-2">
             Get both Platform and Simulator together - Select the perfect bundle for maximum value

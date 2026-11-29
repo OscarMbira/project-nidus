@@ -36,7 +36,7 @@ export default function IssueStatusHistory({ history }) {
                       <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">
                         {entry.previous_status.replace('_', ' ')}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-gray-400" />
+                      <ArrowRight className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                       <span className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded text-xs font-medium">
                         {entry.new_status.replace('_', ' ')}
                       </span>

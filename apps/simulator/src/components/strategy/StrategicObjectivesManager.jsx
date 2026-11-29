@@ -72,7 +72,7 @@ export default function StrategicObjectivesManager({ objectives = [], onEdit, on
   if (objectives.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Strategic Objectives
         </h3>
@@ -135,7 +135,7 @@ export default function StrategicObjectivesManager({ objectives = [], onEdit, on
                           </div>
                         )}
                         {objective.parent_objective && (
-                          <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
+                          <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                             Parent: {objective.parent_objective.objective_name}
                           </div>
                         )}
@@ -143,7 +143,7 @@ export default function StrategicObjectivesManager({ objectives = [], onEdit, on
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
-                        <CategoryIcon className="h-4 w-4 text-gray-400" />
+                        <CategoryIcon className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                         <span className="text-sm text-gray-900 dark:text-white capitalize">
                           {objective.objective_category}
                         </span>
@@ -161,7 +161,7 @@ export default function StrategicObjectivesManager({ objectives = [], onEdit, on
                           </div>
                         )}
                         {!objective.portfolio && (
-                          <span className="text-xs text-gray-400">Organizational</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">Organizational</span>
                         )}
                       </div>
                     </td>

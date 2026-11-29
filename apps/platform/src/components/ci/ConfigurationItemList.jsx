@@ -199,7 +199,7 @@ export default function ConfigurationItemList({ projectId, routeKey, onCreate })
         <div role="tabpanel" aria-label="Configuration register" className="space-y-6">
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder="Search by identifier or name..."
@@ -224,7 +224,7 @@ export default function ConfigurationItemList({ projectId, routeKey, onCreate })
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
             {registerItems.length === 0 ? (
               <div className="text-center py-12">
-                <Package className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                <Package className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-500 dark:text-gray-400">
                   {items.length === 0 ? 'No Configuration Items found' : 'No items match this filter'}
                 </p>

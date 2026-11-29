@@ -88,7 +88,7 @@ function PurchaseExtraSeatsModalBody({ projectId, isOpen, onClose, currentAlloca
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">Purchase Extra Seats</h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             >
               <X className="h-5 w-5" />
             </button>
@@ -162,7 +162,7 @@ function PurchaseExtraSeatsModalBody({ projectId, isOpen, onClose, currentAlloca
           {error && (
             <div className="mb-4 rounded-md bg-red-50 dark:bg-red-900/20 p-4">
               <div className="flex">
-                <AlertCircle className="h-5 w-5 text-red-400" />
+                <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400" />
                 <div className="ml-3">
                   <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
                 </div>

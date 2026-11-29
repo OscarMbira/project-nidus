@@ -93,7 +93,7 @@ export default function PracticeProgrammeDashboardOverview() {
         </div>
 
         {error && (
-          <div className="mb-4 bg-red-900/30 border border-red-700 text-red-200 rounded-lg p-4 text-sm">
+          <div className="mb-4 bg-red-100 dark:bg-red-900/30 border border-red-700 text-red-200 rounded-lg p-4 text-sm">
             {error}
           </div>
         )}
@@ -149,7 +149,7 @@ export default function PracticeProgrammeDashboardOverview() {
                       {row.programme_name || 'Unnamed Programme'}
                     </h3>
                     {row.programme_code && (
-                      <span className="text-xs px-2 py-1 rounded bg-blue-900/40 text-blue-200">
+                      <span className="text-xs px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-200">
                         {row.programme_code}
                       </span>
                     )}

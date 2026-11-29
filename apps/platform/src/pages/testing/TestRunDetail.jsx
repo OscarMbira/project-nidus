@@ -60,7 +60,7 @@ function Detail({ runId }) {
     })()
   }, [activeTab, run])
 
-  if (err) return <p className="text-red-400">{err}</p>
+  if (err) return <p className="text-red-700 dark:text-red-400">{err}</p>
   if (!run) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
 
   const sections = [
@@ -79,7 +79,7 @@ function Detail({ runId }) {
 
   return (
     <div className="space-y-4">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-emerald-400 hover:underline">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
         ← All runs
       </button>
       <div className="flex flex-wrap justify-between gap-2">

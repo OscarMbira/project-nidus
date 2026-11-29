@@ -63,7 +63,7 @@ export default function KaizenBoard() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Kaizen board</h1>
@@ -97,7 +97,7 @@ export default function KaizenBoard() {
                     <div>{i.title}</div>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {STATUSES.filter((s) => s !== st).map((s) => (
-                        <button key={s} type="button" className="text-[10px] text-blue-400" onClick={() => move(i, s)}>
+                        <button key={s} type="button" className="text-[10px] text-blue-700 dark:text-blue-400" onClick={() => move(i, s)}>
                           →{s}
                         </button>
                       ))}

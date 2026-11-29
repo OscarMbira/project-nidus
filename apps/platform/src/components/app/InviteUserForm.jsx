@@ -753,7 +753,7 @@ export default function InviteUserForm({
         {error && (
           <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
             <div className="flex">
-              <AlertCircle className="h-5 w-5 text-red-400 shrink-0" />
+              <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400 shrink-0" />
               <div className="ml-3">
                 <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
               </div>
@@ -768,7 +768,7 @@ export default function InviteUserForm({
                 Invitee first name *
               </FieldLabelWithHelp>
               <div className="relative">
-                <User className="absolute left-3 top-3 h-5 w-5 text-gray-400 pointer-events-none" />
+                <User className="absolute left-3 top-3 h-5 w-5 text-gray-500 dark:text-gray-400 pointer-events-none" />
                 <input id="fh-project-invitations-first-name"
                   type="text"
                   required
@@ -802,7 +802,7 @@ export default function InviteUserForm({
             Email address *
           </FieldLabelWithHelp>
           <div className="relative">
-            <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-400 pointer-events-none" />
+            <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-500 dark:text-gray-400 pointer-events-none" />
             <input id="fh-project-invitations-email"
               type="email"
               required

@@ -215,7 +215,7 @@ export default function TeamWeeklyTimesheetGrid({ projectId, entries, loading, a
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                 Review — {memberNames[reviewingEntry.user_id]} · {new Date(reviewingEntry.entry_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · {reviewingEntry.hours_worked}h
               </h3>
-              <button type="button" onClick={() => setReviewingEntry(null)} className="text-gray-400 hover:text-gray-600 dark:hover:text-slate-200">
+              <button type="button" onClick={() => setReviewingEntry(null)} className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-slate-200">
                 <X className="h-4 w-4" />
               </button>
             </div>

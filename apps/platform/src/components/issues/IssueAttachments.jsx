@@ -258,7 +258,7 @@ export default function IssueAttachments({ issueId }) {
         </div>
       ) : attachments.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-          <Paperclip className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+          <Paperclip className="h-12 w-12 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
           <p className="text-gray-500 dark:text-gray-400 mb-2">No attachments yet</p>
           <button
             onClick={() => setShowUpload(true)}
@@ -280,7 +280,7 @@ export default function IssueAttachments({ issueId }) {
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
                   <div className="flex-shrink-0">
-                    <FileIcon className="h-8 w-8 text-gray-400" />
+                    <FileIcon className="h-8 w-8 text-gray-500 dark:text-gray-400" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">

@@ -124,11 +124,11 @@ const OrganisationVerificationNotice = () => {
             Please check your inbox and click the verification link to continue.
           </p>
         ) : (
-          <div className="bg-yellow-900/20 border border-yellow-600/50 rounded-lg p-4 mb-6">
+          <div className="bg-yellow-100 dark:bg-yellow-900/20 border border-yellow-600/50 rounded-lg p-4 mb-6">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-yellow-700 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
               <div className="text-sm text-yellow-200">
-                <strong className="text-yellow-300">Verification email could not be sent.</strong>
+                <strong className="text-yellow-700 dark:text-yellow-300">Verification email could not be sent.</strong>
                 <p className="mt-1">
                   {emailError || 'Email service is not configured. Please use the resend button below or contact support.'}
                 </p>
@@ -140,7 +140,7 @@ const OrganisationVerificationNotice = () => {
         {/* Why Verification Box */}
         <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-6 text-left">
           <div className="flex items-start gap-3 mb-3">
-            <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+            <CheckCircle className="w-5 h-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
             <div className="text-sm text-gray-700 dark:text-gray-300">
               <strong className="text-gray-900 dark:text-white">Why verification?</strong>
               <p className="mt-1">
@@ -152,8 +152,8 @@ const OrganisationVerificationNotice = () => {
 
         {/* Resent Confirmation or Error */}
         {resentCount > 0 && !lastResendError && (
-          <div className="bg-green-900/20 border border-green-600/50 rounded-lg p-3 mb-4">
-            <div className="flex items-center justify-center gap-2 text-green-400 text-sm">
+          <div className="bg-green-100 dark:bg-green-900/20 border border-green-600/50 rounded-lg p-3 mb-4">
+            <div className="flex items-center justify-center gap-2 text-green-700 dark:text-green-400 text-sm">
               <CheckCircle className="w-4 h-4" />
               <span>Email resent successfully! ({resentCount})</span>
             </div>
@@ -161,11 +161,11 @@ const OrganisationVerificationNotice = () => {
         )}
         
         {lastResendError && (
-          <div className="bg-red-900/20 border border-red-600/50 rounded-lg p-3 mb-4">
-            <div className="flex items-start gap-2 text-red-400 text-sm">
+          <div className="bg-red-100 dark:bg-red-900/20 border border-red-600/50 rounded-lg p-3 mb-4">
+            <div className="flex items-start gap-2 text-red-700 dark:text-red-400 text-sm">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <div>
-                <strong className="text-red-300">Failed to resend email:</strong>
+                <strong className="text-red-700 dark:text-red-300">Failed to resend email:</strong>
                 <p className="mt-1">{lastResendError}</p>
               </div>
             </div>
@@ -185,7 +185,7 @@ const OrganisationVerificationNotice = () => {
         {/* Help Text */}
         <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
           <div className="flex items-start gap-2 text-left">
-            <AlertCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-yellow-700 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
             <p>
               <strong className="text-gray-700 dark:text-gray-300">Didn't receive the email?</strong>
               <br />
@@ -194,12 +194,12 @@ const OrganisationVerificationNotice = () => {
           </div>
 
           <div className="flex items-start gap-2 text-left">
-            <AlertCircle className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-blue-700 dark:text-blue-400 flex-shrink-0 mt-0.5" />
             <p>
               <strong className="text-gray-700 dark:text-gray-300">Still having issues?</strong>
               <br />
               Contact support at{' '}
-              <a href="mailto:support@projectnidus.com" className="text-blue-400 hover:underline">
+              <a href="mailto:support@projectnidus.com" className="text-blue-700 dark:text-blue-400 hover:underline">
                 support@projectnidus.com
               </a>
             </p>

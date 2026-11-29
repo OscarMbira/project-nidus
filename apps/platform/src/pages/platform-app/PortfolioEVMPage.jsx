@@ -84,7 +84,7 @@ export default function PortfolioEVMPage() {
                 <tr key={project.id} className="border-t border-gray-100 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2">
-                    <Link className="text-blue-400 hover:underline" to={`/platform/projects/${project.id}/evm`}>{project.project_code}</Link>
+                    <Link className="text-blue-700 dark:text-blue-400 hover:underline" to={`/platform/projects/${project.id}/evm`}>{project.project_code}</Link>
                   </td>
                   <td className="px-3 py-2">{last.period_date}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{last.planned_value}</td>

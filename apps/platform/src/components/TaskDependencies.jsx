@@ -319,7 +319,7 @@ function TaskDependenciesBody({ taskId, projectId }) {
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <ArrowRight className="h-3 w-3 text-gray-400" />
+                      <ArrowRight className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                       {dep.predecessor ? (
                         <Link
                           to={`/tasks/${dep.predecessor.id}`}
@@ -342,7 +342,7 @@ function TaskDependenciesBody({ taskId, projectId }) {
                   <button
                     type="button"
                     onClick={() => handleDeleteDependency(dep.id)}
-                    className="p-1.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
+                    className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
                     title="Remove dependency"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -370,7 +370,7 @@ function TaskDependenciesBody({ taskId, projectId }) {
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <ArrowRight className="h-3 w-3 text-gray-400" />
+                      <ArrowRight className="h-3 w-3 text-gray-500 dark:text-gray-400" />
                       {dep.successor ? (
                         <Link
                           to={`/tasks/${dep.successor.id}`}
@@ -393,7 +393,7 @@ function TaskDependenciesBody({ taskId, projectId }) {
                   <button
                     type="button"
                     onClick={() => handleDeleteDependency(dep.id)}
-                    className="p-1.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
+                    className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
                     title="Remove dependency"
                   >
                     <Trash2 className="h-4 w-4" />

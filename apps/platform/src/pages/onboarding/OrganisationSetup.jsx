@@ -313,7 +313,7 @@ const OrganisationSetup = () => {
                 Organisation Name *
               </FieldLabelWithHelp>
               <div className="relative">
-                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   required
@@ -391,12 +391,12 @@ const OrganisationSetup = () => {
               </FieldLabelWithHelp>
               {countriesLoading ? (
                 <div className="w-full pl-12 pr-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 flex items-center">
-                  <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                   Loading countries...
                 </div>
               ) : countryOptions.length === 0 ? (
                 <div className="w-full pl-12 pr-4 py-3 bg-white dark:bg-gray-700 border border-red-500 rounded-lg text-red-600 dark:text-red-400 flex items-center">
-                  <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-red-400" />
+                  <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-red-700 dark:text-red-400" />
                   No countries available. Please check database connection.
                 </div>
               ) : (
@@ -420,7 +420,7 @@ const OrganisationSetup = () => {
                 Phone Number
               </FieldLabelWithHelp>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="tel"
                   value={formData.phone}
@@ -436,7 +436,7 @@ const OrganisationSetup = () => {
                 Organisation Size (Optional)
               </FieldLabelWithHelp>
               <div className="relative">
-                <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <select
                   value={formData.size}
                   onChange={(e) => handleChange('size', e.target.value)}
@@ -461,7 +461,7 @@ const OrganisationSetup = () => {
                 Website (Optional)
               </FieldLabelWithHelp>
               <div className="relative">
-                <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="url"
                   value={formData.website}
@@ -477,7 +477,7 @@ const OrganisationSetup = () => {
                 Contact Person *
               </FieldLabelWithHelp>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   required
@@ -494,7 +494,7 @@ const OrganisationSetup = () => {
                 Email *
               </FieldLabelWithHelp>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="email"
                   required
@@ -515,7 +515,7 @@ const OrganisationSetup = () => {
                   Billing email *
                 </FieldLabelWithHelp>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                   <input
                     type="email"
                     required
@@ -536,7 +536,7 @@ const OrganisationSetup = () => {
                 Full Address *
               </FieldLabelWithHelp>
               <div className="relative">
-                <MapPin className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
+                <MapPin className="absolute left-3 top-3 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <textarea
                   required
                   value={formData.fullAddress}
@@ -553,7 +553,7 @@ const OrganisationSetup = () => {
                 Registration Reference (Optional)
               </FieldLabelWithHelp>
               <div className="relative">
-                <FileText className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <FileText className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   value={formData.registrationReference}

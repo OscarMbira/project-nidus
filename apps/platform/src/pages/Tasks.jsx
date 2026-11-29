@@ -233,7 +233,7 @@ export default function Tasks() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <ListChecks className="h-8 w-8 text-purple-400" />
+              <ListChecks className="h-8 w-8 text-purple-700 dark:text-purple-400" />
               <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Tasks</h1>
             </div>
             <div className="flex gap-3">
@@ -423,7 +423,7 @@ export default function Tasks() {
                     <span>{new Date(task.due_date).toLocaleDateString()}</span>
                   )}
                   {task.percentage_complete !== null && (
-                    <span className="text-purple-400 font-medium">
+                    <span className="text-purple-700 dark:text-purple-400 font-medium">
                       {task.percentage_complete}% Complete
                     </span>
                   )}

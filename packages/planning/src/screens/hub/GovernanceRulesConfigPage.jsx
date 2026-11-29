@@ -40,14 +40,14 @@ function GovernanceRulesConfigPageBody() {
   return (
     <div className="text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3"><Sliders size={22} className="text-blue-400"/><div><h1 className="text-2xl font-bold">Governance Rules Configuration</h1><p className="text-gray-500 dark:text-gray-400 text-sm">Configure threshold and compliance rules for governance.</p></div></div>
+        <div className="flex items-center gap-3"><Sliders size={22} className="text-blue-700 dark:text-blue-400"/><div><h1 className="text-2xl font-bold">Governance Rules Configuration</h1><p className="text-gray-500 dark:text-gray-400 text-sm">Configure threshold and compliance rules for governance.</p></div></div>
         <button onClick={openNew} className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium"><Plus size={15}/>New Rule</button>
       </div>
       {editing&&(
         <form onSubmit={handleSave} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-5 mb-6 space-y-4">
           <h2 className="font-semibold text-sm text-gray-800 dark:text-gray-200">{editing==='new'?'New':'Edit'} Governance Rule</h2>
           <div className="grid grid-cols-2 gap-4">
-            <div><FieldLabelWithHelp helpKey="public.governance_rules.rule_name" className={lbl} required>Rule Name <span className="text-red-400">*</span></FieldLabelWithHelp><input className={inp} value={form.rule_name} onChange={set('rule_name')} required/></div>
+            <div><FieldLabelWithHelp helpKey="public.governance_rules.rule_name" className={lbl} required>Rule Name <span className="text-red-700 dark:text-red-400">*</span></FieldLabelWithHelp><input className={inp} value={form.rule_name} onChange={set('rule_name')} required/></div>
             <div><FieldLabelWithHelp helpKey="public.governance_rules.rule_type" className={lbl}>Rule Type</FieldLabelWithHelp><select className={inp} value={form.rule_type} onChange={set('rule_type')}>{['threshold','alert','escalation','compliance_check'].map(t=><option key={t} value={t}>{t}</option>)}</select></div>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -78,8 +78,8 @@ function GovernanceRulesConfigPageBody() {
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.threshold_value??'—'}</td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.applies_to??'—'}</td>
               <td className="px-4 py-3"><div className="flex gap-2">
-                <button onClick={()=>openEdit(r)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
-                <button onClick={()=>del(r.id)} className="text-red-400 hover:text-red-300"><Trash2 size={15}/></button>
+                <button onClick={()=>openEdit(r)} className="text-yellow-700 dark:text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
+                <button onClick={()=>del(r.id)} className="text-red-700 dark:text-red-400 hover:text-red-300"><Trash2 size={15}/></button>
               </div></td>
             </tr>
           ))}</tbody></table>

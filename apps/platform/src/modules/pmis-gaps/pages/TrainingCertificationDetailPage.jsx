@@ -54,15 +54,15 @@ export default function TrainingCertificationDetailPage() {
       {activeTab === 'details' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Code</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Code</p>
             <p className="text-sm text-gray-700 dark:text-gray-300">{cert.certification_code || '—'}</p>
           </div>
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Issuing body</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Issuing body</p>
             <p className="text-sm text-gray-700 dark:text-gray-300">{cert.issuing_body || '—'}</p>
           </div>
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Validity</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Validity</p>
             <p className="text-sm text-gray-700 dark:text-gray-300">{cert.validity_months ? `${cert.validity_months} months` : 'Never expires'}</p>
           </div>
         </div>

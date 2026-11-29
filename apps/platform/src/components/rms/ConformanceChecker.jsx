@@ -52,7 +52,7 @@ export default function ConformanceChecker({ rmsId, onCheckComplete }) {
   if (checking) {
     return (
       <div className="flex items-center justify-center py-8">
-        <RefreshCw className="w-5 h-5 animate-spin text-gray-400" />
+        <RefreshCw className="w-5 h-5 animate-spin text-gray-500 dark:text-gray-400" />
         <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">Checking conformance...</span>
       </div>
     )

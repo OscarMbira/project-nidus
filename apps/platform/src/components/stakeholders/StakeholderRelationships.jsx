@@ -253,7 +253,7 @@ function StakeholderRelationshipsBody({ projectId, stakeholderId = null }) {
                 className="flex flex-wrap items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-700/30"
               >
                 <span className="font-medium text-gray-900 dark:text-white">{name(rel.from_stakeholder)}</span>
-                <ArrowRight className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                <ArrowRight className="h-4 w-4 text-gray-500 dark:text-gray-400 flex-shrink-0" />
                 <span className="font-medium text-gray-900 dark:text-white">{name(rel.to_stakeholder)}</span>
                 <span className="text-sm text-gray-600 dark:text-gray-400">
                   {REL_TYPES.find((r) => r.value === rel.relationship_type)?.label || rel.relationship_type}

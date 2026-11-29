@@ -38,13 +38,13 @@ export default function WorkloadHeatmapPage({ sim = false }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 px-4 py-8 max-w-7xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <LayoutGrid className="h-8 w-8 text-blue-400" />
+        <LayoutGrid className="h-8 w-8 text-blue-700 dark:text-blue-400" />
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Workload Heatmap</h1>
           <p className="text-gray-600 dark:text-gray-400">Team capacity by member — green available, amber near capacity, red overloaded.</p>
         </div>
       </div>
-      {error && <div className="mb-4 p-3 rounded-lg bg-red-900/30 text-red-200">{error}</div>}
+      {error && <div className="mb-4 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-200">{error}</div>}
       <div className="mb-4 flex gap-4 text-sm text-gray-600 dark:text-gray-400">
         <span className="flex items-center gap-2"><span className="w-4 h-4 rounded bg-green-500/60" /> Available</span>
         <span className="flex items-center gap-2"><span className="w-4 h-4 rounded bg-amber-500/80" /> Near capacity</span>

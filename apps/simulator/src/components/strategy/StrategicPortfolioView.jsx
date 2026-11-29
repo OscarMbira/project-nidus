@@ -287,7 +287,7 @@ export default function StrategicPortfolioView({ portfolioId = null }) {
                               {Math.round(score)}
                             </div>
                           ) : (
-                            <span className="text-xs text-gray-400">Not calculated</span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">Not calculated</span>
                           )}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
@@ -305,7 +305,7 @@ export default function StrategicPortfolioView({ portfolioId = null }) {
 
           {!selectedPortfolioId && (
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-              <FolderKanban className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+              <FolderKanban className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 Select a Portfolio
               </h3>

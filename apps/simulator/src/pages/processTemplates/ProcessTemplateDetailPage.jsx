@@ -88,7 +88,7 @@ export default function ProcessTemplateDetailPage({ roleKey: roleKeyProp, sim: s
   }, [slug, id, sim])
 
   if (!template || template.kind !== 'new') {
-    return <div className="p-6 text-gray-400">Template not found.</div>
+    return <div className="p-6 text-gray-500 dark:text-gray-400">Template not found.</div>
   }
 
   if (loading) return <p className="p-6 text-gray-500 dark:text-gray-400">Loading…</p>
@@ -139,7 +139,7 @@ export default function ProcessTemplateDetailPage({ roleKey: roleKeyProp, sim: s
             <button
               type="button"
               onClick={() => setCopyOpen(true)}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-blue-600 text-sm text-blue-300 hover:bg-blue-900/30"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-blue-600 text-sm text-blue-700 dark:text-blue-300 hover:bg-blue-900/30"
             >
               <Copy className="h-4 w-4" />
               Copy to workspace

@@ -949,7 +949,7 @@ function SendRoleInvitesBody() {
                         <span className="font-medium">{organisationName}</span>
                       </>
                     ) : (
-                      <span className="text-gray-400 dark:text-gray-400 italic">No organisation on file</span>
+                      <span className="text-gray-500 dark:text-gray-400 italic">No organisation on file</span>
                     )}
                   </div>
                   {organisationName && (

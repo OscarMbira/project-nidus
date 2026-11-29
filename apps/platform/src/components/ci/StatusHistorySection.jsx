@@ -52,7 +52,7 @@ export default function StatusHistorySection({ itemId }) {
 
       {statusHistory.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+          <BarChart3 className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-2" />
           <p className="text-gray-500 dark:text-gray-400">No status changes yet</p>
         </div>
       ) : (
@@ -67,7 +67,7 @@ export default function StatusHistorySection({ itemId }) {
                   {entry.previous_status_code ? (
                     <>
                       <StatusBadge statusCode={entry.previous_status_code} />
-                      <span className="text-gray-400">→</span>
+                      <span className="text-gray-500 dark:text-gray-400">→</span>
                       <StatusBadge statusCode={entry.new_status_code} />
                     </>
                   ) : (

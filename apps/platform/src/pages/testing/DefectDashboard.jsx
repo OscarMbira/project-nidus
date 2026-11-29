@@ -38,7 +38,7 @@ function Body({ projectId }) {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap gap-4">
-        <button type="button" onClick={() => navigate(-1)} className="text-sm text-emerald-400 hover:underline">
+        <button type="button" onClick={() => navigate(-1)} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
           ← Defect register
         </button>
       </div>

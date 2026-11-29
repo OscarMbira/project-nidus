@@ -57,7 +57,7 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Resource Allocation</h3>
-        <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-red-400">
+        <div className="bg-red-100 dark:bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-red-700 dark:text-red-400">
           Error loading resource allocation: {error}
         </div>
       </div>
@@ -138,7 +138,7 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
     <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-          <Users className="w-5 h-5 text-blue-400" />
+          <Users className="w-5 h-5 text-blue-700 dark:text-blue-400" />
           Resource Allocation
         </h3>
         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">{allocationData.length} Resources</div>
@@ -146,12 +146,12 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
 
       {/* Summary Cards */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="text-center p-3 bg-red-900/20 rounded-lg border border-red-500/30">
-          <div className="text-2xl font-bold text-red-400">{overAllocated}</div>
+        <div className="text-center p-3 bg-red-100 dark:bg-red-900/20 rounded-lg border border-red-500/30">
+          <div className="text-2xl font-bold text-red-700 dark:text-red-400">{overAllocated}</div>
           <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Over-allocated (&gt;100%)</div>
         </div>
-        <div className="text-center p-3 bg-green-900/20 rounded-lg border border-green-500/30">
-          <div className="text-2xl font-bold text-green-400">{optimallyAllocated}</div>
+        <div className="text-center p-3 bg-green-100 dark:bg-green-900/20 rounded-lg border border-green-500/30">
+          <div className="text-2xl font-bold text-green-700 dark:text-green-400">{optimallyAllocated}</div>
           <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Optimal (50-100%)</div>
         </div>
         <div className="text-center p-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg border border-gray-300 dark:border-gray-600">
@@ -186,9 +186,9 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
 
       {/* Over-allocated Warning */}
       {overAllocated > 0 && (
-        <div className="mt-4 p-3 bg-red-900/20 border border-red-500/30 rounded-lg flex items-start gap-2">
-          <AlertTriangle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-          <div className="text-sm text-red-300">
+        <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/20 border border-red-500/30 rounded-lg flex items-start gap-2">
+          <AlertTriangle className="w-5 h-5 text-red-700 dark:text-red-400 flex-shrink-0 mt-0.5" />
+          <div className="text-sm text-red-700 dark:text-red-300">
             <p className="font-semibold">Over-allocation detected!</p>
             <p className="text-xs mt-1">
               {overAllocated} team member{overAllocated > 1 ? 's are' : ' is'} allocated to more than 100% capacity.

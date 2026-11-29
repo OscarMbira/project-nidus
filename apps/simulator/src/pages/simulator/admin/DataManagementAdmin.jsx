@@ -231,7 +231,7 @@ export default function DataManagementAdmin() {
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
         <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             value={search}
@@ -367,7 +367,7 @@ export default function DataManagementAdmin() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {pageRows.map((row, index) => (
             <div key={row.id} className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 space-y-1.5">
-              <span className="text-xs text-gray-400">#{getDisplayRowNumber(index, { page, pageSize: PAGE_SIZE })}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">#{getDisplayRowNumber(index, { page, pageSize: PAGE_SIZE })}</span>
               {activeTab === 'exports' && (
                 <>
                   <p className="text-sm font-medium text-gray-900 dark:text-white capitalize">{row.request_status}</p>

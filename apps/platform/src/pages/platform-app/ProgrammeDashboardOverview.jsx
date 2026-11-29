@@ -133,7 +133,7 @@ export default function ProgrammeDashboardOverview() {
         </button>
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <BarChart3 className="h-8 w-8 text-purple-400" />
+            <BarChart3 className="h-8 w-8 text-purple-700 dark:text-purple-400" />
             <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Programme Dashboard</h1>
           </div>
           <p className="text-gray-600 dark:text-gray-400">
@@ -142,7 +142,7 @@ export default function ProgrammeDashboardOverview() {
         </div>
 
         {error && (
-          <div className="mb-4 bg-red-900/30 border border-red-700 text-red-200 rounded-lg p-4 text-sm">
+          <div className="mb-4 bg-red-100 dark:bg-red-900/30 border border-red-700 text-red-200 rounded-lg p-4 text-sm">
             {error}
           </div>
         )}
@@ -233,7 +233,7 @@ export default function ProgrammeDashboardOverview() {
         ) : (
           <>
             <h2 id="programme-breakdown" className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
-              <GitBranch className="h-5 w-5 text-purple-400" />
+              <GitBranch className="h-5 w-5 text-purple-700 dark:text-purple-400" />
               By Programme
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -247,7 +247,7 @@ export default function ProgrammeDashboardOverview() {
                       {row.programme_name || 'Unnamed Programme'}
                     </h3>
                     {row.programme_code && (
-                      <span className="text-xs px-2 py-1 rounded bg-blue-900/40 text-blue-200">
+                      <span className="text-xs px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-200">
                         {row.programme_code}
                       </span>
                     )}

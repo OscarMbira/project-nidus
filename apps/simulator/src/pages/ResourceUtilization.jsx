@@ -100,7 +100,7 @@ export default function ResourceUtilization() {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
         <div className="flex items-center gap-4 flex-wrap">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-gray-400" />
+            <Calendar className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             <label data-help="exempt" className="text-sm font-medium text-gray-700 dark:text-gray-300">Start Date:</label>
             <RegionalDateInput eventStyle
               value={selectedPeriod.start}

@@ -221,7 +221,7 @@ export default function RiskLinksPanel({ riskId, projectId }) {
       {/* Links Display */}
       {incomingLinks.length === 0 && outgoingLinks.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-          <Link2 className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+          <Link2 className="h-12 w-12 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
           <p className="text-gray-500 dark:text-gray-400 mb-2">No risk links yet</p>
           <button
             onClick={() => setShowAddForm(true)}
@@ -247,7 +247,7 @@ export default function RiskLinksPanel({ riskId, projectId }) {
                       className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
                     >
                       <div className="flex items-center gap-3 flex-1 min-w-0">
-                        <Link2 className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                        <Link2 className="h-4 w-4 text-gray-500 dark:text-gray-400 flex-shrink-0" />
                         <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded text-xs font-medium">
                           {linkTypeLabels[link.link_type] || link.link_type}
                         </span>
@@ -267,7 +267,7 @@ export default function RiskLinksPanel({ riskId, projectId }) {
                             {linkedRisk?.risk_title || 'Unknown Risk'}
                           </span>
                         </div>
-                        <ArrowRight className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                        <ArrowRight className="h-4 w-4 text-gray-500 dark:text-gray-400 flex-shrink-0" />
                       </div>
                       {link.link_description && (
                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 ml-7">
@@ -302,7 +302,7 @@ export default function RiskLinksPanel({ riskId, projectId }) {
                       key={link.id}
                       className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
                     >
-                      <ArrowRight className="h-4 w-4 text-gray-400 flex-shrink-0 rotate-180" />
+                      <ArrowRight className="h-4 w-4 text-gray-500 dark:text-gray-400 flex-shrink-0 rotate-180" />
                       <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded text-xs font-medium">
                         {linkTypeLabels[link.link_type] || link.link_type}
                       </span>

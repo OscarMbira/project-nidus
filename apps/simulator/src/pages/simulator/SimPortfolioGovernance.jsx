@@ -173,12 +173,12 @@ function SimPortfolioGovernanceBody() {
       </div>
 
       {success && (
-        <div className="p-3 bg-green-900/40 border border-green-700 rounded-lg text-green-300 text-sm">
+        <div className="p-3 bg-green-100 dark:bg-green-900/40 border border-green-700 rounded-lg text-green-700 dark:text-green-300 text-sm">
           {success}
         </div>
       )}
       {error && (
-        <div className="flex items-center gap-3 p-4 bg-red-900/30 border border-red-700 rounded-lg text-red-300">
+        <div className="flex items-center gap-3 p-4 bg-red-100 dark:bg-red-900/30 border border-red-700 rounded-lg text-red-700 dark:text-red-300">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <span>{error}</span>
           <button onClick={load} className="ml-auto text-sm underline">
@@ -189,8 +189,8 @@ function SimPortfolioGovernanceBody() {
 
       {/* Portfolios without governance record */}
       {!loading && portfoliosWithoutGov.length > 0 && (
-        <div className="bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4">
-          <p className="text-yellow-300 text-sm font-medium mb-2">
+        <div className="bg-yellow-100 dark:bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4">
+          <p className="text-yellow-700 dark:text-yellow-300 text-sm font-medium mb-2">
             Practice portfolios without a governance record:
           </p>
           <div className="flex flex-wrap gap-2">
@@ -254,7 +254,7 @@ function SimPortfolioGovernanceBody() {
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40">
-            <RefreshCw className="w-7 h-7 animate-spin text-teal-400" />
+            <RefreshCw className="w-7 h-7 animate-spin text-teal-700 dark:text-teal-400" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-12 text-gray-500 dark:text-gray-400">No governance records found.</div>
@@ -301,7 +301,7 @@ function SimPortfolioGovernanceBody() {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => openEdit(r)}
-                        className="text-blue-400 hover:text-blue-300 p-1 rounded"
+                        className="text-blue-700 dark:text-blue-400 hover:text-blue-300 p-1 rounded"
                         title="Edit"
                       >
                         <Pencil className="w-4 h-4" />
@@ -333,7 +333,7 @@ function SimPortfolioGovernanceBody() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            {formError && <p className="text-red-400 text-sm">{formError}</p>}
+            {formError && <p className="text-red-700 dark:text-red-400 text-sm">{formError}</p>}
             {!editRow && (
               <p className="text-gray-600 dark:text-gray-400 text-sm">
                 Practice portfolio:{' '}

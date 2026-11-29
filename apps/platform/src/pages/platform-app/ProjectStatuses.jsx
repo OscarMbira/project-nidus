@@ -50,10 +50,10 @@ const StatusTableRow = memo(function StatusTableRow({ status, onEdit, onDelete }
       <td className="px-6 py-4 whitespace-nowrap">
         <div className="flex flex-wrap gap-1">
           {status.is_initial_status && (
-            <span className="px-2 py-1 text-xs rounded bg-blue-900/30 text-blue-300">Initial</span>
+            <span className="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">Initial</span>
           )}
           {status.is_final_status && (
-            <span className="px-2 py-1 text-xs rounded bg-purple-900/30 text-purple-300">Final</span>
+            <span className="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">Final</span>
           )}
           {!status.is_initial_status && !status.is_final_status && (
             <span className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400">Regular</span>
@@ -75,14 +75,14 @@ const StatusTableRow = memo(function StatusTableRow({ status, onEdit, onDelete }
         <div className="flex items-center justify-end gap-2">
           <button
             onClick={() => onEdit(status)}
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-700 dark:text-blue-400 hover:text-blue-300"
             title="Edit"
           >
             <Edit className="h-4 w-4" />
           </button>
           <button
             onClick={() => onDelete(status)}
-            className="text-red-400 hover:text-red-300"
+            className="text-red-700 dark:text-red-400 hover:text-red-300"
             title="Delete"
           >
             <Trash2 className="h-4 w-4" />

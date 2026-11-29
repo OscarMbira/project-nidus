@@ -57,7 +57,7 @@ export default function AgileReleases() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Agile releases</h1>
@@ -94,7 +94,7 @@ export default function AgileReleases() {
             </div>
             <Link
               to={`${platformProjectPath(routeKey, 'scrum', 'releases', r.release_reference || r.id)}`}
-              className="text-blue-400 text-sm self-center"
+              className="text-blue-700 dark:text-blue-400 text-sm self-center"
             >
               Open
             </Link>

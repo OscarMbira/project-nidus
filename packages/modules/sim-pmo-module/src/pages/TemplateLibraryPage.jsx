@@ -416,7 +416,7 @@ export default function TemplateLibraryPage() {
 
       <div className="flex flex-wrap gap-2">
         <div className="relative flex-1 min-w-[12rem]">
-          <Search className="pointer-events-none absolute left-2 top-2.5 h-4 w-4 text-gray-400" />
+          <Search className="pointer-events-none absolute left-2 top-2.5 h-4 w-4 text-gray-500 dark:text-gray-400" />
           <input
             className="w-full rounded border border-gray-300 bg-white py-2 pl-8 pr-3 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
             placeholder="Search templates…"
@@ -618,7 +618,7 @@ export default function TemplateLibraryPage() {
                 key={row.id}
                 className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900"
               >
-                <div className="mb-2 flex items-center justify-between text-xs text-gray-400">
+                <div className="mb-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                   <span>#{getDisplayRowNumber(index)}</span>
                   <input
                     type="checkbox"

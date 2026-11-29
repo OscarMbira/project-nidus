@@ -119,7 +119,7 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
   }, [slug, id, sim])
 
   if (!template || template.kind !== 'new') {
-    return <div className="p-6 text-gray-400">Template not found.</div>
+    return <div className="p-6 text-gray-500 dark:text-gray-400">Template not found.</div>
   }
 
   if (loading) return <p className="p-6 text-gray-500 dark:text-gray-400">Loading…</p>
@@ -127,9 +127,9 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
 
   if (!canEditMasterTemplate(roleKey, row, userId)) {
     return (
-      <div className="p-6 text-gray-400">
+      <div className="p-6 text-gray-500 dark:text-gray-400">
         You cannot edit this record.
-        <Link to={`${listPath}/${id}`} className="block text-blue-400 mt-2">View read-only</Link>
+        <Link to={`${listPath}/${id}`} className="block text-blue-700 dark:text-blue-400 mt-2">View read-only</Link>
       </div>
     )
   }
@@ -220,7 +220,7 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
         )}
         {activeTab === 'details' && (<>
         <FieldLabelWithHelp helpKey="sim.process_templates.title" className="block">
-          <span className="text-sm text-gray-400">Title</span>
+          <span className="text-sm text-gray-500 dark:text-gray-400">Title</span>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -229,7 +229,7 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
           />
         </FieldLabelWithHelp>
         <FieldLabelWithHelp helpKey="sim.process_templates.description" className="block">
-          <span className="text-sm text-gray-400">Description</span>
+          <span className="text-sm text-gray-500 dark:text-gray-400">Description</span>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -247,7 +247,7 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
           />
         </FieldLabelWithHelp>
         <FieldLabelWithHelp helpKey="sim.process_templates.status" className="block">
-          <span className="text-sm text-gray-400">Status</span>
+          <span className="text-sm text-gray-500 dark:text-gray-400">Status</span>
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
@@ -259,7 +259,7 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
           </select>
         </FieldLabelWithHelp>
         {row.is_master && !canCreateMasterTemplate(roleKey) && (
-          <p className="text-xs text-amber-400">This is a master template — read-only for your role.</p>
+          <p className="text-xs text-amber-700 dark:text-amber-400">This is a master template — read-only for your role.</p>
         )}
         </>)}
         <div className="flex flex-wrap gap-2 pt-2">
@@ -273,7 +273,7 @@ function ProcessTemplateEditPageBody({ roleKey: roleKeyProp, basePath, sim: simP
           <button
             type="button"
             onClick={handleHold}
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-amber-600 text-amber-300 text-sm"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-amber-600 text-amber-700 dark:text-amber-300 text-sm"
           >
             <Pause className="h-4 w-4" />
             Put on hold

@@ -110,7 +110,7 @@ export default function Governance() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <ShieldCheck className="h-8 w-8 text-purple-400" />
+            <ShieldCheck className="h-8 w-8 text-purple-700 dark:text-purple-400" />
             <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Governance</h1>
           </div>
           <p className="text-gray-600 dark:text-gray-400">
@@ -152,42 +152,42 @@ export default function Governance() {
         {activeTab === 'dashboard' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-              <FileText className="h-8 w-8 text-purple-400 mb-3" />
+              <FileText className="h-8 w-8 text-purple-700 dark:text-purple-400 mb-3" />
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Governance Framework</h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
                 Define and manage your governance model
               </p>
               <button
                 onClick={() => setActiveTab('framework')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-medium"
+                className="text-purple-700 dark:text-purple-400 hover:text-purple-300 text-sm font-medium"
               >
                 Configure →
               </button>
             </div>
 
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-              <FileCheck className="h-8 w-8 text-purple-400 mb-3" />
+              <FileCheck className="h-8 w-8 text-purple-700 dark:text-purple-400 mb-3" />
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Policies</h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
                 Manage organizational policies and standards
               </p>
               <button
                 onClick={() => setActiveTab('policies')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-medium"
+                className="text-purple-700 dark:text-purple-400 hover:text-purple-300 text-sm font-medium"
               >
                 View Policies →
               </button>
             </div>
 
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-              <CheckCircle2 className="h-8 w-8 text-purple-400 mb-3" />
+              <CheckCircle2 className="h-8 w-8 text-purple-700 dark:text-purple-400 mb-3" />
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Compliance</h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
                 Track compliance with requirements
               </p>
               <button
                 onClick={() => setActiveTab('compliance')}
-                className="text-purple-400 hover:text-purple-300 text-sm font-medium"
+                className="text-purple-700 dark:text-purple-400 hover:text-purple-300 text-sm font-medium"
               >
                 View Status →
               </button>
@@ -250,7 +250,7 @@ export default function Governance() {
                             {log.user_name || 'System'}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="px-2 py-1 text-xs bg-purple-900/30 text-purple-300 rounded">
+                            <span className="px-2 py-1 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded">
                               {log.action_type || 'Unknown'}
                             </span>
                           </td>
@@ -273,7 +273,7 @@ export default function Governance() {
         {(activeTab === 'framework' || activeTab === 'policies' || activeTab === 'compliance' || activeTab === 'decisions') && (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12">
             <div className="text-center max-w-2xl mx-auto">
-              <ShieldCheck className="h-20 w-20 text-purple-400 mx-auto mb-4 opacity-50" />
+              <ShieldCheck className="h-20 w-20 text-purple-700 dark:text-purple-400 mx-auto mb-4 opacity-50" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">
                 {activeTab === 'framework' && 'Governance Framework'}
                 {activeTab === 'policies' && 'Policy Management'}

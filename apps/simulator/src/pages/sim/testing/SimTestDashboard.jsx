@@ -56,42 +56,42 @@ function Body({ projectId }) {
           to={`${SIM_TESTING_BASE}/suites`}
           className="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4 hover:border-emerald-700 transition-colors"
         >
-          <p className="text-emerald-400 text-sm font-medium">Test suites</p>
+          <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium">Test suites</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Manage suites and grouped cases</p>
         </Link>
         <Link
           to={`${SIM_TESTING_BASE}/cases`}
           className="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4 hover:border-emerald-700 transition-colors"
         >
-          <p className="text-emerald-400 text-sm font-medium">Test cases</p>
+          <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium">Test cases</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">All cases and scripts</p>
         </Link>
         <Link
           to={`${SIM_TESTING_BASE}/runs`}
           className="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4 hover:border-emerald-700 transition-colors"
         >
-          <p className="text-emerald-400 text-sm font-medium">Test runs</p>
+          <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium">Test runs</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Execution sessions</p>
         </Link>
         <Link
           to={`${SIM_TESTING_BASE}/defects`}
           className="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4 hover:border-emerald-700 transition-colors"
         >
-          <p className="text-emerald-400 text-sm font-medium">Defects</p>
+          <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium">Defects</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Issues and resolutions</p>
         </Link>
         <Link
           to={`${SIM_TESTING_BASE}/import`}
           className="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4 hover:border-emerald-700 transition-colors"
         >
-          <p className="text-emerald-400 text-sm font-medium">Bulk import</p>
+          <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium">Bulk import</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">CSV, Excel, JSON, XML</p>
         </Link>
         <Link
           to={`${SIM_TESTING_BASE}/defects/dashboard`}
           className="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4 hover:border-emerald-700 transition-colors"
         >
-          <p className="text-emerald-400 text-sm font-medium">Defect reports</p>
+          <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium">Defect reports</p>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Trends and severity</p>
         </Link>
       </div>

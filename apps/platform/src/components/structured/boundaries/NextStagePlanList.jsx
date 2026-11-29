@@ -16,7 +16,7 @@ export default function NextStagePlanList({ plans, onEdit, onRefresh, onAdd }) {
   if (!plans || plans.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Target className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+        <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Next Stage Plans Yet
         </h3>
@@ -82,7 +82,7 @@ export default function NextStagePlanList({ plans, onEdit, onRefresh, onAdd }) {
                       </span>
                       {plan.next_stage_name && (
                         <>
-                          <span className="text-gray-400">•</span>
+                          <span className="text-gray-500 dark:text-gray-400">•</span>
                           <span className="flex items-center gap-1">
                             <Target className="h-4 w-4" />
                             {plan.next_stage_name}

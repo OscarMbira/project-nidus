@@ -75,7 +75,7 @@ export default function StageGateView() {
 
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <Flag size={22} className="text-blue-400" />
+          <Flag size={22} className="text-blue-700 dark:text-blue-400" />
           <h1 className="text-2xl font-bold">{record.gate_name}</h1>
         </div>
         <RowActionButton

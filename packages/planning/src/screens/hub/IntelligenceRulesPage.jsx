@@ -57,7 +57,7 @@ function IntelligenceRulesPageBody() {
   return (
     <div className="text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3"><Cpu size={22} className="text-blue-400"/><div><h1 className="text-2xl font-bold">Intelligence Rules</h1><p className="text-gray-500 dark:text-gray-400 text-sm">Define condition → action rules for planning intelligence.</p></div></div>
+        <div className="flex items-center gap-3"><Cpu size={22} className="text-blue-700 dark:text-blue-400"/><div><h1 className="text-2xl font-bold">Intelligence Rules</h1><p className="text-gray-500 dark:text-gray-400 text-sm">Define condition → action rules for planning intelligence.</p></div></div>
         <button onClick={openNew} className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium"><Plus size={15}/>New Rule</button>
       </div>
 
@@ -65,9 +65,9 @@ function IntelligenceRulesPageBody() {
       {editing && (
         <form onSubmit={handleSave} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-5 mb-6 space-y-4">
           <h2 className="font-semibold text-sm text-gray-800 dark:text-gray-200">{editing==='new'?'Create New Rule':'Edit Rule'}</h2>
-          {saved && <p className="text-green-400 text-xs">Saved.</p>}
+          {saved && <p className="text-green-700 dark:text-green-400 text-xs">Saved.</p>}
           <div className="grid grid-cols-2 gap-4">
-            <div><FieldLabelWithHelp helpKey="public.intelligence_rules.name" className={lbl} required>Rule Name <span className="text-red-400">*</span></FieldLabelWithHelp><input className={inp} value={form.name} onChange={set('name')} required/></div>
+            <div><FieldLabelWithHelp helpKey="public.intelligence_rules.name" className={lbl} required>Rule Name <span className="text-red-700 dark:text-red-400">*</span></FieldLabelWithHelp><input className={inp} value={form.name} onChange={set('name')} required/></div>
             <div><FieldLabelWithHelp helpKey="public.intelligence_rules.priority" className={lbl}>Priority</FieldLabelWithHelp><select className={inp} value={form.priority} onChange={set('priority')}>{['low','medium','high','critical'].map(p=><option key={p} value={p}>{p}</option>)}</select></div>
           </div>
           <div><FieldLabelWithHelp helpKey="public.intelligence_rules.trigger_condition" className={lbl}>Trigger Condition</FieldLabelWithHelp><input className={inp} value={form.trigger_condition} onChange={set('trigger_condition')} placeholder="e.g. risk_count > 5"/></div>
@@ -97,10 +97,10 @@ function IntelligenceRulesPageBody() {
               <td className="px-4 py-3 font-medium">{r.name}</td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300 text-xs">{r.trigger_condition} → {r.action}</td>
               <td className="px-4 py-3 capitalize text-xs">{r.priority}</td>
-              <td className="px-4 py-3"><button onClick={()=>toggle(r)}>{r.is_active?<ToggleRight size={18} className="text-green-400"/>:<ToggleLeft size={18} className="text-gray-500 dark:text-gray-400"/>}</button></td>
+              <td className="px-4 py-3"><button onClick={()=>toggle(r)}>{r.is_active?<ToggleRight size={18} className="text-green-700 dark:text-green-400"/>:<ToggleLeft size={18} className="text-gray-500 dark:text-gray-400"/>}</button></td>
               <td className="px-4 py-3"><div className="flex gap-2">
-                <button onClick={()=>openEdit(r)} className="text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
-                <button onClick={()=>del(r.id)} className="text-red-400 hover:text-red-300"><Trash2 size={15}/></button>
+                <button onClick={()=>openEdit(r)} className="text-yellow-700 dark:text-yellow-400 hover:text-yellow-300"><Edit2 size={15}/></button>
+                <button onClick={()=>del(r.id)} className="text-red-700 dark:text-red-400 hover:text-red-300"><Trash2 size={15}/></button>
               </div></td>
             </tr>
           ))}</tbody></table>

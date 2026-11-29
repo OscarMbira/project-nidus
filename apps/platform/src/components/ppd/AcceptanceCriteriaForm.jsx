@@ -127,7 +127,7 @@ function AcceptanceCriteriaFormBody({ criterion, ppdId, onSave, onCancel }) {
           </div>
           <button
             onClick={onCancel}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
           >
             <X className="h-6 w-6" />
           </button>

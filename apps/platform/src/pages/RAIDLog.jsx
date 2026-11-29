@@ -387,7 +387,7 @@ export default function RAIDLog() {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
         <div className="flex items-center gap-4 flex-wrap">
           <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-            <Search className="h-4 w-4 text-gray-400" />
+            <Search className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search RAID items..."
@@ -450,7 +450,7 @@ export default function RAIDLog() {
       <div className="space-y-4">
         {raidItems.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-            <BarChart3 className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+            <BarChart3 className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               No RAID Items yet
             </h3>

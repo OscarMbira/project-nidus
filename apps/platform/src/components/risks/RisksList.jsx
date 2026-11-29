@@ -44,7 +44,7 @@ export default function RisksList({
   if (!risks || risks.length === 0) {
     return (
       <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-        <AlertTriangle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+        <AlertTriangle className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <p className="text-gray-500 dark:text-gray-400">{emptyMessage}</p>
       </div>
     );

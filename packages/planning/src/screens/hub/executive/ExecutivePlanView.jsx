@@ -52,7 +52,7 @@ export default function ExecutivePlanView() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900/50">
               <div className="text-sm text-gray-500 dark:text-gray-400">Schedule health</div>
-              <div className="text-3xl font-semibold text-emerald-400 mt-1">{health?.overall_score ?? '—'}</div>
+              <div className="text-3xl font-semibold text-emerald-700 dark:text-emerald-400 mt-1">{health?.overall_score ?? '—'}</div>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-900/50">
               <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">Next milestones</div>

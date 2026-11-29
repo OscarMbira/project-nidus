@@ -75,7 +75,7 @@ export default function XPDashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">XP dashboard</h1>
@@ -103,12 +103,12 @@ export default function XPDashboard() {
       )}
       {tab === 'tdd' && (
         <div className="space-y-4">
-          <p className="text-emerald-400">TDD adoption: {tddRate}%</p>
+          <p className="text-emerald-700 dark:text-emerald-400">TDD adoption: {tddRate}%</p>
           <ul className="space-y-2">
             {stories.map((s) => (
               <li key={s.id} className="flex justify-between gap-2 rounded border border-gray-200 dark:border-gray-800 p-2 text-sm">
                 <span>{s.story_title}</span>
-                <button type="button" className="text-blue-400" onClick={() => toggleTdd(s)}>
+                <button type="button" className="text-blue-700 dark:text-blue-400" onClick={() => toggleTdd(s)}>
                   {s.tdd_followed ? 'TDD ✓' : 'Mark TDD'}
                 </button>
               </li>
@@ -220,7 +220,7 @@ function CiTab({ projectId, builds, onRefresh }) {
     : 0
   return (
     <div>
-      <p className="text-emerald-400 mb-4">Pass rate (sample): {passRate}%</p>
+      <p className="text-emerald-700 dark:text-emerald-400 mb-4">Pass rate (sample): {passRate}%</p>
       <form onSubmit={submit} className="mb-6 flex gap-2">
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm">
           <option value="passing">passing</option>

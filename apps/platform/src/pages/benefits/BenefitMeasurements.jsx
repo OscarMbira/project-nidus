@@ -188,7 +188,7 @@ export default function BenefitMeasurements() {
           </div>
         ) : measurements.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-            <TrendingUp className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+            <TrendingUp className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               No Measurements Recorded
             </h3>
@@ -270,7 +270,7 @@ export default function BenefitMeasurements() {
                   <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <Calendar className="h-5 w-5 text-gray-400" />
+                      <Calendar className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                       <span className="font-medium text-gray-900 dark:text-white">
                         {new Date(measurement.measurement_date).toLocaleDateString()}
                       </span>
@@ -317,7 +317,7 @@ export default function BenefitMeasurements() {
         )
       ) : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <TrendingUp className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <TrendingUp className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             Select a Benefit
           </h3>

@@ -243,13 +243,13 @@ export default function LegacyTemplateUploadWizard({
     <div className="space-y-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-blue-400">Legacy templates</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">Legacy templates</p>
           <h2 className="text-xl font-semibold text-gray-900 dark:text-slate-100">Upload legacy template</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-slate-400">
             Import schedules, reference documents, or structured lists into the PM Template Hierarchy.
           </p>
         </div>
-        <Link to={backTo} className="text-sm text-blue-400 hover:underline">
+        <Link to={backTo} className="text-sm text-blue-700 dark:text-blue-400 hover:underline">
           Back to Industry Templates
         </Link>
       </div>
@@ -342,13 +342,13 @@ export default function LegacyTemplateUploadWizard({
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="text-xs text-red-400 hover:underline"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline"
                 >
                   Remove
                 </button>
               </div>
 
-              {item.error && <p className="text-sm text-red-400">{item.error}</p>}
+              {item.error && <p className="text-sm text-red-700 dark:text-red-400">{item.error}</p>}
 
               {track === 'document' && !item.error && (
                 <>
@@ -379,7 +379,7 @@ export default function LegacyTemplateUploadWizard({
                       : `Valid rows: ${item.validation?.validRows?.length || 0} · Invalid: ${item.validation?.invalidRows?.length || 0}`}
                   </p>
                   {item.validation?.errors?.length > 0 && (
-                    <ul className="list-disc pl-5 text-xs text-amber-300">
+                    <ul className="list-disc pl-5 text-xs text-amber-700 dark:text-amber-300">
                       {item.validation.errors.slice(0, 8).map((err) => (
                         <li key={err}>{err}</li>
                       ))}

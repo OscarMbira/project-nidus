@@ -181,7 +181,7 @@ const FileUploadDropzone = memo(function FileUploadDropzone({
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               or click to browse
             </p>
-            <p className="text-xs text-gray-400 dark:text-gray-400 mt-2">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
               Maximum {maxFiles} files, 50MB per file
             </p>
           </div>

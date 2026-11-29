@@ -66,7 +66,7 @@ export default function MyLessonActions() {
       case 'cancelled':
         return <XCircle className="w-5 h-5 text-red-600" />;
       default:
-        return <AlertCircle className="w-5 h-5 text-gray-400" />;
+        return <AlertCircle className="w-5 h-5 text-gray-500 dark:text-gray-400" />;
     }
   };
 
@@ -133,7 +133,7 @@ export default function MyLessonActions() {
         <div className="space-y-4">
           {filteredActions.length === 0 ? (
             <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-lg">
-              <CheckCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <CheckCircle className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
               <p className="text-gray-500 dark:text-gray-400">No actions found</p>
             </div>
           ) : (

@@ -78,7 +78,7 @@ export default function ScrumOfScrums() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
+      <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-700 dark:text-blue-400 mb-4">
         ← Back
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Scrum of Scrums</h1>
@@ -99,7 +99,7 @@ export default function ScrumOfScrums() {
           <li key={m.id} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <div className="flex justify-between gap-2">
               <span className="font-semibold">{m.meeting_date}</span>
-              <button type="button" className="text-sm text-blue-400" onClick={() => setExpanded(expanded === m.id ? null : m.id)}>
+              <button type="button" className="text-sm text-blue-700 dark:text-blue-400" onClick={() => setExpanded(expanded === m.id ? null : m.id)}>
                 {expanded === m.id ? 'Hide' : 'Team updates'}
               </button>
             </div>
@@ -139,7 +139,7 @@ export default function ScrumOfScrums() {
                     onChange={(e) => setTeamForm({ ...teamForm, impediments: e.target.value })}
                     className="rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-2 py-1"
                   />
-                  <button type="button" className="text-left text-blue-400" onClick={() => addTeam(m.id)}>
+                  <button type="button" className="text-left text-blue-700 dark:text-blue-400" onClick={() => addTeam(m.id)}>
                     Add team update
                   </button>
                 </div>

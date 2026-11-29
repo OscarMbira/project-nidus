@@ -26,7 +26,7 @@ export default function RMSPrintView({ rms, standards, methods, scales, matrices
   if (!rms) {
     return (
       <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-        <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+        <FileText className="h-12 w-12 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
         <p>No RMS data available for printing</p>
       </div>
     )

@@ -76,7 +76,7 @@ export default function DependencyMap() {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
         <div className="flex items-center gap-4 flex-wrap">
           <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-            <Search className="h-4 w-4 text-gray-400" />
+            <Search className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search projects..."
@@ -91,14 +91,14 @@ export default function DependencyMap() {
       {/* Dependency Map Visualization */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-8">
         <div className="text-center py-16">
-          <Network className="h-24 w-24 text-gray-400 mx-auto mb-4" />
+          <Network className="h-24 w-24 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             Dependency Map Visualization
           </h3>
           <p className="text-gray-500 dark:text-gray-400 mb-4">
             Interactive dependency network visualization will be displayed here
           </p>
-          <p className="text-sm text-gray-400 dark:text-gray-400">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             This feature will show a visual network graph of project dependencies using a graph visualization library.
             {dependencies.length > 0 && (
               <span className="block mt-2">
@@ -124,7 +124,7 @@ export default function DependencyMap() {
                     <div className="text-sm font-medium text-blue-600 dark:text-blue-400">
                       {dep.source_project?.project_name || 'Unknown'}
                     </div>
-                    <span className="text-gray-400">→</span>
+                    <span className="text-gray-500 dark:text-gray-400">→</span>
                     <div className="text-sm font-medium text-green-600 dark:text-green-400">
                       {dep.target_project?.project_name || 'Unknown'}
                     </div>

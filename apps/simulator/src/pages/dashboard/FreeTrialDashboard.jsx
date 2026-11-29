@@ -102,7 +102,7 @@ const FreeTrialDashboard = () => {
           <div className="bg-gradient-to-r from-green-900/30 to-blue-900/30 border border-green-600/50 rounded-xl p-6 mb-8">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 bg-green-600/20 rounded-full flex items-center justify-center flex-shrink-0">
-                <Sparkles className="w-6 h-6 text-green-400" />
+                <Sparkles className="w-6 h-6 text-green-700 dark:text-green-400" />
               </div>
               <div className="flex-1">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -114,7 +114,7 @@ const FreeTrialDashboard = () => {
                 </p>
                 <button
                   onClick={() => setShowWelcome(false)}
-                  className="text-sm text-green-400 hover:text-green-300 flex items-center gap-1"
+                  className="text-sm text-green-700 dark:text-green-400 hover:text-green-300 flex items-center gap-1"
                 >
                   Got it, let's start
                   <ArrowRight className="w-4 h-4" />
@@ -130,7 +130,7 @@ const FreeTrialDashboard = () => {
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
               {trialStatus?.project_name || 'Trial Project'}
             </h1>
-            <span className="bg-green-600/20 text-green-400 px-4 py-2 rounded-full text-sm font-semibold">
+            <span className="bg-green-600/20 text-green-700 dark:text-green-400 px-4 py-2 rounded-full text-sm font-semibold">
               FREE TRIAL
             </span>
           </div>
@@ -145,7 +145,7 @@ const FreeTrialDashboard = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 bg-green-600/20 rounded-lg flex items-center justify-center">
-                <Clock className="w-5 h-5 text-green-400" />
+                <Clock className="w-5 h-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -160,7 +160,7 @@ const FreeTrialDashboard = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 bg-blue-600/20 rounded-lg flex items-center justify-center">
-                <Users className="w-5 h-5 text-blue-400" />
+                <Users className="w-5 h-5 text-blue-700 dark:text-blue-400" />
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -175,7 +175,7 @@ const FreeTrialDashboard = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 bg-purple-600/20 rounded-lg flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-purple-400" />
+                <CheckCircle className="w-5 h-5 text-purple-700 dark:text-purple-400" />
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">0</div>
@@ -188,7 +188,7 @@ const FreeTrialDashboard = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 bg-yellow-600/20 rounded-lg flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-yellow-400" />
+                <TrendingUp className="w-5 h-5 text-yellow-700 dark:text-yellow-400" />
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">0%</div>
@@ -210,7 +210,7 @@ const FreeTrialDashboard = () => {
             <div className="grid md:grid-cols-2 gap-4">
               {/* Create Task */}
               <button className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 rounded-lg transition text-left">
-                <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-gray-900 dark:text-white mb-1">Create First Task</div>
                   <div className="text-sm text-gray-600 dark:text-gray-400">Start managing your project</div>
@@ -219,7 +219,7 @@ const FreeTrialDashboard = () => {
 
               {/* Invite Team */}
               <button className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 rounded-lg transition text-left">
-                <Users className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <Users className="w-5 h-5 text-blue-700 dark:text-blue-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-gray-900 dark:text-white mb-1">Invite Team Members</div>
                   <div className="text-sm text-gray-600 dark:text-gray-400">Add up to 5 members</div>
@@ -228,7 +228,7 @@ const FreeTrialDashboard = () => {
 
               {/* View Gantt */}
               <button className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 rounded-lg transition text-left">
-                <BarChart3 className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
+                <BarChart3 className="w-5 h-5 text-purple-700 dark:text-purple-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-gray-900 dark:text-white mb-1">View Gantt Chart</div>
                   <div className="text-sm text-gray-600 dark:text-gray-400">Visualize your timeline</div>
@@ -249,7 +249,7 @@ const FreeTrialDashboard = () => {
           {/* Upgrade Prompt Card */}
           <div className="bg-gradient-to-br from-blue-900/50 to-purple-900/50 rounded-xl p-6 border-2 border-blue-600">
             <div className="flex items-center gap-2 mb-4">
-              <Crown className="w-6 h-6 text-yellow-400" />
+              <Crown className="w-6 h-6 text-yellow-700 dark:text-yellow-400" />
               <h3 className="text-lg font-bold text-gray-900 dark:text-white">Upgrade to Pro</h3>
             </div>
 
@@ -259,19 +259,19 @@ const FreeTrialDashboard = () => {
 
             <ul className="space-y-2 mb-6">
               <li className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                 <span>Unlimited projects</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                 <span>20+ team members</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                 <span>Advanced Gantt charts</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                 <span>Priority support</span>
               </li>
             </ul>
@@ -296,7 +296,7 @@ const FreeTrialDashboard = () => {
           <div className="grid md:grid-cols-2 gap-4">
             {/* Available Features */}
             <div>
-              <h3 className="text-sm font-semibold text-green-400 mb-3 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-green-700 dark:text-green-400 mb-3 flex items-center gap-2">
                 <CheckCircle className="w-4 h-4" />
                 Available in Trial
               </h3>
@@ -311,7 +311,7 @@ const FreeTrialDashboard = () => {
                   'Email notifications'
                 ].map((feature, index) => (
                   <li key={index} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400 flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -349,7 +349,7 @@ const FreeTrialDashboard = () => {
         <div className="mt-8 bg-gradient-to-r from-blue-900/30 to-purple-900/30 border border-blue-600/50 rounded-xl p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-start gap-4">
-              <AlertCircle className="w-6 h-6 text-blue-400 flex-shrink-0 mt-1" />
+              <AlertCircle className="w-6 h-6 text-blue-700 dark:text-blue-400 flex-shrink-0 mt-1" />
               <div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
                   Don't lose your work!

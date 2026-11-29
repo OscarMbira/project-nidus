@@ -62,14 +62,14 @@ const TypeTableRow = memo(function TypeTableRow({ type, onEdit, onDelete }) {
         <div className="flex items-center justify-end gap-2">
           <button
             onClick={() => onEdit(type)}
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-700 dark:text-blue-400 hover:text-blue-300"
             title="Edit"
           >
             <Edit className="h-4 w-4" />
           </button>
           <button
             onClick={() => onDelete(type)}
-            className="text-red-400 hover:text-red-300"
+            className="text-red-700 dark:text-red-400 hover:text-red-300"
             title="Delete"
           >
             <Trash2 className="h-4 w-4" />

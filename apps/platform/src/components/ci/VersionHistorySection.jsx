@@ -52,7 +52,7 @@ export default function VersionHistorySection({ itemId }) {
 
       {versions.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <GitBranch className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+          <GitBranch className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-2" />
           <p className="text-gray-500 dark:text-gray-400">No versions yet</p>
         </div>
       ) : (

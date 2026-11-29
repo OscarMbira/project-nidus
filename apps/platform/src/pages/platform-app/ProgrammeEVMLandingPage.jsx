@@ -84,7 +84,7 @@ export default function ProgrammeEVMLandingPage() {
         {selectedProgramme && (
           <Link
             to={`/platform/programme/${selectedProgramme.id}/evm`}
-            className="text-sm text-blue-400 hover:underline inline-block"
+            className="text-sm text-blue-700 dark:text-blue-400 hover:underline inline-block"
           >
             Open detailed view for {selectedProgramme.programme_code}
           </Link>
@@ -106,7 +106,7 @@ export default function ProgrammeEVMLandingPage() {
                 <tr key={project.id} className="border-t border-gray-100 dark:border-gray-800">
                   <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2">
-                    <Link className="text-blue-400 hover:underline" to={`/platform/projects/${project.id}/evm`}>
+                    <Link className="text-blue-700 dark:text-blue-400 hover:underline" to={`/platform/projects/${project.id}/evm`}>
                       {project.project_code}
                     </Link>
                   </td>

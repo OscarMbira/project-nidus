@@ -184,7 +184,7 @@ export default function Programme() {
         {/* Search */}
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search programmes..."
@@ -234,7 +234,7 @@ export default function Programme() {
                   </div>
                   <div className="flex items-center gap-1 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
                     {programme.programme_type && (
-                      <span className="px-2 py-1 text-xs bg-blue-900/30 text-blue-300 rounded">
+                      <span className="px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded">
                         {programme.programme_type}
                       </span>
                     )}
@@ -296,21 +296,21 @@ export default function Programme() {
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <GitBranch className="h-6 w-6 text-blue-400" />
+                <GitBranch className="h-6 w-6 text-blue-700 dark:text-blue-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.active}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Active Programmes</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <Target className="h-6 w-6 text-green-400" />
+                <Target className="h-6 w-6 text-green-700 dark:text-green-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.planning}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">In Planning</p>
             </div>
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
               <div className="flex items-center gap-3 mb-2">
-                <Calendar className="h-6 w-6 text-yellow-400" />
+                <Calendar className="h-6 w-6 text-yellow-700 dark:text-yellow-400" />
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stats.onHold}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">On Hold</p>

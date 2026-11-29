@@ -105,7 +105,7 @@ export default function StakeholderQuickCaptureSection({ rows = [], onAdd, onRem
           </button>
         </div>
       )}
-      <p className="text-xs text-gray-400 dark:text-gray-400">
+      <p className="text-xs text-gray-500 dark:text-gray-400">
         For full stakeholder management (analysis, engagement tracking) use the Stakeholder Register once the project is saved.
       </p>
     </div>

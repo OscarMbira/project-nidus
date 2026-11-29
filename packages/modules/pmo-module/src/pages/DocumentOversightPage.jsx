@@ -177,7 +177,7 @@ export default function DocumentOversightPage({ tier }) {
 
       <div className="flex flex-wrap gap-2">
         <div className="relative min-w-[12rem] flex-1">
-          <Search className="pointer-events-none absolute left-2 top-2.5 h-4 w-4 text-gray-400" />
+          <Search className="pointer-events-none absolute left-2 top-2.5 h-4 w-4 text-gray-500 dark:text-gray-400" />
           <input
             className="w-full rounded border border-gray-300 bg-white py-2 pl-8 pr-3 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
             placeholder="Search documents or projects…"

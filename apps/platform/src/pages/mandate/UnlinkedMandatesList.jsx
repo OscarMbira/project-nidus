@@ -104,7 +104,7 @@ export default function UnlinkedMandatesList() {
         </div>
       ) : mandates.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <CheckCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+          <CheckCircle className="w-16 h-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <p className="text-gray-600 dark:text-gray-400 mb-2">No unlinked mandates found</p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             All approved mandates have been linked to projects, or there are no approved mandates yet.

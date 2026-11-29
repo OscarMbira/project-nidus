@@ -165,7 +165,7 @@ function CommunicationLogBody({ projectId }) {
                 <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{log.actual_date ? new Date(log.actual_date).toLocaleDateString() : '—'}</td>
                 <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{log.communication_status || '—'}</td>
                 <td className="px-4 py-3 text-sm">
-                  {log.response_received ? <span className="text-green-600 dark:text-green-400">Yes</span> : <span className="text-gray-400">No</span>}
+                  {log.response_received ? <span className="text-green-600 dark:text-green-400">Yes</span> : <span className="text-gray-500 dark:text-gray-400">No</span>}
                   {log.response_notes && <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 max-w-[160px] truncate" title={log.response_notes}>{log.response_notes}</div>}
                 </td>
                 <td className="px-4 py-3 text-sm">

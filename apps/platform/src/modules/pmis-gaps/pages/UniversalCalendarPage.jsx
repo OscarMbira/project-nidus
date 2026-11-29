@@ -59,7 +59,7 @@ export default function UniversalCalendarPage({ sim = false }) {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 px-4 py-8 max-w-7xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <CalendarDays className="h-8 w-8 text-blue-400" />
+          <CalendarDays className="h-8 w-8 text-blue-700 dark:text-blue-400" />
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Calendar</h1>
             <p className="text-gray-600 dark:text-gray-400">Tasks, milestones, meetings, and calendar events in one view.</p>
@@ -80,7 +80,7 @@ export default function UniversalCalendarPage({ sim = false }) {
           ))}
         </div>
       </div>
-      {error && <div className="mb-4 p-3 rounded-lg bg-red-900/30 text-red-200">{error}</div>}
+      {error && <div className="mb-4 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-200">{error}</div>}
       {loading ? (
         <div className="flex justify-center py-16">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500" />
@@ -95,7 +95,7 @@ export default function UniversalCalendarPage({ sim = false }) {
                 key={`${item.type}-${item.id}`}
                 className="flex items-center gap-4 p-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
               >
-                <span className="text-sm font-mono text-blue-400 w-28 shrink-0">{item.date || '—'}</span>
+                <span className="text-sm font-mono text-blue-700 dark:text-blue-400 w-28 shrink-0">{item.date || '—'}</span>
                 <span className="text-xs uppercase px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">{item.type}</span>
                 <span className="text-gray-900 dark:text-gray-100 flex-1 truncate">{item.title}</span>
                 {item.status && <span className="text-xs text-gray-500 dark:text-gray-400">{item.status}</span>}

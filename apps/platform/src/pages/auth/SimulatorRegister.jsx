@@ -291,7 +291,7 @@ function SimulatorRegisterBody() {
                   <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
                     <div className="flex">
                       <div className="flex-shrink-0">
-                        <AlertCircle className="h-5 w-5 text-red-400" />
+                        <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400" />
                       </div>
                       <div className="ml-3">
                         <h3 className="text-sm font-medium text-red-800 dark:text-red-200 whitespace-pre-wrap break-words">
@@ -336,7 +336,7 @@ function SimulatorRegisterBody() {
                       </FieldLabelWithHelp>
                       <div className="mt-1 relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <User className="h-5 w-5 text-gray-400" />
+                          <User className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                         </div>
                         <input
                           id="firstName"
@@ -377,7 +377,7 @@ function SimulatorRegisterBody() {
                     </FieldLabelWithHelp>
                     <div className="mt-1 relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Mail className="h-5 w-5 text-gray-400" />
+                        <Mail className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                       </div>
                       <input
                         id="email"
@@ -399,7 +399,7 @@ function SimulatorRegisterBody() {
                     </FieldLabelWithHelp>
                     <div className="mt-1 relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Lock className="h-5 w-5 text-gray-400" />
+                        <Lock className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                       </div>
                       <input
                         id="password"
@@ -421,7 +421,7 @@ function SimulatorRegisterBody() {
                     </FieldLabelWithHelp>
                     <div className="mt-1 relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Lock className="h-5 w-5 text-gray-400" />
+                        <Lock className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                       </div>
                       <input
                         id="confirmPassword"

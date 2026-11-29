@@ -80,14 +80,14 @@ function Detail({ caseId, projectId }) {
   }, [projectId])
 
   if (loading) return <p className="text-gray-500 dark:text-gray-400">Loading…</p>
-  if (err) return <p className="text-red-400">{err}</p>
+  if (err) return <p className="text-red-700 dark:text-red-400">{err}</p>
   if (notFound || !tc) {
     return (
       <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/40 p-6 space-y-3 text-gray-700 dark:text-gray-300 text-sm">
         <p className="text-gray-900 dark:text-white font-medium">Test case not found</p>
         <p className="text-gray-600 dark:text-gray-400">
           This link may be out of date. Open the case from{' '}
-          <Link to={`${SIM_TESTING_BASE}/cases`} className="text-emerald-400 hover:underline">
+          <Link to={`${SIM_TESTING_BASE}/cases`} className="text-emerald-700 dark:text-emerald-400 hover:underline">
             Test cases
           </Link>{' '}
           or use the ref in the URL (<code className="text-gray-700 dark:text-gray-300">TC-…</code>).
@@ -112,7 +112,7 @@ function Detail({ caseId, projectId }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap justify-between gap-2">
-        <Link to={`${SIM_TESTING_BASE}/cases`} className="text-sm text-emerald-400 hover:underline">
+        <Link to={`${SIM_TESTING_BASE}/cases`} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
           ← All cases
         </Link>
         <div className="flex gap-2">

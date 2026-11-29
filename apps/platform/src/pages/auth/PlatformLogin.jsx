@@ -261,7 +261,7 @@ function PlatformLogin() {
               <div className="rounded-md bg-blue-50 dark:bg-blue-900/20 p-4">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <Mail className="h-5 w-5 text-blue-400" />
+                    <Mail className="h-5 w-5 text-blue-700 dark:text-blue-400" />
                   </div>
                   <div className="ml-3">
                     <h3 className="text-sm font-medium text-blue-800 dark:text-blue-200">
@@ -276,7 +276,7 @@ function PlatformLogin() {
               <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <AlertCircle className="h-5 w-5 text-red-400" />
+                    <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400" />
                   </div>
                   <div className="ml-3">
                     <h3 className="text-sm font-medium text-red-800 dark:text-red-200">

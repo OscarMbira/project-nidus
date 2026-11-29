@@ -158,7 +158,7 @@ export default function PracticeIssueRegister() {
                 >
                   {issue.priority}
                 </span>
-                <span className="px-2 py-1 text-xs rounded bg-blue-900/40 text-blue-200">{issue.status}</span>
+                <span className="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/40 text-blue-200">{issue.status}</span>
               </div>
             </button>
           ))}

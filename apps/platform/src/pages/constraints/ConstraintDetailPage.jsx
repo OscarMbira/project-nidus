@@ -85,30 +85,30 @@ export default function ConstraintDetailPage() {
       {activeTab === 'details' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 space-y-4">
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Constraint</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Constraint</p>
             <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{constraint.constraint_text}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Category</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Category</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{CATEGORY_LABELS[constraint.category] || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Impact</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Impact</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{IMPACT_LABELS[constraint.impact_severity] || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Owner</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Owner</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{constraint.owner?.full_name || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Due date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Due date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{constraint.due_date ? new Date(constraint.due_date).toLocaleDateString() : '—'}</p>
             </div>
           </div>
           {constraint.notes && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Notes</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Notes</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{constraint.notes}</p>
             </div>
           )}

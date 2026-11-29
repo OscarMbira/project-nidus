@@ -112,7 +112,7 @@ export default function LegacyReferenceTemplatesPage() {
                   <td className="px-3 py-2">{row.status}</td>
                   <td className="px-3 py-2">
                     {tab === 'documents' ? (
-                      <button type="button" className="text-blue-400 hover:underline" onClick={() => downloadDoc(row)}>
+                      <button type="button" className="text-blue-700 dark:text-blue-400 hover:underline" onClick={() => downloadDoc(row)}>
                         Download
                       </button>
                     ) : (
@@ -136,7 +136,7 @@ export default function LegacyReferenceTemplatesPage() {
                 {tab === 'documents' ? row.doc_category : `${row.list_type} · ${(row.rows || []).length} rows`}
               </p>
               {tab === 'documents' && (
-                <button type="button" className="mt-3 text-sm text-blue-400 hover:underline" onClick={() => downloadDoc(row)}>
+                <button type="button" className="mt-3 text-sm text-blue-700 dark:text-blue-400 hover:underline" onClick={() => downloadDoc(row)}>
                   Download
                 </button>
               )}

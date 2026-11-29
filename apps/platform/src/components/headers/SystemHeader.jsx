@@ -273,7 +273,7 @@ export default function SystemHeader({
         {searchOpen && (
           <div className="md:hidden py-3 border-b border-gray-200 dark:border-gray-800">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder="Search..."
@@ -286,7 +286,7 @@ export default function SystemHeader({
                   setSearchQuery('')
                   setSearchOpen(false)
                 }}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -415,7 +415,7 @@ export default function SystemHeader({
                 className="w-full flex items-center gap-2 pl-9 pr-2 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-300 hover:border-blue-500 transition-all text-left"
                 aria-label="Open global search (Ctrl+K)"
               >
-                <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
                 <span className="truncate">Search...</span>
               </button>
             </div>

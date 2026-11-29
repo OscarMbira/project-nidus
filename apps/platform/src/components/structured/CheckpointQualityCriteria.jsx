@@ -53,7 +53,7 @@ export default function CheckpointQualityCriteria({ reportId, qualityStatus, onS
       case 'manual_override':
         return <AlertCircle className="h-5 w-5 text-purple-500" />
       default:
-        return <Clock className="h-5 w-5 text-gray-400" />
+        return <Clock className="h-5 w-5 text-gray-500 dark:text-gray-400" />
     }
   }
 

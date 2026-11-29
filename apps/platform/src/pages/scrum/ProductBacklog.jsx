@@ -446,7 +446,7 @@ function SortableStoryCard({ story, onEdit }) {
           <div className="flex items-center gap-3 mb-2">
             <div
               {...listeners}
-              className="cursor-move text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 mr-2"
+              className="cursor-move text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 mr-2"
               title="Drag to reorder"
             >
               ⋮⋮

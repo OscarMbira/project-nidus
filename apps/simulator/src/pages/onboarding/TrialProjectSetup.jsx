@@ -110,7 +110,7 @@ const TrialProjectSetup = () => {
       <div className="max-w-4xl mx-auto">
         {/* Header with Trial Badge */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-green-600/20 text-green-400 px-4 py-2 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 bg-green-600/20 text-green-700 dark:text-green-400 px-4 py-2 rounded-full mb-4">
             <Sparkles className="w-5 h-5" />
             <span className="font-semibold">FREE 10-DAY TRIAL</span>
           </div>
@@ -125,28 +125,28 @@ const TrialProjectSetup = () => {
         {/* Trial Benefits Banner */}
         <div className="bg-gradient-to-r from-green-900/30 to-blue-900/30 border border-green-600/50 rounded-xl p-6 mb-8">
           <div className="flex items-start gap-3 mb-4">
-            <Award className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+            <Award className="w-6 h-6 text-green-700 dark:text-green-400 flex-shrink-0 mt-1" />
             <div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                 Your Trial Includes:
               </h3>
               <div className="grid md:grid-cols-3 gap-4">
                 <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
-                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-gray-900 dark:text-white">10 Days Access</strong>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Full feature access</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
-                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-gray-900 dark:text-white">Up to 5 Members</strong>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Invite your team</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
-                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-gray-900 dark:text-white">No Credit Card</strong>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Totally free</p>
@@ -235,14 +235,14 @@ const TrialProjectSetup = () => {
                   Trial End Date
                 </FieldLabelWithHelp>
                 <div className="relative">
-                  <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-green-400" />
+                  <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-green-700 dark:text-green-400" />
                   <RegionalDateInput eventStyle
                     value={formData.endDate}
                     readOnly
                     className="w-full pl-12 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border border-green-600 rounded-lg text-gray-900 dark:text-white cursor-not-allowed"
                   />
                 </div>
-                <p className="text-xs text-green-400 mt-1">10 days from today</p>
+                <p className="text-xs text-green-700 dark:text-green-400 mt-1">10 days from today</p>
               </div>
             </div>
 
@@ -263,7 +263,7 @@ const TrialProjectSetup = () => {
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="font-semibold text-gray-900 dark:text-white">Platform (Project Management)</span>
-                      <span className="bg-blue-600/20 text-blue-400 text-xs px-2 py-0.5 rounded">Recommended</span>
+                      <span className="bg-blue-600/20 text-blue-700 dark:text-blue-400 text-xs px-2 py-0.5 rounded">Recommended</span>
                     </div>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Real project management: tasks, Gantt charts, team collaboration, resource planning
@@ -292,9 +292,9 @@ const TrialProjectSetup = () => {
             </div>
 
             {/* Trial Limitations Notice */}
-            <div className="bg-yellow-900/20 border border-yellow-600/50 rounded-lg p-4">
+            <div className="bg-yellow-100 dark:bg-yellow-900/20 border border-yellow-600/50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-yellow-700 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
                 <div className="text-sm text-yellow-200">
                   <strong className="block mb-1">Trial Limitations:</strong>
                   <ul className="space-y-1 text-yellow-300/90">
@@ -308,9 +308,9 @@ const TrialProjectSetup = () => {
             </div>
 
             {/* Upgrade Info */}
-            <div className="bg-blue-900/20 border border-blue-600/50 rounded-lg p-4">
+            <div className="bg-blue-100 dark:bg-blue-900/20 border border-blue-600/50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <Sparkles className="w-5 h-5 text-blue-700 dark:text-blue-400 flex-shrink-0 mt-0.5" />
                 <div className="text-sm text-blue-200">
                   <strong className="block mb-1">Upgrade Anytime:</strong>
                   <p>
@@ -345,15 +345,15 @@ const TrialProjectSetup = () => {
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center justify-center gap-6 flex-wrap">
               <span className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-green-400" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400" />
                 No credit card required
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-green-400" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400" />
                 Cancel anytime
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-green-400" />
+                <CheckCircle className="w-4 h-4 text-green-700 dark:text-green-400" />
                 Upgrade whenever ready
               </span>
             </p>

@@ -131,7 +131,7 @@ function BusinessCaseDistributionBody({ caseId, readOnly = false }) {
                   <td className="py-2 px-3 text-gray-900 dark:text-white">
                     {entry.recipient_name}
                     {entry.recipient && (
-                      <p className="text-xs text-gray-400">{entry.recipient.email}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{entry.recipient.email}</p>
                     )}
                   </td>
                   <td className="py-2 px-3 text-gray-600 dark:text-gray-400">{entry.recipient_title || '—'}</td>

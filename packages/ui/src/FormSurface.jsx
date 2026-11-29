@@ -31,7 +31,7 @@ export default function FormSurface({
       <button
         type="button"
         onClick={onClose}
-        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 shrink-0"
+        className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 shrink-0"
         aria-label="Close"
       >
         <X className="h-6 w-6" />

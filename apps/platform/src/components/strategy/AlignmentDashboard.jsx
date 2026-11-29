@@ -205,7 +205,7 @@ export default function AlignmentDashboard({ portfolioId = null, projectId = nul
 
       {scores.length === 0 && !loading && (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Alignment Scores Yet
           </h3>

@@ -183,7 +183,7 @@ function SimVoiceCallsPageBody() {
         <PlanningProjectBar isSim />
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 mt-4">
           <h1 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Phone className="h-5 w-5 text-blue-400" /> Voice Calls
+            <Phone className="h-5 w-5 text-blue-700 dark:text-blue-400" /> Voice Calls
           </h1>
           {projectId && (
             <button type="button" onClick={() => { setShowForm(true); setEditingId(null) }}
@@ -240,7 +240,7 @@ function SimVoiceCallsPageBody() {
                     <button type="button" onClick={() => { setEditingId(call.id); setEditingCall(call); setShowForm(false) }}
                       className="text-gray-600 dark:text-slate-400 hover:text-slate-200"><Pencil className="h-4 w-4" /></button>
                     <button type="button" onClick={() => handleDelete(call.id)}
-                      className="text-red-400 hover:text-red-300"><Trash2 className="h-4 w-4" /></button>
+                      className="text-red-700 dark:text-red-400 hover:text-red-300"><Trash2 className="h-4 w-4" /></button>
                   </div>
                 </div>
               )}

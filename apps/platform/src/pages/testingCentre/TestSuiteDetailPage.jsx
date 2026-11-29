@@ -10,7 +10,7 @@ export default function TestSuiteDetailPage({ pathPrefix }) {
         Back
       </button>
       <h1 className="text-xl">Suite {id}</h1>
-      <Link to={`${pathPrefix}/runs/new`} className="text-blue-400">Run suite</Link>
+      <Link to={`${pathPrefix}/runs/new`} className="text-blue-700 dark:text-blue-400">Run suite</Link>
     </div>
   )
 }

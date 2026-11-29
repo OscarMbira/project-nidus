@@ -190,7 +190,7 @@ export default function RoleSelection() {
         {/* Info Banner */}
         <div className="mb-6 rounded-lg bg-blue-50 dark:bg-blue-900/20 p-4 border border-blue-200 dark:border-blue-800">
           <div className="flex">
-            <Info className="h-5 w-5 text-blue-400 flex-shrink-0 mt-0.5" />
+            <Info className="h-5 w-5 text-blue-700 dark:text-blue-400 flex-shrink-0 mt-0.5" />
             <div className="ml-3">
               <p className="text-sm text-blue-800 dark:text-blue-200">
                 <strong>Tip:</strong> You can select multiple roles if you have different responsibilities. 
@@ -204,7 +204,7 @@ export default function RoleSelection() {
         {error && (
           <div className="mb-6 rounded-md bg-red-50 dark:bg-red-900/20 p-4">
             <div className="flex">
-              <AlertCircle className="h-5 w-5 text-red-400" />
+              <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400" />
               <div className="ml-3">
                 <h3 className="text-sm font-medium text-red-800 dark:text-red-200">
                   {error}

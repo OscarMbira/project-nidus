@@ -85,7 +85,7 @@ export default function PracticeProgrammeDependenciesPage() {
         </div>
 
         {error && (
-          <div className="mb-4 bg-red-900/30 border border-red-700 text-red-200 rounded-lg p-4 text-sm">
+          <div className="mb-4 bg-red-100 dark:bg-red-900/30 border border-red-700 text-red-200 rounded-lg p-4 text-sm">
             {error}
           </div>
         )}

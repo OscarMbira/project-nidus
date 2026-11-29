@@ -105,7 +105,7 @@ export default function CorporateLessonsLibrary() {
       {/* Search */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             value={searchTerm}
@@ -140,7 +140,7 @@ export default function CorporateLessonsLibrary() {
         <div className="space-y-4">
           {lessons.length === 0 ? (
             <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-lg">
-              <Building2 className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <Building2 className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
               <p className="text-gray-500 dark:text-gray-400">No corporate lessons found</p>
             </div>
           ) : (

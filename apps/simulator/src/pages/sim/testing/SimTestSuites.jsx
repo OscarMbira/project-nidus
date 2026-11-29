@@ -86,7 +86,7 @@ function Body({ projectId }) {
                 <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="p-3 text-gray-900 dark:text-white">
-                    <Link to={`${SIM_TESTING_BASE}/suites/${r.id}`} className="text-emerald-400 hover:underline">
+                    <Link to={`${SIM_TESTING_BASE}/suites/${r.id}`} className="text-emerald-700 dark:text-emerald-400 hover:underline">
                       {r.name}
                     </Link>
                   </td>
@@ -95,7 +95,7 @@ function Body({ projectId }) {
                   <td className="p-3 text-right">
                     <button
                       type="button"
-                      className="text-xs text-red-400 hover:underline"
+                      className="text-xs text-red-700 dark:text-red-400 hover:underline"
                       onClick={async () => {
                         if (!confirm('Archive this suite?')) return
                         const uid = await resolveSimInternalUserId()

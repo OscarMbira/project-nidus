@@ -24,13 +24,13 @@ export default function SCurvePage({ sim = false }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 px-4 py-8 max-w-7xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <LineChart className="h-8 w-8 text-blue-400" />
+        <LineChart className="h-8 w-8 text-blue-700 dark:text-blue-400" />
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">S-Curve & Baseline Comparison</h1>
           <p className="text-gray-600 dark:text-gray-400">Planned vs actual progress over time.</p>
         </div>
       </div>
-      {error && <div className="mb-4 p-3 rounded-lg bg-red-900/30 text-red-200">{error}</div>}
+      {error && <div className="mb-4 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-200">{error}</div>}
       {loading ? (
         <div className="flex justify-center py-16">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500" />

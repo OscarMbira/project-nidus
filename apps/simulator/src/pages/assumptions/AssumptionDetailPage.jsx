@@ -91,26 +91,26 @@ export default function AssumptionDetailPage() {
       {activeTab === 'details' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 space-y-4">
           <div>
-            <p className="text-xs uppercase text-gray-400 mb-1">Assumption</p>
+            <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Assumption</p>
             <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{assumption.assumption_text}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Owner</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Owner</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{assumption.owner?.full_name || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Impact</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Impact</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{IMPACT_LABELS[assumption.impact_severity] || '—'}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Next review date</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Next review date</p>
               <p className="text-sm text-gray-700 dark:text-gray-300">{assumption.next_review_date ? new Date(assumption.next_review_date).toLocaleDateString() : '—'}</p>
             </div>
           </div>
           {assumption.notes && (
             <div>
-              <p className="text-xs uppercase text-gray-400 mb-1">Notes</p>
+              <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Notes</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{assumption.notes}</p>
             </div>
           )}

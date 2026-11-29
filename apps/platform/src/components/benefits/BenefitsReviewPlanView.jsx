@@ -27,7 +27,7 @@ export default function BenefitsReviewPlanView({ plan, onEdit, onExport, onAppro
   if (!plan) {
     return (
       <div className="text-center py-12">
-        <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <FileText className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <p className="text-gray-500 dark:text-gray-400">No Benefits Review Plan found</p>
       </div>
     );

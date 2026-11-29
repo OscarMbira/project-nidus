@@ -60,7 +60,7 @@ export default function SimProjectEVMPage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-6">
       <div className="max-w-4xl mx-auto space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link to={`/simulator/practice-projects/${projectId}`} className="inline-flex items-center gap-2 text-sm text-blue-400">
+          <Link to={`/simulator/practice-projects/${projectId}`} className="inline-flex items-center gap-2 text-sm text-blue-700 dark:text-blue-400">
             <ArrowLeft className="h-4 w-4" /> Back
           </Link>
           <ExportListMenu columns={EXPORT_COLS} data={rows} baseFilename={`sim_practice_evm_${projectId}`} disabled={!rows.length} />

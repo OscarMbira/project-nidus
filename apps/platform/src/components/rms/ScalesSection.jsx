@@ -65,7 +65,7 @@ export default function ScalesSection({ rmsId, readOnly = false }) {
         <div className="text-center py-8 text-gray-500 dark:text-gray-400">Loading scales...</div>
       ) : scales.length === 0 ? (
         <div className="text-center py-8 text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900 rounded-lg">
-          <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+          <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-500 dark:text-gray-400" />
           <p>No assessment scales defined yet.</p>
         </div>
       ) : (

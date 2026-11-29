@@ -27,7 +27,7 @@ export default function SimAgileReleaseDetail() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
-      <Link to={`/simulator/practice-projects/${projectId}/scrum/releases`} className="text-sm text-blue-400">
+      <Link to={`/simulator/practice-projects/${projectId}/scrum/releases`} className="text-sm text-blue-700 dark:text-blue-400">
         ← Releases
       </Link>
       <h1 className="text-xl font-bold mt-4">{rel?.release_name || 'Release'}</h1>

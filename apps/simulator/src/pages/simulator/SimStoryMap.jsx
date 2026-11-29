@@ -31,7 +31,7 @@ export default function SimStoryMap() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
-      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-400">
+      <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-700 dark:text-blue-400">
         ← Back
       </Link>
       <h1 className="text-xl font-bold mt-4 mb-4">Story map (sim)</h1>
@@ -52,7 +52,7 @@ export default function SimStoryMap() {
             <span>
               [{i.item_type}] {i.title}
             </span>
-            <button type="button" className="text-red-400" onClick={() => softDeleteStoryMapItem(i.id).then(load)}>
+            <button type="button" className="text-red-700 dark:text-red-400" onClick={() => softDeleteStoryMapItem(i.id).then(load)}>
               ✕
             </button>
           </li>

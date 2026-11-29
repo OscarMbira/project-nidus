@@ -86,7 +86,7 @@ function CasesBody({ projectId }) {
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="p-3 text-gray-600 dark:text-gray-400">{r.test_case_ref}</td>
                   <td className="p-3">
-                    <Link className="text-emerald-400 hover:underline" to={`${SIM_TESTING_BASE}/cases/${testCaseDetailPathSegment(r)}`}>
+                    <Link className="text-emerald-700 dark:text-emerald-400 hover:underline" to={`${SIM_TESTING_BASE}/cases/${testCaseDetailPathSegment(r)}`}>
                       {r.title}
                     </Link>
                   </td>

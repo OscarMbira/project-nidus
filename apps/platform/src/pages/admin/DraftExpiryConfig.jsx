@@ -176,7 +176,7 @@ export function DraftExpiryConfig() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <RefreshCw className="w-8 h-8 text-blue-400 animate-spin" />
+        <RefreshCw className="w-8 h-8 text-blue-700 dark:text-blue-400 animate-spin" />
       </div>
     );
   }
@@ -215,15 +215,15 @@ export function DraftExpiryConfig() {
         {/* Messages */}
         {error && (
           <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-red-400" />
-            <span className="text-sm text-red-400">{error}</span>
+            <AlertTriangle className="w-4 h-4 text-red-700 dark:text-red-400" />
+            <span className="text-sm text-red-700 dark:text-red-400">{error}</span>
           </div>
         )}
 
         {success && (
           <div className="mb-4 p-3 bg-green-500/10 border border-green-500/30 rounded-lg flex items-center gap-2">
-            <CheckSquare className="w-4 h-4 text-green-400" />
-            <span className="text-sm text-green-400">{success}</span>
+            <CheckSquare className="w-4 h-4 text-green-700 dark:text-green-400" />
+            <span className="text-sm text-green-700 dark:text-green-400">{success}</span>
           </div>
         )}
 
@@ -232,7 +232,7 @@ export function DraftExpiryConfig() {
           <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-500/20 rounded-lg">
-                <Settings className="w-5 h-5 text-blue-400" />
+                <Settings className="w-5 h-5 text-blue-700 dark:text-blue-400" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900 dark:text-white">System Default</h2>
@@ -263,7 +263,7 @@ export function DraftExpiryConfig() {
           <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-amber-500/20 rounded-lg">
-                <FileText className="w-5 h-5 text-amber-400" />
+                <FileText className="w-5 h-5 text-amber-700 dark:text-amber-400" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Entity Type Overrides</h2>
@@ -294,7 +294,7 @@ export function DraftExpiryConfig() {
           <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-green-500/20 rounded-lg">
-                <Folder className="w-5 h-5 text-green-400" />
+                <Folder className="w-5 h-5 text-green-700 dark:text-green-400" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Project Type Overrides</h2>
@@ -328,7 +328,7 @@ export function DraftExpiryConfig() {
           <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-purple-500/20 rounded-lg">
-                <Plus className="w-5 h-5 text-purple-400" />
+                <Plus className="w-5 h-5 text-purple-700 dark:text-purple-400" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Add Configuration</h2>
@@ -468,7 +468,7 @@ function ConfigRow({ config, saving, onUpdate, onDelete, label, showDelete = tru
       </div>
 
       <div className="flex items-center gap-2">
-        <AlertCircle className="w-4 h-4 text-amber-400" />
+        <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-400" />
         <input
           type="number"
           min="1"
@@ -481,7 +481,7 @@ function ConfigRow({ config, saving, onUpdate, onDelete, label, showDelete = tru
         <span className="text-sm text-gray-600 dark:text-gray-400">warning</span>
       </div>
 
-      {saving && <RefreshCw className="w-4 h-4 text-blue-400 animate-spin" />}
+      {saving && <RefreshCw className="w-4 h-4 text-blue-700 dark:text-blue-400 animate-spin" />}
 
       {showDelete && (
         <button

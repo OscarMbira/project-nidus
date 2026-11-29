@@ -170,7 +170,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
   const header = (
     <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div className="flex items-center gap-3">
-        <FolderKanban className="h-6 w-6 text-blue-400" />
+        <FolderKanban className="h-6 w-6 text-blue-700 dark:text-blue-400" />
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Create Practice Portfolio</h2>
       </div>
       <button type="button" onClick={onCancel} className="text-gray-600 dark:text-gray-400 hover:text-white" aria-label="Close">
@@ -182,7 +182,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
   const form = (
     <form onSubmit={handleSubmit} className="px-6 py-4 space-y-6">
       {error && (
-        <div className="bg-red-900/40 border border-red-700 text-red-200 text-sm rounded-lg px-3 py-2">
+        <div className="bg-red-100 dark:bg-red-900/40 border border-red-700 text-red-200 text-sm rounded-lg px-3 py-2">
           {error}
         </div>
       )}
@@ -591,7 +591,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                 {Object.entries(budgetTotalsByCurrency).map(([currency, total]) => (
                   <div
                     key={currency}
-                    className="flex items-center gap-2 p-3 rounded-lg bg-amber-900/30 border border-amber-700/50 text-amber-200"
+                    className="flex items-center gap-2 p-3 rounded-lg bg-amber-100 dark:bg-amber-900/30 border border-amber-700/50 text-amber-200"
                   >
                     <span className="text-sm font-medium">Total budget ({currency}):</span>
                     <span className="font-semibold">

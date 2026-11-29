@@ -116,11 +116,11 @@ export default function MeetingRoom() {
     <div className="flex flex-col min-h-[80vh] bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white">
       <div className="p-3 flex justify-between items-center border-b border-gray-200 dark:border-gray-800">
         <h1 className="text-lg font-semibold truncate">{row?.title || 'Meeting'}</h1>
-        <Link to={`${basePath}/meetings/${meetingId}`} className="text-sm text-cyan-400">
+        <Link to={`${basePath}/meetings/${meetingId}`} className="text-sm text-cyan-700 dark:text-cyan-400">
           Details
         </Link>
       </div>
-      {err && <p className="text-red-400 text-sm px-3">{err}</p>}
+      {err && <p className="text-red-700 dark:text-red-400 text-sm px-3">{err}</p>}
       <VideoGrid localVideoRef={localVideoRef} remoteUsers={[]} />
       <CallControls
         muted={muted}

@@ -29,7 +29,7 @@ export default function PMInitiationBusinessCase() {
         </div>
       ) : !projectId ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-10 text-center">
-          <FileText className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+          <FileText className="w-12 h-12 text-gray-500 dark:text-gray-400 mx-auto mb-3" />
           <p className="text-gray-600 dark:text-gray-400">
             Select a project in the toolbar to view its business cases.
           </p>

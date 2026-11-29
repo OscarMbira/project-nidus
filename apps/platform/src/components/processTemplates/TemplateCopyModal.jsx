@@ -49,7 +49,7 @@ export default function TemplateCopyModal({ open, onClose, slug, master, project
       >
         <div className="flex items-start justify-between gap-2 mb-4">
           <h2 id="copy-modal-title" className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-            <Copy className="h-5 w-5 text-blue-400" />
+            <Copy className="h-5 w-5 text-blue-700 dark:text-blue-400" />
             Copy template to workspace
           </h2>
           <button type="button" onClick={onClose} className="text-gray-600 dark:text-gray-400 hover:text-gray-200" aria-label="Close">

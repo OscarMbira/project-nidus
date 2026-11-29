@@ -146,7 +146,7 @@ function TestSuiteFormBody({
   const field = (label, key, type = 'text', required = false) => (
     <div>
       <FieldLabelWithHelp helpKey={`sim.test_suites.${key}`} className={labelClass}>
-        {label}{required && <span className="text-red-400 ml-1">*</span>}
+        {label}{required && <span className="text-red-700 dark:text-red-400 ml-1">*</span>}
       </FieldLabelWithHelp>
       <input
         type={type}
@@ -154,7 +154,7 @@ function TestSuiteFormBody({
         onChange={(e) => setField(key, e.target.value)}
         className={`${controlClass} ${errors[key] ? 'border-red-500' : ''}`}
       />
-      {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
+      {errors[key] && <p className="text-red-700 dark:text-red-400 text-xs mt-1">{errors[key]}</p>}
     </div>
   )
 
@@ -184,7 +184,7 @@ function TestSuiteFormBody({
         {formTab === 'audit' ? (
           <div className="p-5">
             {!suite ? (
-              <p className="text-sm text-gray-400">Audit details appear after this test suite is saved.</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Audit details appear after this test suite is saved.</p>
             ) : (
               <AuditDetailsPanel description="Who created or changed this test suite, and how it is classified.">
                 <AuditCard title="Identity" description="How this test suite is labelled and tracked.">

@@ -81,7 +81,7 @@ export default function CheckpointQualityProgress({ qualityStatus }) {
           <span className="font-semibold text-gray-900 dark:text-white">{needsReview}</span>
         </div>
         <div className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-gray-400" />
+          <Clock className="h-4 w-4 text-gray-500 dark:text-gray-400" />
           <span className="text-gray-600 dark:text-gray-400">Pending:</span>
           <span className="font-semibold text-gray-900 dark:text-white">{notChecked}</span>
         </div>

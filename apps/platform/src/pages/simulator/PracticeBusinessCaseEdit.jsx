@@ -290,7 +290,7 @@ export default function PracticeBusinessCaseEdit() {
                       </div>
                       {opt.description && <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{opt.description}</p>}
                     </div>
-                    <button type="button" onClick={() => removeOption(i)} className="text-red-400 hover:text-red-600 text-xs">Remove</button>
+                    <button type="button" onClick={() => removeOption(i)} className="text-red-700 dark:text-red-400 hover:text-red-600 text-xs">Remove</button>
                   </div>
                 ))}
               </div>

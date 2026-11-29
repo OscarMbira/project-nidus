@@ -90,7 +90,7 @@ export default function SuccessConfirmationModal({
                 role="button"
                 tabIndex={-1}
                 onClick={handleCopy}
-                className="p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
+                className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
                 aria-label="Copy record ID"
                 title="Copy record ID"
               >

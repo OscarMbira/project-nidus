@@ -212,7 +212,7 @@ function EmailSenderProfilesBody() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-6 h-6 animate-spin text-blue-400" />
+        <Loader2 className="w-6 h-6 animate-spin text-blue-700 dark:text-blue-400" />
       </div>
     )
   }
@@ -223,14 +223,14 @@ function EmailSenderProfilesBody() {
 
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-blue-900/40 rounded-lg">
-              <AtSign className="w-5 h-5 text-blue-400" />
+            <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+              <AtSign className="w-5 h-5 text-blue-700 dark:text-blue-400" />
             </div>
             <div>
               <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Sender Profiles</h1>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                 Map project types to From Email and From Name. Provider credentials are configured in{' '}
-                <Link to="/platform/admin/email-settings" className="text-blue-400 hover:underline">
+                <Link to="/platform/admin/email-settings" className="text-blue-700 dark:text-blue-400 hover:underline">
                   Email Settings
                 </Link>
                 .
@@ -279,7 +279,7 @@ function EmailSenderProfilesBody() {
                 className="grid grid-cols-12 gap-2 px-4 py-3 items-center border-b border-gray-200 dark:border-gray-800 last:border-0 hover:bg-gray-100 dark:hover:bg-gray-800/40"
               >
                 <div className="col-span-3 text-sm text-gray-900 dark:text-white flex items-center gap-2">
-                  {profile.is_default && <Star className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />}
+                  {profile.is_default && <Star className="w-4 h-4 text-amber-700 dark:text-amber-400 fill-amber-400 shrink-0" />}
                   {projectTypeLabel(profile)}
                 </div>
                 <div className="col-span-3 text-sm text-gray-700 dark:text-gray-300 truncate">{profile.from_name}</div>
@@ -348,7 +348,7 @@ function EmailSenderProfilesBody() {
               <div className="bg-white dark:bg-gray-800 rounded-lg p-3 text-sm space-y-1">
                 <p className="text-gray-600 dark:text-gray-400 text-xs uppercase tracking-wider mb-2">Sending with this profile</p>
                 <p className="text-gray-900 dark:text-white font-medium">{testProfile.profile_name}</p>
-                <p className="text-gray-700 dark:text-gray-300">From: <span className="text-gray-900 dark:text-white">{testProfile.from_name}</span> &lt;<span className="font-mono text-blue-300 text-xs">{testProfile.from_email}</span>&gt;</p>
+                <p className="text-gray-700 dark:text-gray-300">From: <span className="text-gray-900 dark:text-white">{testProfile.from_name}</span> &lt;<span className="font-mono text-blue-700 dark:text-blue-300 text-xs">{testProfile.from_email}</span>&gt;</p>
               </div>
 
               <div className="space-y-1">

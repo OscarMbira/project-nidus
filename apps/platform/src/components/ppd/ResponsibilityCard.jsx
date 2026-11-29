@@ -30,7 +30,7 @@ export default function ResponsibilityCard({ responsibility, mode = 'view', onEd
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <User className="h-5 w-5 text-gray-400 dark:text-gray-400" />
+            <User className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
               {responsibility.role_name}
             </h4>

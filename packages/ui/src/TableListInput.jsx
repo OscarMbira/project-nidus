@@ -130,7 +130,7 @@ export default function TableListInput({
     <div className="space-y-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-sm flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-gray-400" />
           <input
             type="search"
             value={search}
@@ -256,7 +256,7 @@ export default function TableListInput({
               <dl className="grid flex-1 grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
                 {columns.map((col, c) => (
                   <div key={col.key} className="min-w-0">
-                    <dt className="text-xs uppercase text-gray-400 dark:text-gray-400">{col.label}</dt>
+                    <dt className="text-xs uppercase text-gray-500 dark:text-gray-400">{col.label}</dt>
                     <dd className="whitespace-pre-wrap text-sm text-gray-900 dark:text-gray-100">{show(col, row[c]) || '—'}</dd>
                   </div>
                 ))}

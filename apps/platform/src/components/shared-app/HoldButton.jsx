@@ -145,7 +145,7 @@ export function HoldButton({
 
         {/* Show remaining slots warning */}
         {remainingSlots <= 3 && remainingSlots > 0 && (
-          <span className="text-amber-400 text-xs ml-1">
+          <span className="text-amber-700 dark:text-amber-400 text-xs ml-1">
             ({remainingSlots} left)
           </span>
         )}

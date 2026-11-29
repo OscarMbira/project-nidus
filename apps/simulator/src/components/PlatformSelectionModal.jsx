@@ -102,7 +102,7 @@ export default function PlatformSelectionModal({ isOpen, onClose, platform, user
           {/* Close button */}
           <button
             onClick={handleSkip}
-            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
           >
             <X className="h-5 w-5" />
           </button>

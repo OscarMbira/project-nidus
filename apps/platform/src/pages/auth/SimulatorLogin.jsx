@@ -246,7 +246,7 @@ function SimulatorLoginBody() {
               <div className="rounded-md bg-green-50 dark:bg-green-900/20 p-4">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <Mail className="h-5 w-5 text-green-400" />
+                    <Mail className="h-5 w-5 text-green-700 dark:text-green-400" />
                   </div>
                   <div className="ml-3">
                     <h3 className="text-sm font-medium text-green-800 dark:text-green-200">
@@ -261,7 +261,7 @@ function SimulatorLoginBody() {
               <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <AlertCircle className="h-5 w-5 text-red-400" />
+                    <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400" />
                   </div>
                   <div className="ml-3">
                     <h3 className="text-sm font-medium text-red-800 dark:text-red-200">
@@ -279,7 +279,7 @@ function SimulatorLoginBody() {
                 </FieldLabelWithHelp>
                 <div className="mt-1 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-gray-400" />
+                    <Mail className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   </div>
                   <input
                     id="email"
@@ -301,7 +301,7 @@ function SimulatorLoginBody() {
                 </FieldLabelWithHelp>
                 <div className="mt-1 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
+                    <Lock className="h-5 w-5 text-gray-500 dark:text-gray-400" />
                   </div>
                   <input
                     id="password"

@@ -87,7 +87,7 @@ export default function CheckpointReportDistribution({ reportId, mode = 'view' }
       case 'read':
         return <Eye className="h-4 w-4 text-blue-500" />
       default:
-        return <Mail className="h-4 w-4 text-gray-400" />
+        return <Mail className="h-4 w-4 text-gray-500 dark:text-gray-400" />
     }
   }
 

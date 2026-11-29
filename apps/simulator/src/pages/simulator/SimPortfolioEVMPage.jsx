@@ -131,7 +131,7 @@ export default function SimPortfolioEVMPage() {
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2">
                     <Link
-                      className="text-blue-400 hover:underline"
+                      className="text-blue-700 dark:text-blue-400 hover:underline"
                       to={`/simulator/practice-projects/${project.id}/evm`}
                     >
                       {project.project_code}

@@ -139,7 +139,7 @@ export default function TailorDocumentModal({
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
+              className="text-gray-500 dark:text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
             >
               <X className="h-5 w-5" />
             </button>

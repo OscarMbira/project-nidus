@@ -142,7 +142,7 @@ export default function ScheduleGanttChart({ tasks, dependencies = [], zoom = 'w
             {todayX >= 0 && todayX <= width && (
               <div className="absolute top-0 bottom-0 border-l-2 border-amber-500" style={{ left: todayX }} title="Today" />
             )}
-            <svg className="absolute inset-0 pointer-events-none text-gray-400 dark:text-gray-400" width={width} height={height} aria-hidden="true">
+            <svg className="absolute inset-0 pointer-events-none text-gray-500 dark:text-gray-400" width={width} height={height} aria-hidden="true">
               <defs>
                 <marker id="gantt-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
                   <path d="M0,0 L6,3 L0,6 z" fill="currentColor" />

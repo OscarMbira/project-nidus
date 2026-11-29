@@ -103,8 +103,8 @@ const VerifyOrganisation = () => {
               Your organisation has been successfully verified.
             </p>
 
-            <div className="bg-green-900/20 border border-green-600/50 rounded-lg p-4 mb-6">
-              <p className="text-green-400 text-sm">
+            <div className="bg-green-100 dark:bg-green-900/20 border border-green-600/50 rounded-lg p-4 mb-6">
+              <p className="text-green-700 dark:text-green-400 text-sm">
                 Redirecting you to project setup...
               </p>
               <div className="flex items-center justify-center gap-2 mt-2">
@@ -138,19 +138,19 @@ const VerifyOrganisation = () => {
               {errorMessage || 'The verification link is invalid or has expired.'}
             </p>
 
-            <div className="bg-red-900/20 border border-red-600/50 rounded-lg p-4 mb-6 text-left">
-              <h3 className="font-semibold text-red-400 mb-2">Common Issues:</h3>
+            <div className="bg-red-100 dark:bg-red-900/20 border border-red-600/50 rounded-lg p-4 mb-6 text-left">
+              <h3 className="font-semibold text-red-700 dark:text-red-400 mb-2">Common Issues:</h3>
               <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <li className="flex items-start gap-2">
-                  <span className="text-red-400">•</span>
+                  <span className="text-red-700 dark:text-red-400">•</span>
                   <span>Verification link has expired (24-hour limit)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-red-400">•</span>
+                  <span className="text-red-700 dark:text-red-400">•</span>
                   <span>Link has already been used</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-red-400">•</span>
+                  <span className="text-red-700 dark:text-red-400">•</span>
                   <span>Invalid or corrupted link</span>
                 </li>
               </ul>
@@ -174,7 +174,7 @@ const VerifyOrganisation = () => {
 
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-6">
               Need help? Contact{' '}
-              <a href="mailto:support@projectnidus.com" className="text-blue-400 hover:underline">
+              <a href="mailto:support@projectnidus.com" className="text-blue-700 dark:text-blue-400 hover:underline">
                 support@projectnidus.com
               </a>
             </p>

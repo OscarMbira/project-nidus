@@ -59,7 +59,7 @@ export default function ProgrammeTimelineView({ programme, milestones = [], proj
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Programme Timeline
         </h3>
-        <Calendar className="h-5 w-5 text-gray-400" />
+        <Calendar className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       {/* Timeline Stats */}
@@ -165,7 +165,7 @@ export default function ProgrammeTimelineView({ programme, milestones = [], proj
         <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-gray-400" />
+              <Calendar className="h-4 w-4 text-gray-500 dark:text-gray-400" />
               <span className="text-gray-600 dark:text-gray-400">Programme Duration:</span>
             </div>
             <span className="font-medium text-gray-900 dark:text-white">

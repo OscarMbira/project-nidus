@@ -64,7 +64,7 @@ export default function MetricCard({
     } else if (trend === 'down') {
       return <TrendingDown className="h-4 w-4 text-red-600 dark:text-red-400" />;
     } else {
-      return <Minus className="h-4 w-4 text-gray-400" />;
+      return <Minus className="h-4 w-4 text-gray-500 dark:text-gray-400" />;
     }
   };
 

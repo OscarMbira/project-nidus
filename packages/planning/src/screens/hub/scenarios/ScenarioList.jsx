@@ -56,7 +56,7 @@ export default function ScenarioList() {
                   <div className="text-xs text-gray-500 dark:text-gray-400">{s.scenario_type} · {s.status}</div>
                 </div>
                 {s.is_baseline && (
-                  <span className="text-xs bg-emerald-900 text-emerald-300 px-2 py-0.5 rounded">Baseline</span>
+                  <span className="text-xs bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded">Baseline</span>
                 )}
               </li>
             ))}

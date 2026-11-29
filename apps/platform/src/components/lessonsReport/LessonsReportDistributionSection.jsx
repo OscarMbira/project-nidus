@@ -200,7 +200,7 @@ function LessonsReportDistributionSectionBody({
       case 'approved': return <CheckCircle className="w-5 h-5 text-green-500" />
       case 'rejected': return <Trash2 className="w-5 h-5 text-red-500" />
       case 'deferred': return <CheckCircle className="w-5 h-5 text-yellow-500" />
-      default: return <CheckCircle className="w-5 h-5 text-gray-400" />
+      default: return <CheckCircle className="w-5 h-5 text-gray-500 dark:text-gray-400" />
     }
   }
 

@@ -37,7 +37,7 @@ function Body({ projectId }) {
 
   return (
     <div className="space-y-8">
-      <Link to={`${SIM_TESTING_BASE}/defects`} className="text-sm text-emerald-400 hover:underline">
+      <Link to={`${SIM_TESTING_BASE}/defects`} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
         ← Defect register
       </Link>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

@@ -142,7 +142,7 @@ export default function ProjectObjectiveMapper({ projectId, onAddMapping, onEdit
         </div>
       ) : selectedProjectId && mappings.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Link className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <Link className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Objective Mappings
           </h3>
@@ -242,7 +242,7 @@ export default function ProjectObjectiveMapper({ projectId, onAddMapping, onEdit
                           </span>
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-400">Not calculated</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">Not calculated</span>
                       )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -284,7 +284,7 @@ export default function ProjectObjectiveMapper({ projectId, onAddMapping, onEdit
         </div>
       ) : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             Select a Project
           </h3>

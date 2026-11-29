@@ -290,7 +290,7 @@ export default function Benefits() {
             <div className="space-y-4">
               <div className="flex items-center gap-4 flex-wrap">
                 <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-                  <Search className="h-4 w-4 text-gray-400" />
+                  <Search className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                   <input
                     type="text"
                     placeholder="Search benefits..."

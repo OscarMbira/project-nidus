@@ -158,7 +158,7 @@ export default function StakeholderSEAM({
                             {isCurrent && isDesired ? 'C / D' : isCurrent ? 'C' : 'D'}
                           </span>
                         ) : (
-                          <span className="text-gray-400 dark:text-gray-400">–</span>
+                          <span className="text-gray-500 dark:text-gray-400">–</span>
                         )}
                       </td>
                     )

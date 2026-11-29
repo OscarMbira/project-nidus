@@ -17,7 +17,7 @@ export default function DiagnosticCentrePage({ pathPrefix, mode }) {
       </div>
       <ul className="space-y-2">
         {rows.map((r) => (
-          <li key={r.id}><Link to={`${pathPrefix}/diagnostics/${r.id}`} className="text-blue-400">{r.session_code}</Link> — {r.title}</li>
+          <li key={r.id}><Link to={`${pathPrefix}/diagnostics/${r.id}`} className="text-blue-700 dark:text-blue-400">{r.session_code}</Link> — {r.title}</li>
         ))}
       </ul>
     </div>

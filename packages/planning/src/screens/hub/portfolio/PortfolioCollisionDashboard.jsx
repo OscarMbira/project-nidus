@@ -67,7 +67,7 @@ export default function PortfolioCollisionDashboard() {
         <ul className="space-y-2">
           {alerts.map((a) => (
             <li key={a.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 text-sm bg-white dark:bg-gray-900/50">
-              <span className="text-amber-400 capitalize">{a.collision_type}</span>
+              <span className="text-amber-700 dark:text-amber-400 capitalize">{a.collision_type}</span>
               <p className="text-gray-700 dark:text-gray-300 mt-1">{a.description}</p>
               <p className="text-gray-500 dark:text-gray-400 text-xs mt-1">{a.severity} · {a.status}</p>
             </li>

@@ -179,7 +179,7 @@ export default function DirectingProject() {
           </button>
 
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-            <Users className="h-20 w-20 text-gray-400 dark:text-gray-400 mx-auto mb-6" />
+            <Users className="h-20 w-20 text-gray-500 dark:text-gray-400 mx-auto mb-6" />
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
               No Project Board Established
             </h2>

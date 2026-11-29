@@ -181,7 +181,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
           </div>
         </div>
         <div className="p-12 text-center">
-          <Activity className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <Activity className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Quality Activities
           </h3>
@@ -223,7 +223,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
           </div>
         </div>
         <div className="p-12 text-center">
-          <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <FileText className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Quality Register Items
           </h3>
@@ -382,7 +382,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
                             {activity.result.replace('_', ' ')}
                           </span>
                         ) : (
-                          <span className="text-xs text-gray-400">Pending</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">Pending</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
@@ -545,7 +545,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
                       </div>
                     )}
                     {item.project && (
-                      <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                         {item.project.project_name}
                       </div>
                     )}
@@ -589,7 +589,7 @@ export default function QualityRegister({ items = [], onEdit, onView, onRefresh,
                       )}
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400">Not scored</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Not scored</span>
                   )}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">

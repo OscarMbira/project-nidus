@@ -137,7 +137,7 @@ export default function ProgrammeFinancialDashboard() {
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2 font-mono text-xs">{r.project_code}</td>
                   <td className="px-3 py-2">
-                    <Link className="text-blue-400 hover:underline" to={`/platform/projects/${r.id}/profitability`}>{r.project_name}</Link>
+                    <Link className="text-blue-700 dark:text-blue-400 hover:underline" to={`/platform/projects/${r.id}/profitability`}>{r.project_name}</Link>
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">{r.totalCost.toFixed(2)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{r.totalRev.toFixed(2)}</td>

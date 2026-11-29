@@ -633,7 +633,7 @@ function InvitationAcceptBody() {
   const ErrorBanner = error ? (
     <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
       <div className="flex">
-        <AlertCircle className="h-5 w-5 text-red-400 shrink-0" />
+        <AlertCircle className="h-5 w-5 text-red-700 dark:text-red-400 shrink-0" />
         <p className="ml-3 text-sm text-red-800 dark:text-red-200">{error}</p>
       </div>
     </div>
@@ -736,7 +736,7 @@ function InvitationAcceptBody() {
           Email
         </FieldLabelWithHelp>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
           <div className="pl-10 py-2 px-3 w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 text-sm text-gray-600 dark:text-gray-400 select-none">
             {invitation?.invited_email}
           </div>
@@ -749,7 +749,7 @@ function InvitationAcceptBody() {
           Password
         </FieldLabelWithHelp>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
           <input
             type="password"
             required
@@ -814,7 +814,7 @@ function InvitationAcceptBody() {
           Set password
         </FieldLabelWithHelp>
         <div className="relative">
-          <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+          <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-500 dark:text-gray-400" />
           <input
             type="password"
             required
@@ -832,7 +832,7 @@ function InvitationAcceptBody() {
           Confirm password
         </FieldLabelWithHelp>
         <div className="relative">
-          <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+          <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-500 dark:text-gray-400" />
           <input
             type="password"
             required

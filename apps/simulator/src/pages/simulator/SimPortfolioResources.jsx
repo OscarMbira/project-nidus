@@ -137,9 +137,9 @@ function SimPortfolioResourcesBody() {
         </div>
       </div>
 
-      {success && <div className="p-3 bg-green-900/40 border border-green-700 rounded-lg text-green-300 text-sm">{success}</div>}
+      {success && <div className="p-3 bg-green-100 dark:bg-green-900/40 border border-green-700 rounded-lg text-green-700 dark:text-green-300 text-sm">{success}</div>}
       {error && (
-        <div className="flex items-center gap-3 p-4 bg-red-900/30 border border-red-700 rounded-lg text-red-300">
+        <div className="flex items-center gap-3 p-4 bg-red-100 dark:bg-red-900/30 border border-red-700 rounded-lg text-red-700 dark:text-red-300">
           <AlertCircle className="w-5 h-5 shrink-0" /><span>{error}</span>
           <button onClick={load} className="ml-auto text-sm underline">Retry</button>
         </div>
@@ -167,7 +167,7 @@ function SimPortfolioResourcesBody() {
 
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-teal-400" /></div>
+          <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-teal-700 dark:text-teal-400" /></div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-12 text-gray-500 dark:text-gray-400">No members found.</div>
         ) : (
@@ -216,14 +216,14 @@ function SimPortfolioResourcesBody() {
                         {isEditing ? (
                           <div className="flex gap-2">
                             <button onClick={() => handleSaveEdit(r.id)} disabled={saving}
-                              className="text-green-400 hover:text-green-300 p-1 rounded"><Check className="w-4 h-4" /></button>
+                              className="text-green-700 dark:text-green-400 hover:text-green-300 p-1 rounded"><Check className="w-4 h-4" /></button>
                             <button onClick={() => setEditId(null)} className="text-gray-600 dark:text-gray-400 hover:text-white p-1 rounded"><X className="w-4 h-4" /></button>
                           </div>
                         ) : (
                           <div className="flex gap-2">
-                            <button onClick={() => startEdit(r)} className="text-blue-400 hover:text-blue-300 p-1 rounded"><Pencil className="w-4 h-4" /></button>
+                            <button onClick={() => startEdit(r)} className="text-blue-700 dark:text-blue-400 hover:text-blue-300 p-1 rounded"><Pencil className="w-4 h-4" /></button>
                             {r.assignment_status === 'active' && (
-                              <button onClick={() => handleRemove(r)} className="text-red-400 hover:text-red-300 p-1 rounded"><X className="w-4 h-4" /></button>
+                              <button onClick={() => handleRemove(r)} className="text-red-700 dark:text-red-400 hover:text-red-300 p-1 rounded"><X className="w-4 h-4" /></button>
                             )}
                           </div>
                         )}
@@ -244,7 +244,7 @@ function SimPortfolioResourcesBody() {
               <h2 className="text-gray-900 dark:text-white font-semibold text-lg">Add Practice Portfolio Member</h2>
               <button onClick={() => { setShowAdd(false); setAddError(null) }} className="text-gray-600 dark:text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
-            {addError && <p className="text-red-400 text-sm">{addError}</p>}
+            {addError && <p className="text-red-700 dark:text-red-400 text-sm">{addError}</p>}
             <div className="space-y-3">
               <div>
                 <FieldLabelWithHelp helpKey="sim.practice_portfolio_members.portfolio_id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>

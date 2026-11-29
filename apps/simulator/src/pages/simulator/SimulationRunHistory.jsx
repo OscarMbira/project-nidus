@@ -47,7 +47,7 @@ export default function SimulationRunHistory() {
               <td className="p-2">{r.status}</td>
               <td className="p-2">{r.total_score ?? '—'}</td>
               <td className="p-2">
-                <Link className="text-blue-400" to={`/simulator/run/${r.id}/debrief`}>
+                <Link className="text-blue-700 dark:text-blue-400" to={`/simulator/run/${r.id}/debrief`}>
                   Debrief
                 </Link>
               </td>

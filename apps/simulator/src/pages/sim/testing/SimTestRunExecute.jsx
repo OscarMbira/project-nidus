@@ -141,7 +141,7 @@ function RunExecuteBody({ runId }) {
 
   return (
     <div className="space-y-4">
-      <Link to={`${SIM_TESTING_BASE}/runs/${runId}`} className="text-sm text-emerald-400 hover:underline">
+      <Link to={`${SIM_TESTING_BASE}/runs/${runId}`} className="text-sm text-emerald-700 dark:text-emerald-400 hover:underline">
         ← Run detail
       </Link>
       {autoDefect && (

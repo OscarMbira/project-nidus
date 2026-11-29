@@ -204,7 +204,7 @@ export default function StrategicContributionScorer({ projectId = null, objectiv
         </div>
       ) : contributions.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-          <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <Target className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Strategic Contributions
           </h3>
@@ -303,7 +303,7 @@ export default function StrategicContributionScorer({ projectId = null, objectiv
                           )}
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-400">No value</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">No value</span>
                       )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">

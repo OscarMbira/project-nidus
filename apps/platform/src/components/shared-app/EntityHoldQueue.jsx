@@ -227,7 +227,7 @@ export function EntityHoldQueue({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-amber-500/20 rounded-lg">
-              <EntityIcon className="w-5 h-5 text-amber-400" />
+              <EntityIcon className="w-5 h-5 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{displayTitle}</h2>
@@ -297,8 +297,8 @@ export function EntityHoldQueue({
       {/* Error Message */}
       {error && (
         <div className="mx-6 mt-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-red-400" />
-          <span className="text-sm text-red-400">{error}</span>
+          <AlertTriangle className="w-4 h-4 text-red-700 dark:text-red-400" />
+          <span className="text-sm text-red-700 dark:text-red-400">{error}</span>
         </div>
       )}
 
@@ -339,7 +339,7 @@ export function EntityHoldQueue({
           </span>
           <button
             onClick={handleClearExpired}
-            className="text-sm text-red-400 hover:text-red-300 font-medium"
+            className="text-sm text-red-700 dark:text-red-400 hover:text-red-300 font-medium"
           >
             Clear Expired
           </button>

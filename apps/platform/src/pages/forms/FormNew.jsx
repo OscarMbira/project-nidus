@@ -172,7 +172,7 @@ export default function FormNew({ mode = 'platform', basePath = '/platform/proje
                 className={`rounded border px-3 py-1.5 text-xs ${selectedExampleId === example.id ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' : 'border-gray-300 dark:border-gray-600'}`}
               >
                 {example.name}
-                <span className="ml-1 text-gray-400 dark:text-gray-400">
+                <span className="ml-1 text-gray-500 dark:text-gray-400">
                   ({example.scope_entity_type ? TIER_LABEL[example.scope_entity_type] : 'Organisation'} example)
                 </span>
               </button>

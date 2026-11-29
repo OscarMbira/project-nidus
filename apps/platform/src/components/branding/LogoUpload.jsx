@@ -93,7 +93,7 @@ export default function LogoUpload({
               className="max-w-full max-h-full object-contain"
             />
           ) : (
-            <Image className="h-6 w-6 text-gray-400" />
+            <Image className="h-6 w-6 text-gray-500 dark:text-gray-400" />
           )}
         </div>
 
@@ -118,7 +118,7 @@ export default function LogoUpload({
             {uploading ? (
               <><Loader2 className="h-3.5 w-3.5 animate-spin" />Uploading…</>
             ) : success ? (
-              <><CheckCircle className="h-3.5 w-3.5 text-green-300" />Uploaded!</>
+              <><CheckCircle className="h-3.5 w-3.5 text-green-700 dark:text-green-300" />Uploaded!</>
             ) : (
               <><Upload className="h-3.5 w-3.5" />Upload</>
             )}

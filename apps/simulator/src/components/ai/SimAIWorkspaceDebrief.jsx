@@ -63,7 +63,7 @@ export default function SimAIWorkspaceDebrief({
         )}
         {content?.strengths?.length > 0 && (
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-green-400 flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-green-700 dark:text-green-400 flex items-center gap-2">
               <TrendingUp className="w-4 h-4" /> Strengths
             </h3>
             <ul className="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-0.5">
@@ -75,7 +75,7 @@ export default function SimAIWorkspaceDebrief({
         )}
         {content?.improvements?.length > 0 && (
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-amber-400 flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-2">
               <TrendingDown className="w-4 h-4" /> Areas to improve
             </h3>
             <ul className="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-0.5">
@@ -86,8 +86,8 @@ export default function SimAIWorkspaceDebrief({
           </div>
         )}
         {content?.topTip && (
-          <div className="flex gap-2 p-3 bg-purple-900/20 rounded-lg border border-purple-700/50">
-            <Lightbulb className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
+          <div className="flex gap-2 p-3 bg-purple-100 dark:bg-purple-900/20 rounded-lg border border-purple-700/50">
+            <Lightbulb className="w-4 h-4 text-purple-700 dark:text-purple-400 flex-shrink-0 mt-0.5" />
             <p className="text-sm text-gray-800 dark:text-gray-200"><strong>Key takeaway:</strong> {content.topTip}</p>
           </div>
         )}

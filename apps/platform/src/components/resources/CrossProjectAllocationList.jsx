@@ -61,7 +61,7 @@ export default function CrossProjectAllocationList({ allocations, onEdit, onRefr
   if (allocations.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <Users className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+        <Users className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Resource Allocations yet
         </h3>
@@ -109,7 +109,7 @@ export default function CrossProjectAllocationList({ allocations, onEdit, onRefr
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <Users className="h-5 w-5 text-gray-400 mr-3" />
+                      <Users className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-3" />
                       <div>
                         <div className="text-sm font-medium text-gray-900 dark:text-white">
                           {allocation.resource?.resource_name || 'Unknown Resource'}
@@ -143,7 +143,7 @@ export default function CrossProjectAllocationList({ allocations, onEdit, onRefr
                         </div>
                       )}
                       {!allocation.project && !allocation.portfolio && !allocation.programme && (
-                        <span className="text-gray-400">No context</span>
+                        <span className="text-gray-500 dark:text-gray-400">No context</span>
                       )}
                     </div>
                   </td>

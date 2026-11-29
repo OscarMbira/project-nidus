@@ -207,7 +207,7 @@ function MyExpensesBody() {
           <>
             <RowActionButton variant="edit" label={`Edit ${name}`} onClick={() => handleEdit(r)} />
             <RowActionButton variant="delete" label={`Delete ${name}`} onClick={() => handleDelete(r)} />
-            <button type="button" onClick={() => submit(r.id)} className="text-sm text-blue-400 hover:underline">Submit</button>
+            <button type="button" onClick={() => submit(r.id)} className="text-sm text-blue-700 dark:text-blue-400 hover:underline">Submit</button>
           </>
         )}
       </div>
@@ -280,7 +280,7 @@ function MyExpensesBody() {
         <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-semibold">My claims</h2>
-            <button type="button" onClick={() => setActiveTab('create')} className="text-sm text-blue-400 hover:underline">+ New claim</button>
+            <button type="button" onClick={() => setActiveTab('create')} className="text-sm text-blue-700 dark:text-blue-400 hover:underline">+ New claim</button>
             <ViewToggle value={viewMode} onChange={setViewMode} ariaLabel="My expenses layout" />
           </div>
           <input
@@ -381,7 +381,7 @@ function MyExpensesBody() {
           )}
         </div>
         )}
-        <Link to="/platform/expenses/approvals" className="text-blue-400 text-sm hover:underline">Go to approvals</Link>
+        <Link to="/platform/expenses/approvals" className="text-blue-700 dark:text-blue-400 text-sm hover:underline">Go to approvals</Link>
       </div>
     </div>
   )

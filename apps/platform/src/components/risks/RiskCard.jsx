@@ -129,7 +129,7 @@ export default function RiskCard({ risk, onEdit, onDelete, onEscalate, rowNumber
       <div className="flex flex-wrap items-center gap-2 mb-3">
         {risk.tags && risk.tags.length > 0 && (
           <div className="flex items-center gap-1 flex-wrap">
-            <Tag className="w-4 h-4 text-gray-400" />
+            <Tag className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             {risk.tags.slice(0, 3).map((tag, idx) => (
               <span key={idx} className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded text-xs">
                 {tag}

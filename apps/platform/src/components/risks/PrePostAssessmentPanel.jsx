@@ -181,7 +181,7 @@ export default function PrePostAssessmentPanel({ risk }) {
             <p className="text-gray-500 dark:text-gray-400 text-sm mb-2">
               Post-response assessment not yet completed
             </p>
-            <p className="text-xs text-gray-400 dark:text-gray-400">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
               Complete response actions and update assessment to see residual risk
             </p>
           </div>

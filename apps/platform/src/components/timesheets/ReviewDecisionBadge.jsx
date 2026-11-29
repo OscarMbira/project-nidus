@@ -70,7 +70,7 @@ export default function ReviewDecisionBadge({ entryId, status }) {
         >
           <div className="mb-2 flex items-center justify-between">
             <span className="font-semibold capitalize text-gray-900 dark:text-slate-100">{status}</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-gray-400 hover:text-gray-600 dark:hover:text-slate-200">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-slate-200">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>

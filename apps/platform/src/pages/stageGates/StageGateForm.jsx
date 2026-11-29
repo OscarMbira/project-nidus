@@ -124,12 +124,12 @@ function StageGateFormBody() {
         <ArrowLeft size={15} /> Back to Stage Gates
       </button>
       <div className="flex items-center gap-3 mb-6">
-        <Flag size={22} className="text-blue-400" />
+        <Flag size={22} className="text-blue-700 dark:text-blue-400" />
         <h1 className="text-2xl font-bold">{isEdit ? 'Edit Stage Gate Review' : 'New Stage Gate Review'}</h1>
       </div>
 
       {saved && (
-        <div className="mb-5 rounded-lg bg-green-900/50 border border-green-700 px-4 py-3 text-green-300 text-sm">
+        <div className="mb-5 rounded-lg bg-green-100 dark:bg-green-900/50 border border-green-700 px-4 py-3 text-green-700 dark:text-green-300 text-sm">
           Stage gate <strong>{saved.id}</strong> {saved.operation.toLowerCase()} successfully.
           <button onClick={() => navigate(-1)} className="ml-3 underline">Back to list</button>
         </div>
@@ -164,7 +164,7 @@ function StageGateFormBody() {
         {formTab === 'details' && (
         <div className="grid grid-cols-1 gap-5">
           <div>
-            <FieldLabelWithHelp helpKey="public.stage_gate_reviews.gate_name" className={label} required>Gate Name <span className="text-red-400">*</span></FieldLabelWithHelp>
+            <FieldLabelWithHelp helpKey="public.stage_gate_reviews.gate_name" className={label} required>Gate Name <span className="text-red-700 dark:text-red-400">*</span></FieldLabelWithHelp>
             <input className={input} value={form.gate_name} onChange={set('gate_name')} required placeholder="e.g. Stage 2 Go/No-Go" />
           </div>
           <div>

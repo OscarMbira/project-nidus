@@ -35,7 +35,7 @@ export default function LeaderboardAdmin() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6">
-      <div className="flex items-center gap-3 mb-6"><Trophy size={22} className="text-yellow-400"/><div><h1 className="text-2xl font-bold">Leaderboard Administration</h1><p className="text-gray-600 dark:text-gray-400 text-sm">Manage simulator leaderboard scores and rankings.</p></div></div>
+      <div className="flex items-center gap-3 mb-6"><Trophy size={22} className="text-yellow-700 dark:text-yellow-400"/><div><h1 className="text-2xl font-bold">Leaderboard Administration</h1><p className="text-gray-600 dark:text-gray-400 text-sm">Manage simulator leaderboard scores and rankings.</p></div></div>
       <div className="relative mb-5 max-w-sm">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400"/>
         <input className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm focus:outline-none" placeholder="Search users…" value={search} onChange={e=>setSearch(e.target.value)}/>
@@ -50,11 +50,11 @@ export default function LeaderboardAdmin() {
               <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{e.rank??'—'}</td>
               <td className="px-4 py-3 font-medium">{e.display_name}</td>
               <td className="px-4 py-3 text-gray-700 dark:text-gray-300 capitalize">{e.period}</td>
-              <td className="px-4 py-3 text-yellow-400 font-bold">{(e.total_points??0).toLocaleString()}</td>
+              <td className="px-4 py-3 text-yellow-700 dark:text-yellow-400 font-bold">{(e.total_points??0).toLocaleString()}</td>
               <td className="px-4 py-3">{e.scenarios_completed??0}</td>
               <td className="px-4 py-3"><div className="flex gap-2">
-                <button onClick={()=>resetEntry(e.id)} disabled={resetting===e.id} title="Reset score" className="text-blue-400 hover:text-blue-300 disabled:opacity-50"><RefreshCw size={14}/></button>
-                <button onClick={()=>removeEntry(e.id)} title="Remove entry" className="text-red-400 hover:text-red-300"><Trash2 size={14}/></button>
+                <button onClick={()=>resetEntry(e.id)} disabled={resetting===e.id} title="Reset score" className="text-blue-700 dark:text-blue-400 hover:text-blue-300 disabled:opacity-50"><RefreshCw size={14}/></button>
+                <button onClick={()=>removeEntry(e.id)} title="Remove entry" className="text-red-700 dark:text-red-400 hover:text-red-300"><Trash2 size={14}/></button>
               </div></td>
             </tr>
           ))}</tbody></table>

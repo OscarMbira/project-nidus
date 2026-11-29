@@ -269,7 +269,7 @@ export default function PMBoardMemberDashboard() {
                 to={withProject(doc.path)}
                 className="flex items-center gap-2 p-2 rounded hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
               >
-                <Briefcase className="h-4 w-4 text-gray-400" />
+                <Briefcase className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">{doc.name}</span>
               </Link>
             ))}
@@ -297,7 +297,7 @@ export default function PMBoardMemberDashboard() {
                 to={withProject(doc.path)}
                 className="flex items-center gap-2 p-2 rounded hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
               >
-                <FileText className="h-4 w-4 text-gray-400" />
+                <FileText className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">{doc.name}</span>
               </Link>
             ))}

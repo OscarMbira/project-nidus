@@ -100,7 +100,7 @@ export default function QualityActivityDetail({ activityIdentifier, onBack }) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center py-12">
-          <Activity className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <Activity className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             Activity Not Found
           </h3>

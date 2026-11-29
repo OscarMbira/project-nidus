@@ -434,7 +434,7 @@ export default function ProductStatusAccountView({ psaId, projectId }) {
 
             {linkedIssues.length === 0 && dependencies.length === 0 && (
               <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-                <AlertCircle className="w-16 h-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+                <AlertCircle className="w-16 h-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-500 dark:text-gray-400">No issues or dependencies linked</p>
               </div>
             )}

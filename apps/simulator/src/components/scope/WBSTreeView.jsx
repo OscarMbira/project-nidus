@@ -35,13 +35,13 @@ function Row({ node, byParent, depth, expanded, toggle, canEdit, onEdit, onDelet
         <span className="flex-1 font-medium text-gray-900 dark:text-gray-100">{node.title}</span>
         {canEdit && (
           <span className="flex gap-1">
-            <button type="button" className="rounded p-1 text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onAddChild(node)} title="Add child">
+            <button type="button" className="rounded p-1 text-blue-700 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onAddChild(node)} title="Add child">
               <Plus className="h-4 w-4" />
             </button>
-            <button type="button" className="rounded p-1 text-amber-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onEdit(node)} title="Edit">
+            <button type="button" className="rounded p-1 text-amber-700 dark:text-amber-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onEdit(node)} title="Edit">
               <Pencil className="h-4 w-4" />
             </button>
-            <button type="button" className="rounded p-1 text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onDelete(node)} title="Delete">
+            <button type="button" className="rounded p-1 text-red-700 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onDelete(node)} title="Delete">
               <Trash2 className="h-4 w-4" />
             </button>
           </span>

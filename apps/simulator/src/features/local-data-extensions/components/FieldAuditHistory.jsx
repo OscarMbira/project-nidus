@@ -31,7 +31,7 @@ export default function FieldAuditHistory({ platformDb, accountId }) {
       {rows.map((r) => (
         <li key={r.id} className="py-2 flex justify-between gap-4">
           <span className="text-gray-700 dark:text-gray-200">{r.action_type}</span>
-          <span className="text-gray-400 text-xs whitespace-nowrap">
+          <span className="text-gray-500 dark:text-gray-400 text-xs whitespace-nowrap">
             {r.created_at ? new Date(r.created_at).toLocaleString() : ''}
           </span>
         </li>

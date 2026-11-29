@@ -63,7 +63,7 @@ export default function BaselinesSection({ projectId, onCreate }) {
 
       {baselines.length === 0 ? (
         <div className="text-center py-8 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <Layers className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+          <Layers className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-2" />
           <p className="text-gray-500 dark:text-gray-400 mb-4">No baselines yet</p>
           {onCreate && (
             <button

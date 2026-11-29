@@ -50,7 +50,7 @@ export default function ResourceCoordinationView({ projects = [], resourceAlloca
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Resource Coordination
         </h3>
-        <Users className="h-5 w-5 text-gray-400" />
+        <Users className="h-5 w-5 text-gray-500 dark:text-gray-400" />
       </div>
 
       {/* Coordination Score */}
@@ -155,7 +155,7 @@ export default function ResourceCoordinationView({ projects = [], resourceAlloca
         </div>
       ) : (
         <div className="text-center py-6">
-          <AlertTriangle className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+          <AlertTriangle className="h-8 w-8 text-gray-500 dark:text-gray-400 mx-auto mb-2" />
           <p className="text-sm text-gray-500 dark:text-gray-400">
             No shared resources across projects
           </p>

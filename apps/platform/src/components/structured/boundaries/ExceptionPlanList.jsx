@@ -29,7 +29,7 @@ export default function ExceptionPlanList({ plans, onEdit, onRefresh, onAdd }) {
   if (!plans || plans.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-12 text-center">
-        <AlertTriangle className="h-16 w-16 text-gray-400 dark:text-gray-400 mx-auto mb-4" />
+        <AlertTriangle className="h-16 w-16 text-gray-500 dark:text-gray-400 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           No Exception Plans Yet
         </h3>
@@ -98,7 +98,7 @@ export default function ExceptionPlanList({ plans, onEdit, onRefresh, onAdd }) {
                       </span>
                       {plan.solution_approach && (
                         <>
-                          <span className="text-gray-400">•</span>
+                          <span className="text-gray-500 dark:text-gray-400">•</span>
                           <span className="capitalize">{plan.solution_approach.replace('-', ' ')}</span>
                         </>
                       )}
@@ -149,7 +149,7 @@ export default function ExceptionPlanList({ plans, onEdit, onRefresh, onAdd }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {plan.additional_time_required_days && (
                     <div className="flex items-center gap-2 text-sm">
-                      <Calendar className="h-4 w-4 text-gray-400" />
+                      <Calendar className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                       <span className="text-gray-600 dark:text-gray-400">Additional time:</span>
                       <span className="font-medium text-gray-900 dark:text-white">
                         {plan.additional_time_required_days} days
@@ -158,7 +158,7 @@ export default function ExceptionPlanList({ plans, onEdit, onRefresh, onAdd }) {
                   )}
                   {plan.additional_budget_required && (
                     <div className="flex items-center gap-2 text-sm">
-                      <DollarSign className="h-4 w-4 text-gray-400" />
+                      <DollarSign className="h-4 w-4 text-gray-500 dark:text-gray-400" />
                       <span className="text-gray-600 dark:text-gray-400">Additional budget:</span>
                       <span className="font-medium text-gray-900 dark:text-white">
                         ${parseFloat(plan.additional_budget_required).toLocaleString()}
