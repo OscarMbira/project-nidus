@@ -343,11 +343,11 @@ export default function TeamTimesheetsPage() {
         {/* Entries / Exceptions / Utilisation tabs */}
         <div className="flex items-center gap-1 mb-4 p-1 rounded-lg bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 w-fit">
           <button type="button" onClick={() => setTab('entries')}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'entries' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'entries' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
             Entries
           </button>
           <button type="button" onClick={() => setTab('exceptions')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'exceptions' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'exceptions' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
             Exceptions
             {teamExceptionCount > 0 && (
               <span className="inline-flex items-center justify-center h-4 min-w-[1rem] px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold">
@@ -356,15 +356,15 @@ export default function TeamTimesheetsPage() {
             )}
           </button>
           <button type="button" onClick={() => setTab('utilisation')}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'utilisation' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'utilisation' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
             Utilisation
           </button>
           <button type="button" onClick={() => setTab('grid')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'grid' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'grid' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
             <CalendarRange className="h-3.5 w-3.5" /> Weekly Grid
           </button>
           <button type="button" onClick={() => setTab('work_plan')}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'work_plan' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === 'work_plan' ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-700 dark:text-white dark:shadow-none' : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'}`}>
             Work Plan
           </button>
         </div>
@@ -378,7 +378,7 @@ export default function TeamTimesheetsPage() {
                 placeholder="Search…"
                 className="w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-3 py-2 text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:border-blue-500 focus:outline-none" />
             </div>
-            <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
+            <select aria-label="Filter by status" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
               className="rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none">
               <option value="">All statuses</option>
               <option value="submitted">Submitted</option>
@@ -397,7 +397,7 @@ export default function TeamTimesheetsPage() {
               </div>
             )}
             {!allLoading && teamExceptions.length === 0 && (
-              <div className="text-center py-16 text-gray-500 dark:text-slate-500">
+              <div className="text-center py-16 text-gray-500 dark:text-slate-400">
                 <AlertTriangle className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p>No exceptions for this team right now.</p>
               </div>
@@ -414,7 +414,7 @@ export default function TeamTimesheetsPage() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-3 text-xs">
                       <div>
-                        <p className="text-gray-500 dark:text-slate-500 mb-1">Overtime</p>
+                        <p className="text-gray-500 dark:text-slate-400 mb-1">Overtime</p>
                         {u.overtime.length === 0
                           ? <p className="text-gray-400 dark:text-slate-600">None</p>
                           : u.overtime.map(o => (
@@ -424,13 +424,13 @@ export default function TeamTimesheetsPage() {
                             ))}
                       </div>
                       <div>
-                        <p className="text-gray-500 dark:text-slate-500 mb-1">Missing entries</p>
+                        <p className="text-gray-500 dark:text-slate-400 mb-1">Missing entries</p>
                         {u.missing.length === 0
                           ? <p className="text-gray-400 dark:text-slate-600">None</p>
                           : <p className="text-gray-700 dark:text-slate-300">{u.missing.length} day(s) in last 14 days</p>}
                       </div>
                       <div>
-                        <p className="text-gray-500 dark:text-slate-500 mb-1">Rejected</p>
+                        <p className="text-gray-500 dark:text-slate-400 mb-1">Rejected</p>
                         {u.rejected.length === 0
                           ? <p className="text-gray-400 dark:text-slate-600">None</p>
                           : u.rejected.map(r => (
@@ -453,7 +453,7 @@ export default function TeamTimesheetsPage() {
               </div>
             )}
             {!allLoading && teamUtilisation.length === 0 && (
-              <div className="text-center py-16 text-gray-500 dark:text-slate-500">
+              <div className="text-center py-16 text-gray-500 dark:text-slate-400">
                 <Gauge className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p>No logged hours this month yet.</p>
               </div>
@@ -496,7 +496,7 @@ export default function TeamTimesheetsPage() {
         )}
 
         {tab === 'entries' && !loading && filtered.length === 0 && (
-          <div className="text-center py-16 text-gray-500 dark:text-slate-500">
+          <div className="text-center py-16 text-gray-500 dark:text-slate-400">
             <Clock className="h-10 w-10 mx-auto mb-3 opacity-40" />
             <p>No timesheet entries found.</p>
           </div>

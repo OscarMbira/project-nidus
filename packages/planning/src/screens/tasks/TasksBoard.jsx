@@ -196,7 +196,7 @@ const DroppableStatusColumn = memo(function DroppableStatusColumn({
             />
           ))}
           {tasks.length === 0 && (
-            <div className="text-center py-8 text-gray-500 dark:text-gray-400 text-sm">
+            <div className="text-center py-8 text-gray-600 dark:text-gray-400 text-sm">
               {tasksLoading ? 'Loading…' : 'Drop tasks here'}
             </div>
           )}
@@ -544,7 +544,7 @@ export default function TasksBoard({ embedded = false }) {
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
       >
-        <div className={`flex gap-4 overflow-x-auto pb-4 ${tasksLoading ? 'opacity-70' : ''}`}>
+        <div tabIndex={0} role="region" aria-label="Task board columns" className={`flex gap-4 overflow-x-auto pb-4 ${tasksLoading ? 'opacity-70' : ''}`}>
           {taskStatuses.map((status) => (
             <DroppableStatusColumn
               key={status.id}

@@ -17,6 +17,7 @@ import RowNumberBadge from '@nidus/ui/RowNumberBadge';
 import { useSortableTable } from '@nidus/shared/hooks/useSortableTable';
 import { useViewMode } from '@nidus/shared/hooks/useViewMode';
 import ViewToggle from '@nidus/ui/ViewToggle';
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 
 const TASK_COLUMNS = [
   { key: 'task_name', label: 'Task' },
@@ -320,7 +321,7 @@ export default function Tasks() {
         {/* Filters */}
         <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <select
+            <select aria-label="Filter by status"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
@@ -334,7 +335,7 @@ export default function Tasks() {
             </select>
           </div>
           <div>
-            <select
+            <select aria-label="Filter by project"
               value={filterProject || 'all'}
               onChange={(e) => {
                 userChangedFilter.current = true;
@@ -405,8 +406,8 @@ export default function Tasks() {
                 <div className="flex flex-wrap gap-2 mb-4">
                   {task.task_statuses && (
                     <span
-                      className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
-                      style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
+                      className="px-2 py-1 text-xs rounded text-white"
+                      style={{ backgroundColor: readableBackground(task.task_statuses.status_color || '#6B7280') }}
                     >
                       {task.task_statuses.status_name}
                     </span>
@@ -510,8 +511,8 @@ export default function Tasks() {
                       <td className="px-6 py-4">
                         {task.task_statuses && (
                           <span
-                            className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
-                            style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
+                            className="px-2 py-1 text-xs rounded text-white"
+                            style={{ backgroundColor: readableBackground(task.task_statuses.status_color || '#6B7280') }}
                           >
                             {task.task_statuses.status_name}
                           </span>

@@ -193,7 +193,7 @@ export default function QualityReviews() {
             <label data-help="exempt" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Filter by Project
             </label>
-            <select
+            <select aria-label="Project"
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -216,7 +216,7 @@ export default function QualityReviews() {
               className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
             />
           </div>
-          <select
+          <select aria-label="Filter by review status"
             value={filters.review_status || ''}
             onChange={(e) => setFilters({ ...filters, review_status: e.target.value })}
             className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
@@ -255,25 +255,25 @@ export default function QualityReviews() {
               <thead className="bg-gray-50 dark:bg-gray-700">
                 <tr>
                 <TableRowNumberHeader className="!normal-case" />
-                  <th className="w-[20%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[20%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Review
                   </th>
-                  <th className="w-[10%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[10%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Type
                   </th>
-                  <th className="w-[16%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[16%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Product/Deliverable
                   </th>
-                  <th className="w-[14%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[14%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Planned Date
                   </th>
-                  <th className="w-[12%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[12%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="w-[10%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[10%] px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Score
                   </th>
-                  <th className="w-[11%] px-3 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th className="w-[11%] px-3 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
@@ -288,12 +288,12 @@ export default function QualityReviews() {
                           {review.review_title}
                         </div>
                         {review.review_reference && (
-                          <div className="text-sm text-gray-500 dark:text-gray-400 truncate" title={review.review_reference}>
+                          <div className="text-sm text-gray-600 dark:text-gray-300 truncate" title={review.review_reference}>
                             {review.review_reference}
                           </div>
                         )}
                         {review.project && (
-                          <div className="text-xs text-gray-500 dark:text-gray-400 mt-1 truncate" title={review.project.project_name}>
+                          <div className="text-xs text-gray-600 dark:text-gray-300 mt-1 truncate" title={review.project.project_name}>
                             {review.project.project_name}
                           </div>
                         )}
@@ -310,10 +310,10 @@ export default function QualityReviews() {
                           {review.quality_register.product_name}
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-500 dark:text-gray-400">N/A</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-300">N/A</span>
                       )}
                     </td>
-                    <td className="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                    <td className="px-3 py-4 text-sm text-gray-600 dark:text-gray-300">
                       {review.planned_date ? (
                         <div className="flex items-center gap-1 whitespace-nowrap">
                           <Calendar className="h-3 w-3" />
@@ -323,7 +323,7 @@ export default function QualityReviews() {
                         'Not scheduled'
                       )}
                       {review.planned_duration_minutes && (
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <div className="text-xs text-gray-600 dark:text-gray-300 mt-1">
                           {review.planned_duration_minutes} min
                         </div>
                       )}
@@ -345,10 +345,10 @@ export default function QualityReviews() {
                           {Math.round(review.overall_score)}%
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-500 dark:text-gray-400">Not scored</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-300">Not scored</span>
                       )}
                       {review.issues_found_count > 0 && (
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <div className="text-xs text-gray-600 dark:text-gray-300 mt-1">
                           {review.issues_found_count} issues
                         </div>
                       )}

@@ -246,10 +246,10 @@ function ChartWidget({ widget }) {
     <div className="h-64 flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded">
       <div className="text-center">
         <BarChart3 className="h-12 w-12 text-gray-500 dark:text-gray-400 mx-auto mb-2" />
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-sm text-gray-600 dark:text-gray-300">
           {config.chartType || 'Chart'} Widget
         </p>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+        <p className="text-xs text-gray-600 dark:text-gray-300 mt-1">
           Chart visualization coming soon
         </p>
       </div>

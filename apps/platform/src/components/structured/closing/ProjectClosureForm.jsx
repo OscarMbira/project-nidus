@@ -408,10 +408,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <FieldLabelWithHelp helpKey="public.project_closures.closure_type" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
+                <FieldLabelWithHelp htmlFor="project-closure-form-closure-type" helpKey="public.project_closures.closure_type" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
                   Closure Type *
                 </FieldLabelWithHelp>
                 <select
+                  id="project-closure-form-closure-type"
                   value={formData.closure_type}
                   onChange={(e) => setFormData({ ...formData, closure_type: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -424,10 +425,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.project_closures.closure_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
+                <FieldLabelWithHelp htmlFor="project-closure-form-closure-status" helpKey="public.project_closures.closure_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
                   Closure Status *
                 </FieldLabelWithHelp>
                 <select
+                  id="project-closure-form-closure-status"
                   value={formData.closure_status}
                   onChange={(e) => setFormData({ ...formData, closure_status: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -443,10 +445,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <FieldLabelWithHelp helpKey="public.project_closures.closure_phase" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
+                <FieldLabelWithHelp htmlFor="project-closure-form-closure-phase" helpKey="public.project_closures.closure_phase" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
                   Closure Phase *
                 </FieldLabelWithHelp>
                 <select
+                  id="project-closure-form-closure-phase"
                   value={formData.closure_phase}
                   onChange={(e) => setFormData({ ...formData, closure_phase: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -460,10 +463,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.project_closures.project_board_id" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" listOptions={false}>
+                <FieldLabelWithHelp htmlFor="project-closure-form-project-board-id" helpKey="public.project_closures.project_board_id" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" listOptions={false}>
                   Project Board
                 </FieldLabelWithHelp>
                 <select
+                  id="project-closure-form-project-board-id"
                   value={formData.project_board_id}
                   onChange={(e) => setFormData({ ...formData, project_board_id: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -520,8 +524,9 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
         return (
           <div className="space-y-6">
             <div>
-              <FieldLabelWithHelp helpKey="public.project_closures.project_success_rating" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Project Success Rating</FieldLabelWithHelp>
+              <FieldLabelWithHelp htmlFor="project-closure-form-project-success-rating" helpKey="public.project_closures.project_success_rating" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Project Success Rating</FieldLabelWithHelp>
               <select
+                  id="project-closure-form-project-success-rating"
                 value={formData.project_success_rating}
                 onChange={(e) => setFormData({ ...formData, project_success_rating: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
@@ -564,10 +569,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
         return (
           <div className="space-y-6">
             <div>
-              <FieldLabelWithHelp helpKey="public.project_closures.benefits_transition_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+              <FieldLabelWithHelp htmlFor="project-closure-form-benefits-transition-status" helpKey="public.project_closures.benefits_transition_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
                 Benefits Transition Status
               </FieldLabelWithHelp>
               <select
+                  id="project-closure-form-benefits-transition-status"
                 value={formData.benefits_transition_status}
                 onChange={(e) => setFormData({ ...formData, benefits_transition_status: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -683,10 +689,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
         return (
           <div className="space-y-6">
             <div>
-              <FieldLabelWithHelp helpKey="public.project_closures.resource_release_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
+              <FieldLabelWithHelp htmlFor="project-closure-form-resource-release-status" helpKey="public.project_closures.resource_release_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
                 Resource Release Status *
               </FieldLabelWithHelp>
               <select
+                  id="project-closure-form-resource-release-status"
                 value={formData.resource_release_status}
                 onChange={(e) => setFormData({ ...formData, resource_release_status: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -700,10 +707,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
             </div>
 
             <div>
-              <FieldLabelWithHelp helpKey="public.project_closures.stakeholder_acceptance" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
+              <FieldLabelWithHelp htmlFor="project-closure-form-stakeholder-acceptance" helpKey="public.project_closures.stakeholder_acceptance" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block" required>
                 Stakeholder Acceptance *
               </FieldLabelWithHelp>
               <select
+                  id="project-closure-form-stakeholder-acceptance"
                 value={formData.stakeholder_acceptance}
                 onChange={(e) => setFormData({ ...formData, stakeholder_acceptance: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
@@ -759,8 +767,9 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
               </div>
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="public.project_closures.outstanding_resource_commitments" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Outstanding Resource Commitments</FieldLabelWithHelp>
+              <FieldLabelWithHelp htmlFor="project-closure-form-outstanding-resource-commitments" helpKey="public.project_closures.outstanding_resource_commitments" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Outstanding Resource Commitments</FieldLabelWithHelp>
               <textarea
+                  id="project-closure-form-outstanding-resource-commitments"
                 rows={3}
                 value={formData.outstanding_resource_commitments}
                 onChange={(e) => setFormData({ ...formData, outstanding_resource_commitments: e.target.value })}
@@ -830,8 +839,9 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
               />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="public.project_closures.special_considerations" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Special Considerations</FieldLabelWithHelp>
+              <FieldLabelWithHelp htmlFor="project-closure-form-special-considerations" helpKey="public.project_closures.special_considerations" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Special Considerations</FieldLabelWithHelp>
               <textarea
+                  id="project-closure-form-special-considerations"
                 rows={3}
                 value={formData.special_considerations}
                 onChange={(e) => setFormData({ ...formData, special_considerations: e.target.value })}
@@ -930,10 +940,11 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <FieldLabelWithHelp helpKey="public.project_closures.deliverables_acceptance_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                <FieldLabelWithHelp htmlFor="project-closure-form-deliverables-acceptance-status" helpKey="public.project_closures.deliverables_acceptance_status" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
                   Deliverables Acceptance Status
                 </FieldLabelWithHelp>
                 <select
+                  id="project-closure-form-deliverables-acceptance-status"
                   value={formData.deliverables_acceptance_status}
                   onChange={(e) => setFormData({ ...formData, deliverables_acceptance_status: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"

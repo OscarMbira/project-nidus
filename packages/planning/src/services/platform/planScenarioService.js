@@ -3,10 +3,14 @@
  */
 
 import { platformDb } from '@nidus/supabase'
+import { resolveProjectIdFromRouteSegment } from '@nidus/shared/utils/projectRouteParam'
 
 const SCENARIO_SELECT = '*, plan_scenario_task_snapshots(*)'
 
-export async function getScenarios(projectId) {
+export async function getScenarios(projectIdOrCode) {
+  // ?projectId= may carry the project code (rule 16.1); plan_scenarios.project_id is the UUID.
+  const projectId = await resolveProjectIdFromRouteSegment(projectIdOrCode)
+  if (!projectId) return []
   const { data, error } = await platformDb
     .from('plan_scenarios')
     .select('*')

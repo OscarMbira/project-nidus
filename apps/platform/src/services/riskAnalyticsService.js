@@ -88,7 +88,7 @@ export async function getRiskExposure(projectId) {
       .select('id')
       .eq('project_id', projectId)
       .eq('is_deleted', false)
-      .single();
+      .maybeSingle();
 
     if (!register) {
       return { success: true, data: { total_exposure: 0, threats_exposure: 0, opportunities_exposure: 0 } };
@@ -151,7 +151,7 @@ export async function getRisksByCategory(projectId) {
       .select('id')
       .eq('project_id', projectId)
       .eq('is_deleted', false)
-      .single();
+      .maybeSingle();
 
     if (!register) {
       return { success: true, data: [] };
@@ -193,7 +193,7 @@ export async function getResponseEffectiveness(projectId) {
       .select('id')
       .eq('project_id', projectId)
       .eq('is_deleted', false)
-      .single();
+      .maybeSingle();
 
     if (!register) {
       return { success: true, data: null };

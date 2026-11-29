@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { platformDb, simDb } from '@nidus/supabase'
 import { getMyProjects } from '../../services/projectService'
@@ -57,6 +57,7 @@ function projectOptionValue(p) {
  */
 export default function PlanningProjectBar({ isSim = false, autoSelectSingle = false, anyRole = false }) {
   const [searchParams, setSearchParams] = useSearchParams()
+  const selectId = useId()
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(null)
@@ -178,10 +179,11 @@ export default function PlanningProjectBar({ isSim = false, autoSelectSingle = f
   return (
     <div className="mb-6 flex flex-col gap-2">
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <label data-help="exempt" className="text-sm font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">
+        <label data-help="exempt" htmlFor={selectId} className="text-sm font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">
           {isSim ? 'Practice Project' : 'Project'}
         </label>
         <select
+          id={selectId}
           value={selectedValue}
           onChange={onChange}
           disabled={loading || (!loading && projects.length === 0)}

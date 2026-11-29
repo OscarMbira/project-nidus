@@ -144,7 +144,7 @@ export default function Resources() {
               className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
             />
           </div>
-          <select
+          <select aria-label="Filter by resource type"
             value={filters.resource_type}
             onChange={(e) => setFilters({ ...filters, resource_type: e.target.value })}
             className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
@@ -155,7 +155,7 @@ export default function Resources() {
             <option value="facility">Facility</option>
             <option value="other">Other</option>
           </select>
-          <select
+          <select aria-label="Filter by status"
             value={filters.is_active}
             onChange={(e) => setFilters({ ...filters, is_active: e.target.value })}
             className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
@@ -164,7 +164,7 @@ export default function Resources() {
             <option value="true">Active</option>
             <option value="false">Inactive</option>
           </select>
-          <select
+          <select aria-label="Filter by availability"
             value={filters.is_available}
             onChange={(e) => setFilters({ ...filters, is_available: e.target.value })}
             className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"

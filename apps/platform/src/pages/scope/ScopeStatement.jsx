@@ -382,8 +382,9 @@ function ScopeStatementBody() {
                   ['product_scope_description', 'Product scope description'],
                 ].map(([k, lab]) => (
                   <div key={k}>
-                    <FieldLabelWithHelp helpKey={`public.scope_statements.${k}`} className="mb-1 block text-xs text-gray-600 dark:text-gray-400">{lab}</FieldLabelWithHelp>
+                    <FieldLabelWithHelp htmlFor={`scope-statement-${k}`} helpKey={`public.scope_statements.${k}`} className="mb-1 block text-xs text-gray-600 dark:text-gray-400">{lab}</FieldLabelWithHelp>
                     <textarea
+                  id={`scope-statement-${k}`}
                       value={form[k]}
                       onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))}
                       disabled={!canEdit}
@@ -503,8 +504,9 @@ function ScopeStatementBody() {
             <div className="mt-4 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.scope_statements.status" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Status</FieldLabelWithHelp>
+                  <FieldLabelWithHelp htmlFor="scope-statement-status" helpKey="public.scope_statements.status" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Status</FieldLabelWithHelp>
                   <select
+                  id="scope-statement-status"
                     value={form.status}
                     onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
                     disabled={!canEdit}

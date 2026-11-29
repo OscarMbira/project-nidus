@@ -67,7 +67,7 @@ export default function StageGateList() {
         </div>
         <button
           onClick={() => navigate('/platform/stage-gates/create')}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
         >
           <Plus size={15} /> New Stage Gate
         </button>

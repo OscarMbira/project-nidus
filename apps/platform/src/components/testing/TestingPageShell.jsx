@@ -52,7 +52,7 @@ export default function TestingPageShell({ title, subtitle, children }) {
               <ChevronLeft className="h-5 w-5" />
             </button>
             <div>
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                 <FlaskConical className="h-5 w-5" />
                 <span className="text-xs font-semibold uppercase tracking-wide">Testing &amp; QA</span>
               </div>

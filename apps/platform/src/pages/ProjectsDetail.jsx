@@ -1,3 +1,4 @@
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { platformDb } from '@nidus/supabase'
@@ -489,8 +490,8 @@ export default function ProjectsDetail() {
             />
             {project.project_statuses && (
               <span
-                className="px-3 py-1 text-sm rounded text-gray-900 dark:text-white"
-                style={{ backgroundColor: project.project_statuses.status_color || '#6B7280' }}
+                className="px-3 py-1 text-sm rounded text-white"
+                style={{ backgroundColor: readableBackground(project.project_statuses.status_color || '#6B7280') }}
               >
                 {project.project_statuses.status_name}
               </span>

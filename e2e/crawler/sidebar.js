@@ -40,6 +40,8 @@ export const pageKey = (href, origin) => {
 export async function collectSidebarLinks(page, { maxClicks = 400 } = {}) {
   const nav = page.locator(NAV)
   await nav.waitFor({ state: 'visible', timeout: 30_000 })
+  // The menu loads from the database after the sidebar frame appears: wait for its first page link.
+  await nav.locator('a[href]:not([href="#"])').first().waitFor({ state: 'attached', timeout: 30_000 }).catch(() => {})
   const origin = new URL(page.url()).origin
   const links = new Map()
   const clicked = new Set()

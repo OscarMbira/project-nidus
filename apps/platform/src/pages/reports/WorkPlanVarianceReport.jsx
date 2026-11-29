@@ -142,12 +142,12 @@ export default function WorkPlanVarianceReport() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => handleStep(-1)}
+          <button type="button" onClick={() => handleStep(-1)} aria-label="Previous period"
             className="p-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
             <ChevronLeft className="h-4 w-4" />
           </button>
           <span className="text-sm font-medium min-w-[180px] text-center">{periodLabel}</span>
-          <button type="button" onClick={() => handleStep(1)}
+          <button type="button" onClick={() => handleStep(1)} aria-label="Next period"
             className="p-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
             <ChevronRight className="h-4 w-4" />
           </button>

@@ -283,7 +283,7 @@ function EmailSettingsBody() {
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Configure Resend or SMTP for invitations, organisation verification, and other transactional emails.
               Map per–project-type senders in{' '}
-              <Link to="/platform/admin/email-sender-profiles" className="text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+              <Link to="/platform/admin/email-sender-profiles" className="text-blue-700 dark:text-blue-400 underline hover:no-underline inline-flex items-center gap-1">
                 <AtSign className="w-3.5 h-3.5" />
                 Sender Profiles
               </Link>
@@ -335,8 +335,8 @@ function EmailSettingsBody() {
                 <Zap className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                 <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">Resend API</h2>
               </div>
-              <div className="bg-blue-100 dark:bg-blue-900/20 border border-blue-800/50 rounded-lg p-3 text-xs text-blue-200 space-y-1">
-                <p className="font-medium text-blue-100">Verified domain: {RESEND_DEFAULT_FROM_DOMAIN}</p>
+              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50 rounded-lg p-3 text-xs text-blue-800 dark:text-blue-200 space-y-1">
+                <p className="font-medium text-blue-900 dark:text-blue-100">Verified domain: {RESEND_DEFAULT_FROM_DOMAIN}</p>
                 <p>Use a From address on this domain (e.g. {RESEND_DEFAULT_FROM_EMAIL}). Emails are sent via the Supabase <code className="text-blue-700 dark:text-blue-300">send-email</code> Edge Function.</p>
               </div>
               <div className="space-y-1">

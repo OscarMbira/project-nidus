@@ -69,7 +69,7 @@ export default function ProgrammeEVMLandingPage() {
           Roll up earned-value metrics for projects within a programme. Select a programme to view project-level EVM
           snapshots.
         </p>
-        <select
+        <select aria-label="Programme"
           value={selected || ''}
           onChange={(e) => setSelected(e.target.value || null)}
           className="rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm max-w-md"

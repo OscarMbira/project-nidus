@@ -29,7 +29,7 @@ const TABS = [
 function Tabs({ scheduleOnly }) {
   const tabs = scheduleOnly ? TABS.filter((t) => t.to !== 'exposure') : TABS
   return (
-    <div className="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700 mb-4" role="tablist" aria-label="Risk analysis sections">
+    <nav className="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700 mb-4" aria-label="Risk analysis sections">
       {tabs.map((tab) => (
         <NavLink
           key={tab.label}
@@ -41,7 +41,7 @@ function Tabs({ scheduleOnly }) {
           {tab.label}
         </NavLink>
       ))}
-    </div>
+    </nav>
   )
 }
 

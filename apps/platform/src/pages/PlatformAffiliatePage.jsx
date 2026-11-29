@@ -62,7 +62,7 @@ export default function PlatformAffiliatePage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       <PlatformHeader />
 
-      <section className="relative text-gray-900 dark:text-white py-20 md:py-28" style={{ background: 'linear-gradient(135deg, #457B9D 0%, #1D3557 100%)' }}>
+      <section className="relative text-white py-20 md:py-28" style={{ background: 'linear-gradient(135deg, #457B9D 0%, #1D3557 100%)' }}>
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Earn with Every Referral</h1>
           <p className="text-xl opacity-95">Join the Nidus Platform Affiliate Program and earn commission when your audience subscribes.</p>

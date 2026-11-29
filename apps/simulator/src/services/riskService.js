@@ -19,7 +19,7 @@ export async function getRisksByProject(projectId, filters = {}) {
       .select('id')
       .eq('project_id', projectId)
       .eq('is_deleted', false)
-      .single();
+      .maybeSingle();
 
     if (!register) {
       return { success: true, data: [] };

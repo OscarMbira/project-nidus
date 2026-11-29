@@ -60,7 +60,7 @@ export default function ScenarioList() {
                 )}
               </li>
             ))}
-            {rows.length === 0 && <p className="text-gray-500 dark:text-gray-400 text-sm">No scenarios yet.</p>}
+            {rows.length === 0 && <li className="text-gray-500 dark:text-gray-400 text-sm">No scenarios yet.</li>}
           </ul>
         )}
       </div>

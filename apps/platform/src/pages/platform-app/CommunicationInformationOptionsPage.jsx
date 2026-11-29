@@ -165,7 +165,7 @@ export default function CommunicationInformationOptionsPage() {
           placeholder="Search names or codes"
           className="w-full max-w-md rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
         />
-        <select
+        <select aria-label="Filter by kind"
           value={kind}
           onChange={(event) => setKind(event.target.value)}
           className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"

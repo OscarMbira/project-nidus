@@ -721,7 +721,7 @@ export default function OrganisationalTemplatesPage({ listVariant = 'organisatio
           />
         </div>
         {!isProjectOwnList && (
-          <select
+          <select aria-label="Filter by tier"
             className="rounded border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
             value={tierFilter}
             onChange={(e) => setTierFilter(e.target.value)}
@@ -733,7 +733,7 @@ export default function OrganisationalTemplatesPage({ listVariant = 'organisatio
           </select>
         )}
         {!domainGroup && (
-          <select
+          <select aria-label="Filter by domain"
             className="rounded border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
             value={domainFilter}
             onChange={(e) => setDomainFilter(e.target.value)}
@@ -748,7 +748,7 @@ export default function OrganisationalTemplatesPage({ listVariant = 'organisatio
             <option value="opa">OPA</option>
           </select>
         )}
-        <select
+        <select aria-label="Filter by methodology"
           className="rounded border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
           value={methodologyFilter}
           onChange={(e) => setMethodologyFilter(e.target.value)}

@@ -120,7 +120,7 @@ export default function PWAInstallPrompt() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-[26rem] z-50 animate-slide-up">
-      <div className="bg-gray-800 dark:bg-gray-900 rounded-lg shadow-lg border border-gray-700 p-4 text-gray-100">
+      <div className="bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4 text-gray-900 dark:text-gray-100">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0">
             <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center border border-blue-700/50">

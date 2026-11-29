@@ -126,6 +126,39 @@ build. Owner actions: rotate the service key if any build made before the fix wa
   amber/emerald/sky-600 under white text.
 - F10 *for PS-01 to confirm:* the Create Project wizard always saves funding_source empty, but readiness requires
   it; the budget currency list is hard-coded (USD/EUR/GBP/ZWL/ZAR) instead of the organisation's regional settings.
+- F11 *defect, fixed (SQL v1616 + check v1617, run 2026-11-29; owner add / update OK, Team Member refused 403):* the Account Owner cannot add a project member — `POST project_memberships`
+  → 500 "infinite recursion detected in policy for relation project_memberships". The app's Add Team Member and
+  Assign Project Manager save the same way. Until fixed, provisioning writes the baseline memberships with the
+  service key and logs "FINDING F11" on every run; PS-01 tests the screen itself. Owner chose the fix: SQL v1616
+  (one SECURITY DEFINER helper `auth_user_can_manage_project_members`, row_security off; same permissions) and the
+  read-only check v1617. Raised separately: the kept v108 "own row" rule lets any signed-in user add
+  themself to any project with any role, and v179's PMO Admin rule is not limited to the admin's organisation.
+- F12 *test setup, fixed:* the baseline project's team was only in `user_roles`; the app lists a person's projects
+  from `project_memberships` + `projects.project_manager_user_id`, so the PM / Team Member had no project (PM sidebar
+  19 pages → 146; Team Member 7 → 26).
+- F13 *regression from the theme sweep, fixed:* 35 elements whose background is an inline style (status badges,
+  sidebar badges, branding preview, request-demo / affiliate pages) had white text turned dark; restored, and
+  database status colours are darkened under white text (`readableBackground`).
+- F14 *crawler, fixed:* in Firefox the sidebar was read before its menu loaded from the database; the crawler now
+  waits for the first page link and reads once more if empty. Firefox's cancelled downloads (NS_BINDING_ABORTED) on
+  the sign-in redirect count as temporary.
+- F15 *security, fixed (SQL v1618, run 2026-11-30; owner / PM add + update OK; outsider self-add, member self-promote and member adding others refused):* found while fixing F11 and confirmed live 2026-11-30 —
+  a Portfolio Manager outside the project could add themself as its Project Manager (v108 own-row rule), and the
+  Team Member could promote themself to Project Manager (v106 `self_update`). Also v179 / v556 PMO Admin rules
+  were not limited to the admin's own organisation. Owner asked to tighten both. v1618 removes the own-row rule and
+  `self_update` (invitation acceptance runs in `accept_project_invitation()`, SECURITY DEFINER), and adds
+  `auth_user_is_pmo_admin_of_project()` so admin roles count only in their own organisation (all 6 current admins
+  belong to one). Check: scratchpad probe `f11b-probe.mjs` — owner add / update OK, the three self / outsider
+  writes refused.
+- F16 *defects, fixed (crawl PM / Team Member, 2026-11-29 run):* Risk Register / Status / Executive reports
+  requested the register with `.single()` → 406 when a project has none (now `.maybeSingle()`, both apps);
+  Scenario Planning queried `plan_scenarios` with the project code → 400 (now resolved to the id); dark table
+  headers (gray-400 on gray-700) in 65 files, "Testing & QA" label, Teams tab, planning Project picker label.
+- F17 *defect, owner decision:* Acceptance (`/platform/ppd/acceptance`) creates the product description on open;
+  `project_product_descriptions` INSERT (v178) allows only `user_projects` owner / admin and PMO Admin, so the
+  Project Manager gets 403.
+- Watch: short bursts of 500 / statement timeouts (57014) right after the reset (project_memberships, projects,
+  work_packages, milestones) — the same queries take 0.25–0.45 s when replayed.
 - Known, not mine: `aiInsightsService.test.js › getOrgInsightsEnabled` already failed before these changes.
 
 ### S3 — PS-01 Example Freight (tracer bullet for the scenario helpers)

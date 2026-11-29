@@ -247,7 +247,7 @@ export default function RaciMatrixEditor() {
                   <tr>
                     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase sticky left-0 bg-gray-50 dark:bg-gray-700">Deliverable</th>
                     {members.map((m) => (
-                      <th key={m.authUserId} className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">{m.fullName}</th>
+                      <th key={m.authUserId} className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 whitespace-nowrap">{m.fullName}</th>
                     ))}
                     <th className="px-3 py-3" />
                   </tr>

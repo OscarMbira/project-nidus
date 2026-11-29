@@ -160,7 +160,16 @@ select:disabled {
 }
 
 .dark .react-calendar__month-view__days__day--weekend {
-  color: #f87171;
+  color: #fca5a5;
+}
+
+/* v1360: days of the next / previous month — readable in both themes (WCAG AA) */
+.react-calendar__month-view__days__day--neighboringMonth {
+  color: #6b7280;
+}
+
+.dark .react-calendar__month-view__days__day--neighboringMonth {
+  color: #9ca3af;
 }
 
 .react-calendar__tile {

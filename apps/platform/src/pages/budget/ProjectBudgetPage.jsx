@@ -223,7 +223,7 @@ function ProjectBudgetPageBody() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-6">
       <div className="max-w-5xl mx-auto space-y-4">
         <div className="flex items-center gap-3">
-          <Link to={`/platform/projects/${projectId}`} className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800">
+          <Link to={`/platform/projects/${projectId}`} aria-label="Back to project" title="Back to project" className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div>
@@ -370,7 +370,7 @@ function ProjectBudgetPageBody() {
                   currency={project?.budget_currency}
                   min={0}
                 />
-                <select
+                <select aria-label="Funding source"
                   value={newLine.funding_source_id}
                   onChange={(e) => setNewLine({ ...newLine, funding_source_id: e.target.value })}
                   className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-950 px-3 py-2 text-sm"

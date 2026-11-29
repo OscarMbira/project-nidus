@@ -204,7 +204,7 @@ export function EntityHoldQueue({
   // Render loading state
   if (loading) {
     return (
-      <div className={`bg-gray-800 rounded-xl border border-gray-700 ${className}`}>
+      <div className={`bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 ${className}`}>
         <div className="p-6">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-gray-100 dark:bg-gray-700 rounded w-1/3" />
@@ -221,7 +221,7 @@ export function EntityHoldQueue({
   }
 
   return (
-    <div className={`bg-gray-800 rounded-xl border border-gray-700 ${className}`}>
+    <div className={`bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 ${className}`}>
       {/* Header */}
       <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
@@ -238,7 +238,7 @@ export function EntityHoldQueue({
           </div>
           <button
             onClick={loadDrafts}
-            className="p-2 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
             title="Refresh"
           >
             <RefreshCw className="w-5 h-5" />
@@ -268,8 +268,8 @@ export function EntityHoldQueue({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search drafts..."
-                className="w-full pl-10 pr-4 py-2 bg-gray-900 border border-gray-600 rounded-lg
-                  text-white placeholder-gray-500
+                className="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg
+                  text-gray-900 dark:text-white placeholder-gray-500
                   focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
               />
             </div>
@@ -279,10 +279,11 @@ export function EntityHoldQueue({
             <div className="flex items-center gap-2">
               <Filter className="w-4 h-4 text-gray-600 dark:text-gray-400" />
               <select
+                aria-label="Filter drafts by status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg
-                  text-white text-sm
+                className="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg
+                  text-gray-900 dark:text-white text-sm
                   focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="active">Active</option>

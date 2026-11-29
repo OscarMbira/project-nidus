@@ -156,7 +156,7 @@ export default function MethodologyDashboard() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <div
-            className="w-12 h-12 rounded-lg flex items-center justify-center text-gray-900 dark:text-white text-2xl"
+            className="w-12 h-12 rounded-lg flex items-center justify-center text-white text-2xl"
             style={{ backgroundColor: methodology.methodology_color || '#3B82F6' }}
           >
             {methodology.methodology_icon || '📊'}

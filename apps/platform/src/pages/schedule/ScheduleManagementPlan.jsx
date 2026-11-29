@@ -170,8 +170,9 @@ function ScheduleManagementPlanBody() {
           ['schedule_model_maintenance', 'Schedule model maintenance'],
         ].map(([k, lab]) => (
           <div key={k}>
-            <FieldLabelWithHelp helpKey={`public.schedule_management_plans.${k}`} className="mb-1 block text-xs text-gray-600 dark:text-gray-400">{lab}</FieldLabelWithHelp>
+            <FieldLabelWithHelp htmlFor={`schedule-management-plan-${k}`} helpKey={`public.schedule_management_plans.${k}`} className="mb-1 block text-xs text-gray-600 dark:text-gray-400">{lab}</FieldLabelWithHelp>
             <textarea
+                  id={`schedule-management-plan-${k}`}
               value={form[k]}
               onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))}
               disabled={!canEdit}
@@ -181,8 +182,9 @@ function ScheduleManagementPlanBody() {
           </div>
         ))}
         <div>
-          <FieldLabelWithHelp helpKey="public.schedule_management_plans.control_thresholds_json" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Control thresholds (JSON)</FieldLabelWithHelp>
+          <FieldLabelWithHelp htmlFor="schedule-management-plan-control-thresholds-json" helpKey="public.schedule_management_plans.control_thresholds_json" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Control thresholds (JSON)</FieldLabelWithHelp>
           <textarea
+                  id="schedule-management-plan-control-thresholds-json"
             value={form.control_thresholds_json}
             onChange={(e) => setForm((f) => ({ ...f, control_thresholds_json: e.target.value }))}
             disabled={!canEdit}
@@ -191,8 +193,9 @@ function ScheduleManagementPlanBody() {
           />
         </div>
         <div>
-          <FieldLabelWithHelp helpKey="public.schedule_management_plans.variance_thresholds_json" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Variance thresholds (JSON)</FieldLabelWithHelp>
+          <FieldLabelWithHelp htmlFor="schedule-management-plan-variance-thresholds-json" helpKey="public.schedule_management_plans.variance_thresholds_json" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Variance thresholds (JSON)</FieldLabelWithHelp>
           <textarea
+                  id="schedule-management-plan-variance-thresholds-json"
             value={form.variance_thresholds_json}
             onChange={(e) => setForm((f) => ({ ...f, variance_thresholds_json: e.target.value }))}
             disabled={!canEdit}
@@ -202,8 +205,9 @@ function ScheduleManagementPlanBody() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <FieldLabelWithHelp helpKey="public.schedule_management_plans.status" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Status</FieldLabelWithHelp>
+            <FieldLabelWithHelp htmlFor="schedule-management-plan-status" helpKey="public.schedule_management_plans.status" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Status</FieldLabelWithHelp>
             <select
+                  id="schedule-management-plan-status"
               value={form.status}
               onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
               disabled={!canEdit}

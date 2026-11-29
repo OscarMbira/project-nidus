@@ -61,7 +61,7 @@ export default function PortfolioEVMPage() {
           </button>
           <h1 className="text-xl font-bold">Portfolio EVM</h1>
         </div>
-        <select value={selected || ''} onChange={(e) => setSelected(e.target.value || null)} className="rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm max-w-md">
+        <select aria-label="Portfolio" value={selected || ''} onChange={(e) => setSelected(e.target.value || null)} className="rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm max-w-md">
           <option value="">Select portfolio…</option>
           {portfolios.map((p) => (
             <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>

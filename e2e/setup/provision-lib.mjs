@@ -57,7 +57,7 @@ export function loadPasswords(personas = PERSONAS, file = PASSWORDS_FILE) {
   return saved
 }
 
-async function call(cfg, pathname, { method = 'GET', token, body, apikey, prefer } = {}) {
+export async function call(cfg, pathname, { method = 'GET', token, body, apikey, prefer } = {}) {
   const key = apikey || cfg.serviceKey
   const res = await fetch(`${cfg.url}${pathname}`, {
     method,
@@ -187,6 +187,8 @@ export const BASELINE_PROJECT = 'Example Baseline Project'
 
 /** Team on the baseline project: persona → project role. */
 export const BASELINE_TEAM = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'pm_team_member' }
+/** The same people as project members: persona → project_roles template. */
+export const BASELINE_MEMBERSHIP = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'team_member' }
 
 /**
  * After each reset the owner creates the baseline project the crawler needs, so project-scoped roles (Project
@@ -194,7 +196,7 @@ export const BASELINE_TEAM = { pm: 'project_manager', sponsor: 'project_sponsor'
  * (same table, same RLS), authorised through authorise_project (which runs validate_project_readiness), and the team
  * added to it. The wizard screens themselves are tested step by step in PS-01.
  */
-export async function ensureBaselineProject(cfg, { owner, people, accountId }) {
+export async function ensureBaselineProject(cfg, { owner, people, accountId, log = console.log }) {
   const asOwner = { apikey: cfg.anonKey, token: owner.session.token }
   const existing = await call(cfg, `/rest/v1/projects?account_id=eq.${accountId}&project_name=eq.${encodeURIComponent(BASELINE_PROJECT)}&is_deleted=eq.false&select=id,intake_status&limit=1`)
   let project = existing?.[0]
@@ -263,6 +265,33 @@ export async function ensureBaselineProject(cfg, { owner, people, accountId }) {
       body: { user_id: people[key].userId, role_id: roles[0].id, project_id: project.id, is_active: true, assigned_by: owner.userId },
     })
   }
+  // The app lists a person's projects from project_memberships (+ projects.project_manager_user_id), as saved by
+  // Assign Project Manager and Add Team Member (managerAssignmentService / projectMembershipService).
+  await call(cfg, `/rest/v1/projects?id=eq.${project.id}`, {
+    method: 'PATCH', ...asOwner, prefer: 'return=minimal',
+    body: { project_manager_user_id: people.pm.userId, updated_at: new Date().toISOString() },
+  })
+  for (const [key, roleName] of Object.entries(BASELINE_MEMBERSHIP)) {
+    const tpl = await call(cfg, `/rest/v1/project_roles?role_name=eq.${roleName}&is_template=eq.true&project_id=is.null&is_active=eq.true&select=id&limit=1`)
+    if (!tpl?.[0]) throw new Error(`Project role template "${roleName}" not found`)
+    const have = await call(cfg, `/rest/v1/project_memberships?project_id=eq.${project.id}&user_id=eq.${people[key].userId}&select=id&limit=1`)
+    const body = { project_role_id: tpl[0].id, invitation_status: 'accepted', is_active: true }
+    const write = (auth) => (have?.length
+      ? call(cfg, `/rest/v1/project_memberships?id=eq.${have[0].id}`, { method: 'PATCH', ...auth, prefer: 'return=minimal', body })
+      : call(cfg, '/rest/v1/project_memberships', {
+        method: 'POST', ...auth, prefer: 'return=minimal',
+        body: { ...body, project_id: project.id, user_id: people[key].userId, accepted_at: new Date().toISOString() },
+      }))
+    try {
+      await write(asOwner)
+    } catch (e) {
+      // F11 (v1360): the owner's own membership write fails with an RLS policy loop. Setup data still has to exist
+      // for the crawl, so it is written with the service key and the finding is logged on every run until fixed.
+      if (!/infinite recursion/i.test(e.message)) throw e
+      log(`FINDING F11: owner cannot add a project member (${e.message}); written by setup instead`)
+      await write({})
+    }
+  }
   return project.id
 }
 
@@ -302,7 +331,7 @@ export async function provision({ reset = true, log = console.log, personas = PE
     const r = await resetOrganisation(cfg, organisation.id, { log })
     log(`reset: ${r.deleted} row(s) deleted`)
   }
-  const baselineProjectId = await ensureBaselineProject(cfg, { owner, people, accountId: organisation.id })
+  const baselineProjectId = await ensureBaselineProject(cfg, { owner, people, accountId: organisation.id, log })
   log(`baseline project ready: ${BASELINE_PROJECT}`)
   return writeState({ accountId: organisation.id, accountName: organisation.account_name, needsOnboarding: false, baselineProjectId, personas: strip(people) })
 }

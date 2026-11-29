@@ -79,7 +79,7 @@ export default function WordStylePreview({
         return (
           <div key={sIdx} className="mb-6">
             <h2
-              className="text-base font-bold text-gray-900 dark:text-white px-3 py-2 mb-3 rounded-sm"
+              className="text-base font-bold text-white px-3 py-2 mb-3 rounded-sm"
               style={{ backgroundColor: headerColor }}
             >
               {sectionTitles[sIdx]}

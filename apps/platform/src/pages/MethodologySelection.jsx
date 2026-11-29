@@ -91,7 +91,7 @@ export default function MethodologySelection() {
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-4">
                         <div
-                          className="w-16 h-16 rounded-xl flex items-center justify-center text-gray-900 dark:text-white text-2xl font-bold shadow-lg"
+                          className="w-16 h-16 rounded-xl flex items-center justify-center text-white text-2xl font-bold shadow-lg"
                           style={{ backgroundColor: methodology.methodology_color || '#3B82F6' }}
                         >
                           {methodology.methodology_icon || '📋'}
@@ -189,7 +189,7 @@ export default function MethodologySelection() {
             <div className="max-w-7xl mx-auto flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-900 dark:text-white text-lg"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center text-white text-lg"
                   style={{ backgroundColor: selectedMethodology.methodology_color || '#3B82F6' }}
                 >
                   {selectedMethodology.methodology_icon || '📋'}

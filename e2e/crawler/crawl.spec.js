@@ -27,7 +27,7 @@ const only = process.env.E2E_CRAWL_ONLY ? new RegExp(process.env.E2E_CRAWL_ONLY)
 const PHONE = { width: 390, height: 844 }
 // Temporary backend / network failures (not app defects): a 502-504 response, PostgREST's schema-cache reload,
 // a dropped connection. A genuine 4xx never matches. Failed requests are stored as '503 GET <url>'.
-const TRANSIENT = /^50[234] |status of 50[234]|PGRST002|schema cache|ERR_FAILED|ERR_CONNECTION|ERR_NETWORK|Failed to fetch|blocked by CORS/i
+const TRANSIENT = /^50[234] |status of 50[234]|PGRST002|schema cache|ERR_FAILED|ERR_CONNECTION|ERR_NETWORK|Failed to fetch|blocked by CORS|NS_BINDING_ABORTED|status=2152398850/i
 const CRASH = /Something went wrong|Page failed to load|Module unavailable|Unexpected Application Error/i
 
 /** Problems a person would see that the browser does not report as errors. */
@@ -73,6 +73,10 @@ for (const role of CRAWL_ROLES) {
         await signInAs(page, role.key)
         await openPage(page, role.home)
         links = await collectSidebarLinks(page)
+        if (!links.length) { // menu still loading (slow first load): one more read after a pause
+          await page.waitForTimeout(5_000)
+          links = await collectSidebarLinks(page)
+        }
         expect(links.length, 'the sidebar has pages').toBeGreaterThan(0)
       }, { soft: true })
       // The app redirects right after sign-in while its first requests are still running; those cancelled requests

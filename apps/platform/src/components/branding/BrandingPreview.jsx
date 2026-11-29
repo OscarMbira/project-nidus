@@ -1,4 +1,4 @@
-import { readableBackground } from '@nidus/shared/utils/colorContrast'
+import { readableBackground, contrastRatio } from '@nidus/shared/utils/colorContrast'
 /**
  * BrandingPreview
  * A mini live-preview panel showing how the current branding
@@ -38,6 +38,8 @@ export default function BrandingPreview({ branding }) {
   const sizeMap = { small: '14px', medium: '16px', large: '18px', 'x-large': '20px' }
   const fontSize = sizeMap[base_font_size] || sizeMap.medium
   const displayName = app_display_name || 'Project Nidus'
+  // Title text on the header colour: white when it reads, otherwise dark (v1360)
+  const headerText = (contrastRatio(header_bg_color, '#ffffff') ?? 21) >= 4.5 ? '#ffffff' : '#111827'
 
   return (
     <div
@@ -54,16 +56,16 @@ export default function BrandingPreview({ branding }) {
             <img src={primary_logo_url} alt="Logo" className="h-6 object-contain" />
           ) : (
             <div
-              className="w-6 h-6 rounded flex items-center justify-center text-gray-900 dark:text-white text-xs font-bold"
+              className="w-6 h-6 rounded flex items-center justify-center text-white text-xs font-bold"
               style={{ backgroundColor: primary_color }}
             >
               {displayName[0]?.toUpperCase() || 'P'}
             </div>
           )}
           <div>
-            <p className="text-gray-900 dark:text-white text-xs font-bold leading-tight">{displayName}</p>
+            <p className="text-xs font-bold leading-tight" style={{ color: headerText }}>{displayName}</p>
             {app_tagline && (
-              <p className="text-gray-500 dark:text-gray-400 text-[10px] leading-tight">{app_tagline}</p>
+              <p className="text-[10px] leading-tight opacity-80" style={{ color: headerText }}>{app_tagline}</p>
             )}
           </div>
         </div>
@@ -98,28 +100,28 @@ export default function BrandingPreview({ branding }) {
         {/* Mini Content */}
         <div className="flex-1 p-3 bg-white dark:bg-gray-900 space-y-2">
           <p
-            className="text-xs font-semibold"
-            style={{ color: primary_color }}
+            className="text-xs font-semibold text-[color:var(--pv-l)] dark:text-[color:var(--pv-d)]"
+            style={{ '--pv-l': readableBackground(primary_color), '--pv-d': primary_color }}
           >
             Page Heading
           </p>
           <p className="text-[10px] text-gray-600 dark:text-gray-300 leading-relaxed">
             Sample content text in {font_family} font.{' '}
-            <span style={{ color: link_color }} className="underline cursor-pointer">
+            <span style={{ '--pv-l': readableBackground(link_color), '--pv-d': link_color }} className="underline cursor-pointer text-[color:var(--pv-l)] dark:text-[color:var(--pv-d)]">
               A link example
             </span>{' '}
             appears here.
           </p>
           <div className="flex gap-2">
             <button
-              className="px-3 py-1 rounded text-[10px] text-gray-900 dark:text-white font-medium"
-              style={{ backgroundColor: button_color }}
+              className="px-3 py-1 rounded text-[10px] text-white font-medium"
+              style={{ backgroundColor: readableBackground(button_color) }}
             >
               Primary
             </button>
             <button
-              className="px-3 py-1 rounded text-[10px] text-gray-900 dark:text-white font-medium"
-              style={{ backgroundColor: secondary_color }}
+              className="px-3 py-1 rounded text-[10px] text-white font-medium"
+              style={{ backgroundColor: readableBackground(secondary_color) }}
             >
               Secondary
             </button>

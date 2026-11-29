@@ -160,7 +160,7 @@ export default function MyDailyLogEntries() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-lg shadow p-4 mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-6">
         <div className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
             <input
@@ -205,12 +205,12 @@ export default function MyDailyLogEntries() {
       {/* Entries List */}
       <div className="space-y-4">
         {entries.length === 0 ? (
-          <div className="bg-white rounded-lg shadow p-8 text-center text-gray-500 dark:text-gray-400">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-8 text-center text-gray-500 dark:text-gray-400">
             No entries assigned to you.
           </div>
         ) : (
           entries.map((entry, index) => (
-            <div key={entry.id} className="bg-white rounded-lg shadow p-6">
+            <div key={entry.id} className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-semibold text-gray-500 dark:text-gray-400">#{entry.entry_number}</span>

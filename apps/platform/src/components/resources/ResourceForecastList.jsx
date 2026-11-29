@@ -47,22 +47,22 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
             <thead className="bg-gray-50 dark:bg-gray-700">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Forecast Period
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Resource Type/Category
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Demand
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Supply Gap
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Confidence
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -79,11 +79,11 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                           {forecast.forecast_start_date ? new Date(forecast.forecast_start_date).toLocaleDateString() : 'N/A'}
                         </div>
                         {forecast.forecast_end_date && (
-                          <div className="text-sm text-gray-500 dark:text-gray-400">
+                          <div className="text-sm text-gray-600 dark:text-gray-300">
                             to {new Date(forecast.forecast_end_date).toLocaleDateString()}
                           </div>
                         )}
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <div className="text-xs text-gray-600 dark:text-gray-300 mt-1">
                           {forecast.forecast_type || 'monthly'}
                         </div>
                       </div>
@@ -92,7 +92,7 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900 dark:text-white">
                       <div className="font-medium">{forecast.resource_category || 'All Categories'}</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
+                      <div className="text-xs text-gray-600 dark:text-gray-300">
                         {forecast.resource_type || 'All Types'}
                       </div>
                     </div>
@@ -100,7 +100,7 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900 dark:text-white">
                       <div className="font-medium">{forecast.forecasted_demand_count || 0} resources</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
+                      <div className="text-xs text-gray-600 dark:text-gray-300">
                         {forecast.forecasted_demand_hours?.toLocaleString() || 0} hours
                       </div>
                     </div>
@@ -110,10 +110,10 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                       <div className="flex items-center gap-2">
                         <AlertTriangle className="h-5 w-5 text-orange-500" />
                         <div className="text-sm">
-                          <div className="font-medium text-orange-600 dark:text-orange-400">
+                          <div className="font-medium text-orange-700 dark:text-orange-300">
                             {forecast.demand_supply_gap_count} gap
                           </div>
-                          <div className="text-xs text-gray-500 dark:text-gray-400">
+                          <div className="text-xs text-gray-600 dark:text-gray-300">
                             {forecast.demand_supply_gap_hours?.toLocaleString() || 0} hours
                           </div>
                         </div>
@@ -121,7 +121,7 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                     ) : (
                       <div className="flex items-center gap-2">
                         <Target className="h-5 w-5 text-green-500" />
-                        <div className="text-sm text-green-600 dark:text-green-400 font-medium">
+                        <div className="text-sm text-green-700 dark:text-green-300 font-medium">
                           No Gap
                         </div>
                       </div>
@@ -130,7 +130,7 @@ export default function ResourceForecastList({ forecasts, onView, onEdit, onRefr
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900 dark:text-white">
                       <div className="font-medium">{forecast.forecast_confidence_percentage || 0}%</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
+                      <div className="text-xs text-gray-600 dark:text-gray-300">
                         {forecast.forecast_confidence_level || 'unknown'}
                       </div>
                     </div>

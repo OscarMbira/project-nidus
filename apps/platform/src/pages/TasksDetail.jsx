@@ -19,6 +19,7 @@ import { getCurrentUserInternalUserId } from '@nidus/shared/utils/accountResolut
 import { fillOwnerRolesFromInvitations } from '@nidus/shared/utils/taskOwnerInvitationRoles'
 import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 
 const TASK_VIEW_SECTIONS = [
   { title: 'Task', fields: [
@@ -428,8 +429,8 @@ function TasksDetailBody() {
               <>
                 {task.task_statuses && (
                   <span
-                    className="px-4 py-2 text-sm font-medium rounded text-gray-900 dark:text-white"
-                    style={{ backgroundColor: task.task_statuses.status_color || '#6B7280' }}
+                    className="px-4 py-2 text-sm font-medium rounded text-white"
+                    style={{ backgroundColor: readableBackground(task.task_statuses.status_color || '#6B7280') }}
                   >
                     {task.task_statuses.status_name}
                   </span>

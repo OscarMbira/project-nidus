@@ -34,7 +34,7 @@ describe('riskService', () => {
       const registerQuery = {
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
-        single: vi.fn().mockResolvedValue({ data: mockRegister })
+        maybeSingle: vi.fn().mockResolvedValue({ data: mockRegister })
       }
 
       const risksQuery = {
@@ -57,7 +57,7 @@ describe('riskService', () => {
       const registerQuery = {
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
-        single: vi.fn().mockResolvedValue({ data: null })
+        maybeSingle: vi.fn().mockResolvedValue({ data: null })
       }
 
       platformDb.from.mockReturnValueOnce(registerQuery)

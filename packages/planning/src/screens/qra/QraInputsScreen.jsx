@@ -212,9 +212,9 @@ export default function QraInputsScreen() {
   return (
     <div className="space-y-4">
       {error && <p className="text-sm text-red-700 dark:text-red-300" role="alert">{error}</p>}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Input sections">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Input sections">
         {visible.map((item) => (
-          <button key={item.id} type="button" data-help="exempt" onClick={() => setSection(item.id)} className={`px-3 py-1.5 rounded-lg text-sm ${section === item.id ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100'}`}>
+          <button key={item.id} type="button" data-help="exempt" aria-pressed={section === item.id} onClick={() => setSection(item.id)} className={`px-3 py-1.5 rounded-lg text-sm ${section === item.id ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100'}`}>
             {item.label}
           </button>
         ))}

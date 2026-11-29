@@ -62,7 +62,7 @@ export default function SimulatorAffiliatePage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       <SimulatorHeader />
 
-      <section className="relative text-gray-900 dark:text-white py-20 md:py-28" style={{ background: 'linear-gradient(135deg, #6B21A8 0%, #312E81 100%)' }}>
+      <section className="relative text-white py-20 md:py-28" style={{ background: 'linear-gradient(135deg, #6B21A8 0%, #312E81 100%)' }}>
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Earn with Simulator Referrals</h1>
           <p className="text-xl opacity-95">Partner with Project Nidus Simulator and earn when your learners subscribe.</p>

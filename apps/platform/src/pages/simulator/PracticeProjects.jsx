@@ -1,3 +1,4 @@
+import { readableBackground } from '@nidus/shared/utils/colorContrast'
 /**
  * Practice Projects List Page
  * Lists user's practice projects in simulator — card grid or table, searchable (both views).
@@ -63,8 +64,8 @@ function PracticeProjectGridCard({ project, onSelect, rowNumber }) {
       <div className="flex items-center justify-between gap-2 flex-wrap">
         {status?.status_name && (
           <span
-            className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
-            style={{ backgroundColor: status.status_color || '#6B7280' }}
+            className="px-2 py-1 text-xs rounded text-white"
+            style={{ backgroundColor: readableBackground(status.status_color || '#6B7280') }}
           >
             {status.status_name}
           </span>
@@ -117,8 +118,8 @@ function PracticeProjectTableRow({ project, onSelect }) {
       <td className="px-4 py-3">
         {status?.status_name ? (
           <span
-            className="px-2 py-1 text-xs rounded text-gray-900 dark:text-white"
-            style={{ backgroundColor: status.status_color || '#6B7280' }}
+            className="px-2 py-1 text-xs rounded text-white"
+            style={{ backgroundColor: readableBackground(status.status_color || '#6B7280') }}
           >
             {status.status_name}
           </span>
