@@ -95,10 +95,10 @@ function ProjectEVMPageBody() {
 
         {canManage && !readOnlyExecutive && (
           <form onSubmit={save} className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 grid md:grid-cols-5 gap-2">
-            <RegionalDateInput eventStyle value={form.period_date} onChange={(e) => setForm({ ...form, period_date: e.target.value })} className="rounded border border-gray-600 bg-gray-950 px-2 py-1 text-sm" />
-            <input placeholder="PV" value={form.planned_value} onChange={(e) => setForm({ ...form, planned_value: e.target.value })} className="rounded border border-gray-600 bg-gray-950 px-2 py-1 text-sm" />
-            <input placeholder="EV" value={form.earned_value} onChange={(e) => setForm({ ...form, earned_value: e.target.value })} className="rounded border border-gray-600 bg-gray-950 px-2 py-1 text-sm" />
-            <input placeholder="AC" value={form.actual_cost} onChange={(e) => setForm({ ...form, actual_cost: e.target.value })} className="rounded border border-gray-600 bg-gray-950 px-2 py-1 text-sm" />
+            <RegionalDateInput eventStyle value={form.period_date} onChange={(e) => setForm({ ...form, period_date: e.target.value })} className="rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-2 py-1 text-sm" />
+            <input placeholder="PV" value={form.planned_value} onChange={(e) => setForm({ ...form, planned_value: e.target.value })} className="rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-2 py-1 text-sm" />
+            <input placeholder="EV" value={form.earned_value} onChange={(e) => setForm({ ...form, earned_value: e.target.value })} className="rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-2 py-1 text-sm" />
+            <input placeholder="AC" value={form.actual_cost} onChange={(e) => setForm({ ...form, actual_cost: e.target.value })} className="rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-2 py-1 text-sm" />
             <button type="submit" className="px-3 py-1 rounded bg-blue-600 text-white text-sm">Save period</button>
           </form>
         )}

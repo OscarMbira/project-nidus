@@ -245,7 +245,7 @@ export default function QualityActivityExportMenu({
       </div>
 
       {exporting && (
-        <div className="absolute top-full left-0 mt-2 px-4 py-2 bg-gray-800 text-white rounded-lg text-sm whitespace-nowrap z-50">
+        <div className="absolute top-full left-0 mt-2 px-4 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg text-sm whitespace-nowrap z-50">
           Exporting {exportType}...
         </div>
       )}

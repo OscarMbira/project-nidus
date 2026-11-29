@@ -136,24 +136,24 @@ export default function GlobalSearchModal({ open, onClose, sim = false }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-xl bg-gray-900 border border-gray-700 shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-700">
-          <Search className="h-5 w-5 text-gray-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+          <Search className="h-5 w-5 text-gray-600 dark:text-gray-400 shrink-0" />
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects, tasks, risks, issues..."
-            className="flex-1 bg-transparent text-gray-100 placeholder-gray-500 outline-none text-base"
+            className="flex-1 bg-transparent text-gray-900 dark:text-gray-100 placeholder-gray-500 outline-none text-base"
             aria-label="Search query"
           />
-          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-gray-400 bg-gray-800 rounded border border-gray-600">
+          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-800 rounded border border-gray-300 dark:border-gray-600">
             <Command className="h-3 w-3" />K
           </kbd>
-          <button type="button" onClick={onClose} className="p-1 text-gray-400 hover:text-gray-200" aria-label="Close">
+          <button type="button" onClick={onClose} className="p-1 text-gray-600 dark:text-gray-400 hover:text-gray-200" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>

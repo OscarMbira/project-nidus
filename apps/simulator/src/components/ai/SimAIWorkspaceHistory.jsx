@@ -7,8 +7,8 @@ import { Bot, FileText, MessageSquare } from 'lucide-react'
 
 export default function SimAIWorkspaceHistory({ debriefs, selectedDebriefId, onSelectDebrief, onNewChat }) {
   return (
-    <div className="flex flex-col h-full bg-gray-900 border-r border-gray-700">
-      <div className="p-3 border-b border-gray-700">
+    <div className="flex flex-col h-full bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
+      <div className="p-3 border-b border-gray-200 dark:border-gray-700">
         <button
           type="button"
           onClick={onNewChat}

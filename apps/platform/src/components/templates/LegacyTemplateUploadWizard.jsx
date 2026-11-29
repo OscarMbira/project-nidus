@@ -240,12 +240,12 @@ export default function LegacyTemplateUploadWizard({
     : SCHEDULE_CANONICAL
 
   return (
-    <div className="space-y-6 rounded-xl border border-slate-700 bg-slate-900/50 p-4 md:p-6">
+    <div className="space-y-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-blue-400">Legacy templates</p>
-          <h2 className="text-xl font-semibold text-slate-100">Upload legacy template</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-slate-100">Upload legacy template</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-slate-400">
             Import schedules, reference documents, or structured lists into the PM Template Hierarchy.
           </p>
         </div>
@@ -285,12 +285,12 @@ export default function LegacyTemplateUploadWizard({
           </div>
 
           {track === 'structured_list' && (
-            <div className="block text-sm text-slate-300">
+            <div className="block text-sm text-gray-700 dark:text-slate-300">
               <FieldLabelWithHelp helpKey="public.legacy_template_uploads.list_type" htmlFor="fh-legacy-template-uploads-list-type">List type</FieldLabelWithHelp>
               <select id="fh-legacy-template-uploads-list-type"
                 value={listType}
                 onChange={(e) => setListType(e.target.value)}
-                className="mt-1 w-full rounded border border-slate-600 bg-slate-950 px-3 py-2"
+                className="mt-1 w-full rounded border border-gray-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 px-3 py-2"
               >
                 <option value="risk_register">Risk register</option>
                 <option value="raid_log">RAID log</option>
@@ -302,13 +302,13 @@ export default function LegacyTemplateUploadWizard({
 
           {track === 'schedule' && (
             <p className="text-xs text-slate-500">
-              MS Project: upload MSPDI <code className="text-slate-300">.xml</code> (File → Save As → XML).
-              Raw <code className="text-slate-300">.mpp</code> must be converted locally with{' '}
-              <code className="text-slate-300">@byteink/mppjs</code> first.
+              MS Project: upload MSPDI <code className="text-gray-700 dark:text-slate-300">.xml</code> (File → Save As → XML).
+              Raw <code className="text-gray-700 dark:text-slate-300">.mpp</code> must be converted locally with{' '}
+              <code className="text-gray-700 dark:text-slate-300">@byteink/mppjs</code> first.
             </p>
           )}
 
-          <label data-help="exempt" className="block cursor-pointer rounded-xl border-2 border-dashed border-slate-600 p-8 text-center hover:border-blue-500">
+          <label data-help="exempt" className="block cursor-pointer rounded-xl border-2 border-dashed border-gray-300 dark:border-slate-600 p-8 text-center hover:border-blue-500">
             <input
               type="file"
               className="hidden"
@@ -317,7 +317,7 @@ export default function LegacyTemplateUploadWizard({
               disabled={busy}
               onChange={onPickFiles}
             />
-            <p className="text-slate-200">{busy ? 'Reading…' : 'Drop or click to select file(s)'}</p>
+            <p className="text-gray-800 dark:text-slate-200">{busy ? 'Reading…' : 'Drop or click to select file(s)'}</p>
             <p className="mt-1 text-xs text-slate-500">Single or bulk — review before commit</p>
           </label>
         </div>
@@ -326,15 +326,15 @@ export default function LegacyTemplateUploadWizard({
       {step === 'preview' && (
         <div className="space-y-4">
           {items.map((item) => (
-            <article key={item.id} className="space-y-3 rounded-lg border border-slate-700 bg-slate-950/60 p-4">
+            <article key={item.id} className="space-y-3 rounded-lg border border-gray-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex-1 space-y-2">
-                  <div className="block text-xs text-slate-400">
+                  <div className="block text-xs text-gray-600 dark:text-slate-400">
                     <FieldLabelWithHelp helpKey="public.legacy_template_uploads.title" htmlFor="fh-legacy-template-uploads-title">Title</FieldLabelWithHelp>
                     <input id="fh-legacy-template-uploads-title"
                       value={item.title}
                       onChange={(e) => updateItem(item.id, { title: e.target.value })}
-                      className="mt-1 w-full rounded border border-slate-600 bg-slate-900 px-2 py-1.5 text-sm text-slate-100"
+                      className="mt-1 w-full rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5 text-sm text-gray-900 dark:text-slate-100"
                     />
                   </div>
                   <p className="text-xs text-slate-500">{item.file?.name}</p>
@@ -352,12 +352,12 @@ export default function LegacyTemplateUploadWizard({
 
               {track === 'document' && !item.error && (
                 <>
-                  <div className="block text-xs text-slate-400">
+                  <div className="block text-xs text-gray-600 dark:text-slate-400">
                     <FieldLabelWithHelp helpKey="public.legacy_template_uploads.category" htmlFor="fh-legacy-template-uploads-category">Category</FieldLabelWithHelp>
                     <select id="fh-legacy-template-uploads-category"
                       value={item.docCategory || 'other'}
                       onChange={(e) => updateItem(item.id, { docCategory: e.target.value })}
-                      className="mt-1 w-full rounded border border-slate-600 bg-slate-900 px-2 py-1.5 text-sm"
+                      className="mt-1 w-full rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5 text-sm"
                     >
                       <option value="charter">Charter</option>
                       <option value="brd">BRD</option>
@@ -365,7 +365,7 @@ export default function LegacyTemplateUploadWizard({
                       <option value="other">Other</option>
                     </select>
                   </div>
-                  <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded bg-slate-900 p-2 text-xs text-slate-300">
+                  <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded bg-white dark:bg-slate-900 p-2 text-xs text-gray-700 dark:text-slate-300">
                     {item.previewSnippet || '(No text extracted — file will still be stored.)'}
                   </pre>
                 </>
@@ -373,7 +373,7 @@ export default function LegacyTemplateUploadWizard({
 
               {(track === 'schedule' || track === 'structured_list') && !item.error && (
                 <>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-gray-600 dark:text-slate-400">
                     {track === 'schedule'
                       ? `Phases preview: ${item.bundle?.phases?.length || 0} · Activities: ${item.bundle?.activities?.length || 0}`
                       : `Valid rows: ${item.validation?.validRows?.length || 0} · Invalid: ${item.validation?.invalidRows?.length || 0}`}
@@ -385,7 +385,7 @@ export default function LegacyTemplateUploadWizard({
                       ))}
                     </ul>
                   )}
-                  <details className="text-xs text-slate-400">
+                  <details className="text-xs text-gray-600 dark:text-slate-400">
                     <summary className="cursor-pointer">Column mapping</summary>
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
                       {Object.keys(item.mapping || {}).map((src) => (
@@ -396,7 +396,7 @@ export default function LegacyTemplateUploadWizard({
                             onChange={(e) => updateItem(item.id, {
                               mapping: { ...item.mapping, [src]: e.target.value || null },
                             })}
-                            className="flex-1 rounded border border-slate-600 bg-slate-900 px-1 py-1"
+                            className="flex-1 rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-1 py-1"
                           >
                             <option value="">— skip —</option>
                             {canonicalFields.map((f) => (
@@ -416,7 +416,7 @@ export default function LegacyTemplateUploadWizard({
             <button
               type="button"
               onClick={() => { setStep('file'); setItems([]); setFiles([]) }}
-              className="rounded border border-slate-600 px-4 py-2 text-sm text-slate-300"
+              className="rounded border border-gray-300 dark:border-slate-600 px-4 py-2 text-sm text-gray-700 dark:text-slate-300"
             >
               Back
             </button>

@@ -208,10 +208,10 @@ export default function DelayTemplates({ isSim = false }) {
       {!loading && viewMode === 'card' && (
         <div className="grid md:grid-cols-2 gap-4">
           {displayRows.map((r, index) => (
-            <div key={r.id} className="rounded-xl border border-slate-600 p-4 bg-slate-900/40">
+            <div key={r.id} className="rounded-xl border border-gray-300 dark:border-slate-600 p-4 bg-white dark:bg-slate-900/40">
                           <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0 mb-2" />
-              <div className="font-semibold text-slate-100">{r.name}</div>
-              <div className="text-xs text-slate-400 mt-1 capitalize">{r.delay_category?.replace(/_/g, ' ')}</div>
+              <div className="font-semibold text-gray-900 dark:text-slate-100">{r.name}</div>
+              <div className="text-xs text-gray-600 dark:text-slate-400 mt-1 capitalize">{r.delay_category?.replace(/_/g, ' ')}</div>
               <div className="text-xs text-slate-500 mt-2">Used by {usage[r.id] ?? 0} project delay(s)</div>
               {canEdit && (
                 <RowActionButton
@@ -227,9 +227,9 @@ export default function DelayTemplates({ isSim = false }) {
       )}
 
       {!loading && viewMode === 'list' && (
-        <div className="overflow-x-auto rounded-lg border border-slate-700">
-          <table className="min-w-full text-sm text-slate-200">
-            <thead className="bg-slate-800 text-xs uppercase text-slate-400">
+        <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700">
+          <table className="min-w-full text-sm text-gray-800 dark:text-slate-200">
+            <thead className="bg-white dark:bg-slate-800 text-xs uppercase text-gray-600 dark:text-slate-400">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
                 {EXPORT_COLS.map((col) => (
@@ -246,7 +246,7 @@ export default function DelayTemplates({ isSim = false }) {
             </thead>
             <tbody>
               {displayRows.map((r, index) => (
-                <tr key={r.id} className="border-t border-slate-700">
+                <tr key={r.id} className="border-t border-gray-200 dark:border-slate-700">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2">{r.name}</td>
                   <td className="px-3 py-2 capitalize">{r.delay_category?.replace(/_/g, ' ')}</td>

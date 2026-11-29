@@ -113,10 +113,10 @@ const TrialProjectSetup = () => {
             <Sparkles className="w-5 h-5" />
             <span className="font-semibold">FREE 10-DAY TRIAL</span>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-2">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
             Create Your Trial Project
           </h1>
-          <p className="text-xl text-gray-400">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             Test our platform risk-free with full features
           </p>
         </div>
@@ -126,29 +126,29 @@ const TrialProjectSetup = () => {
           <div className="flex items-start gap-3 mb-4">
             <Award className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
             <div>
-              <h3 className="text-lg font-bold text-white mb-2">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                 Your Trial Includes:
               </h3>
               <div className="grid md:grid-cols-3 gap-4">
-                <div className="flex items-start gap-2 text-gray-300">
+                <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
                   <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white">10 Days Access</strong>
-                    <p className="text-sm text-gray-400">Full feature access</p>
+                    <strong className="text-gray-900 dark:text-white">10 Days Access</strong>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Full feature access</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2 text-gray-300">
+                <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
                   <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white">Up to 5 Members</strong>
-                    <p className="text-sm text-gray-400">Invite your team</p>
+                    <strong className="text-gray-900 dark:text-white">Up to 5 Members</strong>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Invite your team</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2 text-gray-300">
+                <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
                   <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white">No Credit Card</strong>
-                    <p className="text-sm text-gray-400">Totally free</p>
+                    <strong className="text-gray-900 dark:text-white">No Credit Card</strong>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Totally free</p>
                   </div>
                 </div>
               </div>
@@ -156,21 +156,21 @@ const TrialProjectSetup = () => {
           </div>
         </div>
 
-        <div className="bg-gray-800 rounded-xl shadow-2xl p-8">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Project Name */}
             <div>
-              <FieldLabelWithHelp helpKey="public.projects.project_name" className="block text-sm font-medium text-gray-300 mb-2" required>
+              <FieldLabelWithHelp helpKey="public.projects.project_name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
                 Project Name *
               </FieldLabelWithHelp>
               <div className="relative">
-                <Rocket className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Rocket className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600 dark:text-gray-400" />
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => handleChange('name', e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
+                  className="w-full pl-12 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-green-500 focus:outline-none"
                   placeholder="My First Project"
                 />
               </div>
@@ -178,14 +178,14 @@ const TrialProjectSetup = () => {
 
             {/* Project Type */}
             <div>
-              <FieldLabelWithHelp helpKey="public.projects.project_type_id" className="block text-sm font-medium text-gray-300 mb-2" required>
+              <FieldLabelWithHelp helpKey="public.projects.project_type_id" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
                 Project Type *
               </FieldLabelWithHelp>
               <select
                 required
                 value={formData.type}
                 onChange={(e) => handleChange('type', e.target.value)}
-                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none appearance-none cursor-pointer"
+                className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-green-500 focus:outline-none appearance-none cursor-pointer"
               >
                 <option value="software">Software Development</option>
                 <option value="construction">Construction</option>
@@ -200,14 +200,14 @@ const TrialProjectSetup = () => {
 
             {/* Description */}
             <div>
-              <FieldLabelWithHelp helpKey="public.projects.project_description" className="block text-sm font-medium text-gray-300 mb-2">
+              <FieldLabelWithHelp helpKey="public.projects.project_description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Project Description
               </FieldLabelWithHelp>
               <textarea
                 value={formData.description}
                 onChange={(e) => handleChange('description', e.target.value)}
                 rows={4}
-                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none resize-none"
+                className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-green-500 focus:outline-none resize-none"
                 placeholder="Brief description of what this project is about..."
               />
             </div>
@@ -215,22 +215,22 @@ const TrialProjectSetup = () => {
             {/* Trial Dates */}
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.start_date" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.projects.start_date" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Trial Start Date
                 </FieldLabelWithHelp>
                 <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600 dark:text-gray-400" />
                   <RegionalDateInput eventStyle
                     value={formData.startDate}
                     readOnly
-                    className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white cursor-not-allowed"
+                    className="w-full pl-12 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white cursor-not-allowed"
                   />
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Starts today</p>
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.end_date" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.projects.end_date" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Trial End Date
                 </FieldLabelWithHelp>
                 <div className="relative">
@@ -238,7 +238,7 @@ const TrialProjectSetup = () => {
                   <RegionalDateInput eventStyle
                     value={formData.endDate}
                     readOnly
-                    className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-green-600 rounded-lg text-white cursor-not-allowed"
+                    className="w-full pl-12 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border border-green-600 rounded-lg text-gray-900 dark:text-white cursor-not-allowed"
                   />
                 </div>
                 <p className="text-xs text-green-400 mt-1">10 days from today</p>
@@ -247,12 +247,12 @@ const TrialProjectSetup = () => {
 
             {/* Subsystem Selection */}
             <div>
-              <FieldLabelWithHelp helpKey="public.projects.enabled_subsystems" className="block text-sm font-medium text-gray-300 mb-3" required>
+              <FieldLabelWithHelp helpKey="public.projects.enabled_subsystems" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3" required>
                 Select Subsystem(s) *
               </FieldLabelWithHelp>
               <div className="space-y-3">
                 {/* Platform Checkbox */}
-                <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
+                <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
                   <input
                     type="checkbox"
                     checked={formData.platformEnabled}
@@ -261,17 +261,17 @@ const TrialProjectSetup = () => {
                   />
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-semibold text-white">Platform (Project Management)</span>
+                      <span className="font-semibold text-gray-900 dark:text-white">Platform (Project Management)</span>
                       <span className="bg-blue-600/20 text-blue-400 text-xs px-2 py-0.5 rounded">Recommended</span>
                     </div>
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
                       Real project management: tasks, Gantt charts, team collaboration, resource planning
                     </p>
                   </div>
                 </label>
 
                 {/* Simulator Checkbox */}
-                <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
+                <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
                   <input
                     type="checkbox"
                     checked={formData.simulatorEnabled}
@@ -280,9 +280,9 @@ const TrialProjectSetup = () => {
                   />
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-semibold text-white">Simulator (Learning & Training)</span>
+                      <span className="font-semibold text-gray-900 dark:text-white">Simulator (Learning & Training)</span>
                     </div>
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
                       Project management simulator: practice scenarios, AI events, skill building
                     </p>
                   </div>
@@ -342,7 +342,7 @@ const TrialProjectSetup = () => {
 
           {/* Footer */}
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-400 flex items-center justify-center gap-6 flex-wrap">
+            <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center justify-center gap-6 flex-wrap">
               <span className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-400" />
                 No credit card required

@@ -87,18 +87,18 @@ function Detail({ suiteId }) {
         </AuditDetailsPanel>
       ) : (
       <>
-      <div className="rounded-xl border border-gray-800 p-4">
-        <h2 className="text-xl font-bold text-white">{suite.name}</h2>
-        <p className="text-sm text-gray-400 mt-1">{suite.description}</p>
+      <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+        <h2 className="text-xl font-bold text-gray-900 dark:text-white">{suite.name}</h2>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{suite.description}</p>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
           {suite.suite_type} · {suite.status}
         </p>
       </div>
-      <h3 className="text-sm font-semibold text-gray-300">Cases ({cases.length})</h3>
+      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Cases ({cases.length})</h3>
       <ul className="space-y-2">
         {cases.map((c) => (
-          <li key={c.id} className="rounded-lg border border-gray-800 px-3 py-2 flex justify-between">
-            <span className="text-gray-200">
+          <li key={c.id} className="rounded-lg border border-gray-200 dark:border-gray-800 px-3 py-2 flex justify-between">
+            <span className="text-gray-800 dark:text-gray-200">
               <span className="text-gray-500 dark:text-gray-400 text-xs mr-2">{c.test_case_ref}</span>
               {c.title}
             </span>

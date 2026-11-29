@@ -88,7 +88,7 @@ const Home = () => {
   return (
     <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
       {/* Header - Always dark theme, not affected by theme toggle */}
-      <header className="sticky top-0 z-50 bg-gray-800/80 backdrop-blur-md border-b border-gray-700">
+      <header className="sticky top-0 z-50 bg-white dark:bg-gray-800/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
             <Zap className="h-8 w-8 text-blue-400" />
@@ -106,14 +106,14 @@ const Home = () => {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-gray-400 hover:text-blue-400 transition-colors"
+                className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-blue-400 transition-colors"
               >
                 {item.label}
               </a>
             ))}
             <Button
               variant="ghost"
-              className="text-sm font-medium text-gray-400 hover:text-blue-400"
+              className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-blue-400"
             >
               Request a Demo
             </Button>
@@ -123,7 +123,7 @@ const Home = () => {
             <Button 
               variant="outline" 
               asChild
-              className="bg-transparent border-gray-600 text-gray-300 hover:bg-gray-700"
+              className="bg-transparent border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
             >
               <Link to="/login">Login</Link>
             </Button>
@@ -164,7 +164,7 @@ const Home = () => {
             <span className="text-blue-500"> (Nest)</span>.
           </motion.h1>
           <motion.p 
-            className="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-gray-300"
+            className="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-gray-700 dark:text-gray-300"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.5 }}
@@ -395,19 +395,19 @@ const Home = () => {
                 Empowering Aspiring and Practicing Project Managers (PM) Succeed
               </p>
               <div className="flex space-x-4">
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-white hover:text-red-400 transition-colors">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-white hover:text-red-400 transition-colors">
                   <span className="sr-only">YouTube</span>
                   <Youtube className="h-5 w-5" />
                 </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-300 transition-colors">
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-white hover:text-blue-300 transition-colors">
                   <span className="sr-only">Twitter</span>
                   <Twitter className="h-5 w-5" />
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-300 transition-colors">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-white hover:text-blue-300 transition-colors">
                   <span className="sr-only">LinkedIn</span>
                   <Linkedin className="h-5 w-5" />
                 </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-300 transition-colors">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-white hover:text-blue-300 transition-colors">
                   <span className="sr-only">Facebook</span>
                   <Facebook className="h-5 w-5" />
                 </a>
@@ -477,7 +477,7 @@ const Home = () => {
         {/* Copyright Section */}
         <div className="bg-black dark:bg-gray-900 py-4">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-center text-white text-sm">
+            <p className="text-center text-gray-900 dark:text-white text-sm">
               Copyright &copy; {new Date().getFullYear()} - Project Management Nidus
           </p>
         </div>

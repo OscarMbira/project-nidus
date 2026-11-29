@@ -596,7 +596,7 @@ const GanttChart = ({
   return (
     <div className="gantt-chart-container">
       {confidenceRows.length > 0 && (
-        <div className="mb-3 rounded-lg border border-gray-600 bg-gray-900/90 p-3 text-gray-100">
+        <div className="mb-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900/90 p-3 text-gray-900 dark:text-gray-100">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium">Schedule confidence</span>
             <div className="flex items-center gap-2">
@@ -616,7 +616,7 @@ const GanttChart = ({
             </div>
           </div>
           {showConfidenceStrip && (
-            <ul className="mt-2 max-h-28 overflow-y-auto space-y-1 text-xs text-gray-300">
+            <ul className="mt-2 max-h-28 overflow-y-auto space-y-1 text-xs text-gray-700 dark:text-gray-300">
               {confidenceRows.slice(0, 8).map((r) => (
                 <li key={r.id} className="flex justify-between gap-2 border-b border-gray-700/80 pb-1">
                   <span className="truncate">

@@ -110,7 +110,7 @@ export default function TemplateDetail() {
         )}
       </div>
       <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-900/40 p-4 overflow-x-auto">
-        <pre className="text-sm text-gray-200">{JSON.stringify(row.content || {}, null, 2)}</pre>
+        <pre className="text-sm text-gray-800 dark:text-gray-200">{JSON.stringify(row.content || {}, null, 2)}</pre>
       </div>
       <div className="mt-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Recent versions</h2>

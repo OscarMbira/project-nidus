@@ -218,7 +218,7 @@ function EmailSenderProfilesBody() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
       <div className="max-w-4xl mx-auto space-y-6">
 
         <div className="flex items-start justify-between gap-4">
@@ -227,8 +227,8 @@ function EmailSenderProfilesBody() {
               <AtSign className="w-5 h-5 text-blue-400" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-white">Sender Profiles</h1>
-              <p className="text-sm text-gray-400 mt-1">
+              <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Sender Profiles</h1>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                 Map project types to From Email and From Name. Provider credentials are configured in{' '}
                 <Link to="/platform/admin/email-settings" className="text-blue-400 hover:underline">
                   Email Settings
@@ -259,8 +259,8 @@ function EmailSenderProfilesBody() {
           </div>
         )}
 
-        <div className="bg-gray-900 border border-gray-700 rounded-xl overflow-hidden">
-          <div className="grid grid-cols-12 gap-2 px-4 py-3 text-xs font-medium text-gray-400 uppercase tracking-wider border-b border-gray-700">
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+          <div className="grid grid-cols-12 gap-2 px-4 py-3 text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
             <div className="col-span-3">Project Type</div>
             <div className="col-span-3">From Name</div>
             <div className="col-span-3">From Email</div>
@@ -268,7 +268,7 @@ function EmailSenderProfilesBody() {
           </div>
 
           {profiles.length === 0 ? (
-            <div className="p-8 text-center text-gray-400 text-sm">
+            <div className="p-8 text-center text-gray-600 dark:text-gray-400 text-sm">
               <Mail className="w-8 h-8 mx-auto mb-3 text-gray-500 dark:text-gray-400" />
               <p>No sender profiles yet. Add a system default profile to customise outbound email identities.</p>
             </div>
@@ -276,21 +276,21 @@ function EmailSenderProfilesBody() {
             profiles.map((profile, index) => (
               <div
                 key={profile.id}
-                className="grid grid-cols-12 gap-2 px-4 py-3 items-center border-b border-gray-800 last:border-0 hover:bg-gray-800/40"
+                className="grid grid-cols-12 gap-2 px-4 py-3 items-center border-b border-gray-200 dark:border-gray-800 last:border-0 hover:bg-gray-100 dark:hover:bg-gray-800/40"
               >
-                <div className="col-span-3 text-sm text-white flex items-center gap-2">
+                <div className="col-span-3 text-sm text-gray-900 dark:text-white flex items-center gap-2">
                   {profile.is_default && <Star className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />}
                   {projectTypeLabel(profile)}
                 </div>
-                <div className="col-span-3 text-sm text-gray-300 truncate">{profile.from_name}</div>
-                <div className="col-span-3 text-sm text-gray-400 truncate font-mono text-xs">{profile.from_email}</div>
+                <div className="col-span-3 text-sm text-gray-700 dark:text-gray-300 truncate">{profile.from_name}</div>
+                <div className="col-span-3 text-sm text-gray-600 dark:text-gray-400 truncate font-mono text-xs">{profile.from_email}</div>
                 <div className="col-span-3 flex justify-end gap-1">
                   {!profile.is_default && (
                     <button
                       type="button"
                       title="Set as system default"
                       onClick={() => handleSetDefault(profile)}
-                      className="p-2 text-gray-400 hover:text-amber-400 rounded-lg hover:bg-gray-800"
+                      className="p-2 text-gray-600 dark:text-gray-400 hover:text-amber-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
                     >
                       <Star className="w-4 h-4" />
                     </button>
@@ -299,7 +299,7 @@ function EmailSenderProfilesBody() {
                     type="button"
                     title="Send test email using this profile"
                     onClick={() => openTestModal(profile)}
-                    className="p-2 text-gray-400 hover:text-green-400 rounded-lg hover:bg-gray-800"
+                    className="p-2 text-gray-600 dark:text-gray-400 hover:text-green-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
                   >
                     <Send className="w-4 h-4" />
                   </button>
@@ -307,7 +307,7 @@ function EmailSenderProfilesBody() {
                     type="button"
                     title="Edit"
                     onClick={() => openEdit(profile)}
-                    className="p-2 text-gray-400 hover:text-blue-400 rounded-lg hover:bg-gray-800"
+                    className="p-2 text-gray-600 dark:text-gray-400 hover:text-blue-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
@@ -316,7 +316,7 @@ function EmailSenderProfilesBody() {
                     title="Delete"
                     disabled={deletingId === profile.id}
                     onClick={() => handleDelete(profile)}
-                    className="p-2 text-gray-400 hover:text-red-400 rounded-lg hover:bg-gray-800 disabled:opacity-50"
+                    className="p-2 text-gray-600 dark:text-gray-400 hover:text-red-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50"
                   >
                     {deletingId === profile.id
                       ? <Loader2 className="w-4 h-4 animate-spin" />
@@ -329,36 +329,36 @@ function EmailSenderProfilesBody() {
         </div>
 
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          From addresses must use your verified domain <span className="text-gray-400">@{RESEND_DEFAULT_FROM_DOMAIN}</span>.
+          From addresses must use your verified domain <span className="text-gray-600 dark:text-gray-400">@{RESEND_DEFAULT_FROM_DOMAIN}</span>.
           Profile name is for admin reference only.
         </p>
       </div>
 
       {testProfile && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-          <div className="bg-gray-900 border border-gray-700 rounded-xl w-full max-w-md shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-700">
-              <h2 className="text-lg font-medium text-white">Send Test Email</h2>
-              <button type="button" onClick={closeTestModal} className="text-gray-400 hover:text-white">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-md shadow-xl">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700">
+              <h2 className="text-lg font-medium text-gray-900 dark:text-white">Send Test Email</h2>
+              <button type="button" onClick={closeTestModal} className="text-gray-600 dark:text-gray-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-5 space-y-4">
-              <div className="bg-gray-800 rounded-lg p-3 text-sm space-y-1">
-                <p className="text-gray-400 text-xs uppercase tracking-wider mb-2">Sending with this profile</p>
-                <p className="text-white font-medium">{testProfile.profile_name}</p>
-                <p className="text-gray-300">From: <span className="text-white">{testProfile.from_name}</span> &lt;<span className="font-mono text-blue-300 text-xs">{testProfile.from_email}</span>&gt;</p>
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-3 text-sm space-y-1">
+                <p className="text-gray-600 dark:text-gray-400 text-xs uppercase tracking-wider mb-2">Sending with this profile</p>
+                <p className="text-gray-900 dark:text-white font-medium">{testProfile.profile_name}</p>
+                <p className="text-gray-700 dark:text-gray-300">From: <span className="text-gray-900 dark:text-white">{testProfile.from_name}</span> &lt;<span className="font-mono text-blue-300 text-xs">{testProfile.from_email}</span>&gt;</p>
               </div>
 
               <div className="space-y-1">
-                <FieldLabelWithHelp helpKey="public.email_sender_profiles.test_email" className="text-xs font-medium text-gray-400" required>Send test to *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.email_sender_profiles.test_email" className="text-xs font-medium text-gray-600 dark:text-gray-400" required>Send test to *</FieldLabelWithHelp>
                 <input
                   type="email"
                   value={testEmail}
                   onChange={(e) => setTestEmail(e.target.value)}
                   placeholder="recipient@example.com"
-                  className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400">Check the received email — the From field should show "{testProfile.from_name}".</p>
               </div>
@@ -377,11 +377,11 @@ function EmailSenderProfilesBody() {
               )}
             </div>
 
-            <div className="flex justify-end gap-2 px-5 py-4 border-t border-gray-700">
+            <div className="flex justify-end gap-2 px-5 py-4 border-t border-gray-200 dark:border-gray-700">
               <button
                 type="button"
                 onClick={closeTestModal}
-                className="px-4 py-2 text-sm text-gray-300 hover:text-white"
+                className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-white"
               >
                 Close
               </button>
@@ -401,25 +401,25 @@ function EmailSenderProfilesBody() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-          <div className="bg-gray-900 border border-gray-700 rounded-xl w-full max-w-md shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-700">
-              <h2 className="text-lg font-medium text-white">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-md shadow-xl">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700">
+              <h2 className="text-lg font-medium text-gray-900 dark:text-white">
                 {form.id ? 'Edit Profile' : 'Add Sender Profile'}
               </h2>
-              <button type="button" onClick={closeModal} className="text-gray-400 hover:text-white">
+              <button type="button" onClick={closeModal} className="text-gray-600 dark:text-gray-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-5 space-y-4">
               <div className="space-y-1">
-                <FieldLabelWithHelp helpKey="public.email_sender_profiles.profile_name" className="text-xs font-medium text-gray-400" required>Profile Name *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.email_sender_profiles.profile_name" className="text-xs font-medium text-gray-600 dark:text-gray-400" required>Profile Name *</FieldLabelWithHelp>
                 <input
                   type="text"
                   value={form.profile_name}
                   onChange={(e) => setForm((f) => ({ ...f, profile_name: e.target.value }))}
                   placeholder="Construction Projects"
-                  className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white"
+                  className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white"
                 />
               </div>
 
@@ -433,20 +433,20 @@ function EmailSenderProfilesBody() {
                     is_default: e.target.checked,
                     project_type_id: e.target.checked ? '' : f.project_type_id,
                   }))}
-                  className="rounded border-gray-600"
+                  className="rounded border-gray-300 dark:border-gray-600"
                 />
-                <FieldLabelWithHelp helpKey="public.email_sender_profiles.is_default" htmlFor="is_default" className="text-sm text-gray-300">
+                <FieldLabelWithHelp helpKey="public.email_sender_profiles.is_default" htmlFor="is_default" className="text-sm text-gray-700 dark:text-gray-300">
                   System Default (fallback for all emails without a matching project type)
                 </FieldLabelWithHelp>
               </div>
 
               {!form.is_default && (
                 <div className="space-y-1">
-                  <FieldLabelWithHelp helpKey="public.email_sender_profiles.project_type_id" className="text-xs font-medium text-gray-400" required>Project Type *</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.email_sender_profiles.project_type_id" className="text-xs font-medium text-gray-600 dark:text-gray-400" required>Project Type *</FieldLabelWithHelp>
                   <select
                     value={form.project_type_id}
                     onChange={(e) => setForm((f) => ({ ...f, project_type_id: e.target.value }))}
-                    className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white"
+                    className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white"
                   >
                     <option value="">Select project type…</option>
                     {projectTypes.map((pt, index) => (
@@ -458,32 +458,32 @@ function EmailSenderProfilesBody() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <FieldLabelWithHelp helpKey="public.email_sender_profiles.from_name" className="text-xs font-medium text-gray-400" required>From Name *</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.email_sender_profiles.from_name" className="text-xs font-medium text-gray-600 dark:text-gray-400" required>From Name *</FieldLabelWithHelp>
                   <input
                     type="text"
                     value={form.from_name}
                     onChange={(e) => setForm((f) => ({ ...f, from_name: e.target.value }))}
-                    className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white"
+                    className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white"
                   />
                 </div>
                 <div className="space-y-1">
-                  <FieldLabelWithHelp helpKey="public.email_sender_profiles.from_email" className="text-xs font-medium text-gray-400" required>From Email *</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.email_sender_profiles.from_email" className="text-xs font-medium text-gray-600 dark:text-gray-400" required>From Email *</FieldLabelWithHelp>
                   <input
                     type="email"
                     value={form.from_email}
                     onChange={(e) => setForm((f) => ({ ...f, from_email: e.target.value }))}
                     placeholder={RESEND_DEFAULT_FROM_EMAIL}
-                    className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono"
+                    className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white font-mono"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 px-5 py-4 border-t border-gray-700">
+            <div className="flex justify-end gap-2 px-5 py-4 border-t border-gray-200 dark:border-gray-700">
               <button
                 type="button"
                 onClick={closeModal}
-                className="px-4 py-2 text-sm text-gray-300 hover:text-white"
+                className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-white"
               >
                 Cancel
               </button>

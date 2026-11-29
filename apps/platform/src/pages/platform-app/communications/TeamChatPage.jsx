@@ -100,10 +100,10 @@ export default function TeamChatPage() {
   const grouped = groupByDay(messages)
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col" style={{ height: '100dvh' }}>
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-slate-100 flex flex-col" style={{ height: '100dvh' }}>
       <div className="px-4 pt-4 pb-2">
         <PlanningProjectBar />
-        <h1 className="text-lg font-semibold text-white flex items-center gap-2 mt-3">
+        <h1 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2 mt-3">
           <MessageCircle className="h-5 w-5 text-blue-400" />
           Team Chat
         </h1>
@@ -128,9 +128,9 @@ export default function TeamChatPage() {
           if (item.type === 'day') {
             return (
               <div key={item.key} className="flex items-center gap-3 py-3">
-                <div className="flex-1 h-px bg-slate-800" />
+                <div className="flex-1 h-px bg-white dark:bg-slate-800" />
                 <span className="text-xs text-slate-500 shrink-0">{item.label}</span>
-                <div className="flex-1 h-px bg-slate-800" />
+                <div className="flex-1 h-px bg-white dark:bg-slate-800" />
               </div>
             )
           }
@@ -159,7 +159,7 @@ export default function TeamChatPage() {
       </div>
 
       {/* Input */}
-      <div className="px-4 py-3 border-t border-slate-800 bg-slate-950">
+      <div className="px-4 py-3 border-t border-gray-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
         <div className="flex items-end gap-2 max-w-4xl mx-auto">
           <textarea
             value={text}
@@ -168,7 +168,7 @@ export default function TeamChatPage() {
             rows={1}
             placeholder={projectId ? 'Type a message… (Enter to send)' : 'Select a project first'}
             disabled={!projectId || sending}
-            className="flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none resize-none disabled:opacity-50"
+            className="flex-1 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm text-gray-900 dark:text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none resize-none disabled:opacity-50"
             style={{ minHeight: '48px', maxHeight: '120px' }}
           />
           <button

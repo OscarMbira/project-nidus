@@ -57,14 +57,14 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
   }
 
   return (
-    <div className="flex flex-col h-full bg-gray-900 overflow-hidden">
-      <div className="p-3 border-b border-gray-700 flex items-center justify-between">
-        <p className="text-sm font-medium text-gray-200">Module Scores</p>
+    <div className="flex flex-col h-full bg-white dark:bg-gray-900 overflow-hidden">
+      <div className="p-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+        <p className="text-sm font-medium text-gray-800 dark:text-gray-200">Module Scores</p>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => window.print()}
-            className="p-1.5 rounded hover:bg-gray-700 text-gray-400"
+            className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
             title="Print"
           >
             <Printer className="w-4 h-4" />
@@ -72,8 +72,8 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
         </div>
       </div>
       {runSummary && (
-        <div className="px-3 py-2 border-b border-gray-700">
-          <p className="text-xs text-gray-400">Overall</p>
+        <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-700">
+          <p className="text-xs text-gray-600 dark:text-gray-400">Overall</p>
           <p className={`text-lg font-bold ${runSummary.total_score >= 80 ? 'text-green-400' : runSummary.total_score >= 60 ? 'text-yellow-400' : 'text-red-400'}`}>
             {runSummary.total_score ?? 0}%
             {runSummary.total_score >= 60 ? ' (Pass)' : ' (Review)'}
@@ -84,10 +84,10 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
         {scores.map((row) => (
           <div key={row.id} className="space-y-1">
             <div className="flex justify-between text-xs">
-              <span className="text-gray-300 truncate">{row.module_name || row.module_type || 'Module'}</span>
-              <span className="text-gray-200 font-medium">{pct(row)}%</span>
+              <span className="text-gray-700 dark:text-gray-300 truncate">{row.module_name || row.module_type || 'Module'}</span>
+              <span className="text-gray-800 dark:text-gray-200 font-medium">{pct(row)}%</span>
             </div>
-            <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
+            <div className="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
               <div
                 className={`h-full rounded-full ${barColor(pct(row))}`}
                 style={{ width: `${Math.min(100, pct(row))}%` }}
@@ -96,12 +96,12 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
           </div>
         ))}
         {otherRuns.length > 0 && (
-          <div className="pt-3 border-t border-gray-700">
-            <label data-help="exempt" className="text-xs text-gray-400 block mb-1">Compare with another run</label>
+          <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
+            <label data-help="exempt" className="text-xs text-gray-600 dark:text-gray-400 block mb-1">Compare with another run</label>
             <select
               value={compareRunId || ''}
               onChange={(e) => setCompareRunId(e.target.value || null)}
-              className="w-full text-sm bg-gray-800 border border-gray-600 rounded px-2 py-1.5 text-gray-200"
+              className="w-full text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded px-2 py-1.5 text-gray-800 dark:text-gray-200"
             >
               <option value="">—</option>
               {otherRuns.slice(0, 10).map((r) => (
@@ -114,7 +114,7 @@ export default function SimAIWorkspaceScores({ runId, runSummary }) {
               <div className="mt-2 space-y-1">
                 <p className="text-xs text-gray-500 dark:text-gray-400">Other run</p>
                 {compareScores.map((row) => (
-                  <div key={row.id} className="flex justify-between text-xs text-gray-400">
+                  <div key={row.id} className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
                     <span className="truncate">{row.module_name || row.module_type}</span>
                     <span>{pct(row)}%</span>
                   </div>

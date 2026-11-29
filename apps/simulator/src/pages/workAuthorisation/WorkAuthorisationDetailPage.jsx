@@ -227,7 +227,7 @@ export default function WorkAuthorisationDetailPage() {
             <button type="button" onClick={() => run('execute')} className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm">Mark executed</button>
           )}
           {row.status === 'executed' && perm.request && (
-            <button type="button" onClick={() => run('close')} className="px-4 py-2 rounded-lg bg-gray-700 text-white text-sm">Close</button>
+            <button type="button" onClick={() => run('close')} className="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white text-sm">Close</button>
           )}
           {perm.suspend && !['rejected', 'closed', 'cancelled'].includes(row.status) && row.status !== 'suspended' && (
             <button type="button" onClick={() => run('suspend')} className="px-4 py-2 rounded-lg border border-gray-400 text-sm">Suspend</button>

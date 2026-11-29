@@ -161,7 +161,7 @@ function Detail({ defectId, isNew, projectId }) {
       {activeTab === 'audit' && !isNew && (
         <div className="space-y-4">
           {!row ? (
-            <p className="text-sm text-gray-400">Audit details appear after this defect is saved.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Audit details appear after this defect is saved.</p>
           ) : (
             <AuditDetailsPanel description="Who reported or changed this defect, where it was found, and how it was triaged.">
               <AuditCard title="Identity" description="How this defect is labelled, and the context it was found in.">
@@ -209,7 +209,7 @@ function Detail({ defectId, isNew, projectId }) {
         <div className="flex flex-wrap justify-between gap-2">
           <div>
             <p className="text-xs text-gray-500 dark:text-gray-400">{row.defect_ref}</p>
-            <h2 className="text-xl font-bold text-white flex flex-wrap items-center gap-2">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white flex flex-wrap items-center gap-2">
               {row.title}
               <DefectStatusBadge status={row.status} />
               <DefectSeverityBadge severity={row.severity} />
@@ -234,7 +234,7 @@ function Detail({ defectId, isNew, projectId }) {
       )}
       {!isNew && row && !editing && (
         <>
-          <div className="rounded-xl border border-gray-800 p-4 space-y-2 text-sm text-gray-300 whitespace-pre-wrap">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-2 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
             {row.description}
           </div>
           <DefectCommentSection defectId={row.id} currentUserId={uid} />

@@ -69,15 +69,15 @@ const VerifyOrganisation = () => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <PlatformHeader />
       <div className="flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-gray-800 rounded-lg shadow-xl p-8 text-center">
+        <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8 text-center">
         {/* Verifying State */}
         {status === 'verifying' && (
           <>
             <Loader className="w-16 h-16 text-blue-500 mx-auto mb-4 animate-spin" />
-            <h1 className="text-2xl font-bold text-white mb-2">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Verifying Organisation...
             </h1>
-            <p className="text-gray-400">
+            <p className="text-gray-600 dark:text-gray-400">
               Please wait while we verify your organisation.
             </p>
             <div className="mt-6">
@@ -96,10 +96,10 @@ const VerifyOrganisation = () => {
             <div className="w-20 h-20 bg-green-600/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
               <CheckCircle className="w-12 h-12 text-green-500" />
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Organisation Verified!
             </h1>
-            <p className="text-gray-400 mb-6">
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
               Your organisation has been successfully verified.
             </p>
 
@@ -109,7 +109,7 @@ const VerifyOrganisation = () => {
               </p>
               <div className="flex items-center justify-center gap-2 mt-2">
                 <Loader className="w-4 h-4 animate-spin" />
-                <span className="text-xs text-gray-400">Please wait</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400">Please wait</span>
               </div>
             </div>
 
@@ -131,16 +131,16 @@ const VerifyOrganisation = () => {
             <div className="w-20 h-20 bg-red-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
               <XCircle className="w-12 h-12 text-red-500" />
             </div>
-            <h1 className="text-2xl font-bold text-white mb-2">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Verification Failed
             </h1>
-            <p className="text-gray-400 mb-6">
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
               {errorMessage || 'The verification link is invalid or has expired.'}
             </p>
 
             <div className="bg-red-900/20 border border-red-600/50 rounded-lg p-4 mb-6 text-left">
               <h3 className="font-semibold text-red-400 mb-2">Common Issues:</h3>
-              <ul className="space-y-2 text-sm text-gray-300">
+              <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <li className="flex items-start gap-2">
                   <span className="text-red-400">•</span>
                   <span>Verification link has expired (24-hour limit)</span>
@@ -166,7 +166,7 @@ const VerifyOrganisation = () => {
 
               <button
                 onClick={() => navigate('/login')}
-                className="w-full bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-4 rounded-lg transition"
+                className="w-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white font-medium py-3 px-4 rounded-lg transition"
               >
                 Return to Login
               </button>

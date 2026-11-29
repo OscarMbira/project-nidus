@@ -82,25 +82,25 @@ export function HoldModal({
       />
 
       {/* Modal */}
-      <div className="relative bg-gray-800 rounded-xl shadow-2xl w-full max-w-md mx-4 border border-gray-700">
+      <div className="relative bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md mx-4 border border-gray-200 dark:border-gray-700">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-amber-500/20 rounded-lg">
               <PauseCircle className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 Put {entityLabel} on Hold
               </h3>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Save your progress and continue later
               </p>
             </div>
           </div>
           <button
             onClick={onCancel}
-            className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -109,14 +109,14 @@ export function HoldModal({
         {/* Body */}
         <div className="px-6 py-4 space-y-4">
           {/* Progress Summary */}
-          <div className="bg-gray-900/50 rounded-lg p-4">
+          <div className="bg-white dark:bg-gray-900/50 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-400">Progress</span>
-              <span className="text-sm font-medium text-white">
+              <span className="text-sm text-gray-600 dark:text-gray-400">Progress</span>
+              <span className="text-sm font-medium text-gray-900 dark:text-white">
                 {completion.completed} of {completion.total} fields
               </span>
             </div>
-            <div className="w-full bg-gray-700 rounded-full h-2">
+            <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2">
               <div
                 className={`h-2 rounded-full transition-all duration-300 ${
                   completion.percentage >= 80
@@ -139,7 +139,7 @@ export function HoldModal({
           <div>
             <FieldLabelWithHelp helpKey="public.record_holds.hold_reason"
               htmlFor="holdReason"
-              className="block text-sm font-medium text-gray-300 mb-2"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
             >
               Why are you putting this on hold? (Optional)
             </FieldLabelWithHelp>
@@ -166,21 +166,21 @@ export function HoldModal({
           {/* Info Cards */}
           <div className="grid grid-cols-2 gap-3">
             {/* Expiry Info */}
-            <div className="flex items-start gap-2 bg-gray-900/50 rounded-lg p-3">
+            <div className="flex items-start gap-2 bg-white dark:bg-gray-900/50 rounded-lg p-3">
               <Clock className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
               <div>
-                <p className="text-xs font-medium text-gray-300">Expires in</p>
-                <p className="text-sm text-white">{expiryDays} days</p>
+                <p className="text-xs font-medium text-gray-700 dark:text-gray-300">Expires in</p>
+                <p className="text-sm text-gray-900 dark:text-white">{expiryDays} days</p>
               </div>
             </div>
 
             {/* Draft Slots */}
-            <div className="flex items-start gap-2 bg-gray-900/50 rounded-lg p-3">
+            <div className="flex items-start gap-2 bg-white dark:bg-gray-900/50 rounded-lg p-3">
               <AlertCircle className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
                 remainingSlots <= 3 ? 'text-amber-400' : 'text-gray-400'
               }`} />
               <div>
-                <p className="text-xs font-medium text-gray-300">Draft slots</p>
+                <p className="text-xs font-medium text-gray-700 dark:text-gray-300">Draft slots</p>
                 <p className={`text-sm ${
                   remainingSlots <= 3 ? 'text-amber-400' : 'text-white'
                 }`}>
@@ -192,7 +192,7 @@ export function HoldModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-700">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
           <button
             type="button"
             onClick={onCancel}

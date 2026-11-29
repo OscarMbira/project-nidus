@@ -74,10 +74,10 @@ export default function TemplateMasterVersionHistory() {
       <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">{snapDiff(a, b)}</p>
       <div className="grid md:grid-cols-2 gap-4">
         <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 bg-gray-900/30 overflow-auto max-h-[480px]">
-          <pre className="text-xs text-gray-200">{a ? JSON.stringify(a.content_snapshot, null, 2) : '—'}</pre>
+          <pre className="text-xs text-gray-800 dark:text-gray-200">{a ? JSON.stringify(a.content_snapshot, null, 2) : '—'}</pre>
         </div>
         <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 bg-gray-900/30 overflow-auto max-h-[480px]">
-          <pre className="text-xs text-gray-200">{b ? JSON.stringify(b.content_snapshot, null, 2) : '—'}</pre>
+          <pre className="text-xs text-gray-800 dark:text-gray-200">{b ? JSON.stringify(b.content_snapshot, null, 2) : '—'}</pre>
         </div>
       </div>
     </div>

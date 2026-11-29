@@ -19,7 +19,7 @@ export default function TestRunDetailPage({ mode }) {
   useEffect(() => {
     if (svc.getTestRunWithResults) svc.getTestRunWithResults(id).then((r) => { if (r.success) setPack(r.data) })
   }, [id, svc])
-  if (!pack) return <div className="p-6 text-gray-100">Loading…</div>
+  if (!pack) return <div className="p-6 text-gray-900 dark:text-gray-100">Loading…</div>
   return (
     <div className="p-6 max-w-5xl mx-auto min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       <button onClick={() => navigate(-1)} className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-4 flex items-center gap-2">

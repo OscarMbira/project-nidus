@@ -130,8 +130,8 @@ function PortfolioGovernanceBody() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Portfolio Governance</h1>
-          <p className="text-gray-400 text-sm mt-1">Governance settings for each portfolio</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Portfolio Governance</h1>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">Governance settings for each portfolio</p>
         </div>
         <div className="flex items-center gap-2">
           <ExportListMenu data={filtered} columns={exportColumns} baseFilename="portfolio-governance" />
@@ -167,27 +167,27 @@ function PortfolioGovernanceBody() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search portfolio or model…"
-            className="w-full pl-9 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+            className="w-full pl-9 pr-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-teal-500" />
         </div>
         <select value={filterPortfolio} onChange={e => setFilterPortfolio(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Portfolios</option>
           {portfolios.map(p => <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>)}
         </select>
         <select value={filterModel} onChange={e => setFilterModel(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Models</option>
           {GOVERNANCE_MODELS.map(m => <option key={m} value={m}>{m}</option>)}
         </select>
-        <button onClick={load} className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">
+        <button onClick={load} className="px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg text-sm">
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-teal-400" /></div>
         ) : filtered.length === 0 ? (
@@ -196,7 +196,7 @@ function PortfolioGovernanceBody() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-700 text-gray-400">
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
                 <TableRowNumberHeader className="!normal-case" />
                   {['Portfolio', 'Governance Model', 'Review Frequency', 'Last Review', 'Next Review', 'Decision Authority', ''].map(h => (
                     <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>
@@ -207,12 +207,12 @@ function PortfolioGovernanceBody() {
                 {filtered.map((r, i) => (
                   <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td className="px-4 py-3 text-white font-medium">{r.portfolio?.portfolio_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.portfolio?.portfolio_name || '—'}</td>
                     <td className="px-4 py-3">{modelBadge(r.governance_model)}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.review_frequency || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.last_review_date || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.next_review_date || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.decision_authority || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.review_frequency || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.last_review_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.next_review_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.decision_authority || '—'}</td>
                     <td className="px-4 py-3">
                       <button onClick={() => openEdit(r)} className="text-blue-400 hover:text-blue-300 p-1 rounded" title="Edit">
                         <Pencil className="w-4 h-4" />
@@ -229,35 +229,35 @@ function PortfolioGovernanceBody() {
       {/* Edit / Create Modal */}
       {editPortfolioId !== null && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-lg p-6 space-y-4 max-h-screen overflow-y-auto">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-lg p-6 space-y-4 max-h-screen overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-white font-semibold text-lg">
+              <h2 className="text-gray-900 dark:text-white font-semibold text-lg">
                 {editRow ? 'Edit Governance' : 'Create Governance Record'}
               </h2>
-              <button onClick={() => { setEditPortfolioId(null); setEditRow(null) }} className="text-gray-400 hover:text-white">
+              <button onClick={() => { setEditPortfolioId(null); setEditRow(null) }} className="text-gray-600 dark:text-gray-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             {formError && <p className="text-red-400 text-sm">{formError}</p>}
             {!editRow && (
-              <p className="text-gray-400 text-sm">
-                Portfolio: <strong className="text-white">{portfolios.find(p => p.id === editPortfolioId)?.portfolio_name || editPortfolioId}</strong>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">
+                Portfolio: <strong className="text-gray-900 dark:text-white">{portfolios.find(p => p.id === editPortfolioId)?.portfolio_name || editPortfolioId}</strong>
               </p>
             )}
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_governance.governance_model" className="block text-gray-400 text-sm mb-1">Governance Model</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_governance.governance_model" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Governance Model</FieldLabelWithHelp>
                   <select value={form.governance_model} onChange={e => setForm(f => ({ ...f, governance_model: e.target.value }))}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-teal-500">
                     <option value="">—</option>
                     {GOVERNANCE_MODELS.map(m => <option key={m} value={m}>{m}</option>)}
                   </select>
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_governance.review_frequency" className="block text-gray-400 text-sm mb-1">Review Frequency</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_governance.review_frequency" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Review Frequency</FieldLabelWithHelp>
                   <select value={form.review_frequency} onChange={e => setForm(f => ({ ...f, review_frequency: e.target.value }))}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
                     <option value="">—</option>
                     {REVIEW_FREQUENCIES.map(rf => <option key={rf} value={rf}>{rf}</option>)}
                   </select>
@@ -265,32 +265,32 @@ function PortfolioGovernanceBody() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_governance.last_review_date" className="block text-gray-400 text-sm mb-1">Last Review Date</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_governance.last_review_date" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Last Review Date</FieldLabelWithHelp>
                   <RegionalDateInput eventStyle value={form.last_review_date} onChange={e => setForm(f => ({ ...f, last_review_date: e.target.value }))}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none" />
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none" />
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_governance.next_review_date" className="block text-gray-400 text-sm mb-1">Next Review Date</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_governance.next_review_date" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Next Review Date</FieldLabelWithHelp>
                   <RegionalDateInput eventStyle value={form.next_review_date} onChange={e => setForm(f => ({ ...f, next_review_date: e.target.value }))}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none" />
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none" />
                 </div>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_governance.decision_authority" className="block text-gray-400 text-sm mb-1">Decision Authority</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_governance.decision_authority" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Decision Authority</FieldLabelWithHelp>
                 <input value={form.decision_authority} onChange={e => setForm(f => ({ ...f, decision_authority: e.target.value }))}
                   placeholder="e.g. Portfolio Board, PMO Director"
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-teal-500" />
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_governance.governance_notes" className="block text-gray-400 text-sm mb-1">Governance Notes</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_governance.governance_notes" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Governance Notes</FieldLabelWithHelp>
                 <textarea value={form.governance_notes} onChange={e => setForm(f => ({ ...f, governance_notes: e.target.value }))}
                   rows={3} placeholder="Additional governance notes…"
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none resize-y" />
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none resize-y" />
               </div>
             </div>
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => { setEditPortfolioId(null); setEditRow(null) }}
-                className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
+                className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
               <button onClick={handleSave} disabled={saving}
                 className="px-4 py-2 text-sm bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white rounded-lg flex items-center gap-2">
                 {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}

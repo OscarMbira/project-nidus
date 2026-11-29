@@ -57,7 +57,7 @@ export default function SimProjectEVMPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-6">
       <div className="max-w-4xl mx-auto space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link to={`/simulator/practice-projects/${projectId}`} className="inline-flex items-center gap-2 text-sm text-blue-400">
@@ -68,24 +68,24 @@ export default function SimProjectEVMPage() {
         <h1 className="text-xl font-bold">Practice EVM</h1>
         <DetailAuditTabList activeTab={formTab} onChange={setFormTab} />
         {formTab === 'audit' ? (
-          <p className="text-sm text-gray-400 rounded-xl border border-gray-800 p-4">Audit details appear after a snapshot is saved.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400 rounded-xl border border-gray-200 dark:border-gray-800 p-4">Audit details appear after a snapshot is saved.</p>
         ) : (
-        <form onSubmit={save} className="flex flex-wrap gap-2 rounded-xl border border-gray-800 p-4">
-          <RegionalDateInput eventStyle value={form.period_date} onChange={(e) => setForm({ ...form, period_date: e.target.value })} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-          <input placeholder="PV" value={form.planned_value} onChange={(e) => setForm({ ...form, planned_value: e.target.value })} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-          <input placeholder="EV" value={form.earned_value} onChange={(e) => setForm({ ...form, earned_value: e.target.value })} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-          <input placeholder="AC" value={form.actual_cost} onChange={(e) => setForm({ ...form, actual_cost: e.target.value })} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
+        <form onSubmit={save} className="flex flex-wrap gap-2 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+          <RegionalDateInput eventStyle value={form.period_date} onChange={(e) => setForm({ ...form, period_date: e.target.value })} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+          <input placeholder="PV" value={form.planned_value} onChange={(e) => setForm({ ...form, planned_value: e.target.value })} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+          <input placeholder="EV" value={form.earned_value} onChange={(e) => setForm({ ...form, earned_value: e.target.value })} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+          <input placeholder="AC" value={form.actual_cost} onChange={(e) => setForm({ ...form, actual_cost: e.target.value })} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
           <button type="submit" className="px-3 py-1 rounded bg-blue-600 text-sm">Save</button>
         </form>
         )}
-        <table className="min-w-full text-sm border border-gray-800 rounded">
-          <thead className="bg-gray-900">
+        <table className="min-w-full text-sm border border-gray-200 dark:border-gray-800 rounded">
+          <thead className="bg-white dark:bg-gray-900">
             <tr>
                 <TableRowNumberHeader className="!normal-case" /><th className="px-2 py-1 text-left">Period</th><th className="px-2 py-1">PV</th><th className="px-2 py-1">EV</th><th className="px-2 py-1">AC</th></tr>
           </thead>
           <tbody>
             {rows.map((r, index) => (
-              <tr key={r.id} className="border-t border-gray-800">
+              <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                 <td className="px-2 py-1">{r.period_date}</td>
                 <td className="px-2 py-1 text-right">{r.planned_value}</td>

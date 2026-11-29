@@ -76,10 +76,10 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
         <div className="space-y-4">
           {[1, 2, 3, 4, 5].map(i => (
             <div key={i} className="flex items-start gap-3 animate-pulse">
-              <div className="w-10 h-10 bg-gray-700 rounded-full"></div>
+              <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full"></div>
               <div className="flex-1">
-                <div className="h-4 bg-gray-700 rounded w-3/4 mb-2"></div>
-                <div className="h-3 bg-gray-700 rounded w-1/2"></div>
+                <div className="h-4 bg-gray-100 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
+                <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded w-1/2"></div>
               </div>
             </div>
           ))}
@@ -112,7 +112,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
       </div>
 
       {activities.length === 0 ? (
-        <div className="text-center py-8 text-gray-400">
+        <div className="text-center py-8 text-gray-600 dark:text-gray-400">
           <Activity className="w-12 h-12 mx-auto mb-2 opacity-50" />
           <p>No recent activity</p>
         </div>
@@ -125,7 +125,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
             return (
               <div
                 key={activity.id}
-                className="flex items-start gap-3 pb-4 border-b border-gray-700 last:border-0 last:pb-0"
+                className="flex items-start gap-3 pb-4 border-b border-gray-200 dark:border-gray-700 last:border-0 last:pb-0"
               >
                 <div className={`${colorClass} bg-gray-700 p-2 rounded-full`}>
                   <Icon className="w-5 h-5" />
@@ -140,7 +140,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
                     {activity.entity_type}
                   </p>
                   {activity.description && (
-                    <p className="text-sm text-gray-400 mt-1">{activity.description}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{activity.description}</p>
                   )}
                   <div className="flex items-center gap-1 mt-2 text-xs text-gray-500 dark:text-gray-400">
                     <Clock className="w-3 h-3" />
@@ -156,7 +156,7 @@ const ActivityFeed = memo(function ActivityFeed({ organizationId, limit = 10, fi
       )}
 
       {activities.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-700">
+        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
           <button
             onClick={() => loadActivities()}
             className="w-full text-sm text-blue-400 hover:text-blue-300 transition-colors"

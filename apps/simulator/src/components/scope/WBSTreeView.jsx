@@ -21,27 +21,27 @@ function Row({ node, byParent, depth, expanded, toggle, canEdit, onEdit, onDelet
   return (
     <div className="select-none">
       <div
-        className="flex items-center gap-2 rounded-lg py-1.5 px-2 text-sm text-gray-200 hover:bg-gray-800/80"
+        className="flex items-center gap-2 rounded-lg py-1.5 px-2 text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800/80"
         style={{ paddingLeft: 8 + depth * 16 }}
       >
         {kids.length > 0 ? (
-          <button type="button" className="p-0.5 text-gray-400 hover:text-white" onClick={() => toggle(id)} aria-expanded={open}>
+          <button type="button" className="p-0.5 text-gray-600 dark:text-gray-400 hover:text-white" onClick={() => toggle(id)} aria-expanded={open}>
             {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </button>
         ) : (
           <span className="w-5" />
         )}
         <span className="font-mono text-xs text-gray-500 dark:text-gray-400">{node.wbs_code || '—'}</span>
-        <span className="flex-1 font-medium text-gray-100">{node.title}</span>
+        <span className="flex-1 font-medium text-gray-900 dark:text-gray-100">{node.title}</span>
         {canEdit && (
           <span className="flex gap-1">
-            <button type="button" className="rounded p-1 text-blue-400 hover:bg-gray-700" onClick={() => onAddChild(node)} title="Add child">
+            <button type="button" className="rounded p-1 text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onAddChild(node)} title="Add child">
               <Plus className="h-4 w-4" />
             </button>
-            <button type="button" className="rounded p-1 text-amber-400 hover:bg-gray-700" onClick={() => onEdit(node)} title="Edit">
+            <button type="button" className="rounded p-1 text-amber-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onEdit(node)} title="Edit">
               <Pencil className="h-4 w-4" />
             </button>
-            <button type="button" className="rounded p-1 text-red-400 hover:bg-gray-700" onClick={() => onDelete(node)} title="Delete">
+            <button type="button" className="rounded p-1 text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onDelete(node)} title="Delete">
               <Trash2 className="h-4 w-4" />
             </button>
           </span>
@@ -85,7 +85,7 @@ export default function WBSTreeView({ nodes, canEdit, onEdit, onDelete, onAddChi
   }
 
   return (
-    <div className="rounded-xl border border-gray-700 bg-gray-900/40 p-3">
+    <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/40 p-3">
       {roots.map((n) => (
         <Row
           key={n.id}

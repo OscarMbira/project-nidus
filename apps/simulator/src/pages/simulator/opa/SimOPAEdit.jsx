@@ -40,11 +40,11 @@ export default function SimOPAEdit() {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-8 space-y-4">
-      <h1 className="text-xl font-bold text-white">Edit OPA</h1>
+      <h1 className="text-xl font-bold text-gray-900 dark:text-white">Edit OPA</h1>
       <DetailAuditTabList activeTab={formTab} onChange={setFormTab} />
       {formTab === 'audit' ? (
         !record ? (
-          <p className="text-sm text-gray-400">Audit details appear after this OPA is saved.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Audit details appear after this OPA is saved.</p>
         ) : (
           <AuditDetailsPanel description="Who created or changed this Organisational Process Asset.">
             <AuditCard title="Identity" description="How this OPA is labelled.">
@@ -63,7 +63,7 @@ export default function SimOPAEdit() {
         )
       ) : (
       <>
-      <input className="w-full rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-white" value={title} onChange={(e) => setTitle(e.target.value)} />
+      <input className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-white" value={title} onChange={(e) => setTitle(e.target.value)} />
       <button type="button" onClick={save} className="px-4 py-2 bg-sky-700 text-white rounded-lg">
         Save
       </button>

@@ -113,7 +113,7 @@ const TrialCountdownBanner = ({ daysRemaining, trialEndDate, onUpgrade }) => {
                   {message.title}
                 </h3>
                 {trialEndDate && (
-                  <span className="text-sm text-gray-400 flex items-center gap-1">
+                  <span className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
                     Ends {formatEndDate(trialEndDate)}
                   </span>
@@ -139,7 +139,7 @@ const TrialCountdownBanner = ({ daysRemaining, trialEndDate, onUpgrade }) => {
 
         {/* Progress Bar */}
         <div className="mt-3">
-          <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+          <div className="h-2 bg-white dark:bg-gray-800 rounded-full overflow-hidden">
             <div
               className={`h-full transition-all duration-500 ${
                 urgency === 'critical'

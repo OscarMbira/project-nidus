@@ -22,13 +22,13 @@ export default function SimulatorTMDashboard() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 px-4 py-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 px-4 py-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
             Welcome, {userName}
           </h1>
-          <p className="text-gray-400 mt-1 text-sm">
+          <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm">
             Team Member Practice Dashboard — use the sidebar to navigate your project activities.
           </p>
         </div>
@@ -40,18 +40,18 @@ export default function SimulatorTMDashboard() {
               <Link
                 key={link.path}
                 to={link.path}
-                className="flex flex-col items-center justify-center gap-2 rounded-xl border border-gray-700 bg-gray-900 p-5 hover:border-gray-500 transition-colors"
+                className="flex flex-col items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 hover:border-gray-500 transition-colors"
               >
                 <Icon className={`h-7 w-7 ${link.color}`} />
-                <span className="text-sm font-medium text-gray-200">{link.label}</span>
+                <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{link.label}</span>
               </Link>
             )
           })}
         </div>
 
-        <div className="mt-8 rounded-xl border border-gray-700 bg-gray-900/60 p-5">
-          <h2 className="text-sm font-semibold text-gray-300 mb-2">Practice Tips</h2>
-          <ul className="space-y-1.5 text-xs text-gray-400 list-disc list-inside">
+        <div className="mt-8 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 p-5">
+          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Practice Tips</h2>
+          <ul className="space-y-1.5 text-xs text-gray-600 dark:text-gray-400 list-disc list-inside">
             <li>Log your time daily using Timesheets — your team lead reviews submissions.</li>
             <li>Use the Risk Register and Issue Log to flag concerns early.</li>
             <li>Create your individual plans under My Plans to track personal deliverables.</li>

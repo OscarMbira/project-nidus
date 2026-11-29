@@ -35,7 +35,7 @@ export default function ProcessTemplateProjectScope({ roleKey, sim }) {
 
   if (masterCatalog) {
     return (
-      <p className="mb-4 rounded-lg border border-slate-700 bg-slate-900/50 px-4 py-3 text-sm text-slate-400">
+      <p className="mb-4 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 px-4 py-3 text-sm text-gray-600 dark:text-slate-400">
         Organisation master templates — not linked to any project. PMs copy these into their project workspace.
       </p>
     )
@@ -43,7 +43,7 @@ export default function ProcessTemplateProjectScope({ roleKey, sim }) {
 
   return (
     <div className="mb-4 space-y-2">
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-gray-600 dark:text-slate-400">
         Master templates are shown below. Select a project to include your workspace copies, or use Copy on a master.
       </p>
       <PlanningProjectBar isSim={sim} />

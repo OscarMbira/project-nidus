@@ -156,7 +156,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
 
   if (!template || template.kind !== 'new') {
     return (
-      <div className="p-6 text-gray-400">
+      <div className="p-6 text-gray-600 dark:text-gray-400">
         Template not found or not available for CRUD.
         <Link to={hubBase} className="block text-blue-400 mt-2">Back to hub</Link>
       </div>
@@ -165,7 +165,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
 
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-4">
-      <Link to={`${hubBase}/${template.group}`} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-gray-200">
+      <Link to={`${hubBase}/${template.group}`} className="inline-flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-200">
         <ArrowLeft className="h-4 w-4" />
         {template.label}
       </Link>
@@ -221,7 +221,7 @@ export default function ProcessTemplateListPage({ roleKey: roleKeyProp, basePath
             className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm"
           />
         </div>
-        <div className="flex rounded-lg border border-gray-600 overflow-hidden">
+        <div className="flex rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
           <button
             type="button"
             onClick={() => setView('table')}

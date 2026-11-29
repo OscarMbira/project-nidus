@@ -75,7 +75,7 @@ export default function PushNotificationToggle() {
   }
 
   return (
-    <div className="rounded-lg border border-gray-700 bg-gray-900 p-4 text-gray-100">
+    <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 text-gray-900 dark:text-gray-100">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           {subscribed ? (
@@ -85,7 +85,7 @@ export default function PushNotificationToggle() {
           )}
           <div>
             <p className="text-sm font-medium">Browser push</p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-600 dark:text-gray-400">
               Opt in to receive push messages when your admin enables them.
             </p>
           </div>

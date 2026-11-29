@@ -14,8 +14,8 @@ export default function ProcessTemplatesPanel({ groupId, roleKey, hubBase }) {
   const canCreate = canCreateMasterTemplate(roleKey)
 
   return (
-    <section className="rounded-xl border border-gray-700 bg-gray-900/50 p-4">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-400 mb-3 flex items-center gap-2">
+    <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/50 p-4">
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400 mb-3 flex items-center gap-2">
         <FileText className="h-4 w-4" />
         Templates & Documents
       </h2>
@@ -31,7 +31,7 @@ export default function ProcessTemplatesPanel({ groupId, roleKey, hubBase }) {
               {href ? (
                 <Link
                   to={href}
-                  className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-gray-200 hover:bg-gray-800/80 group"
+                  className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800/80 group"
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     {t.kind === 'existing' || t.kind === 'partial' ? (

@@ -56,13 +56,13 @@ export default function StageGateList() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <Flag size={22} className="text-blue-400" />
           <div>
             <h1 className="text-2xl font-bold">Stage Gate Reviews</h1>
-            <p className="text-gray-400 text-sm">Formal go/no-go decision gates between project stages.</p>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">Formal go/no-go decision gates between project stages.</p>
           </div>
         </div>
         <button
@@ -75,9 +75,9 @@ export default function StageGateList() {
 
       {/* Search */}
       <div className="relative mb-5 max-w-sm">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400" />
         <input
-          className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-600 bg-gray-700 text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Search stage gates…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -89,31 +89,31 @@ export default function StageGateList() {
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-lg border border-gray-700 bg-gray-800 p-10 text-center text-gray-400 text-sm">
+        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-10 text-center text-gray-600 dark:text-gray-400 text-sm">
           No stage gate reviews found. Create one to get started.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-gray-700">
+        <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
           <table className="w-full text-sm">
-            <thead className="bg-gray-800 text-left">
+            <thead className="bg-white dark:bg-gray-800 text-left">
               <tr>
                 {['#', 'Gate Name', 'Stage', 'Status', 'Decision Date', 'Actions'].map((h) => (
-                  <th key={h} className="px-4 py-3 text-gray-400 font-medium">{h}</th>
+                  <th key={h} className="px-4 py-3 text-gray-600 dark:text-gray-400 font-medium">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {filtered.map((r, i) => (
-                <tr key={r.id} className="border-t border-gray-700 hover:bg-gray-700/40">
+                <tr key={r.id} className="border-t border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700/40">
                   <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{i + 1}</td>
                   <td className="px-4 py-3 font-medium">{r.gate_name}</td>
-                  <td className="px-4 py-3 text-gray-300">{r.stage ?? '—'}</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.stage ?? '—'}</td>
                   <td className="px-4 py-3">
                     <span className={`px-2 py-0.5 rounded text-xs font-medium ${STATUS_COLORS[r.status] ?? 'bg-gray-600 text-gray-100'}`}>
                       {r.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-gray-300">{r.decision_date ? new Date(r.decision_date).toLocaleDateString() : '—'}</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.decision_date ? new Date(r.decision_date).toLocaleDateString() : '—'}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
                       <button onClick={() => navigate(`/platform/stage-gates/${r.id}`)} className="text-blue-400 hover:text-blue-300"><Eye size={15} /></button>

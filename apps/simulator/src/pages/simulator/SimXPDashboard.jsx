@@ -29,7 +29,7 @@ export default function SimXPDashboard() {
   }, [projectId])
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
       <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-400">
         ← Back
       </Link>
@@ -44,7 +44,7 @@ export default function SimXPDashboard() {
       {tab === 'pair' && <SimPair projectId={projectId} pairs={pairs} onRefresh={load} />}
       {tab === 'reviews' && <SimRev projectId={projectId} reviews={reviews} onRefresh={load} />}
       {tab === 'ci' && <SimCi projectId={projectId} builds={builds} onRefresh={load} />}
-      {tab === 'tdd' && <p className="text-gray-400 text-sm">TDD flags on sim user stories require a sim.user_stories table (future migration).</p>}
+      {tab === 'tdd' && <p className="text-gray-600 dark:text-gray-400 text-sm">TDD flags on sim user stories require a sim.user_stories table (future migration).</p>}
     </div>
   )
 }
@@ -66,15 +66,15 @@ function SimPair({ projectId, pairs, onRefresh }) {
   return (
     <div>
       <form onSubmit={submit} className="space-y-2 max-w-md mb-4">
-        <input placeholder="Driver user id" value={driver} onChange={(e) => setDriver(e.target.value)} className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-        <input placeholder="Navigator user id" value={nav} onChange={(e) => setNav(e.target.value)} className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
+        <input placeholder="Driver user id" value={driver} onChange={(e) => setDriver(e.target.value)} className="w-full rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+        <input placeholder="Navigator user id" value={nav} onChange={(e) => setNav(e.target.value)} className="w-full rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
         <button type="submit" className="px-3 py-1 rounded bg-blue-600 text-sm">
           Log
         </button>
       </form>
       <ul className="text-sm space-y-1">
         {pairs.map((p) => (
-          <li key={p.id} className="border border-gray-800 rounded p-2">
+          <li key={p.id} className="border border-gray-200 dark:border-gray-800 rounded p-2">
             {p.session_date}
           </li>
         ))}
@@ -101,15 +101,15 @@ function SimRev({ projectId, reviews, onRefresh }) {
   return (
     <div>
       <form onSubmit={submit} className="space-y-2 max-w-md mb-4">
-        <input placeholder="Author" value={a} onChange={(e) => setA(e.target.value)} className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-        <input placeholder="Reviewer" value={r} onChange={(e) => setR(e.target.value)} className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
+        <input placeholder="Author" value={a} onChange={(e) => setA(e.target.value)} className="w-full rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+        <input placeholder="Reviewer" value={r} onChange={(e) => setR(e.target.value)} className="w-full rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
         <button type="submit" className="px-3 py-1 rounded bg-blue-600 text-sm">
           Add
         </button>
       </form>
       <ul className="text-sm">
         {reviews.map((x) => (
-          <li key={x.id} className="border border-gray-800 rounded p-2">
+          <li key={x.id} className="border border-gray-200 dark:border-gray-800 rounded p-2">
             {x.review_date} {x.status}
           </li>
         ))}
@@ -134,7 +134,7 @@ function SimCi({ projectId, builds, onRefresh }) {
       </form>
       <ul className="text-sm">
         {builds.map((b) => (
-          <li key={b.id} className="border border-gray-800 rounded p-2">
+          <li key={b.id} className="border border-gray-200 dark:border-gray-800 rounded p-2">
             {b.build_date} {b.status}
           </li>
         ))}

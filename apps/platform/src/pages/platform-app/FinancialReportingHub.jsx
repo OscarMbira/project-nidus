@@ -374,7 +374,7 @@ export default function FinancialReportingHub() {
           Select a report type. Data is loaded from live project financial tables (costs, revenue, EVM). Use project and programme pages for detailed drill-down.
         </p>
         <div className="flex flex-wrap gap-3">
-          <select value={report} onChange={(e) => setReport(e.target.value)} className="rounded-lg border border-gray-600 bg-gray-950 px-3 py-2 text-sm">
+          <select value={report} onChange={(e) => setReport(e.target.value)} className="rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm">
             {REPORTS.map((r) => (
               <option key={r.id} value={r.id}>{r.label}</option>
             ))}

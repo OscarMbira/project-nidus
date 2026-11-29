@@ -38,7 +38,7 @@ export default function SimStageGateReview() {
         </ul>
       )}
       <div className="flex gap-2 flex-wrap">
-        <button type="button" className="rounded bg-gray-700 px-3 py-2 text-white text-sm" onClick={() => load()}>
+        <button type="button" className="rounded bg-gray-100 dark:bg-gray-700 px-3 py-2 text-gray-900 dark:text-white text-sm" onClick={() => load()}>
           Refresh checklist
         </button>
         <button type="button" className="rounded bg-green-700 px-3 py-2 text-white text-sm" onClick={() => submitBoard('authorized')}>

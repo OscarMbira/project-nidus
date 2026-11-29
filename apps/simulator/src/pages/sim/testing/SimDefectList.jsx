@@ -74,12 +74,12 @@ function Body({ projectId }) {
           placeholder="Search ref or title…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white min-w-[200px]"
+          className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white min-w-[200px]"
         />
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white"
+          className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white"
         >
           <option value="">All statuses</option>
           {['new', 'open', 'in_progress', 'resolved', 'closed', 'reopened', 'deferred', 'duplicate'].map((s) => (
@@ -91,7 +91,7 @@ function Body({ projectId }) {
         <button
           type="button"
           onClick={() => load()}
-          className="px-3 py-2 rounded-lg border border-gray-600 text-sm text-gray-200"
+          className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm text-gray-800 dark:text-gray-200"
         >
           Apply
         </button>
@@ -99,9 +99,9 @@ function Body({ projectId }) {
       {loading ? (
         <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
-        <div className="rounded-xl border border-gray-800 overflow-hidden">
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
           <table className="min-w-full text-sm">
-            <thead className="bg-gray-900 text-gray-400 text-left">
+            <thead className="bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 text-left">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
                 <th className="p-3">Ref</th>
@@ -112,14 +112,14 @@ function Body({ projectId }) {
             </thead>
             <tbody>
               {rows.map((r, index) => (
-                <tr key={r.id} className="border-t border-gray-800">
+                <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="p-3">
                     <Link to={`${SIM_TESTING_BASE}/defects/${r.id}`} className="text-emerald-400 hover:underline">
                       {r.defect_ref || r.id}
                     </Link>
                   </td>
-                  <td className="p-3 text-white">{r.title}</td>
+                  <td className="p-3 text-gray-900 dark:text-white">{r.title}</td>
                   <td className="p-3">
                     <DefectStatusBadge status={r.status} />
                   </td>

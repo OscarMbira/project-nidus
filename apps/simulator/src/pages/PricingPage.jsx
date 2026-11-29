@@ -12,8 +12,8 @@ const PricingPage = () => {
       {/* Header Section */}
       <section className="bg-gradient-to-r from-slate-700 via-slate-600 to-slate-700 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 text-white py-20 border-b border-slate-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Pricing Plans</h1>
-          <p className="text-xl text-slate-200 max-w-3xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Pricing Plans</h1>
+          <p className="text-xl text-gray-800 dark:text-slate-200 max-w-3xl mx-auto">
             Choose the perfect plan for your team and start managing projects with confidence
           </p>
         </div>

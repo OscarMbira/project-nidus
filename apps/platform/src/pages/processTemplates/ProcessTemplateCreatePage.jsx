@@ -109,7 +109,7 @@ function ProcessTemplateCreatePageBody({ roleKey: roleKeyProp, basePath, sim: si
   }
 
   if (!template || template.kind !== 'new') {
-    return <div className="p-6 text-gray-400">Template not found.</div>
+    return <div className="p-6 text-gray-600 dark:text-gray-400">Template not found.</div>
   }
 
   return (
@@ -143,7 +143,7 @@ function ProcessTemplateCreatePageBody({ roleKey: roleKeyProp, basePath, sim: si
         )}
         {activeTab === 'details' && (<>
         <FieldLabelWithHelp helpKey="public.process_templates.title" className="block">
-          <span className="text-sm text-gray-400">Title</span>
+          <span className="text-sm text-gray-600 dark:text-gray-400">Title</span>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -152,7 +152,7 @@ function ProcessTemplateCreatePageBody({ roleKey: roleKeyProp, basePath, sim: si
           />
         </FieldLabelWithHelp>
         <FieldLabelWithHelp helpKey="public.process_templates.description" className="block">
-          <span className="text-sm text-gray-400">Description</span>
+          <span className="text-sm text-gray-600 dark:text-gray-400">Description</span>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -170,7 +170,7 @@ function ProcessTemplateCreatePageBody({ roleKey: roleKeyProp, basePath, sim: si
           />
         </FieldLabelWithHelp>
         {canCreateMasterTemplate(roleKey) && (
-          <FieldLabelWithHelp helpKey="public.process_templates.is_master" className="flex items-center gap-2 text-sm text-gray-300">
+          <FieldLabelWithHelp helpKey="public.process_templates.is_master" className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
             <input type="checkbox" checked={isMaster} onChange={(e) => setIsMaster(e.target.checked)} />
             Save as master template (PMO)
           </FieldLabelWithHelp>

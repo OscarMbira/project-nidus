@@ -100,7 +100,7 @@ export function DraftLimitWarning({
 
             {/* Progress bar */}
             <div className="mt-3 flex items-center gap-3">
-              <div className="flex-1 h-2 bg-gray-700 rounded-full overflow-hidden">
+              <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     remaining <= 0
@@ -112,7 +112,7 @@ export function DraftLimitWarning({
                   style={{ width: `${percentage}%` }}
                 />
               </div>
-              <span className="text-xs text-gray-400 font-medium">
+              <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">
                 {count}/{max}
               </span>
             </div>
@@ -132,7 +132,7 @@ export function DraftLimitWarning({
           {dismissible && onDismiss && (
             <button
               onClick={onDismiss}
-              className="p-1 text-gray-400 hover:text-white rounded transition-colors"
+              className="p-1 text-gray-600 dark:text-gray-400 hover:text-white rounded transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -162,7 +162,7 @@ export function DraftLimitWarning({
           {dismissible && onDismiss && (
             <button
               onClick={onDismiss}
-              className="ml-2 p-0.5 text-gray-400 hover:text-white rounded transition-colors"
+              className="ml-2 p-0.5 text-gray-600 dark:text-gray-400 hover:text-white rounded transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -229,7 +229,7 @@ export function DraftLimitMeter({
     <div className={className}>
       {showText && (
         <div className="flex items-center justify-between mb-1">
-          <span className="text-xs text-gray-400">Draft Slots</span>
+          <span className="text-xs text-gray-600 dark:text-gray-400">Draft Slots</span>
           <span className={`text-xs font-medium ${
             remaining <= 3 ? 'text-amber-400' : 'text-gray-300'
           }`}>
@@ -237,7 +237,7 @@ export function DraftLimitMeter({
           </span>
         </div>
       )}
-      <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
+      <div className="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-300 ${barColor}`}
           style={{ width: `${percentage}%` }}

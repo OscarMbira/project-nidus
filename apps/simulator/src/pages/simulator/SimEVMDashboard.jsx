@@ -24,20 +24,20 @@ export default function SimEVMDashboard() {
       <SimEVMPanel evm={evm} theme="dark" />
       <section>
         <h2 className="font-semibold mb-2">Period actuals (seed / tick)</h2>
-        <table className="w-full text-sm border-collapse border border-gray-700">
+        <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700">
           <thead>
-            <tr className="bg-gray-800">
+            <tr className="bg-white dark:bg-gray-800">
                 <TableRowNumberHeader className="!normal-case" />
-              <th className="border border-gray-700 p-2 text-left">Sim day</th>
-              <th className="border border-gray-700 p-2 text-left">AC</th>
+              <th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Sim day</th>
+              <th className="border border-gray-200 dark:border-gray-700 p-2 text-left">AC</th>
             </tr>
           </thead>
           <tbody>
             {actuals.map((row, i) => (
               <tr key={i}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                <td className="border border-gray-700 p-2">{row.sim_day}</td>
-                <td className="border border-gray-700 p-2">{row.ac}</td>
+                <td className="border border-gray-200 dark:border-gray-700 p-2">{row.sim_day}</td>
+                <td className="border border-gray-200 dark:border-gray-700 p-2">{row.ac}</td>
               </tr>
             ))}
           </tbody>

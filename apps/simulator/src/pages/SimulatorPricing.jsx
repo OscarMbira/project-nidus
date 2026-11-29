@@ -141,13 +141,13 @@ export default function SimulatorPricing() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       {/* Header */}
       <div className={`text-center mb-12 bg-gradient-to-r from-slate-700 via-slate-600 to-slate-700 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 rounded-2xl p-8 md:p-12 shadow-xl border border-slate-500/20 ${theme === 'dark' ? '' : ''}`}>
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
           Choose Your <span className="text-green-300">Simulator</span> Plan
         </h1>
-        <p className="text-xl text-slate-200 max-w-2xl mx-auto mb-2">
+        <p className="text-xl text-gray-800 dark:text-slate-200 max-w-2xl mx-auto mb-2">
           Select the perfect plan for your project management training needs
         </p>
-        <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+        <p className="text-lg text-gray-700 dark:text-slate-300 max-w-2xl mx-auto">
           Compare features below and choose the plan that best fits your learning goals
         </p>
       </div>

@@ -191,20 +191,20 @@ export function DraftExpiryConfig() {
               <button aria-label="Back"
                 type="button"
                 onClick={() => navigate(-1)}
-                className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                className="p-2 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-2xl font-bold text-white">Draft Expiry Settings</h1>
-                <p className="text-gray-400 mt-1">
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Draft Expiry Settings</h1>
+                <p className="text-gray-600 dark:text-gray-400 mt-1">
                   Configure how long drafts remain active before expiring
                 </p>
               </div>
             </div>
             <button
               onClick={loadConfigs}
-              className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+              className="p-2 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
               title="Refresh"
             >
               <RefreshCw className="w-5 h-5" />
@@ -228,21 +228,21 @@ export function DraftExpiryConfig() {
         )}
 
         {/* Global Default */}
-        <div className="bg-gray-800 rounded-xl border border-gray-700 mb-6">
-          <div className="px-6 py-4 border-b border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 mb-6">
+          <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-500/20 rounded-lg">
                 <Settings className="w-5 h-5 text-blue-400" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">System Default</h2>
-                <p className="text-sm text-gray-400">Applies to all drafts unless overridden</p>
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">System Default</h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Applies to all drafts unless overridden</p>
               </div>
             </div>
           </div>
           <div className="p-6">
             {globalConfigs.length === 0 ? (
-              <p className="text-gray-400">No global default configured. Using 14 days.</p>
+              <p className="text-gray-600 dark:text-gray-400">No global default configured. Using 14 days.</p>
             ) : (
               globalConfigs.map(config => (
                 <ConfigRow
@@ -259,21 +259,21 @@ export function DraftExpiryConfig() {
         </div>
 
         {/* Entity Type Overrides */}
-        <div className="bg-gray-800 rounded-xl border border-gray-700 mb-6">
-          <div className="px-6 py-4 border-b border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 mb-6">
+          <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-amber-500/20 rounded-lg">
                 <FileText className="w-5 h-5 text-amber-400" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">Entity Type Overrides</h2>
-                <p className="text-sm text-gray-400">Different expiry per entity type</p>
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Entity Type Overrides</h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Different expiry per entity type</p>
               </div>
             </div>
           </div>
           <div className="p-6 space-y-3">
             {entityConfigs.length === 0 ? (
-              <p className="text-gray-400 text-sm">No entity-specific overrides configured.</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">No entity-specific overrides configured.</p>
             ) : (
               entityConfigs.map(config => (
                 <ConfigRow
@@ -290,21 +290,21 @@ export function DraftExpiryConfig() {
         </div>
 
         {/* Project Type Overrides */}
-        <div className="bg-gray-800 rounded-xl border border-gray-700 mb-6">
-          <div className="px-6 py-4 border-b border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 mb-6">
+          <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-green-500/20 rounded-lg">
                 <Folder className="w-5 h-5 text-green-400" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">Project Type Overrides</h2>
-                <p className="text-sm text-gray-400">Different expiry per project type</p>
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Project Type Overrides</h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Different expiry per project type</p>
               </div>
             </div>
           </div>
           <div className="p-6 space-y-3">
             {projectTypeConfigs.length === 0 ? (
-              <p className="text-gray-400 text-sm">No project type overrides configured.</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">No project type overrides configured.</p>
             ) : (
               projectTypeConfigs.map(config => {
                 const projectType = projectTypes.find(pt => pt.id === config.project_type_id);
@@ -324,33 +324,33 @@ export function DraftExpiryConfig() {
         </div>
 
         {/* Add New Configuration */}
-        <div className="bg-gray-800 rounded-xl border border-gray-700">
-          <div className="px-6 py-4 border-b border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-purple-500/20 rounded-lg">
                 <Plus className="w-5 h-5 text-purple-400" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">Add Configuration</h2>
-                <p className="text-sm text-gray-400">Create a new expiry override</p>
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Add Configuration</h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Create a new expiry override</p>
               </div>
             </div>
           </div>
           <div className="p-6">
             <DetailAuditTabList activeTab={newConfigTab} onChange={setNewConfigTab} />
             {newConfigTab === 'audit' ? (
-              <p className="text-sm text-gray-400 mt-4">Audit details appear after this configuration is saved.</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">Audit details appear after this configuration is saved.</p>
             ) : (
             <>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <FieldLabelWithHelp helpKey="public.draft_expiry_config.entity_type" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.draft_expiry_config.entity_type" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Entity Type (optional)
                 </FieldLabelWithHelp>
                 <select
                   value={newConfig.entity_type}
                   onChange={(e) => setNewConfig(prev => ({ ...prev, entity_type: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white"
                 >
                   <option value="">-- Select Entity Type --</option>
                   {allEntityTypes.map(type => (
@@ -362,13 +362,13 @@ export function DraftExpiryConfig() {
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.draft_expiry_config.project_type_id" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.draft_expiry_config.project_type_id" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Project Type (optional)
                 </FieldLabelWithHelp>
                 <select
                   value={newConfig.project_type_id}
                   onChange={(e) => setNewConfig(prev => ({ ...prev, project_type_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white"
                 >
                   <option value="">-- Select Project Type --</option>
                   {projectTypes.map(pt => (
@@ -380,7 +380,7 @@ export function DraftExpiryConfig() {
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.draft_expiry_config.expiry_days" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.draft_expiry_config.expiry_days" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Expiry Days
                 </FieldLabelWithHelp>
                 <input
@@ -389,12 +389,12 @@ export function DraftExpiryConfig() {
                   max="90"
                   value={newConfig.expiry_days}
                   onChange={(e) => setNewConfig(prev => ({ ...prev, expiry_days: parseInt(e.target.value) || 14 }))}
-                  className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white"
                 />
               </div>
 
               <div>
-                <FieldLabelWithHelp helpKey="public.draft_expiry_config.warning_days" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.draft_expiry_config.warning_days" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Warning Days (before expiry)
                 </FieldLabelWithHelp>
                 <input
@@ -403,7 +403,7 @@ export function DraftExpiryConfig() {
                   max="30"
                   value={newConfig.warning_days}
                   onChange={(e) => setNewConfig(prev => ({ ...prev, warning_days: parseInt(e.target.value) || 3 }))}
-                  className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white"
                 />
               </div>
             </div>
@@ -429,9 +429,9 @@ export function DraftExpiryConfig() {
         </div>
 
         {/* Info Section */}
-        <div className="mt-6 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
-          <h3 className="text-sm font-medium text-gray-300 mb-2">Priority Order</h3>
-          <ol className="text-sm text-gray-400 list-decimal list-inside space-y-1">
+        <div className="mt-6 p-4 bg-white dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Priority Order</h3>
+          <ol className="text-sm text-gray-600 dark:text-gray-400 list-decimal list-inside space-y-1">
             <li>Entity + Project Type specific (highest priority)</li>
             <li>Entity type specific</li>
             <li>Project type default</li>
@@ -448,13 +448,13 @@ export function DraftExpiryConfig() {
  */
 function ConfigRow({ config, saving, onUpdate, onDelete, label, showDelete = true }) {
   return (
-    <div className="flex items-center gap-4 p-3 bg-gray-900/50 rounded-lg">
+    <div className="flex items-center gap-4 p-3 bg-white dark:bg-gray-900/50 rounded-lg">
       {label && (
-        <span className="text-white font-medium min-w-[150px]">{label}</span>
+        <span className="text-gray-900 dark:text-white font-medium min-w-[150px]">{label}</span>
       )}
 
       <div className="flex items-center gap-2">
-        <Clock className="w-4 h-4 text-gray-400" />
+        <Clock className="w-4 h-4 text-gray-600 dark:text-gray-400" />
         <input
           type="number"
           min="1"
@@ -462,9 +462,9 @@ function ConfigRow({ config, saving, onUpdate, onDelete, label, showDelete = tru
           value={config.expiry_days}
           onChange={(e) => onUpdate(config.id, 'expiry_days', parseInt(e.target.value) || 14)}
           disabled={saving}
-          className="w-16 px-2 py-1 bg-gray-800 border border-gray-600 rounded text-white text-sm text-center"
+          className="w-16 px-2 py-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-white text-sm text-center"
         />
-        <span className="text-sm text-gray-400">days</span>
+        <span className="text-sm text-gray-600 dark:text-gray-400">days</span>
       </div>
 
       <div className="flex items-center gap-2">
@@ -476,9 +476,9 @@ function ConfigRow({ config, saving, onUpdate, onDelete, label, showDelete = tru
           value={config.warning_days}
           onChange={(e) => onUpdate(config.id, 'warning_days', parseInt(e.target.value) || 3)}
           disabled={saving}
-          className="w-16 px-2 py-1 bg-gray-800 border border-gray-600 rounded text-white text-sm text-center"
+          className="w-16 px-2 py-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-white text-sm text-center"
         />
-        <span className="text-sm text-gray-400">warning</span>
+        <span className="text-sm text-gray-600 dark:text-gray-400">warning</span>
       </div>
 
       {saving && <RefreshCw className="w-4 h-4 text-blue-400 animate-spin" />}
@@ -487,7 +487,7 @@ function ConfigRow({ config, saving, onUpdate, onDelete, label, showDelete = tru
         <button
           onClick={() => onDelete(config.id)}
           disabled={saving}
-          className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-gray-700 rounded transition-colors ml-auto"
+          className="p-1.5 text-gray-600 dark:text-gray-400 hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors ml-auto"
         >
           <Trash2 className="w-4 h-4" />
         </button>

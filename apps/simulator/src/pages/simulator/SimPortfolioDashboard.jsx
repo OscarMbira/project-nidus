@@ -8,13 +8,13 @@ import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 
 function KpiCard({ label, value, icon: Icon, colour }) {
   return (
-    <div className="bg-gray-800 border border-gray-700 rounded-lg p-5 flex items-center gap-4">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 flex items-center gap-4">
       <div className={`p-3 rounded-lg ${colour}`}>
-        <Icon className="w-6 h-6 text-white" />
+        <Icon className="w-6 h-6 text-gray-900 dark:text-white" />
       </div>
       <div>
-        <p className="text-sm text-gray-400">{label}</p>
-        <p className="text-2xl font-bold text-white">{value}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
+        <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
       </div>
     </div>
   )
@@ -89,11 +89,11 @@ export default function SimPortfolioDashboard() {
     <div className="space-y-6 p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Practice Portfolio Dashboard</h1>
-          <p className="text-gray-400 text-sm mt-1">Executive overview across all practice portfolios</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Practice Portfolio Dashboard</h1>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">Executive overview across all practice portfolios</p>
         </div>
         <button onClick={load}
-          className="flex items-center gap-2 px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm rounded-lg transition-colors">
+          className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white text-sm rounded-lg transition-colors">
           <RefreshCw className="w-4 h-4" />Refresh
         </button>
       </div>
@@ -115,9 +115,9 @@ export default function SimPortfolioDashboard() {
         analysisPath={(row) => `/simulator/risk-analysis?projectId=${encodeURIComponent(row.project_code || row.project_id)}`}
       />
 
-      <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-gray-700">
-          <h2 className="text-white font-semibold">Practice Portfolio Health Overview</h2>
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
+          <h2 className="text-gray-900 dark:text-white font-semibold">Practice Portfolio Health Overview</h2>
         </div>
         {portfolios.length === 0 ? (
           <div className="text-center py-12 text-gray-500 dark:text-gray-400">No practice portfolios found. Create one to get started.</div>
@@ -125,7 +125,7 @@ export default function SimPortfolioDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-700 text-gray-400">
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
                 <TableRowNumberHeader className="!normal-case" />
                   {['Name', 'Code', 'Status', 'Budget', 'Health', 'Start', 'End'].map(h => (
                     <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>
@@ -136,13 +136,13 @@ export default function SimPortfolioDashboard() {
                 {portfolios.map((p, i) => (
                   <tr key={p.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td className="px-4 py-3 text-white font-medium">{p.portfolio_name}</td>
-                    <td className="px-4 py-3 text-gray-300 font-mono text-xs">{p.portfolio_code || '—'}</td>
+                    <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{p.portfolio_name}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">{p.portfolio_code || '—'}</td>
                     <td className="px-4 py-3">{statusBadge(p.portfolio_status)}</td>
-                    <td className="px-4 py-3 text-gray-300">{fmt(p.total_budget || 0)}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{fmt(p.total_budget || 0)}</td>
                     <td className="px-4 py-3">{healthBadge(p.overall_health_score)}</td>
-                    <td className="px-4 py-3 text-gray-300">{p.portfolio_start_date || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{p.portfolio_end_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{p.portfolio_start_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{p.portfolio_end_date || '—'}</td>
                   </tr>
                 ))}
               </tbody>

@@ -59,35 +59,35 @@ export default function ValueStreamMap() {
   }
 
   if (pidLoading) {
-    return <div className="min-h-screen bg-gray-950 text-gray-300 flex items-center justify-center">Loading…</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 flex items-center justify-center">Loading…</div>
   }
   if (pidErr === 'not_found' || !projectId) {
-    return <div className="min-h-screen bg-gray-950 p-6 text-gray-300">Project not found.</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">Project not found.</div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-4">Value stream map</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Value stream map</h1>
       <div className="flex gap-2 mb-4">
-        <input value={name} onChange={(e) => setName(e.target.value)} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
+        <input value={name} onChange={(e) => setName(e.target.value)} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
         <button type="button" onClick={save} className="px-3 py-1 rounded bg-blue-600 text-sm">
           Save map
         </button>
       </div>
-      <div className="rounded-xl border border-gray-800 bg-gray-900 p-4 h-64 relative">
+      <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 h-64 relative">
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Simplified canvas — extend nodes in map_data (JSON).</p>
         <div className="flex gap-8">
-          <div className="border border-gray-700 rounded p-4 w-32 text-center text-sm">Request</div>
+          <div className="border border-gray-200 dark:border-gray-700 rounded p-4 w-32 text-center text-sm">Request</div>
           <span className="self-center text-gray-600">→</span>
-          <div className="border border-gray-700 rounded p-4 w-32 text-center text-sm">Build</div>
+          <div className="border border-gray-200 dark:border-gray-700 rounded p-4 w-32 text-center text-sm">Build</div>
         </div>
       </div>
       <ul className="mt-6 space-y-2 text-sm">
         {maps.map((m) => (
-          <li key={m.id} className="border border-gray-800 rounded p-2">
+          <li key={m.id} className="border border-gray-200 dark:border-gray-800 rounded p-2">
             {m.map_name} — {m.map_data?.metrics?.flow_efficiency_pct != null ? `${m.map_data.metrics.flow_efficiency_pct}% flow eff.` : 'no metrics'}
           </li>
         ))}

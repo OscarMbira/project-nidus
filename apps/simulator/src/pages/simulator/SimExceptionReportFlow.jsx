@@ -14,7 +14,7 @@ export default function SimExceptionReportFlow() {
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-4">
       <h1 className="text-xl font-bold">Exception report</h1>
       <p className="text-sm text-gray-600 dark:text-gray-400">Acknowledge tolerance breaches and document recovery options.</p>
-      <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={5} className="w-full rounded border border-gray-600 bg-transparent p-2 text-sm" placeholder="Situation, impact, options…" />
+      <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={5} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-transparent p-2 text-sm" placeholder="Situation, impact, options…" />
       <button type="button" className="rounded bg-amber-700 px-4 py-2 text-white" onClick={acknowledge}>
         Acknowledge & continue (stub)
       </button>

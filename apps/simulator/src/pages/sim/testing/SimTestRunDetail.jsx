@@ -86,7 +86,7 @@ function Detail({ runId }) {
         ← All runs
       </Link>
       <div className="flex flex-wrap justify-between gap-2">
-        <h2 className="text-xl font-bold text-white">{run.run_name}</h2>
+        <h2 className="text-xl font-bold text-gray-900 dark:text-white">{run.run_name}</h2>
         <div className="flex gap-2">
           <ExportRecordButtons
             onExportExcel={() => exportRecordToExcel(sections, recordForExport, `test_run_${run.run_name || run.id}`)}
@@ -126,13 +126,13 @@ function Detail({ runId }) {
       ) : (
       <>
       <TestExecutionProgressBar summary={run.summary} />
-      <p className="text-sm text-gray-400">
+      <p className="text-sm text-gray-600 dark:text-gray-400">
         {run.environment} · {run.status} · {run.run_date}
       </p>
-      <h3 className="text-sm font-semibold text-gray-300">Cases ({execs.length})</h3>
+      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Cases ({execs.length})</h3>
       <ul className="text-sm space-y-1">
         {execs.map((x) => (
-          <li key={x.id} className="text-gray-300 flex justify-between border border-gray-800 rounded px-2 py-1">
+          <li key={x.id} className="text-gray-700 dark:text-gray-300 flex justify-between border border-gray-200 dark:border-gray-800 rounded px-2 py-1">
             <span>
               {x.test_cases?.test_case_ref || x.test_case?.test_case_ref} —{' '}
               {x.test_cases?.title || x.test_case?.title}

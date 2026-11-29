@@ -156,7 +156,7 @@ export default function RegisterDefinitionBuilder() {
         </div>
         {statusWorkflow.map((s, index) => (
           <div key={index} className="flex items-center gap-2">
-            <span className="text-xs text-gray-400 w-5">{index + 1}.</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 w-5">{index + 1}.</span>
             <input
               type="text"
               value={s.label}
@@ -181,11 +181,11 @@ export default function RegisterDefinitionBuilder() {
           </button>
         </div>
         {fields.length === 0 && (
-          <p className="text-sm text-gray-400">Every register already has Title, Description, Status, and Owner — add fields beyond those here.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Every register already has Title, Description, Status, and Owner — add fields beyond those here.</p>
         )}
         {fields.map((f, index) => (
           <div key={index} className="flex items-center gap-2 flex-wrap">
-            <GripVertical className="h-4 w-4 text-gray-300 flex-shrink-0" />
+            <GripVertical className="h-4 w-4 text-gray-700 dark:text-gray-300 flex-shrink-0" />
             <div className="flex flex-col gap-1">
               <button type="button" onClick={() => moveField(index, -1)} disabled={index === 0} className="text-xs disabled:opacity-30">▲</button>
               <button type="button" onClick={() => moveField(index, 1)} disabled={index === fields.length - 1} className="text-xs disabled:opacity-30">▼</button>

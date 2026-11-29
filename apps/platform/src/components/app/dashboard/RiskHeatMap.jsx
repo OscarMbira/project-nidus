@@ -109,7 +109,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
       </div>
 
       {totalRisks === 0 ? (
-        <div className="h-80 flex items-center justify-center text-gray-400">
+        <div className="h-80 flex items-center justify-center text-gray-600 dark:text-gray-400">
           <div className="text-center">
             <AlertTriangle className="w-12 h-12 mx-auto mb-2 opacity-50" />
             <p>No active risks</p>
@@ -121,15 +121,15 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
           <div className="grid grid-cols-3 gap-4 mb-6">
             <div className="text-center p-3 bg-red-900/20 rounded-lg border border-red-500/30">
               <div className="text-2xl font-bold text-red-400">{riskData.summary.high}</div>
-              <div className="text-xs text-gray-400 mt-1">High Risk</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">High Risk</div>
             </div>
             <div className="text-center p-3 bg-yellow-900/20 rounded-lg border border-yellow-500/30">
               <div className="text-2xl font-bold text-yellow-400">{riskData.summary.medium}</div>
-              <div className="text-xs text-gray-400 mt-1">Medium Risk</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Medium Risk</div>
             </div>
             <div className="text-center p-3 bg-green-900/20 rounded-lg border border-green-500/30">
               <div className="text-2xl font-bold text-green-400">{riskData.summary.low}</div>
-              <div className="text-xs text-gray-400 mt-1">Low Risk</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Low Risk</div>
             </div>
           </div>
 
@@ -138,11 +138,11 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
             <div className="min-w-[600px]">
               <div className="grid grid-cols-4 gap-2">
                 {/* Header Row */}
-                <div className="p-2 text-center font-semibold text-gray-400 text-sm">
+                <div className="p-2 text-center font-semibold text-gray-600 dark:text-gray-400 text-sm">
                   Probability / Impact
                 </div>
                 {IMPACT_LEVELS.map(impact => (
-                  <div key={impact} className="p-2 text-center font-semibold text-gray-300 text-sm capitalize">
+                  <div key={impact} className="p-2 text-center font-semibold text-gray-700 dark:text-gray-300 text-sm capitalize">
                     {impact}
                   </div>
                 ))}
@@ -150,7 +150,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                 {/* Heat Map Rows */}
                 {[...PROBABILITY_LEVELS].reverse().map(probability => (
                   <React.Fragment key={probability}>
-                    <div className="p-2 flex items-center font-semibold text-gray-300 text-sm capitalize">
+                    <div className="p-2 flex items-center font-semibold text-gray-700 dark:text-gray-300 text-sm capitalize">
                       {probability}
                     </div>
                     {IMPACT_LEVELS.map(impact => {
@@ -172,7 +172,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                           }`}>
                             {risks.length}
                           </div>
-                          <div className="text-xs text-gray-400 mt-1">
+                          <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
                             Score: {score}
                           </div>
                         </div>
@@ -186,7 +186,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
 
           {/* Top Risks List */}
           <div className="mt-6">
-            <h4 className="text-sm font-semibold text-gray-300 mb-3">Top Risks</h4>
+            <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Top Risks</h4>
             <div className="space-y-2">
               {riskData.risks
                 .sort((a, b) => b.riskScore - a.riskScore)
@@ -194,7 +194,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                 .map(risk => (
                   <div
                     key={risk.id}
-                    className="flex items-center justify-between p-3 bg-gray-700/50 rounded border border-gray-600"
+                    className="flex items-center justify-between p-3 bg-gray-100 dark:bg-gray-700/50 rounded border border-gray-300 dark:border-gray-600"
                   >
                     <div className="flex items-center gap-3">
                       <AlertCircle className={`w-5 h-5 ${
@@ -203,8 +203,8 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                         'text-green-400'
                       }`} />
                       <div>
-                        <div className="text-sm font-medium text-gray-200">{risk.name}</div>
-                        <div className="text-xs text-gray-400">{risk.projectName}</div>
+                        <div className="text-sm font-medium text-gray-800 dark:text-gray-200">{risk.name}</div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400">{risk.projectName}</div>
                       </div>
                     </div>
                     <div className="text-right">
@@ -215,7 +215,7 @@ const RiskHeatMap = memo(function RiskHeatMap({ organizationId, filterProjectIds
                       }`}>
                         Score: {risk.riskScore}
                       </div>
-                      <div className="text-xs text-gray-400 capitalize">
+                      <div className="text-xs text-gray-600 dark:text-gray-400 capitalize">
                         {risk.probability} / {risk.impact}
                       </div>
                     </div>

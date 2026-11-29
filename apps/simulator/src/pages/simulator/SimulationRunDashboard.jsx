@@ -95,10 +95,10 @@ export default function SimulationRunDashboard() {
         <Link className="rounded-lg bg-blue-600 px-4 py-2 text-white text-sm" to={`/simulator/run/${runId}/inbox`}>
           Event inbox ({pending})
         </Link>
-        <Link className="rounded-lg border border-gray-600 px-4 py-2 text-sm" to={`/simulator/run/${runId}/stage-gate/${run.active_stage || 'initiation'}`}>
+        <Link className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm" to={`/simulator/run/${runId}/stage-gate/${run.active_stage || 'initiation'}`}>
           Stage gate
         </Link>
-        <Link className="rounded-lg border border-gray-600 px-4 py-2 text-sm" to={`/simulator/run/${runId}/exception`}>
+        <Link className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm" to={`/simulator/run/${runId}/exception`}>
           Exception flow
         </Link>
       </div>

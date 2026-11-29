@@ -79,19 +79,19 @@ export default function SimEEFEdit() {
     else navigate(`/simulator/eef/${id}`)
   }
 
-  if (!form) return <div className="p-8 text-gray-400">Loading…</div>
+  if (!form) return <div className="p-8 text-gray-600 dark:text-gray-400">Loading…</div>
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <Link to={`/simulator/eef/${id}`} className="inline-flex items-center gap-2 text-gray-400 mb-6">
+      <Link to={`/simulator/eef/${id}`} className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-6">
         <ArrowLeft className="h-4 w-4" /> Back
       </Link>
-      <h1 className="text-2xl font-bold text-white mb-6">Edit EEF</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Edit EEF</h1>
       <DetailAuditTabList activeTab={formTab} onChange={setFormTab} />
       {formTab === 'audit' ? (
-        <div className="bg-gray-800 rounded-xl border border-gray-700 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
           {!record ? (
-            <p className="text-sm text-gray-400">Audit details appear after this EEF is saved.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Audit details appear after this EEF is saved.</p>
           ) : (
             <AuditDetailsPanel description="Who created or changed this Enterprise Environment Factor.">
               <AuditCard title="Identity" description="How this EEF is labelled.">
@@ -111,10 +111,10 @@ export default function SimEEFEdit() {
           )}
         </div>
       ) : (
-      <div className="space-y-4 bg-gray-800 rounded-xl border border-gray-700 p-6">
-        <input className="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 text-white" value={form.title} onChange={(e) => set('title', e.target.value)} />
-        <textarea className="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 text-white min-h-[80px]" value={form.description} onChange={(e) => set('description', e.target.value)} />
-        <select className="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 text-white" value={form.category_id} onChange={(e) => set('category_id', e.target.value)}>
+      <div className="space-y-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+        <input className="w-full rounded-lg bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 px-3 py-2 text-gray-900 dark:text-white" value={form.title} onChange={(e) => set('title', e.target.value)} />
+        <textarea className="w-full rounded-lg bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 px-3 py-2 text-gray-900 dark:text-white min-h-[80px]" value={form.description} onChange={(e) => set('description', e.target.value)} />
+        <select className="w-full rounded-lg bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 px-3 py-2 text-gray-900 dark:text-white" value={form.category_id} onChange={(e) => set('category_id', e.target.value)}>
           <option value="">—</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
@@ -123,7 +123,7 @@ export default function SimEEFEdit() {
           ))}
         </select>
         <select
-          className="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 text-white"
+          className="w-full rounded-lg bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 px-3 py-2 text-gray-900 dark:text-white"
           value={form.related_simulation_run_id}
           onChange={(e) => set('related_simulation_run_id', e.target.value)}
         >

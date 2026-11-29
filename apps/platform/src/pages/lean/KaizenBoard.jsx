@@ -55,26 +55,26 @@ export default function KaizenBoard() {
   }
 
   if (pidLoading) {
-    return <div className="min-h-screen bg-gray-950 text-gray-300 flex items-center justify-center">Loading…</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 flex items-center justify-center">Loading…</div>
   }
   if (pidErr === 'not_found' || !projectId) {
-    return <div className="min-h-screen bg-gray-950 p-6 text-gray-300">Project not found.</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">Project not found.</div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-4">Kaizen board</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Kaizen board</h1>
       <div className="flex flex-wrap gap-2 mb-6">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Improvement idea"
-          className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm flex-1 min-w-[200px]"
+          className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm flex-1 min-w-[200px]"
         />
-        <select value={waste} onChange={(e) => setWaste(e.target.value)} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm">
+        <select value={waste} onChange={(e) => setWaste(e.target.value)} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm">
           {['waiting', 'defects', 'motion', 'overprocessing', 'inventory', 'transport', 'overproduction', 'unused_talent'].map((w) => (
             <option key={w} value={w}>
               {w}
@@ -87,13 +87,13 @@ export default function KaizenBoard() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         {STATUSES.map((st) => (
-          <div key={st} className="rounded-xl border border-gray-800 bg-gray-900 p-3 min-h-[240px]">
-            <h2 className="text-sm font-semibold text-gray-400 mb-2 capitalize">{st.replace('_', ' ')}</h2>
+          <div key={st} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 min-h-[240px]">
+            <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2 capitalize">{st.replace('_', ' ')}</h2>
             <ul className="space-y-2">
               {items
                 .filter((i) => i.status === st)
                 .map((i) => (
-                  <li key={i.id} className="rounded border border-gray-800 p-2 text-sm">
+                  <li key={i.id} className="rounded border border-gray-200 dark:border-gray-800 p-2 text-sm">
                     <div>{i.title}</div>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {STATUSES.filter((s) => s !== st).map((s) => (

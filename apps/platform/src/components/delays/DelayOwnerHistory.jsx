@@ -31,7 +31,7 @@ export default function DelayOwnerHistory({ fetchHistory, delayId }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex justify-between items-center px-3 py-2 bg-slate-800/50 text-left text-sm font-medium text-slate-200"
+        className="w-full flex justify-between items-center px-3 py-2 bg-white dark:bg-slate-800/50 text-left text-sm font-medium text-gray-800 dark:text-slate-200"
       >
         Ownership history
         <span className="text-slate-500">{open ? '−' : '+'}</span>
@@ -43,8 +43,8 @@ export default function DelayOwnerHistory({ fetchHistory, delayId }) {
             <p className="text-xs text-slate-500">No ownership changes recorded yet.</p>
           )}
           {rows.map((h) => (
-            <div key={h.id} className="border-l-2 border-blue-500/60 pl-3 text-xs text-slate-300">
-              <div className="text-slate-400">
+            <div key={h.id} className="border-l-2 border-blue-500/60 pl-3 text-xs text-gray-700 dark:text-slate-300">
+              <div className="text-gray-600 dark:text-slate-400">
                 {h.changed_at ? new Date(h.changed_at).toLocaleString() : ''}
               </div>
               <div>
@@ -56,7 +56,7 @@ export default function DelayOwnerHistory({ fetchHistory, delayId }) {
               <div className="text-slate-500 mt-0.5">
                 Event: {h.source_event?.replace(/_/g, ' ')} · Status: {h.delay_status_at_change || '—'}
               </div>
-              {h.change_reason && <div className="text-slate-400 mt-1">{h.change_reason}</div>}
+              {h.change_reason && <div className="text-gray-600 dark:text-slate-400 mt-1">{h.change_reason}</div>}
             </div>
           ))}
         </div>

@@ -70,9 +70,9 @@ function Body({ projectId }) {
       {loading ? (
         <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
-        <div className="rounded-xl border border-gray-800 overflow-hidden">
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
           <table className="min-w-full text-sm">
-            <thead className="bg-gray-900 text-gray-400 text-left">
+            <thead className="bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 text-left">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
                 <th className="p-3">Name</th>
@@ -83,15 +83,15 @@ function Body({ projectId }) {
             </thead>
             <tbody>
               {rows.map((r, index) => (
-                <tr key={r.id} className="border-t border-gray-800">
+                <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                  <td className="p-3 text-white">
+                  <td className="p-3 text-gray-900 dark:text-white">
                     <Link to={`${SIM_TESTING_BASE}/suites/${r.id}`} className="text-emerald-400 hover:underline">
                       {r.name}
                     </Link>
                   </td>
-                  <td className="p-3 text-gray-300">{r.suite_type}</td>
-                  <td className="p-3 text-gray-300">{r.status}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-300">{r.suite_type}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-300">{r.status}</td>
                   <td className="p-3 text-right">
                     <button
                       type="button"

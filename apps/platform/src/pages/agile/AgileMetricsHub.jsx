@@ -47,33 +47,33 @@ export default function AgileMetricsHub() {
   }, [projectId])
 
   if (pidLoading) {
-    return <div className="min-h-screen bg-gray-950 text-gray-300 flex items-center justify-center">Loading…</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 flex items-center justify-center">Loading…</div>
   }
   if (pidErr === 'not_found' || !projectId) {
-    return <div className="min-h-screen bg-gray-950 p-6 text-gray-300">Project not found.</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">Project not found.</div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-2">Agile metrics hub</h1>
-      <p className="text-gray-400 text-sm mb-6">
-        Methodology: <span className="text-white">{code || 'unknown'}</span>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Agile metrics hub</h1>
+      <p className="text-gray-600 dark:text-gray-400 text-sm mb-6">
+        Methodology: <span className="text-gray-900 dark:text-white">{code || 'unknown'}</span>
       </p>
 
       {forecast && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <div className="text-xs text-gray-500 dark:text-gray-400">Backlog (pts)</div>
             <div className="text-xl font-semibold">{forecast.remainingPoints}</div>
           </div>
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <div className="text-xs text-gray-500 dark:text-gray-400">Sprints to clear</div>
             <div className="text-xl font-semibold">{forecast.sprintsRemaining ?? '—'}</div>
           </div>
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <div className="text-xs text-gray-500 dark:text-gray-400">Velocity (avg)</div>
             <div className="text-xl font-semibold">{forecast.avgVelocity}</div>
           </div>
@@ -83,17 +83,17 @@ export default function AgileMetricsHub() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Link
           to={platformProjectPath(routeKey, 'scrum', 'metrics')}
-          className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-blue-700"
+          className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 hover:border-blue-700"
         >
           Scrum metrics
         </Link>
-        <Link to={platformProjectPath(routeKey, 'kanban')} className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-blue-700">
+        <Link to={platformProjectPath(routeKey, 'kanban')} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 hover:border-blue-700">
           Kanban boards
         </Link>
-        <Link to={platformProjectPath(routeKey, 'xp', 'dashboard')} className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-blue-700">
+        <Link to={platformProjectPath(routeKey, 'xp', 'dashboard')} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 hover:border-blue-700">
           XP dashboard
         </Link>
-        <Link to={platformProjectPath(routeKey, 'lean', 'metrics')} className="rounded-xl border border-gray-800 bg-gray-900 p-4 hover:border-blue-700">
+        <Link to={platformProjectPath(routeKey, 'lean', 'metrics')} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 hover:border-blue-700">
           Lean metrics
         </Link>
       </div>

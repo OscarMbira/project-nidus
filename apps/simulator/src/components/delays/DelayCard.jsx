@@ -11,13 +11,13 @@ export default function DelayCard({ row, onEdit, readOnly, rowNumber }) {
         <div className="flex items-start gap-2 min-w-0">
           {rowNumber != null && <RowNumberBadge number={rowNumber} className="shrink-0" />}
           <div>
-            <div className="text-sm text-slate-400">{row.delay_reference}</div>
-            <h3 className="text-base font-semibold text-slate-100">{row.title}</h3>
+            <div className="text-sm text-gray-600 dark:text-slate-400">{row.delay_reference}</div>
+            <h3 className="text-base font-semibold text-gray-900 dark:text-slate-100">{row.title}</h3>
           </div>
         </div>
         <DelaySeverityBadge severity={row.severity} />
       </div>
-      <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-400">
+      <div className="mt-2 flex flex-wrap gap-2 text-xs text-gray-600 dark:text-slate-400">
         <span className="capitalize">{row.delay_category?.replace(/_/g, ' ')}</span>
         <span>·</span>
         <span className="capitalize">{row.status?.replace(/_/g, ' ')}</span>

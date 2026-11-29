@@ -10,7 +10,7 @@ export default function DiagnosticCentrePage({ pathPrefix, mode }) {
     svc.listDiagnosticSessions().then((r) => { if (r.success) setRows(r.data || []) })
   }, [svc])
   return (
-    <div className="p-6 max-w-5xl mx-auto min-h-screen bg-gray-950 text-gray-100">
+    <div className="p-6 max-w-5xl mx-auto min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       <div className="flex justify-between mb-4">
         <h1 className="text-xl">Diagnostic sessions</h1>
         <Link to={`${pathPrefix}/diagnostics/new`} className="px-3 py-1.5 rounded bg-blue-600 text-sm">New session</Link>

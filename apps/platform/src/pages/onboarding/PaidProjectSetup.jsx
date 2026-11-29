@@ -154,7 +154,7 @@ const PaidProjectSetup = () => {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <div className="text-white text-lg">Loading subscription plans...</div>
+          <div className="text-gray-900 dark:text-white text-lg">Loading subscription plans...</div>
         </div>
       </div>
     );
@@ -171,10 +171,10 @@ const PaidProjectSetup = () => {
             <Zap className="w-5 h-5" />
             <span className="font-semibold">FULL ACCESS</span>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-2">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
             Create Your First Project
           </h1>
-          <p className="text-xl text-gray-400">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             Choose a plan and start managing projects professionally
           </p>
         </div>
@@ -228,10 +228,10 @@ const PaidProjectSetup = () => {
 
               {/* Plan Header */}
               <div className="text-center mb-6 mt-2">
-                <h3 className="text-xl font-bold text-white mb-2">{plan.plan_name}</h3>
-                <div className="text-3xl font-bold text-white mb-1">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{plan.plan_name}</h3>
+                <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">
                   ${plan.price}
-                  <span className="text-sm text-gray-400 font-normal">
+                  <span className="text-sm text-gray-600 dark:text-gray-400 font-normal">
                     /{plan.billing_cycle === 'yearly' ? 'year' : 'month'}
                   </span>
                 </div>
@@ -243,7 +243,7 @@ const PaidProjectSetup = () => {
               </div>
 
               {/* Member Limit */}
-              <div className="flex items-center justify-center gap-2 mb-4 text-gray-300">
+              <div className="flex items-center justify-center gap-2 mb-4 text-gray-700 dark:text-gray-300">
                 <Users className="w-5 h-5" />
                 <span className="font-medium">Up to {plan.member_limit} members</span>
               </div>
@@ -251,7 +251,7 @@ const PaidProjectSetup = () => {
               {/* Features */}
               <ul className="space-y-2 mb-6">
                 {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2 text-sm text-gray-300">
+                  <li key={index} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
                     <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
                     <span>{feature}</span>
                   </li>
@@ -271,8 +271,8 @@ const PaidProjectSetup = () => {
 
         {/* Project Setup Form */}
         {selectedPlan && (
-          <div className="bg-gray-800 rounded-xl shadow-2xl p-8">
-            <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
               <Rocket className="w-6 h-6 text-blue-500" />
               Project Details
             </h2>
@@ -280,7 +280,7 @@ const PaidProjectSetup = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Project Name */}
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.project_name" className="block text-sm font-medium text-gray-300 mb-2" required>
+                <FieldLabelWithHelp helpKey="public.projects.project_name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
                   Project Name *
                 </FieldLabelWithHelp>
                 <input
@@ -288,21 +288,21 @@ const PaidProjectSetup = () => {
                   required
                   value={formData.name}
                   onChange={(e) => handleChange('name', e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none"
+                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none"
                   placeholder="My Project"
                 />
               </div>
 
               {/* Project Type */}
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.project_type_id" className="block text-sm font-medium text-gray-300 mb-2" required>
+                <FieldLabelWithHelp helpKey="public.projects.project_type_id" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" required>
                   Project Type *
                 </FieldLabelWithHelp>
                 <select
                   required
                   value={formData.type}
                   onChange={(e) => handleChange('type', e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none appearance-none cursor-pointer"
+                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none appearance-none cursor-pointer"
                 >
                   <option value="software">Software Development</option>
                   <option value="construction">Construction</option>
@@ -317,46 +317,46 @@ const PaidProjectSetup = () => {
 
               {/* Description */}
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.project_description" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.projects.project_description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Project Description
                 </FieldLabelWithHelp>
                 <textarea
                   value={formData.description}
                   onChange={(e) => handleChange('description', e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none resize-none"
+                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none resize-none"
                   placeholder="Brief description..."
                 />
               </div>
 
               {/* Start Date */}
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.start_date" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.projects.start_date" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Start Date
                 </FieldLabelWithHelp>
                 <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600 dark:text-gray-400" />
                   <RegionalDateInput eventStyle
                     value={formData.startDate}
                     onChange={(e) => handleChange('startDate', e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full pl-12 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Member Count */}
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.member_count" className="block text-sm font-medium text-gray-300 mb-2">
+                <FieldLabelWithHelp helpKey="public.projects.member_count" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Number of Team Members
                 </FieldLabelWithHelp>
                 <div className="relative">
-                  <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600 dark:text-gray-400" />
                   <input
                     type="number"
                     min={selectedPlan.member_limit}
                     value={memberCount}
                     onChange={(e) => handleMemberCountChange(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full pl-12 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none"
                   />
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -371,12 +371,12 @@ const PaidProjectSetup = () => {
 
               {/* Subsystem Selection */}
               <div>
-                <FieldLabelWithHelp helpKey="public.projects.enabled_subsystems" className="block text-sm font-medium text-gray-300 mb-3" required>
+                <FieldLabelWithHelp helpKey="public.projects.enabled_subsystems" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3" required>
                   Select Subsystem(s) *
                 </FieldLabelWithHelp>
                 <div className="space-y-3">
                   {/* Platform */}
-                  <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
+                  <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
                     <input
                       type="checkbox"
                       checked={formData.platformEnabled}
@@ -384,15 +384,15 @@ const PaidProjectSetup = () => {
                       className="mt-1 w-5 h-5 text-blue-600 bg-gray-600 border-gray-500 rounded focus:ring-2 focus:ring-blue-500"
                     />
                     <div>
-                      <span className="font-semibold text-white">Platform (Project Management)</span>
-                      <p className="text-sm text-gray-400 mt-1">
+                      <span className="font-semibold text-gray-900 dark:text-white">Platform (Project Management)</span>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                         Real project management tools and collaboration
                       </p>
                     </div>
                   </label>
 
                   {/* Simulator */}
-                  <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
+                  <label data-help="exempt" className="flex items-start gap-3 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600 transition">
                     <input
                       type="checkbox"
                       checked={formData.simulatorEnabled}
@@ -400,8 +400,8 @@ const PaidProjectSetup = () => {
                       className="mt-1 w-5 h-5 text-purple-600 bg-gray-600 border-gray-500 rounded focus:ring-2 focus:ring-purple-500"
                     />
                     <div>
-                      <span className="font-semibold text-white">Simulator (Learning & Training)</span>
-                      <p className="text-sm text-gray-400 mt-1">
+                      <span className="font-semibold text-gray-900 dark:text-white">Simulator (Learning & Training)</span>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                         Project management simulator and training
                       </p>
                     </div>
@@ -414,10 +414,10 @@ const PaidProjectSetup = () => {
                 <div className="bg-gradient-to-br from-blue-900/30 to-purple-900/30 border border-blue-600/50 rounded-lg p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <DollarSign className="w-5 h-5 text-blue-400" />
-                    <h3 className="text-lg font-bold text-white">Pricing Summary</h3>
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">Pricing Summary</h3>
                   </div>
 
-                  <div className="space-y-2 text-gray-300">
+                  <div className="space-y-2 text-gray-700 dark:text-gray-300">
                     <div className="flex justify-between">
                       <span>{selectedPlan.plan_name}</span>
                       <span className="font-medium">${pricingSummary.base_price}</span>
@@ -428,8 +428,8 @@ const PaidProjectSetup = () => {
                         <span>${pricingSummary.additional_member_cost}</span>
                       </div>
                     )}
-                    <div className="border-t border-gray-600 pt-2 mt-2">
-                      <div className="flex justify-between text-lg font-bold text-white">
+                    <div className="border-t border-gray-300 dark:border-gray-600 pt-2 mt-2">
+                      <div className="flex justify-between text-lg font-bold text-gray-900 dark:text-white">
                         <span>Total</span>
                         <span>{`$${pricingSummary.total_price}/${billingCycle === 'yearly' ? 'year' : 'month'}`}</span>
                       </div>

@@ -10,7 +10,7 @@ export default function CallControls({
   screenSharing,
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-3 bg-gray-950 border-t border-gray-800">
+    <div className="flex flex-wrap items-center justify-center gap-3 p-3 bg-gray-50 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800">
       <button
         type="button"
         onClick={onToggleMute}

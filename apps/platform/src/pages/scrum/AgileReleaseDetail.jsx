@@ -88,19 +88,19 @@ export default function AgileReleaseDetail() {
     .reduce((s, x) => s + (Number(x.user_stories?.story_points) || 0), 0)
 
   if (pidLoading) {
-    return <div className="min-h-screen bg-gray-950 text-gray-300 flex items-center justify-center">Loading…</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 flex items-center justify-center">Loading…</div>
   }
   if (pidErr === 'not_found' || !projectId) {
-    return <div className="min-h-screen bg-gray-950 p-6 text-gray-300">Project not found.</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">Project not found.</div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-2">{rel?.release_name || 'Release'}</h1>
-      <p className="text-gray-400 text-sm mb-4">{rel?.release_goal}</p>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{rel?.release_name || 'Release'}</h1>
+      <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">{rel?.release_goal}</p>
 
       <div className="mb-4">
         <DetailAuditTabList activeTab={activeTab} onChange={setActiveTab} />
@@ -109,7 +109,7 @@ export default function AgileReleaseDetail() {
       {activeTab === 'audit' ? (
         <div className="max-w-lg">
           {!rel ? (
-            <p className="text-sm text-gray-400">Audit details appear after this release is saved.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Audit details appear after this release is saved.</p>
           ) : (
             <AuditDetailsPanel description="How this release is classified, and when it was created.">
               <AuditCard title="Identity" description="How this release is labelled and tracked.">
@@ -129,20 +129,20 @@ export default function AgileReleaseDetail() {
       ) : (
       <>
       <div className="grid grid-cols-2 gap-4 mb-6 max-w-lg">
-        <div className="rounded border border-gray-800 bg-gray-900 p-3">
+        <div className="rounded border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3">
           <div className="text-xs text-gray-500 dark:text-gray-400">Points done / total</div>
           <div className="text-xl font-semibold">
             {donePts} / {totalPts}
           </div>
         </div>
-        <div className="rounded border border-gray-800 bg-gray-900 p-3">
+        <div className="rounded border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3">
           <div className="text-xs text-gray-500 dark:text-gray-400">Stories</div>
           <div className="text-xl font-semibold">{stories.length}</div>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
-        <select value={pick} onChange={(e) => setPick(e.target.value)} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm">
+        <select value={pick} onChange={(e) => setPick(e.target.value)} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm">
           <option value="">Link story from backlog…</option>
           {backlog.map((b, index) => (
             <option key={b.id} value={b.id}>
@@ -157,7 +157,7 @@ export default function AgileReleaseDetail() {
 
       <ul className="space-y-2">
         {stories.map((x) => (
-          <li key={x.id} className="rounded border border-gray-800 p-3 text-sm">
+          <li key={x.id} className="rounded border border-gray-200 dark:border-gray-800 p-3 text-sm">
             {x.user_stories?.story_title || x.user_story_id}
           </li>
         ))}

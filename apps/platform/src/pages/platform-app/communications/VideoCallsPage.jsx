@@ -36,64 +36,64 @@ function CallForm({ initial, onSave, onCancel, saving }) {
   const [form, setForm] = useState(initial || EMPTY_FORM)
   const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
   return (
-    <div className="rounded-xl border border-blue-700 bg-slate-800 p-5 space-y-4">
+    <div className="rounded-xl border border-blue-700 bg-white dark:bg-slate-800 p-5 space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
-          <FieldLabelWithHelp helpKey="public.team_calls.title" className="block text-sm font-medium text-slate-300 mb-1" required>Title *</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.title" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1" required>Title *</FieldLabelWithHelp>
           <input type="text" name="title" value={form.title} onChange={handleChange}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none" />
         </div>
         <div>
-          <FieldLabelWithHelp helpKey="public.team_calls.scheduled_at" className="block text-sm font-medium text-slate-300 mb-1">Scheduled Date & Time</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.scheduled_at" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Scheduled Date & Time</FieldLabelWithHelp>
           <RegionalDateInput eventStyle withTime name="scheduled_at" value={form.scheduled_at} onChange={handleChange}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none" />
         </div>
         <div>
-          <FieldLabelWithHelp helpKey="public.team_calls.duration_minutes" className="block text-sm font-medium text-slate-300 mb-1">Duration (minutes)</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.duration_minutes" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Duration (minutes)</FieldLabelWithHelp>
           <input type="number" name="duration_minutes" value={form.duration_minutes} onChange={handleChange} min="1"
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none" />
         </div>
         <div>
-          <FieldLabelWithHelp helpKey="public.team_calls.join_link" className="block text-sm font-medium text-slate-300 mb-1">Join Link (Zoom / Teams / Meet)</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.join_link" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Join Link (Zoom / Teams / Meet)</FieldLabelWithHelp>
           <input type="url" name="join_link" value={form.join_link} onChange={handleChange}
             placeholder="https://…"
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none" />
         </div>
         <div>
-          <FieldLabelWithHelp helpKey="public.team_calls.platform_name" className="block text-sm font-medium text-slate-300 mb-1">Platform</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.platform_name" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Platform</FieldLabelWithHelp>
           <input type="text" name="platform_name" value={form.platform_name} onChange={handleChange}
             placeholder="e.g. Zoom, Teams, Google Meet"
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none" />
         </div>
         <div>
-          <FieldLabelWithHelp helpKey="public.team_calls.status" className="block text-sm font-medium text-slate-300 mb-1">Status</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.status" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Status</FieldLabelWithHelp>
           <select name="status" value={form.status} onChange={handleChange}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none">
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none">
             {['scheduled','in_progress','completed','cancelled'].map(s => (
               <option key={s} value={s}>{s.replace('_', ' ')}</option>
             ))}
           </select>
         </div>
         <div className="sm:col-span-2">
-          <FieldLabelWithHelp helpKey="public.team_calls.description" className="block text-sm font-medium text-slate-300 mb-1">Description / Agenda</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.description" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Description / Agenda</FieldLabelWithHelp>
           <textarea name="description" value={form.description} onChange={handleChange} rows={3}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none resize-y" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none resize-y" />
         </div>
         <div className="sm:col-span-2">
-          <FieldLabelWithHelp helpKey="public.team_calls.notes" className="block text-sm font-medium text-slate-300 mb-1">Notes / Minutes</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.notes" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Notes / Minutes</FieldLabelWithHelp>
           <textarea name="notes" value={form.notes} onChange={handleChange} rows={2}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none resize-y" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none resize-y" />
         </div>
         <div className="sm:col-span-2">
-          <FieldLabelWithHelp helpKey="public.team_calls.recording_link" className="block text-sm font-medium text-slate-300 mb-1">Recording Link</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.team_calls.recording_link" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Recording Link</FieldLabelWithHelp>
           <input type="url" name="recording_link" value={form.recording_link} onChange={handleChange}
             placeholder="https://…"
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none" />
         </div>
       </div>
       <div className="flex justify-end gap-3">
         <button type="button" onClick={onCancel}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-600 px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">
+          className="inline-flex items-center gap-1 rounded-lg border border-gray-300 dark:border-slate-600 px-4 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700">
           <X className="h-4 w-4" /> Cancel
         </button>
         <button type="button" onClick={() => onSave(form)} disabled={saving}
@@ -199,12 +199,12 @@ function VideoCallsPageBody() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-6">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-slate-100 px-4 py-6">
       <div className="max-w-5xl mx-auto">
         <PlanningProjectBar />
 
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 mt-4">
-          <h1 className="text-xl font-semibold text-white flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <Video className="h-5 w-5 text-blue-400" />
             Video Calls
           </h1>
@@ -221,7 +221,7 @@ function VideoCallsPageBody() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
           <input type="text" value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search calls…"
-            className="w-full rounded-lg border border-slate-700 bg-slate-800 pl-9 pr-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none" />
+            className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-3 py-2 text-sm text-gray-900 dark:text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none" />
         </div>
 
         {showForm && !editingId && (
@@ -254,17 +254,17 @@ function VideoCallsPageBody() {
                   saving={saving}
                 />
               ) : (
-                <div className="rounded-xl border border-slate-700 bg-slate-800 p-4">
+                <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div>
-                      <h3 className="font-semibold text-white">{call.title}</h3>
-                      {call.platform_name && <p className="text-xs text-slate-400">{call.platform_name}</p>}
+                      <h3 className="font-semibold text-gray-900 dark:text-white">{call.title}</h3>
+                      {call.platform_name && <p className="text-xs text-gray-600 dark:text-slate-400">{call.platform_name}</p>}
                     </div>
                     <span className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${STATUS_COLORS[call.status] || STATUS_COLORS.scheduled}`}>
                       {call.status?.replace('_', ' ')}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-4 text-xs text-slate-400 mb-3">
+                  <div className="flex flex-wrap gap-4 text-xs text-gray-600 dark:text-slate-400 mb-3">
                     {call.scheduled_at && (
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3.5 w-3.5" /> {formatScheduled(call.scheduled_at)}
@@ -276,8 +276,8 @@ function VideoCallsPageBody() {
                       </span>
                     )}
                   </div>
-                  {call.description && <p className="text-sm text-slate-400 mb-3">{call.description}</p>}
-                  <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-700">
+                  {call.description && <p className="text-sm text-gray-600 dark:text-slate-400 mb-3">{call.description}</p>}
+                  <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-gray-200 dark:border-slate-700">
                     {call.join_link && (
                       <a href={call.join_link} target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 rounded-lg bg-blue-600 hover:bg-blue-700 px-3 py-1.5 text-xs font-medium text-white">
@@ -292,7 +292,7 @@ function VideoCallsPageBody() {
                     )}
                     <div className="ml-auto flex items-center gap-2">
                       <button type="button" onClick={() => { setEditingId(call.id); setEditingCall(call); setShowForm(false) }}
-                        className="text-slate-400 hover:text-slate-200">
+                        className="text-gray-600 dark:text-slate-400 hover:text-slate-200">
                         <Pencil className="h-4 w-4" />
                       </button>
                       <button type="button" onClick={() => handleDelete(call.id)}

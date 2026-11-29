@@ -72,7 +72,7 @@ export default function ProgrammeEVMLandingPage() {
         <select
           value={selected || ''}
           onChange={(e) => setSelected(e.target.value || null)}
-          className="rounded-lg border border-gray-600 bg-gray-950 px-3 py-2 text-sm max-w-md"
+          className="rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm max-w-md"
         >
           <option value="">Select programme…</option>
           {programmes.map((p) => (

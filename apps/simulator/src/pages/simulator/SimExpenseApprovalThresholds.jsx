@@ -48,10 +48,10 @@ export default function SimExpenseApprovalThresholds() {
       <div className="max-w-lg mx-auto space-y-4">
         <h1 className="text-xl font-bold">Expense approval thresholds (Simulator)</h1>
         <form onSubmit={add} className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
-          <input value={form.threshold_name} onChange={(e) => setForm({ ...form, threshold_name: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" placeholder="Name" />
-          <input type="number" value={form.min_amount} onChange={(e) => setForm({ ...form, min_amount: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" placeholder="Min amount" />
-          <input type="number" value={form.max_amount} onChange={(e) => setForm({ ...form, max_amount: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" placeholder="Max amount (empty = no limit)" />
-          <select value={form.required_approval_level} onChange={(e) => setForm({ ...form, required_approval_level: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm">
+          <input value={form.threshold_name} onChange={(e) => setForm({ ...form, threshold_name: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" placeholder="Name" />
+          <input type="number" value={form.min_amount} onChange={(e) => setForm({ ...form, min_amount: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" placeholder="Min amount" />
+          <input type="number" value={form.max_amount} onChange={(e) => setForm({ ...form, max_amount: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" placeholder="Max amount (empty = no limit)" />
+          <select value={form.required_approval_level} onChange={(e) => setForm({ ...form, required_approval_level: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm">
             <option value={1}>Level 1</option>
             <option value={2}>Level 2</option>
             <option value={3}>Level 3</option>
@@ -60,7 +60,7 @@ export default function SimExpenseApprovalThresholds() {
         </form>
         <ul className="text-sm space-y-2">
           {rows.map((r) => (
-            <li key={r.id} className="border border-gray-800 rounded p-2">{r.threshold_name}: {r.min_amount}–{r.max_amount ?? '∞'} → L{r.required_approval_level}</li>
+            <li key={r.id} className="border border-gray-200 dark:border-gray-800 rounded p-2">{r.threshold_name}: {r.min_amount}–{r.max_amount ?? '∞'} → L{r.required_approval_level}</li>
           ))}
         </ul>
       </div>

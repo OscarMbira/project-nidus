@@ -117,7 +117,7 @@ export default function SimulationSetup() {
       )}
       {step === 3 && (
         <div>
-          <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} className="w-full rounded border border-gray-600 bg-transparent p-2">
+          <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-transparent p-2">
             {scenarios.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}

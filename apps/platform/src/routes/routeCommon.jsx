@@ -47,7 +47,7 @@ const LoadingFallback = () => <LoadingFallbackWithTimeout />
 // Login page skeleton - renders instantly while login chunk loads
 const LoginPageSkeleton = () => (
   <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
-    <div className="h-16 bg-gray-800/90" />
+    <div className="h-16 bg-white dark:bg-gray-800/90" />
     <div className="flex-1 flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full">
         <div className="flex justify-center mb-6">
@@ -62,7 +62,7 @@ const LoginPageSkeleton = () => (
         <div className="mt-6 h-10 bg-blue-600/80 rounded-lg animate-pulse" />
       </div>
     </div>
-    <div className="h-48 bg-gray-900" />
+    <div className="h-48 bg-white dark:bg-gray-900" />
   </div>
 )
 

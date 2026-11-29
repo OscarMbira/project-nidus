@@ -421,9 +421,9 @@ export default function ProjectsDetail() {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <div className="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center rounded-xl border border-gray-700 bg-gray-800/80 p-8">
+          <div className="text-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 p-8">
             <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">{title}</h1>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">{detail}</p>
+            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">{detail}</p>
             <button
               type="button"
               onClick={() => navigate(-1)}
@@ -489,7 +489,7 @@ export default function ProjectsDetail() {
             />
             {project.project_statuses && (
               <span
-                className="px-3 py-1 text-sm rounded text-white"
+                className="px-3 py-1 text-sm rounded text-gray-900 dark:text-white"
                 style={{ backgroundColor: project.project_statuses.status_color || '#6B7280' }}
               >
                 {project.project_statuses.status_name}

@@ -26,16 +26,16 @@ export default function SimEEFBulkUpload() {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-gray-400 mb-4 inline-block">
+      <button type="button" onClick={() => navigate(-1)} className="text-gray-600 dark:text-gray-400 mb-4 inline-block">
         Back
       </button>
-      <h1 className="text-xl font-bold text-white mb-4">Bulk upload (CSV)</h1>
+      <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Bulk upload (CSV)</h1>
       <input type="file" accept=".csv" onChange={(e) => setFile(e.target.files?.[0] || null)} className="mb-4" />
       <button type="button" disabled={busy} onClick={run} className="px-4 py-2 bg-sky-700 text-white rounded-lg">
         Import
       </button>
       {result && (
-        <p className="mt-4 text-gray-300">
+        <p className="mt-4 text-gray-700 dark:text-gray-300">
           Imported {result.imported}. {result.errors?.length ? result.errors.join('; ') : ''}
         </p>
       )}

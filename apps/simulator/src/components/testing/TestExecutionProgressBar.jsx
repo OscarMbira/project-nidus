@@ -10,13 +10,13 @@ export default function TestExecutionProgressBar({ summary }) {
 
   return (
     <div className="space-y-2">
-      <div className="flex justify-between text-xs text-gray-400">
+      <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
         <span>Progress</span>
         <span>
           {done} / {total} ({pct}%)
         </span>
       </div>
-      <div className="h-3 rounded-full bg-gray-800 overflow-hidden flex">
+      <div className="h-3 rounded-full bg-white dark:bg-gray-800 overflow-hidden flex">
         {total > 0 && (
           <>
             <div

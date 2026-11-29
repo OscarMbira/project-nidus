@@ -168,12 +168,12 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
   }
 
   const header = (
-    <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700">
+    <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <div className="flex items-center gap-3">
         <FolderKanban className="h-6 w-6 text-blue-400" />
-        <h2 className="text-xl font-semibold text-white">Create Practice Portfolio</h2>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Create Practice Portfolio</h2>
       </div>
-      <button type="button" onClick={onCancel} className="text-gray-400 hover:text-white" aria-label="Close">
+      <button type="button" onClick={onCancel} className="text-gray-600 dark:text-gray-400 hover:text-white" aria-label="Close">
         <X className="w-5 h-5" />
       </button>
     </div>
@@ -187,7 +187,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
         </div>
       )}
 
-      <div className="border-b border-gray-700 mb-4">
+      <div className="border-b border-gray-200 dark:border-gray-700 mb-4">
         <nav className="flex gap-4 overflow-x-auto">
           {[
             { id: 'basic', label: 'Basic Information' },
@@ -212,36 +212,36 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
 
       {activeSection === 'basic' && (
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold text-gray-200 border-b border-gray-700 pb-2">Basic Information</h3>
+          <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2">Basic Information</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_code" className="block text-xs font-medium text-gray-400 mb-1">Portfolio Code</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_code" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Portfolio Code</FieldLabelWithHelp>
               <input
                 type="text"
                 name="portfolio_code"
                 value={formData.portfolio_code}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm font-mono focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm font-mono focus:ring-1 focus:ring-blue-500"
               />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_name" className="block text-xs font-medium text-gray-400 mb-1" required>Portfolio Name *</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_name" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" required>Portfolio Name *</FieldLabelWithHelp>
               <input
                 type="text"
                 name="portfolio_name"
                 value={formData.portfolio_name}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_status" className="block text-xs font-medium text-gray-400 mb-1" required>Status *</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_status" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" required>Status *</FieldLabelWithHelp>
               <select
                 name="portfolio_status"
                 value={formData.portfolio_status}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               >
                 <option value="planning">Planning</option>
                 <option value="active">Active</option>
@@ -251,12 +251,12 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               </select>
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_type" className="block text-xs font-medium text-gray-400 mb-1" required>Portfolio Type *</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_type" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" required>Portfolio Type *</FieldLabelWithHelp>
               <select
                 name="portfolio_type"
                 value={formData.portfolio_type}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               >
                 <option value="strategic">Strategic</option>
                 <option value="operational">Operational</option>
@@ -267,12 +267,12 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
             </div>
             {/* Row: Category + Parent Portfolio */}
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_category" className="block text-xs font-medium text-gray-400 mb-1">Category</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_category" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Category</FieldLabelWithHelp>
               <select
                 name="portfolio_category"
                 value={formData.portfolio_category}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               >
                 <option value="">Select category…</option>
                 {categories.map((cat) => (
@@ -286,7 +286,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
             </div>
 
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.parent_portfolio_id" className="block text-xs font-medium text-gray-400 mb-1" listOptions={false}>Parent Portfolio (optional)</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.parent_portfolio_id" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" listOptions={false}>Parent Portfolio (optional)</FieldLabelWithHelp>
               <SearchableSelect
                 options={portfolios.map(p => ({
                   value: p.id,
@@ -301,51 +301,51 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
             </div>
 
             <div className="md:col-span-2">
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_description" className="block text-xs font-medium text-gray-400 mb-1">Description</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_description" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Description</FieldLabelWithHelp>
               <textarea
                 name="portfolio_description"
                 value={formData.portfolio_description}
                 onChange={handleChange}
                 rows={3}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_mission" className="block text-xs font-medium text-gray-400 mb-1">Mission</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_mission" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Mission</FieldLabelWithHelp>
               <textarea
                 name="portfolio_mission"
                 value={formData.portfolio_mission}
                 onChange={handleChange}
                 rows={3}
                 placeholder="Mission statement for this portfolio..."
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_vision" className="block text-xs font-medium text-gray-400 mb-1">Vision</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_vision" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Vision</FieldLabelWithHelp>
               <textarea
                 name="portfolio_vision"
                 value={formData.portfolio_vision}
                 onChange={handleChange}
                 rows={3}
                 placeholder="Strategic vision for this portfolio..."
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
-            <div className="md:col-span-2 space-y-4 pt-4 border-t border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-200 flex items-center gap-2">
+            <div className="md:col-span-2 space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+              <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
                 <Target className="h-4 w-4" />
                 Governance & Hierarchy
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <FieldLabelWithHelp helpKey="sim.practice_portfolios.governance_model" className="block text-xs font-medium text-gray-400 mb-1">Governance Model</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="sim.practice_portfolios.governance_model" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Governance Model</FieldLabelWithHelp>
                   <select
                     name="governance_model"
                     value={formData.governance_model}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                   >
                     <option value="centralized">Centralized</option>
                     <option value="decentralized">Decentralized</option>
@@ -353,12 +353,12 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                   </select>
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="sim.practice_portfolios.review_frequency" className="block text-xs font-medium text-gray-400 mb-1">Review Frequency</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="sim.practice_portfolios.review_frequency" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Review Frequency</FieldLabelWithHelp>
                   <select
                     name="review_frequency"
                     value={formData.review_frequency}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                   >
                     <option value="weekly">Weekly</option>
                     <option value="bi-weekly">Bi-weekly</option>
@@ -369,7 +369,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               </div>
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.goals" className="block text-xs font-medium text-gray-400 mb-1">Goals</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.goals" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Goals</FieldLabelWithHelp>
               <div className="space-y-2">
                 {(!Array.isArray(formData.portfolio_goals) || formData.portfolio_goals.length === 0) && (
                   <p className="text-[11px] text-gray-500 dark:text-gray-400">No goals added yet. Use &quot;Add goal&quot; to capture key outcomes.</p>
@@ -388,7 +388,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                             return { ...prev, portfolio_goals: next }
                           })
                         }}
-                        className="flex-1 px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                        className="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                         placeholder={`Goal ${index + 1}`}
                       />
                       <button
@@ -400,7 +400,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                             return { ...prev, portfolio_goals: next }
                           })
                         }
-                        className="px-3 py-2 text-xs rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-200"
+                        className="px-3 py-2 text-xs rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-800 dark:text-gray-200"
                       >
                         Remove
                       </button>
@@ -426,27 +426,27 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
 
       {activeSection === 'timeline' && (
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold text-gray-200 border-b border-gray-700 pb-2 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2 flex items-center gap-2">
             <Calendar className="h-4 w-4" />
             Timeline
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_start_date" className="block text-xs font-medium text-gray-400 mb-1">Start Date</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_start_date" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Start Date</FieldLabelWithHelp>
               <RegionalDateInput eventStyle
                 name="portfolio_start_date"
                 value={formData.portfolio_start_date}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_end_date" className="block text-xs font-medium text-gray-400 mb-1">End Date</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.portfolio_end_date" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">End Date</FieldLabelWithHelp>
               <RegionalDateInput eventStyle
                 name="portfolio_end_date"
                 value={formData.portfolio_end_date}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -455,18 +455,18 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
 
       {activeSection === 'budget' && (
         <div className="space-y-6">
-          <h3 className="text-sm font-semibold text-gray-200 border-b border-gray-700 pb-2 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2 flex items-center gap-2">
             <DollarSign className="h-4 w-4" />
             Budget
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.budget_currency" className="block text-xs font-medium text-gray-400 mb-1">Reporting Currency</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.budget_currency" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Reporting Currency</FieldLabelWithHelp>
               <select
                 name="budget_currency"
                 value={formData.budget_currency}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               >
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
@@ -476,11 +476,11 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               </select>
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.budget_type" className="block text-xs font-medium text-gray-400 mb-1">Budget Type</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.budget_type" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Budget Type</FieldLabelWithHelp>
               <select
                 value={formData.budget_type || ''}
                 onChange={(e) => setFormData((prev) => ({ ...prev, budget_type: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
               >
                 <option value="">Select Budget Type...</option>
                 <option value="capex">CapEx (Capital Expenditure)</option>
@@ -493,9 +493,9 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
               </p>
             </div>
           </div>
-          <div className="border border-gray-700 rounded-lg p-4 bg-gray-800/50">
+          <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800/50">
             <div className="flex items-center justify-between mb-2">
-              <FieldLabelWithHelp helpKey="sim.practice_portfolios.budget_categories" className="block text-xs font-medium text-gray-400">Budget Categories</FieldLabelWithHelp>
+              <FieldLabelWithHelp helpKey="sim.practice_portfolios.budget_categories" className="block text-xs font-medium text-gray-600 dark:text-gray-400">Budget Categories</FieldLabelWithHelp>
               <button
                 type="button"
                 onClick={addBudgetItem}
@@ -523,7 +523,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                       <select
                         value={row.category_name || ''}
                         onChange={(e) => updateBudgetItem(index, 'category_name', e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                       >
                         <option value="">Select category…</option>
                         {budgetCategories.map((bc) => (
@@ -546,7 +546,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                       <select
                         value={row.currency || formData.budget_currency || 'USD'}
                         onChange={(e) => updateBudgetItem(index, 'currency', e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                       >
                         <option value="USD">USD ($)</option>
                         <option value="EUR">EUR (€)</option>
@@ -559,7 +559,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                       <select
                         value={row.funding_source_id || ''}
                         onChange={(e) => updateBudgetItem(index, 'funding_source_id', e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:ring-1 focus:ring-blue-500"
                       >
                         <option value="">Select…</option>
                         {fundingSources.map((fs) => (
@@ -573,7 +573,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
                       <button
                         type="button"
                         onClick={() => removeBudgetItem(index)}
-                        className="p-1.5 rounded text-gray-400 hover:text-red-400 hover:bg-red-900/20"
+                        className="p-1.5 rounded text-gray-600 dark:text-gray-400 hover:text-red-400 hover:bg-red-900/20"
                         aria-label={`Remove row ${index + 1}`}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -605,11 +605,11 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
         </div>
       )}
 
-      <div className="flex justify-end gap-3 pt-4 border-t border-gray-700">
+      <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 text-sm bg-gray-700 hover:bg-gray-600 text-gray-100 rounded-lg"
+          className="px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg"
         >
           Cancel
         </button>
@@ -628,7 +628,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
   if (useModalLayout) {
     return (
       <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-        <div className="bg-gray-900 rounded-xl border border-gray-700 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
           {header}
           {form}
         </div>
@@ -639,7 +639,7 @@ function PracticePortfolioFormBody({ onSaved, onCancel, useModalLayout = true })
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-gray-900 rounded-xl border border-gray-700 w-full overflow-hidden">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 w-full overflow-hidden">
           {header}
           {form}
         </div>

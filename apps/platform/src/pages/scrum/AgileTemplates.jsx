@@ -60,26 +60,26 @@ function AgileTemplatesBody() {
   }
 
   if (pidLoading || loading) {
-    return <div className="min-h-screen bg-gray-950 text-gray-300 flex items-center justify-center">Loading…</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 flex items-center justify-center">Loading…</div>
   }
   if (pidErr === 'not_found' || !projectId) {
-    return <div className="min-h-screen bg-gray-950 p-6 text-gray-300">Project not found.</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">Project not found.</div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-2">Agile templates (DoD / DoR)</h1>
-      <p className="text-gray-400 text-sm mb-6">Project-level reusable checklists.</p>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Agile templates (DoD / DoR)</h1>
+      <p className="text-gray-600 dark:text-gray-400 text-sm mb-6">Project-level reusable checklists.</p>
 
-      <div className="max-w-xl space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-4">
-        <FieldLabelWithHelp helpKey="public.project_agile_templates.template_type" className="block text-sm text-gray-400">Template type</FieldLabelWithHelp>
+      <div className="max-w-xl space-y-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+        <FieldLabelWithHelp helpKey="public.project_agile_templates.template_type" className="block text-sm text-gray-600 dark:text-gray-400">Template type</FieldLabelWithHelp>
         <select
           value={draft.template_type}
           onChange={(e) => setDraft({ ...draft, template_type: e.target.value })}
-          className="w-full rounded border border-gray-700 bg-gray-950 px-3 py-2"
+          className="w-full rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-3 py-2"
         >
           <option value="dod">Definition of Done</option>
           <option value="dor">Definition of Ready</option>
@@ -93,7 +93,7 @@ function AgileTemplatesBody() {
           Auto-apply to new stories
         </FieldLabelWithHelp>
         <div className="space-y-2">
-          <FieldLabelWithHelp helpKey="public.project_agile_templates.items" className="text-sm text-gray-400">Items</FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.project_agile_templates.items" className="text-sm text-gray-600 dark:text-gray-400">Items</FieldLabelWithHelp>
           {draft.items.map((it, idx) => (
             <div key={idx} className="flex gap-2">
               <input
@@ -103,7 +103,7 @@ function AgileTemplatesBody() {
                   items[idx] = { ...it, text: e.target.value }
                   setDraft({ ...draft, items })
                 }}
-                className="flex-1 rounded border border-gray-700 bg-gray-950 px-2 py-1 text-sm"
+                className="flex-1 rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-2 py-1 text-sm"
                 placeholder="Checklist item"
               />
             </div>
@@ -124,7 +124,7 @@ function AgileTemplatesBody() {
       <h2 className="text-lg font-semibold mt-8 mb-2">Active templates</h2>
       <ul className="space-y-2 text-sm">
         {rows.map((r) => (
-          <li key={r.id} className="rounded border border-gray-800 p-3 bg-gray-900">
+          <li key={r.id} className="rounded border border-gray-200 dark:border-gray-800 p-3 bg-white dark:bg-gray-900">
             <span className="uppercase text-gray-500 dark:text-gray-400">{r.template_type}</span> — {Array.isArray(r.items) ? r.items.length : 0} items
             {r.auto_apply_to_new_stories && <span className="ml-2 text-emerald-400">auto-apply</span>}
           </li>

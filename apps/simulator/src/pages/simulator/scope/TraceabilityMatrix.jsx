@@ -132,15 +132,15 @@ function TraceabilityMatrixBody() {
 
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-xl border border-gray-600 bg-gray-900 p-6">
-            <h3 className="text-lg font-semibold text-white">{editing === 'new' ? 'Add trace row' : 'Edit row'}</h3>
+          <div className="w-full max-w-md rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{editing === 'new' ? 'Add trace row' : 'Edit row'}</h3>
             <div className="mt-4 space-y-3">
               <div>
-                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.requirement_id" className="mb-1 block text-xs text-gray-400" listOptions={false}>Requirement</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.requirement_id" className="mb-1 block text-xs text-gray-600 dark:text-gray-400" listOptions={false}>Requirement</FieldLabelWithHelp>
                 <select
                   value={form.requirement_id}
                   onChange={(e) => setForm((f) => ({ ...f, requirement_id: e.target.value }))}
-                  className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white"
+                  className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white"
                 >
                   {requirements.map((q) => (
                     <option key={q.id} value={q.id}>
@@ -150,11 +150,11 @@ function TraceabilityMatrixBody() {
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.wbs_node_id" className="mb-1 block text-xs text-gray-400" listOptions={false}>WBS node</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.wbs_node_id" className="mb-1 block text-xs text-gray-600 dark:text-gray-400" listOptions={false}>WBS node</FieldLabelWithHelp>
                 <select
                   value={form.wbs_node_id}
                   onChange={(e) => setForm((f) => ({ ...f, wbs_node_id: e.target.value }))}
-                  className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white"
+                  className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white"
                 >
                   <option value="">—</option>
                   {wbsNodes.map((n) => (
@@ -165,20 +165,20 @@ function TraceabilityMatrixBody() {
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.deliverable_description" className="mb-1 block text-xs text-gray-400">Deliverable description</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.deliverable_description" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Deliverable description</FieldLabelWithHelp>
                 <textarea
                   value={form.deliverable_description}
                   onChange={(e) => setForm((f) => ({ ...f, deliverable_description: e.target.value }))}
                   rows={3}
-                  className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white"
+                  className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white"
                 />
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.status" className="mb-1 block text-xs text-gray-400">Status</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="sim.requirements_traceability_matrix.status" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Status</FieldLabelWithHelp>
                 <select
                   value={form.status}
                   onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
-                  className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white"
+                  className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white"
                 >
                   <option value="open">open</option>
                   <option value="closed">closed</option>
@@ -186,7 +186,7 @@ function TraceabilityMatrixBody() {
               </div>
             </div>
             <div className="mt-6 flex justify-end gap-2">
-              <button type="button" onClick={() => setEditing(null)} className="rounded-lg border border-gray-500 px-4 py-2 text-gray-300">
+              <button type="button" onClick={() => setEditing(null)} className="rounded-lg border border-gray-500 px-4 py-2 text-gray-700 dark:text-gray-300">
                 Cancel
               </button>
               <button type="button" onClick={save} className="rounded-lg bg-emerald-700 px-4 py-2 text-white">

@@ -33,13 +33,13 @@ function WBSNodeFormBody({ initial, parentId, onSubmit, onCancel }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-lg rounded-xl border border-gray-700 bg-gray-900 p-6 shadow-xl">
-        <h3 className="mb-4 text-lg font-semibold text-white">{initial ? 'Edit WBS node' : 'New WBS node'}</h3>
+      <div className="w-full max-w-lg rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-xl">
+        <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">{initial ? 'Edit WBS node' : 'New WBS node'}</h3>
         <DetailAuditTabList activeTab={formTab} onChange={setFormTab} />
         {formTab === 'audit' ? (
           <div className="py-3">
             {!initial ? (
-              <p className="text-sm text-gray-400">Audit details appear after this WBS node is saved.</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Audit details appear after this WBS node is saved.</p>
             ) : (
               <AuditDetailsPanel description="When this WBS node was created and last changed.">
                 <AuditCard title="Identity" description="How this node is labelled and tracked.">
@@ -56,31 +56,31 @@ function WBSNodeFormBody({ initial, parentId, onSubmit, onCancel }) {
         ) : (
         <div className="space-y-3">
           <div>
-            <FieldLabelWithHelp helpKey="sim.wbs_nodes.wbs_code" className="mb-1 block text-xs text-gray-400">WBS code</FieldLabelWithHelp>
-            <input value={wbs_code} onChange={(e) => setWbsCode(e.target.value)} className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white" />
+            <FieldLabelWithHelp helpKey="sim.wbs_nodes.wbs_code" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">WBS code</FieldLabelWithHelp>
+            <input value={wbs_code} onChange={(e) => setWbsCode(e.target.value)} className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white" />
           </div>
           <div>
-            <FieldLabelWithHelp helpKey="sim.wbs_nodes.title" className="mb-1 block text-xs text-gray-400" required>Title *</FieldLabelWithHelp>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white" required />
+            <FieldLabelWithHelp helpKey="sim.wbs_nodes.title" className="mb-1 block text-xs text-gray-600 dark:text-gray-400" required>Title *</FieldLabelWithHelp>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white" required />
           </div>
           <div>
-            <FieldLabelWithHelp helpKey="sim.wbs_nodes.description" className="mb-1 block text-xs text-gray-400">Description</FieldLabelWithHelp>
-            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white" />
+            <FieldLabelWithHelp helpKey="sim.wbs_nodes.description" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Description</FieldLabelWithHelp>
+            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <FieldLabelWithHelp helpKey="sim.wbs_nodes.level_num" className="mb-1 block text-xs text-gray-400">Level</FieldLabelWithHelp>
-              <input type="number" min={1} max={20} value={level_num} onChange={(e) => setLevelNum(Number(e.target.value))} className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white" />
+              <FieldLabelWithHelp helpKey="sim.wbs_nodes.level_num" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Level</FieldLabelWithHelp>
+              <input type="number" min={1} max={20} value={level_num} onChange={(e) => setLevelNum(Number(e.target.value))} className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white" />
             </div>
             <div>
-              <FieldLabelWithHelp helpKey="sim.wbs_nodes.sort_order" className="mb-1 block text-xs text-gray-400">Sort order</FieldLabelWithHelp>
-              <input type="number" value={sort_order} onChange={(e) => setSortOrder(Number(e.target.value))} className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-white" />
+              <FieldLabelWithHelp helpKey="sim.wbs_nodes.sort_order" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Sort order</FieldLabelWithHelp>
+              <input type="number" value={sort_order} onChange={(e) => setSortOrder(Number(e.target.value))} className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white" />
             </div>
           </div>
         </div>
         )}
         <div className="mt-6 flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="rounded-lg border border-gray-600 px-4 py-2 text-gray-300 hover:bg-gray-800">
+          <button type="button" onClick={onCancel} className="rounded-lg border border-gray-300 dark:border-gray-600 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
             Cancel
           </button>
           <button

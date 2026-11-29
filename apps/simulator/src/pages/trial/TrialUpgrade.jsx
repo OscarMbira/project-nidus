@@ -119,7 +119,7 @@ const TrialUpgrade = () => {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <div className="text-white text-lg">Loading upgrade options...</div>
+          <div className="text-gray-900 dark:text-white text-lg">Loading upgrade options...</div>
         </div>
       </div>
     );
@@ -135,17 +135,17 @@ const TrialUpgrade = () => {
             <span className="font-semibold">UPGRADE YOUR TRIAL</span>
           </div>
 
-          <h1 className="text-4xl font-bold text-white mb-3">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-3">
             Unlock Full Access
           </h1>
 
           {currentProject && (
-            <p className="text-xl text-gray-300 mb-2">
+            <p className="text-xl text-gray-700 dark:text-gray-300 mb-2">
               Upgrade "{currentProject}" to continue without limits
             </p>
           )}
 
-          <p className="text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Keep all your data and unlock unlimited projects and advanced features
           </p>
         </div>
@@ -156,7 +156,7 @@ const TrialUpgrade = () => {
             <div className="flex items-start gap-3">
               <Clock className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-0.5" />
               <div className="flex-1">
-                <h3 className="text-lg font-bold text-white mb-1">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
                   {trialStatus.days_remaining === 0
                     ? 'Your Trial Has Ended'
                     : `Only ${trialStatus.days_remaining} Day${trialStatus.days_remaining === 1 ? '' : 's'} Left!`}
@@ -178,29 +178,29 @@ const TrialUpgrade = () => {
               <Award className="w-6 h-6 text-green-400" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white mb-3">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
                 Why Upgrade Now?
               </h3>
               <div className="grid md:grid-cols-3 gap-4">
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block">Keep Your Data</strong>
-                    <span className="text-sm text-gray-400">All tasks and files preserved</span>
+                    <strong className="text-gray-900 dark:text-white block">Keep Your Data</strong>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">All tasks and files preserved</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block">No Limits</strong>
-                    <span className="text-sm text-gray-400">Unlimited projects forever</span>
+                    <strong className="text-gray-900 dark:text-white block">No Limits</strong>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Unlimited projects forever</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block">Advanced Features</strong>
-                    <span className="text-sm text-gray-400">Full feature access</span>
+                    <strong className="text-gray-900 dark:text-white block">Advanced Features</strong>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Full feature access</span>
                   </div>
                 </div>
               </div>
@@ -257,10 +257,10 @@ const TrialUpgrade = () => {
 
               {/* Plan Header */}
               <div className="text-center mb-6 mt-2">
-                <h3 className="text-xl font-bold text-white mb-2">{plan.plan_name}</h3>
-                <div className="text-3xl font-bold text-white mb-1">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{plan.plan_name}</h3>
+                <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">
                   ${plan.price}
-                  <span className="text-sm text-gray-400 font-normal">
+                  <span className="text-sm text-gray-600 dark:text-gray-400 font-normal">
                     /{plan.billing_cycle === 'yearly' ? 'year' : 'month'}
                   </span>
                 </div>
@@ -272,7 +272,7 @@ const TrialUpgrade = () => {
               </div>
 
               {/* Member Limit */}
-              <div className="flex items-center justify-center gap-2 mb-4 text-gray-300">
+              <div className="flex items-center justify-center gap-2 mb-4 text-gray-700 dark:text-gray-300">
                 <Users className="w-5 h-5" />
                 <span className="font-medium">Up to {plan.member_limit} members</span>
               </div>
@@ -280,7 +280,7 @@ const TrialUpgrade = () => {
               {/* Features */}
               <ul className="space-y-2 mb-6">
                 {plan.features.slice(0, 6).map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2 text-sm text-gray-300">
+                  <li key={index} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
                     <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
                     <span>{feature}</span>
                   </li>
@@ -300,15 +300,15 @@ const TrialUpgrade = () => {
 
         {/* Member Count Selector */}
         {selectedPlan && (
-          <div className="bg-gray-800 rounded-xl p-6 border border-gray-700 mb-8">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 mb-8">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
               <Users className="w-5 h-5 text-blue-400" />
               Team Size
             </h3>
 
             <div className="flex items-center gap-4">
               <div className="flex-1">
-                <FieldLabelWithHelp helpKey="sim.trial_upgrades.team_size" htmlFor="fh-trial-upgrades-team-size" className="block text-sm text-gray-400 mb-2">
+                <FieldLabelWithHelp helpKey="sim.trial_upgrades.team_size" htmlFor="fh-trial-upgrades-team-size" className="block text-sm text-gray-600 dark:text-gray-400 mb-2">
                   Number of team members
                 </FieldLabelWithHelp>
                 <input id="fh-trial-upgrades-team-size"
@@ -316,7 +316,7 @@ const TrialUpgrade = () => {
                   min={selectedPlan.member_limit}
                   value={memberCount}
                   onChange={(e) => setMemberCount(parseInt(e.target.value))}
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:border-blue-500 focus:outline-none"
+                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none"
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   Minimum {selectedPlan.member_limit} members included
@@ -324,11 +324,11 @@ const TrialUpgrade = () => {
               </div>
 
               {pricingSummary && (
-                <div className="bg-gray-700 rounded-lg p-4 min-w-[200px]">
-                  <div className="text-sm text-gray-400 mb-1">Total Price</div>
-                  <div className="text-2xl font-bold text-white">
+                <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 min-w-[200px]">
+                  <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Price</div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white">
                     ${pricingSummary.total_price}
-                    <span className="text-sm text-gray-400 font-normal">
+                    <span className="text-sm text-gray-600 dark:text-gray-400 font-normal">
                       /{billingCycle === 'yearly' ? 'year' : 'month'}
                     </span>
                   </div>
@@ -344,14 +344,14 @@ const TrialUpgrade = () => {
         )}
 
         {/* Guarantee */}
-        <div className="bg-gray-800 rounded-xl p-6 border border-gray-700 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 mb-8">
           <div className="flex items-start gap-4">
             <Shield className="w-8 h-8 text-green-400 flex-shrink-0" />
             <div>
-              <h3 className="text-lg font-bold text-white mb-2">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                 30-Day Money-Back Guarantee
               </h3>
-              <p className="text-gray-300">
+              <p className="text-gray-700 dark:text-gray-300">
                 Try our paid plan risk-free. If you're not completely satisfied within 30 days,
                 we'll refund your payment in full. No questions asked.
               </p>
@@ -363,10 +363,10 @@ const TrialUpgrade = () => {
         <div className="bg-gradient-to-br from-blue-900/30 to-purple-900/30 border border-blue-600/50 rounded-xl p-8 text-center">
           <div className="mb-6">
             <Sparkles className="w-12 h-12 text-blue-400 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-2">
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Ready to Unlock Full Access?
             </h3>
-            <p className="text-gray-300">
+            <p className="text-gray-700 dark:text-gray-300">
               Upgrade now and continue managing projects without limits
             </p>
           </div>
@@ -381,7 +381,7 @@ const TrialUpgrade = () => {
             <ArrowRight className="w-5 h-5" />
           </button>
 
-          <p className="text-sm text-gray-400 mt-4">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
             Cancel anytime • No hidden fees • Instant activation
           </p>
         </div>

@@ -192,7 +192,7 @@ function PlatformLogin() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
-      <Suspense fallback={<div className="h-20 bg-gray-800" />}>
+      <Suspense fallback={<div className="h-20 bg-white dark:bg-gray-800" />}>
         <PlatformHeader />
       </Suspense>
       <Suspense fallback={null}>
@@ -207,7 +207,7 @@ function PlatformLogin() {
         <div>
           <div className="flex justify-center">
             <div className="p-3 bg-blue-600 rounded-full">
-              <LogIn className="h-10 w-10 text-white" />
+              <LogIn className="h-10 w-10 text-gray-900 dark:text-white" />
             </div>
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
@@ -294,7 +294,7 @@ function PlatformLogin() {
                 </FieldLabelWithHelp>
                 <div className="mt-1 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-gray-400" />
+                    <Mail className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <input
                     id="email"
@@ -316,7 +316,7 @@ function PlatformLogin() {
                 </FieldLabelWithHelp>
                 <div className="mt-1 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
+                    <Lock className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <input
                     id="password"
@@ -389,7 +389,7 @@ function PlatformLogin() {
         </div>
         </div>
       </div>
-      <Suspense fallback={<div className="h-64 bg-gray-900" />}>
+      <Suspense fallback={<div className="h-64 bg-white dark:bg-gray-900" />}>
         <PlatformFooter />
       </Suspense>
     </div>

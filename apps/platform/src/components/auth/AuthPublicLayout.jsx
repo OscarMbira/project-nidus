@@ -34,7 +34,7 @@ export default function AuthPublicLayout({
         disablePlatformSimulatorButtons={disablePlatformSimulatorButtons}
       />
       <main className={contentClassName}>{children}</main>
-      <Suspense fallback={<div className="h-64 bg-gray-900" aria-hidden />}>
+      <Suspense fallback={<div className="h-64 bg-white dark:bg-gray-900" aria-hidden />}>
         <PlatformFooter />
       </Suspense>
     </div>

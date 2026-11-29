@@ -48,10 +48,10 @@ function UtilBar({ pct }) {
   const colour = pct > 90 ? 'bg-red-500' : pct > 70 ? 'bg-yellow-500' : 'bg-green-500'
   return (
     <div className="flex items-center gap-2">
-      <div className="flex-1 h-2 bg-gray-700 rounded-full overflow-hidden">
+      <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
         <div className={`h-full ${colour}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
-      <span className="text-xs text-gray-300">{pct}%</span>
+      <span className="text-xs text-gray-700 dark:text-gray-300">{pct}%</span>
     </div>
   )
 }
@@ -213,8 +213,8 @@ function PortfolioFinancialBody() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Portfolio Financial</h1>
-          <p className="text-gray-400 text-sm mt-1">Budget & financial overview across all portfolios</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Portfolio Financial</h1>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">Budget & financial overview across all portfolios</p>
         </div>
         <div className="flex items-center gap-2">
           <ExportListMenu data={filtered} columns={exportColumns} baseFilename="portfolio-financial" />
@@ -233,9 +233,9 @@ function PortfolioFinancialBody() {
           { label: 'Total Remaining',value: `$${fmt(totalRemaining)}` },
           { label: 'Avg Utilisation',value: `${avgUtil}%` },
         ].map(k => (
-          <div key={k.label} className="bg-gray-800 border border-gray-700 rounded-lg p-4">
-            <p className="text-gray-400 text-sm">{k.label}</p>
-            <p className="text-xl font-bold text-white mt-1">{k.value}</p>
+          <div key={k.label} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+            <p className="text-gray-600 dark:text-gray-400 text-sm">{k.label}</p>
+            <p className="text-xl font-bold text-gray-900 dark:text-white mt-1">{k.value}</p>
           </div>
         ))}
         <DashboardStatCard label="Billed revenue" value={billed} onClick={() => navigate('/platform/billing/invoices')} />
@@ -255,9 +255,9 @@ function PortfolioFinancialBody() {
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search budgets…"
-            className="w-full pl-9 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+            className="w-full pl-9 pr-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
         </div>
         {[
           { val: filterPortfolio, set: setFilterPortfolio, placeholder: 'All Portfolios', opts: portfolios.map(p => ({ v: p.id, l: `${p.portfolio_code} — ${p.portfolio_name}` })) },
@@ -266,18 +266,18 @@ function PortfolioFinancialBody() {
           { val: filterCurrency,  set: setFilterCurrency,  placeholder: 'All Currencies', opts: currencies.map(c => ({ v: c.code, l: c.code })) },
         ].map((f, i) => (
           <select key={i} value={f.val} onChange={e => f.set(e.target.value)}
-            className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+            className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
             <option value="">{f.placeholder}</option>
             {f.opts.map(o => <option key={o.v} value={o.v}>{o.l}</option>)}
           </select>
         ))}
-        <button onClick={load} className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">
+        <button onClick={load} className="px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg text-sm">
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-blue-500" /></div>
         ) : filtered.length === 0 ? (
@@ -286,7 +286,7 @@ function PortfolioFinancialBody() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-700 text-gray-400">
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
                 <TableRowNumberHeader className="!normal-case" />
                   {['Portfolio', 'Budget Name', 'Type', 'Approved', 'Spent', 'Remaining', 'Utilisation', 'Status', ''].map(h => (
                     <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>
@@ -299,12 +299,12 @@ function PortfolioFinancialBody() {
                   return (
                     <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                      <td className="px-4 py-3 text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
-                      <td className="px-4 py-3 text-white font-medium">{r.budget_name}</td>
-                      <td className="px-4 py-3 text-gray-300">{r.budget_type || '—'}</td>
-                      <td className="px-4 py-3 text-gray-300">{fmt(r.approved_amount, r.budget_currency)}</td>
-                      <td className="px-4 py-3 text-gray-300">{fmt(r.actual_spent, r.budget_currency)}</td>
-                      <td className="px-4 py-3 text-gray-300">{fmt(r.remaining_amount, r.budget_currency)}</td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
+                      <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.budget_name}</td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.budget_type || '—'}</td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{fmt(r.approved_amount, r.budget_currency)}</td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{fmt(r.actual_spent, r.budget_currency)}</td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{fmt(r.remaining_amount, r.budget_currency)}</td>
                       <td className="px-4 py-3 w-32"><UtilBar pct={pct} /></td>
                       <td className="px-4 py-3">{statusBadge(r.budget_status)}</td>
                       <td className="px-4 py-3">
@@ -329,38 +329,38 @@ function PortfolioFinancialBody() {
       {/* Add/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-lg p-6 space-y-4 max-h-screen overflow-y-auto">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-lg p-6 space-y-4 max-h-screen overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-white font-semibold text-lg">{editRow ? 'Edit Budget' : 'Add Budget'}</h2>
-              <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+              <h2 className="text-gray-900 dark:text-white font-semibold text-lg">{editRow ? 'Edit Budget' : 'Add Budget'}</h2>
+              <button onClick={() => setShowModal(false)} className="text-gray-600 dark:text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             {formError && <p className="text-red-400 text-sm">{formError}</p>}
             <div className="space-y-3">
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_budgets.portfolio_id" className="block text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_budgets.portfolio_id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>
                 <select value={form.portfolio_id} onChange={e => setForm(f => ({ ...f, portfolio_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
                   <option value="">Select portfolio…</option>
                   {portfolios.map(p => <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>)}
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_name" className="block text-gray-400 text-sm mb-1" required>Budget Name *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_name" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required>Budget Name *</FieldLabelWithHelp>
                 <input value={form.budget_name} onChange={e => setForm(f => ({ ...f, budget_name: e.target.value }))}
                   placeholder="e.g. FY2026 Capital Budget"
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_type" className="block text-gray-400 text-sm mb-1">Type</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_type" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Type</FieldLabelWithHelp>
                   <select value={form.budget_type} onChange={e => setForm(f => ({ ...f, budget_type: e.target.value }))}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
                     <option value="">—</option>
                     {BUDGET_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_currency" className="block text-gray-400 text-sm mb-1">Currency</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_currency" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Currency</FieldLabelWithHelp>
                   <SelectField
                     options={currencies.map(c => ({ value: c.code, label: `${c.code} — ${c.name}` }))}
                     value={form.budget_currency}
@@ -378,22 +378,22 @@ function PortfolioFinancialBody() {
                   { label: 'Remaining',       key: 'remaining_amount' },
                 ].map(f => (
                   <div key={f.key}>
-                    <FieldLabelWithHelp helpKey={`public.portfolio_budgets.${f.key}`} className="block text-gray-400 text-sm mb-1">{f.label}</FieldLabelWithHelp>
+                    <FieldLabelWithHelp helpKey={`public.portfolio_budgets.${f.key}`} className="block text-gray-600 dark:text-gray-400 text-sm mb-1">{f.label}</FieldLabelWithHelp>
                     <input type="number" value={form[f.key]} onChange={e => setForm(prev => ({ ...prev, [f.key]: e.target.value }))}
-                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none" />
+                      className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none" />
                   </div>
                 ))}
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_status" className="block text-gray-400 text-sm mb-1">Status</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_budgets.budget_status" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Status</FieldLabelWithHelp>
                 <select value={form.budget_status} onChange={e => setForm(f => ({ ...f, budget_status: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
                   {BUDGET_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
             </div>
             <div className="flex justify-end gap-3 pt-2">
-              <button onClick={() => setShowModal(false)} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
+              <button onClick={() => setShowModal(false)} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
               <button onClick={handleSave} disabled={saving}
                 className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg">
                 {saving ? 'Saving…' : editRow ? 'Update' : 'Add Budget'}
@@ -406,13 +406,13 @@ function PortfolioFinancialBody() {
       {/* Delete Confirm */}
       {deleteTarget && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
-            <h2 className="text-white font-semibold">Delete Budget?</h2>
-            <p className="text-gray-400 text-sm">
-              Delete <strong className="text-white">{deleteTarget.budget_name}</strong>? This action cannot be undone.
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
+            <h2 className="text-gray-900 dark:text-white font-semibold">Delete Budget?</h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              Delete <strong className="text-gray-900 dark:text-white">{deleteTarget.budget_name}</strong>? This action cannot be undone.
             </p>
             <div className="flex justify-end gap-3">
-              <button onClick={() => setDeleteTarget(null)} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg">Cancel</button>
+              <button onClick={() => setDeleteTarget(null)} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg">Cancel</button>
               <button onClick={handleDelete} disabled={deleting}
                 className="px-4 py-2 text-sm bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg">
                 {deleting ? 'Deleting…' : 'Delete'}

@@ -37,7 +37,7 @@ export default function SimValueStreamMap() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-6">
       <Link to={`/simulator/practice-projects/${projectId}`} className="text-sm text-blue-400">
         ← Back
       </Link>
@@ -47,7 +47,7 @@ export default function SimValueStreamMap() {
       </button>
       <ul className="mt-6 text-sm space-y-2">
         {maps.map((m) => (
-          <li key={m.id} className="border border-gray-800 rounded p-2">
+          <li key={m.id} className="border border-gray-200 dark:border-gray-800 rounded p-2">
             {m.map_name}
           </li>
         ))}

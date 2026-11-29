@@ -5,7 +5,7 @@ import OnlinePresenceIndicator from './OnlinePresenceIndicator'
 export default function ChannelSidebar({ basePath, channels, activeChannelId, title = 'Channels' }) {
   return (
     <aside className="w-full md:w-72 shrink-0 border-r border-gray-200 dark:border-gray-700 bg-gray-900 text-gray-100 flex flex-col min-h-[50vh]">
-      <div className="p-3 border-b border-gray-700 flex items-center gap-2">
+      <div className="p-3 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
         <MessageSquare className="h-5 w-5 text-cyan-400" />
         <span className="font-semibold">{title}</span>
       </div>

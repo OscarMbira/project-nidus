@@ -73,9 +73,9 @@ function Body({ projectId }) {
       {loading ? (
         <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
-        <div className="rounded-xl border border-gray-800 overflow-x-auto">
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-x-auto">
           <table className="min-w-full text-sm">
-            <thead className="bg-gray-900 text-gray-400 text-left">
+            <thead className="bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 text-left">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
                 <th className="p-3">Run</th>
@@ -86,16 +86,16 @@ function Body({ projectId }) {
             </thead>
             <tbody>
               {rows.map((r, index) => (
-                <tr key={r.id} className="border-t border-gray-800">
+                <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="p-3">
                     <Link className="text-emerald-400 hover:underline" to={`${SIM_TESTING_BASE}/runs/${r.id}`}>
                       {r.run_name}
                     </Link>
                   </td>
-                  <td className="p-3 text-gray-300">{r.environment}</td>
-                  <td className="p-3 text-gray-300">{r.status}</td>
-                  <td className="p-3 text-gray-400">{r.run_date}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-300">{r.environment}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-300">{r.status}</td>
+                  <td className="p-3 text-gray-600 dark:text-gray-400">{r.run_date}</td>
                 </tr>
               ))}
             </tbody>

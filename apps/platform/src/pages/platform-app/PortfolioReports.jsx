@@ -148,8 +148,8 @@ function PortfolioReportsBody() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Portfolio Reports</h1>
-          <p className="text-gray-400 text-sm mt-1">All reports across all portfolios</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Portfolio Reports</h1>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">All reports across all portfolios</p>
         </div>
         <div className="flex items-center gap-2">
           <ExportListMenu data={filtered} columns={exportColumns} baseFilename="portfolio-reports" />
@@ -171,38 +171,38 @@ function PortfolioReportsBody() {
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search reports…"
-            className="w-full pl-9 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-orange-500" />
+            className="w-full pl-9 pr-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-orange-500" />
         </div>
         <select value={filterPortfolio} onChange={e => setFilterPortfolio(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Portfolios</option>
           {portfolios.map(p => <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>)}
         </select>
         <select value={filterType} onChange={e => setFilterType(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Types</option>
           {REPORT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
         </select>
         <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Statuses</option>
           {STATUSES.map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
         </select>
         <RegionalDateInput eventStyle value={filterFrom} onChange={e => setFilterFrom(e.target.value)}
           title="From date"
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none" />
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none" />
         <RegionalDateInput eventStyle value={filterTo} onChange={e => setFilterTo(e.target.value)}
           title="To date"
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none" />
-        <button onClick={load} className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none" />
+        <button onClick={load} className="px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg text-sm">
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-orange-400" /></div>
         ) : filtered.length === 0 ? (
@@ -211,7 +211,7 @@ function PortfolioReportsBody() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-700 text-gray-400">
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
                 <TableRowNumberHeader className="!normal-case" />
                   {['Report Name', 'Type', 'Portfolio', 'Period', 'Status', 'Date', 'Generated By', ''].map(h => (
                     <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>
@@ -222,13 +222,13 @@ function PortfolioReportsBody() {
                 {filtered.map((r, i) => (
                   <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td className="px-4 py-3 text-white font-medium">{r.report_name}</td>
-                    <td className="px-4 py-3 text-gray-300 text-xs">{r.report_type || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.report_period || '—'}</td>
+                    <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.report_name}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300 text-xs">{r.report_type || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.report_period || '—'}</td>
                     <td className="px-4 py-3">{statusBadge(r.generation_status)}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.report_date || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.generated_by?.full_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.report_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.generated_by?.full_name || '—'}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-2">
                         <button onClick={() => openEdit(r)} className="text-blue-400 hover:text-blue-300 p-1 rounded" title="Edit">
@@ -250,59 +250,59 @@ function PortfolioReportsBody() {
       {/* Add/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-lg p-6 space-y-4 max-h-screen overflow-y-auto">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-lg p-6 space-y-4 max-h-screen overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-white font-semibold text-lg">{editRow ? 'Edit Report' : 'Create Report'}</h2>
-              <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+              <h2 className="text-gray-900 dark:text-white font-semibold text-lg">{editRow ? 'Edit Report' : 'Create Report'}</h2>
+              <button onClick={() => setShowModal(false)} className="text-gray-600 dark:text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             {formError && <p className="text-red-400 text-sm">{formError}</p>}
             <div className="space-y-3">
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_reports.portfolio_id" className="block text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_reports.portfolio_id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>
                 <select value={form.portfolio_id} onChange={e => setForm(f => ({ ...f, portfolio_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-orange-500">
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-orange-500">
                   <option value="">Select portfolio…</option>
                   {portfolios.map(p => <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>)}
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_reports.report_name" className="block text-gray-400 text-sm mb-1" required>Report Name *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_reports.report_name" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required>Report Name *</FieldLabelWithHelp>
                 <input value={form.report_name} onChange={e => setForm(f => ({ ...f, report_name: e.target.value }))}
                   placeholder="e.g. Q1 2026 Portfolio Status Report"
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-orange-500" />
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-orange-500" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_reports.report_type" className="block text-gray-400 text-sm mb-1">Report Type</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_reports.report_type" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Report Type</FieldLabelWithHelp>
                   <select value={form.report_type} onChange={e => setForm(f => ({ ...f, report_type: e.target.value }))}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
                     <option value="">—</option>
                     {REPORT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
-                  <FieldLabelWithHelp helpKey="public.portfolio_reports.report_period" className="block text-gray-400 text-sm mb-1">Period</FieldLabelWithHelp>
+                  <FieldLabelWithHelp helpKey="public.portfolio_reports.report_period" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Period</FieldLabelWithHelp>
                   <input value={form.report_period} onChange={e => setForm(f => ({ ...f, report_period: e.target.value }))}
                     placeholder="e.g. Q1 2026"
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none" />
+                    className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none" />
                 </div>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_reports.generation_status" className="block text-gray-400 text-sm mb-1">Status</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_reports.generation_status" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Status</FieldLabelWithHelp>
                 <select value={form.generation_status} onChange={e => setForm(f => ({ ...f, generation_status: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
                   {STATUSES.map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_reports.report_summary" className="block text-gray-400 text-sm mb-1">Summary / Content</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_reports.report_summary" className="block text-gray-600 dark:text-gray-400 text-sm mb-1">Summary / Content</FieldLabelWithHelp>
                 <textarea value={form.report_summary} onChange={e => setForm(f => ({ ...f, report_summary: e.target.value }))}
                   rows={4} placeholder="Report summary or key findings…"
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none resize-y" />
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none resize-y" />
               </div>
             </div>
             <div className="flex justify-end gap-3 pt-2">
-              <button onClick={() => setShowModal(false)} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
+              <button onClick={() => setShowModal(false)} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
               <button onClick={handleSave} disabled={saving}
                 className="px-4 py-2 text-sm bg-orange-700 hover:bg-orange-800 disabled:opacity-50 text-white rounded-lg">
                 {saving ? 'Saving…' : editRow ? 'Update' : 'Create Report'}
@@ -315,13 +315,13 @@ function PortfolioReportsBody() {
       {/* Delete Confirm */}
       {deleteTarget && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
-            <h2 className="text-white font-semibold">Delete Report?</h2>
-            <p className="text-gray-400 text-sm">
-              Delete <strong className="text-white">{deleteTarget.report_name}</strong>? This cannot be undone.
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
+            <h2 className="text-gray-900 dark:text-white font-semibold">Delete Report?</h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              Delete <strong className="text-gray-900 dark:text-white">{deleteTarget.report_name}</strong>? This cannot be undone.
             </p>
             <div className="flex justify-end gap-3">
-              <button onClick={() => setDeleteTarget(null)} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg">Cancel</button>
+              <button onClick={() => setDeleteTarget(null)} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg">Cancel</button>
               <button onClick={handleDelete} disabled={deleting}
                 className="px-4 py-2 text-sm bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg">
                 {deleting ? 'Deleting…' : 'Delete'}

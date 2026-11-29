@@ -21,7 +21,7 @@ export function createErrorBoundaryReporter(reportFn) {
       if (this.state.hasError) {
         return (
           <div className="flex min-h-[200px] flex-col items-center justify-center p-8 text-center">
-            <p className="text-gray-300">Something went wrong. Our team has been notified.</p>
+            <p className="text-gray-700 dark:text-gray-300">Something went wrong. Our team has been notified.</p>
             <button
               type="button"
               className="mt-4 text-sm text-blue-400 hover:underline"

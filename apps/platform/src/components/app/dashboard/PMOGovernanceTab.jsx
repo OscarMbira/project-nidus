@@ -64,7 +64,7 @@ const PMOGovernanceTab = memo(function PMOGovernanceTab({
 
   if (analyticsStatus === 'loading' || analyticsStatus === 'idle' || loading) {
     return (
-      <div className="rounded-xl border border-gray-700 bg-gray-900/40 p-8 min-h-[200px] animate-pulse" />
+      <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/40 p-8 min-h-[200px] animate-pulse" />
     );
   }
 

@@ -16,13 +16,13 @@ export default function SimOPAOnHold() {
   }, [])
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <button type="button" onClick={() => navigate(-1)} className="text-gray-400 mb-4 inline-block">
+      <button type="button" onClick={() => navigate(-1)} className="text-gray-600 dark:text-gray-400 mb-4 inline-block">
         Back
       </button>
-      <ul className="divide-y divide-gray-700 border border-gray-700 rounded-lg">
+      <ul className="divide-y divide-gray-200 dark:divide-gray-700 border border-gray-200 dark:border-gray-700 rounded-lg">
         {rows.map((r) => (
           <li key={r.id} className="p-4">
-            <button type="button" className="text-white" onClick={() => navigate(`/simulator/opa/${r.id}/edit`)}>
+            <button type="button" className="text-gray-900 dark:text-white" onClick={() => navigate(`/simulator/opa/${r.id}/edit`)}>
               {r.title}
             </button>
           </li>

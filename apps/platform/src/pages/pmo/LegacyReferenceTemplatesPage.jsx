@@ -82,19 +82,19 @@ export default function LegacyReferenceTemplatesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search…"
-          className="rounded border border-slate-600 bg-slate-950 px-3 py-1.5 text-sm text-slate-200"
+          className="rounded border border-gray-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-sm text-gray-800 dark:text-slate-200"
         />
         <ViewToggle view={viewMode} onChange={setViewMode} />
       </div>
 
       {loading ? (
-        <p className="text-sm text-slate-400">Loading…</p>
+        <p className="text-sm text-gray-600 dark:text-slate-400">Loading…</p>
       ) : rows.length === 0 ? (
-        <p className="text-sm text-slate-400">No templates yet. Upload a legacy file to get started.</p>
+        <p className="text-sm text-gray-600 dark:text-slate-400">No templates yet. Upload a legacy file to get started.</p>
       ) : viewMode === 'list' || viewMode === 'table' ? (
-        <div className="overflow-x-auto rounded-lg border border-slate-700">
-          <table className="min-w-full text-sm text-slate-200">
-            <thead className="bg-slate-800 text-left text-xs uppercase text-slate-400">
+        <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700">
+          <table className="min-w-full text-sm text-gray-800 dark:text-slate-200">
+            <thead className="bg-white dark:bg-slate-800 text-left text-xs uppercase text-gray-600 dark:text-slate-400">
               <tr>
                 <th className="px-3 py-2">#</th>
                 <th className="px-3 py-2">Title</th>
@@ -105,7 +105,7 @@ export default function LegacyReferenceTemplatesPage() {
             </thead>
             <tbody>
               {rows.map((row, index) => (
-                <tr key={row.id} className="border-t border-slate-800">
+                <tr key={row.id} className="border-t border-gray-200 dark:border-slate-800">
                   <td className="px-3 py-2 text-slate-500">{getDisplayRowNumber(index)}</td>
                   <td className="px-3 py-2">{row.title}</td>
                   <td className="px-3 py-2">{tab === 'documents' ? row.doc_category : row.list_type}</td>
@@ -116,7 +116,7 @@ export default function LegacyReferenceTemplatesPage() {
                         Download
                       </button>
                     ) : (
-                      <span className="text-slate-400">{(row.rows || []).length} rows</span>
+                      <span className="text-gray-600 dark:text-slate-400">{(row.rows || []).length} rows</span>
                     )}
                   </td>
                 </tr>
@@ -127,10 +127,10 @@ export default function LegacyReferenceTemplatesPage() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((row, index) => (
-            <article key={row.id} className="rounded-lg border border-slate-700 bg-slate-900 p-4">
+            <article key={row.id} className="rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
               <div className="mb-2 flex items-center gap-2">
                 <RowNumberBadge number={getDisplayRowNumber(index)} />
-                <h3 className="font-medium text-slate-100">{row.title}</h3>
+                <h3 className="font-medium text-gray-900 dark:text-slate-100">{row.title}</h3>
               </div>
               <p className="text-xs text-slate-500">
                 {tab === 'documents' ? row.doc_category : `${row.list_type} · ${(row.rows || []).length} rows`}

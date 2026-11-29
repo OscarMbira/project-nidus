@@ -45,16 +45,16 @@ export default function DefectCommentSection({
   }
 
   return (
-    <div className="rounded-xl border border-gray-800 bg-gray-900/40 p-4">
-      <h3 className="text-sm font-semibold text-white mb-3">Comments</h3>
+    <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/40 p-4">
+      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Comments</h3>
       {loading ? (
         <p className="text-xs text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
         <ul className="space-y-3 mb-4 max-h-64 overflow-y-auto">
           {comments.length === 0 && <li className="text-xs text-gray-500 dark:text-gray-400">No comments yet.</li>}
           {comments.map((c) => (
-            <li key={c.id} className="text-sm border-b border-gray-800 pb-2">
-              <p className="text-gray-200 whitespace-pre-wrap">{c.comment}</p>
+            <li key={c.id} className="text-sm border-b border-gray-200 dark:border-gray-800 pb-2">
+              <p className="text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{c.comment}</p>
               <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">{new Date(c.created_at).toLocaleString()}</p>
             </li>
           ))}
@@ -66,7 +66,7 @@ export default function DefectCommentSection({
           onChange={(e) => setText(e.target.value)}
           rows={2}
           placeholder="Add a comment…"
-          className="flex-1 bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white"
+          className="flex-1 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white"
         />
         <button
           type="submit"

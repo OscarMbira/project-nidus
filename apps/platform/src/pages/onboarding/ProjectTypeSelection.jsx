@@ -57,7 +57,7 @@ const ProjectTypeSelection = () => {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <div className="text-white text-lg">Loading options...</div>
+          <div className="text-gray-900 dark:text-white text-lg">Loading options...</div>
         </div>
       </div>
     );
@@ -70,10 +70,10 @@ const ProjectTypeSelection = () => {
         <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-white mb-4">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
             Choose Your Starting Plan
           </h1>
-          <p className="text-xl text-gray-400">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             Start with a free trial or subscribe for full access
           </p>
         </div>
@@ -93,8 +93,8 @@ const ProjectTypeSelection = () => {
                   <Clock className="w-6 h-6 text-green-500" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-white">Free Trial</h2>
-                  <p className="text-gray-400">Perfect for testing</p>
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Free Trial</h2>
+                  <p className="text-gray-600 dark:text-gray-400">Perfect for testing</p>
                 </div>
               </div>
               {trialEligible && (
@@ -105,42 +105,42 @@ const ProjectTypeSelection = () => {
             </div>
 
             <div className="mb-6">
-              <div className="text-4xl font-bold text-white mb-2">FREE</div>
-              <p className="text-gray-400">10-day trial period</p>
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">FREE</div>
+              <p className="text-gray-600 dark:text-gray-400">10-day trial period</p>
             </div>
 
             <ul className="space-y-3 mb-8">
-              <li className="flex items-start gap-3 text-gray-300">
+              <li className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>1 Project</strong> - Test with a real project
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-300">
+              <li className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>5 Team Members</strong> - Collaborate with your team
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-300">
+              <li className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Basic Task Management</strong> - Create and assign tasks
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-300">
+              <li className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Simple Gantt Charts</strong> - Visualize timelines
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-300">
+              <li className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Community Support</strong> - Help from our community
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-300">
+              <li className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Upgrade Anytime</strong> - No commitment required
@@ -195,51 +195,51 @@ const ProjectTypeSelection = () => {
                   <CreditCard className="w-6 h-6 text-blue-500" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-white">Paid Subscription</h2>
-                  <p className="text-gray-300">Full platform access</p>
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Paid Subscription</h2>
+                  <p className="text-gray-700 dark:text-gray-300">Full platform access</p>
                 </div>
               </div>
             </div>
 
             <div className="mb-6">
-              <div className="text-4xl font-bold text-white mb-2">
-                From $29<span className="text-lg text-gray-400">/month</span>
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                From $29<span className="text-lg text-gray-600 dark:text-gray-400">/month</span>
               </div>
-              <p className="text-gray-300">Choose your plan</p>
+              <p className="text-gray-700 dark:text-gray-300">Choose your plan</p>
             </div>
 
             <ul className="space-y-3 mb-8">
-              <li className="flex items-start gap-3 text-gray-200">
+              <li className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
                 <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Unlimited Projects</strong> - Create as many as you need
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-200">
+              <li className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
                 <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>20+ Team Members</strong> - Scale your team
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-200">
+              <li className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
                 <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Advanced Features</strong> - Full task management suite
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-200">
+              <li className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
                 <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Advanced Gantt Charts</strong> - Interactive timelines
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-200">
+              <li className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
                 <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Priority Support</strong> - Get help when you need it
                 </span>
               </li>
-              <li className="flex items-start gap-3 text-gray-200">
+              <li className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
                 <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Full Platform Access</strong> - All features unlocked
@@ -259,7 +259,7 @@ const ProjectTypeSelection = () => {
 
         {/* Footer Benefits */}
         <div className="mt-8 text-center">
-          <p className="text-gray-400 flex items-center justify-center gap-6 flex-wrap">
+          <p className="text-gray-600 dark:text-gray-400 flex items-center justify-center gap-6 flex-wrap">
             <span className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-green-400" />
               No credit card required for trial

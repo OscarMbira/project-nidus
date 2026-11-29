@@ -25,9 +25,9 @@ export default function SimulationRunHistory() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
       <h1 className="text-xl font-bold mb-4">My simulation runs</h1>
-      <table className="w-full text-sm border border-gray-700">
+      <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
         <thead>
-          <tr className="bg-gray-800">
+          <tr className="bg-white dark:bg-gray-800">
                 <TableRowNumberHeader className="!normal-case" />
             <th className="p-2 text-left">Started</th>
             <th className="p-2 text-left">Role</th>
@@ -39,7 +39,7 @@ export default function SimulationRunHistory() {
         </thead>
         <tbody>
           {runs.map((r, index) => (
-            <tr key={r.id} className="border-t border-gray-700">
+            <tr key={r.id} className="border-t border-gray-200 dark:border-gray-700">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
               <td className="p-2">{r.started_at?.slice(0, 10)}</td>
               <td className="p-2 capitalize">{r.user_role?.replace(/_/g, ' ')}</td>

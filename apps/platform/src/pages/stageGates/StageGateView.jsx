@@ -17,8 +17,8 @@ import { humanizeAuditToken, resolveAuditUserLabels } from '@nidus/shared/utils/
 
 const field = ({ label, value }) => (
   <div>
-    <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">{label}</p>
-    <p className="text-gray-100 text-sm">{value ?? '—'}</p>
+    <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-1">{label}</p>
+    <p className="text-gray-900 dark:text-gray-100 text-sm">{value ?? '—'}</p>
   </div>
 );
 
@@ -56,20 +56,20 @@ export default function StageGateView() {
   }, [activeTab, record]);
 
   if (loading) return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+    <div className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
     </div>
   );
 
   if (!record) return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6">
       <p>Stage gate review not found.</p>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6 max-w-2xl">
-      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-400 hover:text-gray-200 text-sm mb-5">
+    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6 max-w-2xl">
+      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-200 text-sm mb-5">
         <ArrowLeft size={15} /> Back
       </button>
 
@@ -88,7 +88,7 @@ export default function StageGateView() {
       <DetailAuditTabList activeTab={activeTab} onChange={setActiveTab} />
 
       {activeTab === 'details' && (
-        <div className="rounded-lg border border-gray-700 bg-gray-800 p-6 grid grid-cols-2 gap-5">
+        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 grid grid-cols-2 gap-5">
           {field({ label: 'Stage', value: record.stage })}
           {field({ label: 'Status', value: record.status })}
           {field({ label: 'Decision Date', value: record.decision_date ? new Date(record.decision_date).toLocaleDateString() : null })}

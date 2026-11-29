@@ -95,9 +95,9 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
           variant === 'page' ? 'max-w-4xl' : 'max-w-lg max-h-[90vh]'
         }`}
       >
-        <div className="flex justify-between items-center px-4 py-3 border-b border-slate-700">
+        <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200 dark:border-slate-700">
           <h2 className="text-lg font-semibold">{form.id ? 'Edit template' : 'New template'}</h2>
-          <button type="button" onClick={onClose} className="p-2 rounded-lg hover:bg-slate-800" aria-label="Close">
+          <button type="button" onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -108,7 +108,7 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
         {formTab === 'audit' && (
           <div className="px-4 py-4">
             {!form.id ? (
-              <p className="text-sm text-slate-400">Audit details appear after this template is saved.</p>
+              <p className="text-sm text-gray-600 dark:text-slate-400">Audit details appear after this template is saved.</p>
             ) : (
               <AuditDetailsPanel description="Who created or changed this delay template, and how it is classified.">
                 <AuditCard title="Identity" description="How this template is labelled and tracked.">
@@ -145,11 +145,11 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
             <>
               <FieldLabelWithHelp helpKey="sim.delay_templates.name" className="block text-sm">
                 Name *
-                <input className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" value={form.name || ''} disabled={!canEdit} onChange={(e) => set('name', e.target.value)} />
+                <input className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" value={form.name || ''} disabled={!canEdit} onChange={(e) => set('name', e.target.value)} />
               </FieldLabelWithHelp>
               <FieldLabelWithHelp helpKey="sim.delay_templates.delay_category" className="block text-sm">
                 Category
-                <select className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" value={form.delay_category || 'other'} disabled={!canEdit} onChange={(e) => set('delay_category', e.target.value)}>
+                <select className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" value={form.delay_category || 'other'} disabled={!canEdit} onChange={(e) => set('delay_category', e.target.value)}>
                   {DELAY_CATEGORIES.map((c) => (
                     <option key={c.value} value={c.value}>{c.label}</option>
                   ))}
@@ -157,7 +157,7 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
               </FieldLabelWithHelp>
               <FieldLabelWithHelp helpKey="sim.delay_templates.default_severity" className="block text-sm">
                 Default severity
-                <select className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" value={form.default_severity || 'medium'} disabled={!canEdit} onChange={(e) => set('default_severity', e.target.value)}>
+                <select className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" value={form.default_severity || 'medium'} disabled={!canEdit} onChange={(e) => set('default_severity', e.target.value)}>
                   {DELAY_SEVERITIES.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
@@ -165,11 +165,11 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
               </FieldLabelWithHelp>
               <FieldLabelWithHelp helpKey="sim.delay_templates.tags" className="block text-sm">
                 Tags (comma-separated)
-                <input className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" value={Array.isArray(form.tags) ? form.tags.join(', ') : form.tags || ''} disabled={!canEdit} onChange={(e) => set('tags', e.target.value)} />
+                <input className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" value={Array.isArray(form.tags) ? form.tags.join(', ') : form.tags || ''} disabled={!canEdit} onChange={(e) => set('tags', e.target.value)} />
               </FieldLabelWithHelp>
               <FieldLabelWithHelp helpKey="sim.delay_templates.status" className="block text-sm">
                 Status
-                <select className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" value={form.status || 'draft'} disabled={!canEdit} onChange={(e) => set('status', e.target.value)}>
+                <select className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" value={form.status || 'draft'} disabled={!canEdit} onChange={(e) => set('status', e.target.value)}>
                   {TEMPLATE_STATUSES.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
@@ -181,21 +181,21 @@ function DelayTemplateFormBody({ open, onClose, onSaved, initial, accountId, use
             <>
               <FieldLabelWithHelp helpKey="sim.delay_templates.delay_cause" className="block text-sm">
                 Typical delay cause
-                <textarea className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" rows={3} value={form.delay_cause || ''} disabled={!canEdit} onChange={(e) => set('delay_cause', e.target.value)} />
+                <textarea className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" rows={3} value={form.delay_cause || ''} disabled={!canEdit} onChange={(e) => set('delay_cause', e.target.value)} />
               </FieldLabelWithHelp>
               <FieldLabelWithHelp helpKey="sim.delay_templates.responsible_party" className="block text-sm">
                 Responsible party (typical)
-                <input className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" value={form.responsible_party || ''} disabled={!canEdit} onChange={(e) => set('responsible_party', e.target.value)} />
+                <input className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" value={form.responsible_party || ''} disabled={!canEdit} onChange={(e) => set('responsible_party', e.target.value)} />
               </FieldLabelWithHelp>
               <FieldLabelWithHelp helpKey="sim.delay_templates.resolution_plan_template" className="block text-sm">
                 Resolution plan template
-                <textarea className="mt-1 w-full rounded bg-slate-800 border border-slate-600 px-3 py-2" rows={4} value={form.resolution_plan_template || ''} disabled={!canEdit} onChange={(e) => set('resolution_plan_template', e.target.value)} />
+                <textarea className="mt-1 w-full rounded bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 px-3 py-2" rows={4} value={form.resolution_plan_template || ''} disabled={!canEdit} onChange={(e) => set('resolution_plan_template', e.target.value)} />
               </FieldLabelWithHelp>
             </>
           )}
           {canEdit && (
             <div className="flex gap-2 pt-2">
-              <button type="button" disabled={saving} onClick={() => save(true)} className="px-3 py-2 rounded-lg bg-slate-700 text-sm">Save draft</button>
+              <button type="button" disabled={saving} onClick={() => save(true)} className="px-3 py-2 rounded-lg bg-gray-100 dark:bg-slate-700 text-sm">Save draft</button>
               <button type="button" disabled={saving} onClick={() => save(false)} className="px-3 py-2 rounded-lg bg-blue-600 text-sm font-medium">{saving ? 'Saving…' : 'Save'}</button>
             </div>
           )}

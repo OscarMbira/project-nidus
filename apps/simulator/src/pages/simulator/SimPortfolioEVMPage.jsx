@@ -86,14 +86,14 @@ export default function SimPortfolioEVMPage() {
   )
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-6">
       <div className="max-w-6xl mx-auto space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button aria-label="Back"
               type="button"
               onClick={() => navigate(-1)}
-              className="p-2 rounded-lg border border-gray-700"
+              className="p-2 rounded-lg border border-gray-200 dark:border-gray-700"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -104,7 +104,7 @@ export default function SimPortfolioEVMPage() {
         <select
           value={selected || ''}
           onChange={(e) => setSelected(e.target.value || null)}
-          className="rounded-lg border border-gray-600 bg-gray-950 px-3 py-2 text-sm max-w-md"
+          className="rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm max-w-md"
         >
           <option value="">Select practice portfolio…</option>
           {portfolios.map((p) => (
@@ -113,9 +113,9 @@ export default function SimPortfolioEVMPage() {
             </option>
           ))}
         </select>
-        <div className="overflow-x-auto rounded-xl border border-gray-800">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
           <table className="min-w-full text-sm">
-            <thead className="bg-gray-800">
+            <thead className="bg-white dark:bg-gray-800">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
                 <th className="px-3 py-2 text-left">Practice project</th>
@@ -127,7 +127,7 @@ export default function SimPortfolioEVMPage() {
             </thead>
             <tbody>
               {rollup.map(({ project, last }) => (
-                <tr key={project.id} className="border-t border-gray-800">
+                <tr key={project.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
                   <td className="px-3 py-2">
                     <Link

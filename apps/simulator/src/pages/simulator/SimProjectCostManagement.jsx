@@ -53,7 +53,7 @@ export default function SimProjectCostManagement() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-6">
       <div className="max-w-4xl mx-auto space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link to={`/simulator/practice-projects/${projectId}`} className="inline-flex items-center gap-2 text-sm text-blue-400">
@@ -62,15 +62,15 @@ export default function SimProjectCostManagement() {
           <ExportListMenu columns={EXPORT_COLS} data={rows} baseFilename={`sim_practice_costs_${projectId}`} disabled={!rows.length} />
         </div>
         <h1 className="text-xl font-bold">Practice cost management</h1>
-        <form onSubmit={submit} className="grid md:grid-cols-4 gap-2 rounded-xl border border-gray-800 p-4">
-          <RegionalDateInput eventStyle value={form.entry_date} onChange={(e) => setForm({ ...form, entry_date: e.target.value })} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-          <input placeholder="Amount" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
-          <input placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="md:col-span-2 rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm" />
+        <form onSubmit={submit} className="grid md:grid-cols-4 gap-2 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+          <RegionalDateInput eventStyle value={form.entry_date} onChange={(e) => setForm({ ...form, entry_date: e.target.value })} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+          <input placeholder="Amount" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
+          <input placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="md:col-span-2 rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm" />
           <button type="submit" className="md:col-span-4 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm w-fit">Add</button>
         </form>
         <ul className="space-y-2 text-sm">
           {rows.map((r) => (
-            <li key={r.id} className="border border-gray-800 rounded p-3">{r.entry_date} — {r.amount} {r.currency}</li>
+            <li key={r.id} className="border border-gray-200 dark:border-gray-800 rounded p-3">{r.entry_date} — {r.amount} {r.currency}</li>
           ))}
         </ul>
       </div>

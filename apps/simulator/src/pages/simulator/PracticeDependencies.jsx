@@ -91,7 +91,7 @@ export default function PracticeDependencies() {
 
       <div className="mb-4 flex flex-wrap gap-3 items-center">
         <div className="flex-1 min-w-[200px] relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600 dark:text-gray-400" />
           <input
             type="text"
             placeholder="Search dependencies..."
@@ -147,7 +147,7 @@ export default function PracticeDependencies() {
               <div className="flex flex-wrap gap-2">
                   <RowNumberBadge number={getDisplayRowNumber(index)} className="shrink-0" />
                 <span className="px-2 py-1 text-xs rounded bg-blue-900/40 text-blue-200 border border-blue-700/50">{dep.dependency_category}</span>
-                <span className="px-2 py-1 text-xs rounded bg-gray-700 text-gray-200">{dep.status}</span>
+                <span className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">{dep.status}</span>
               </div>
             </article>
           ))}

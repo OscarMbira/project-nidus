@@ -242,13 +242,13 @@ function SimMyExpensesBody() {
         <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 space-y-3">
           <h2 className="font-semibold">{isEditing ? 'Edit draft' : 'New claim'}</h2>
           <FieldLabelWithHelp helpKey="sim.project_expense_claims.practice_project_id" htmlFor="sim-expense-project" className="block text-sm font-medium text-gray-700 dark:text-gray-300" listOptions={false}>Project</FieldLabelWithHelp>
-          <select id="sim-expense-project" value={form.practice_project_id} onChange={(e) => setForm({ ...form, practice_project_id: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm">
+          <select id="sim-expense-project" value={form.practice_project_id} onChange={(e) => setForm({ ...form, practice_project_id: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm">
             {projects.map((p) => (
               <option key={p.id} value={p.id}>{p.project_code} — {p.project_name}</option>
             ))}
           </select>
           <FieldLabelWithHelp helpKey="sim.project_expense_claims.expense_date" htmlFor="sim-expense-date" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Expense date</FieldLabelWithHelp>
-          <RegionalDateInput eventStyle id="sim-expense-date" value={form.expense_date} onChange={(e) => setForm({ ...form, expense_date: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" />
+          <RegionalDateInput eventStyle id="sim-expense-date" value={form.expense_date} onChange={(e) => setForm({ ...form, expense_date: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" />
           <div className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -274,15 +274,15 @@ function SimMyExpensesBody() {
           ) : (
             <>
               <FieldLabelWithHelp helpKey="sim.project_expense_claims.amount" htmlFor="sim-expense-amount" className="block text-sm font-medium text-gray-700 dark:text-gray-300" isAmount>Amount</FieldLabelWithHelp>
-              <input id="sim-expense-amount" placeholder="e.g. 1500" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" />
+              <input id="sim-expense-amount" placeholder="e.g. 1500" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" />
             </>
           )}
           <FieldLabelWithHelp helpKey="sim.project_expense_claims.description" htmlFor="sim-expense-description" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Description</FieldLabelWithHelp>
-          <textarea id="sim-expense-description" placeholder="What was this for?" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" rows={3} />
+          <textarea id="sim-expense-description" placeholder="What was this for?" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" rows={3} />
           <FieldLabelWithHelp helpKey="sim.project_expense_claims.notes" htmlFor="sim-expense-notes" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Notes</FieldLabelWithHelp>
-          <textarea id="sim-expense-notes" placeholder="Any additional context" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full rounded border border-gray-600 bg-gray-950 px-3 py-2 text-sm" rows={3} />
+          <textarea id="sim-expense-notes" placeholder="Any additional context" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm" rows={3} />
           <div className="flex gap-2">
-            <button type="button" onClick={save} className="px-4 py-2 rounded-lg border border-gray-600 text-sm">{isEditing ? 'Save changes' : 'Save draft'}</button>
+            <button type="button" onClick={save} className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">{isEditing ? 'Save changes' : 'Save draft'}</button>
             {isEditing && (
               <button type="button" onClick={resetForm} className="px-4 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Cancel</button>
             )}

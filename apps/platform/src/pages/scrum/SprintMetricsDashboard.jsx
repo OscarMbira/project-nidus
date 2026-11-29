@@ -60,21 +60,21 @@ export default function SprintMetricsDashboard() {
 
   if (pidLoading || loading) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center text-gray-300">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center text-gray-700 dark:text-gray-300">
         Loading sprint metrics…
       </div>
     )
   }
   if (pidErr === 'not_found' || !projectId) {
     return (
-      <div className="min-h-screen bg-gray-950 p-6 text-gray-300">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">
         Project not found.
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button
         type="button"
         onClick={() => navigate(-1)}
@@ -82,8 +82,8 @@ export default function SprintMetricsDashboard() {
       >
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-2">Sprint metrics</h1>
-      <p className="text-gray-400 text-sm mb-6">Velocity, forecast, burndown and burnup for this project.</p>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Sprint metrics</h1>
+      <p className="text-gray-600 dark:text-gray-400 text-sm mb-6">Velocity, forecast, burndown and burnup for this project.</p>
 
       {err && (
         <div className="mb-4 p-3 rounded border border-red-800 bg-red-950/50 text-red-200 text-sm">{err}</div>
@@ -91,15 +91,15 @@ export default function SprintMetricsDashboard() {
 
       {forecast && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Avg velocity (last {forecast.sprintCount} sprints)</p>
             <p className="text-2xl font-semibold text-emerald-400">{forecast.avgVelocity}</p>
           </div>
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Remaining backlog (pts)</p>
-            <p className="text-2xl font-semibold text-white">{forecast.remainingPoints}</p>
+            <p className="text-2xl font-semibold text-gray-900 dark:text-white">{forecast.remainingPoints}</p>
           </div>
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400 uppercase">Sprints to clear (est.)</p>
             <p className="text-2xl font-semibold text-amber-400">
               {forecast.sprintsRemaining === null ? '—' : forecast.sprintsRemaining}
@@ -111,8 +111,8 @@ export default function SprintMetricsDashboard() {
         </div>
       )}
 
-      <div className="mb-8 rounded-xl border border-gray-800 bg-gray-900 p-4">
-        <h2 className="text-lg font-semibold text-white mb-4">Velocity trend</h2>
+      <div className="mb-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Velocity trend</h2>
         <div className="flex items-end gap-1 h-40">
           {velocityBars.map((s) => {
             const v = Number(s.completed_story_points) || Number(s.velocity) || 0
@@ -132,12 +132,12 @@ export default function SprintMetricsDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <label data-help="exempt" className="block text-sm text-gray-400 mb-2">Sprint for charts</label>
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+          <label data-help="exempt" className="block text-sm text-gray-600 dark:text-gray-400 mb-2">Sprint for charts</label>
           <select
             value={selectedSprintId}
             onChange={(e) => setSelectedSprintId(e.target.value)}
-            className="w-full mb-4 rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-sm"
+            className="w-full mb-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-3 py-2 text-sm"
           >
             {sprints.map((s, index) => (
               <option key={s.id} value={s.id}>
@@ -150,8 +150,8 @@ export default function SprintMetricsDashboard() {
             <SprintCharts projectId={projectId} sprint={selected} />
           )}
         </div>
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
-          <h2 className="text-lg font-semibold text-white mb-2">Sprint comparison</h2>
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Sprint comparison</h2>
           <div className="overflow-x-auto text-sm">
             <table className="w-full text-left">
               <thead>
@@ -211,11 +211,11 @@ function SprintCharts({ projectId, sprint }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
-        <h3 className="text-sm font-medium text-gray-300 mb-2">Burndown</h3>
+        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Burndown</h3>
         <BurndownChart sprint={sprint} totalStoryPoints={totals.total} completedStoryPoints={totals.done} />
       </div>
       <div>
-        <h3 className="text-sm font-medium text-gray-300 mb-2">Burnup</h3>
+        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Burnup</h3>
         <BurnupChart sprint={sprint} totalStoryPoints={totals.total} completedStoryPoints={totals.done} />
       </div>
     </div>

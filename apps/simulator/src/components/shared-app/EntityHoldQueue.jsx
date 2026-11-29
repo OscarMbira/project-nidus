@@ -207,11 +207,11 @@ export function EntityHoldQueue({
       <div className={`bg-gray-800 rounded-xl border border-gray-700 ${className}`}>
         <div className="p-6">
           <div className="animate-pulse space-y-4">
-            <div className="h-8 bg-gray-700 rounded w-1/3" />
-            <div className="h-10 bg-gray-700 rounded" />
+            <div className="h-8 bg-gray-100 dark:bg-gray-700 rounded w-1/3" />
+            <div className="h-10 bg-gray-100 dark:bg-gray-700 rounded" />
             <div className="space-y-3">
               {[1, 2, 3].map(i => (
-                <div key={i} className="h-24 bg-gray-700 rounded-lg" />
+                <div key={i} className="h-24 bg-gray-100 dark:bg-gray-700 rounded-lg" />
               ))}
             </div>
           </div>
@@ -223,22 +223,22 @@ export function EntityHoldQueue({
   return (
     <div className={`bg-gray-800 rounded-xl border border-gray-700 ${className}`}>
       {/* Header */}
-      <div className="px-6 py-4 border-b border-gray-700">
+      <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-amber-500/20 rounded-lg">
               <EntityIcon className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white">{displayTitle}</h2>
-              <p className="text-sm text-gray-400">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{displayTitle}</h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 {filteredDrafts.length} draft{filteredDrafts.length !== 1 ? 's' : ''} on hold
               </p>
             </div>
           </div>
           <button
             onClick={loadDrafts}
-            className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
             title="Refresh"
           >
             <RefreshCw className="w-5 h-5" />
@@ -259,10 +259,10 @@ export function EntityHoldQueue({
 
       {/* Search and Filters */}
       {(showSearch || showFilters) && (
-        <div className="px-6 py-3 border-b border-gray-700 flex items-center gap-4">
+        <div className="px-6 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center gap-4">
           {showSearch && (
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
               <input
                 type="text"
                 value={searchQuery}
@@ -277,7 +277,7 @@ export function EntityHoldQueue({
 
           {showFilters && (
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-gray-400" />
+              <Filter className="w-4 h-4 text-gray-600 dark:text-gray-400" />
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
@@ -307,7 +307,7 @@ export function EntityHoldQueue({
         {filteredDrafts.length === 0 ? (
           <div className="text-center py-12">
             <Folder className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-400">No drafts on hold</h3>
+            <h3 className="text-lg font-medium text-gray-600 dark:text-gray-400">No drafts on hold</h3>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               {searchQuery
                 ? 'No drafts match your search'
@@ -333,8 +333,8 @@ export function EntityHoldQueue({
 
       {/* Footer */}
       {drafts.some(d => d.hold_status === 'expired') && (
-        <div className="px-6 py-3 border-t border-gray-700 flex items-center justify-between">
-          <span className="text-sm text-gray-400">
+        <div className="px-6 py-3 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
+          <span className="text-sm text-gray-600 dark:text-gray-400">
             {drafts.filter(d => d.hold_status === 'expired').length} expired draft(s)
           </span>
           <button
@@ -367,11 +367,11 @@ function DraftCard({
   const EntityIcon = getEntityIcon(entityType);
 
   return (
-    <div className="bg-gray-900/50 border border-gray-700 rounded-lg p-4 hover:border-gray-600 transition-colors">
+    <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:border-gray-600 transition-colors">
       <div className="flex items-start gap-4">
         {/* Icon */}
-        <div className="p-2 bg-gray-700 rounded-lg flex-shrink-0">
-          <EntityIcon className="w-5 h-5 text-gray-400" />
+        <div className="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg flex-shrink-0">
+          <EntityIcon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
         </div>
 
         {/* Content */}
@@ -379,7 +379,7 @@ function DraftCard({
           {/* Title and badges */}
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="text-white font-medium truncate">
+              <h3 className="text-gray-900 dark:text-white font-medium truncate">
                 {draft.entity_title || 'Untitled'}
               </h3>
               <div className="flex items-center gap-2 mt-1">
@@ -394,7 +394,7 @@ function DraftCard({
 
           {/* Progress bar */}
           <div className="mt-3">
-            <div className="w-full h-1.5 bg-gray-700 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all ${
                   draft.completion_percentage >= 80
@@ -410,7 +410,7 @@ function DraftCard({
 
           {/* Hold reason */}
           {draft.hold_reason && (
-            <p className="mt-2 text-sm text-gray-400 line-clamp-2">
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
               "{draft.hold_reason}"
             </p>
           )}
@@ -446,7 +446,7 @@ function DraftCard({
           <button
             onClick={onDelete}
             disabled={isLoading}
-            className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
+            className="p-1.5 text-gray-600 dark:text-gray-400 hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
             title="Delete draft"
           >
             {isLoading === 'deleting' ? (

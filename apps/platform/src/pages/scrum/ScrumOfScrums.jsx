@@ -70,24 +70,24 @@ export default function ScrumOfScrums() {
   }
 
   if (pidLoading) {
-    return <div className="min-h-screen bg-gray-950 text-gray-300 flex items-center justify-center">Loading…</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 flex items-center justify-center">Loading…</div>
   }
   if (pidErr === 'not_found' || !projectId) {
-    return <div className="min-h-screen bg-gray-950 p-6 text-gray-300">Project not found.</div>
+    return <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 text-gray-700 dark:text-gray-300">Project not found.</div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 md:p-8">
       <button type="button" onClick={() => navigate(-1)} className="text-sm text-blue-400 mb-4">
         ← Back
       </button>
-      <h1 className="text-2xl font-bold text-white mb-4">Scrum of Scrums</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Scrum of Scrums</h1>
       <form onSubmit={addMeeting} className="mb-8 space-y-2 max-w-xl">
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Meeting notes"
-          className="w-full rounded border border-gray-700 bg-gray-900 px-2 py-1 text-sm min-h-[80px]"
+          className="w-full rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm min-h-[80px]"
         />
         <button type="submit" className="px-3 py-1 rounded bg-blue-600 text-sm">
           Log meeting
@@ -96,19 +96,19 @@ export default function ScrumOfScrums() {
 
       <ul className="space-y-4">
         {meetings.map((m) => (
-          <li key={m.id} className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <li key={m.id} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
             <div className="flex justify-between gap-2">
               <span className="font-semibold">{m.meeting_date}</span>
               <button type="button" className="text-sm text-blue-400" onClick={() => setExpanded(expanded === m.id ? null : m.id)}>
                 {expanded === m.id ? 'Hide' : 'Team updates'}
               </button>
             </div>
-            {m.notes && <p className="text-sm text-gray-400 mt-2">{m.notes}</p>}
+            {m.notes && <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{m.notes}</p>}
             {expanded === m.id && (
-              <div className="mt-4 space-y-3 border-t border-gray-800 pt-3">
+              <div className="mt-4 space-y-3 border-t border-gray-200 dark:border-gray-800 pt-3">
                 {(m.sos_team_updates || []).map((u) => (
-                  <div key={u.id} className="text-sm border border-gray-800 rounded p-2">
-                    <div className="font-medium text-white">{u.team_name}</div>
+                  <div key={u.id} className="text-sm border border-gray-200 dark:border-gray-800 rounded p-2">
+                    <div className="font-medium text-gray-900 dark:text-white">{u.team_name}</div>
                     <div>Done: {u.accomplished}</div>
                     <div>Next: {u.planned}</div>
                     <div>Blockers: {u.impediments}</div>
@@ -119,25 +119,25 @@ export default function ScrumOfScrums() {
                     placeholder="Team name"
                     value={teamForm.team_name}
                     onChange={(e) => setTeamForm({ ...teamForm, team_name: e.target.value })}
-                    className="rounded border border-gray-700 bg-gray-950 px-2 py-1"
+                    className="rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-2 py-1"
                   />
                   <input
                     placeholder="Accomplished"
                     value={teamForm.accomplished}
                     onChange={(e) => setTeamForm({ ...teamForm, accomplished: e.target.value })}
-                    className="rounded border border-gray-700 bg-gray-950 px-2 py-1"
+                    className="rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-2 py-1"
                   />
                   <input
                     placeholder="Planned"
                     value={teamForm.planned}
                     onChange={(e) => setTeamForm({ ...teamForm, planned: e.target.value })}
-                    className="rounded border border-gray-700 bg-gray-950 px-2 py-1"
+                    className="rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-2 py-1"
                   />
                   <input
                     placeholder="Impediments"
                     value={teamForm.impediments}
                     onChange={(e) => setTeamForm({ ...teamForm, impediments: e.target.value })}
-                    className="rounded border border-gray-700 bg-gray-950 px-2 py-1"
+                    className="rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-2 py-1"
                   />
                   <button type="button" className="text-left text-blue-400" onClick={() => addTeam(m.id)}>
                     Add team update

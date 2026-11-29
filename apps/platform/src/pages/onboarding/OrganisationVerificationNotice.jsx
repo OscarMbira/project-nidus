@@ -102,24 +102,24 @@ const OrganisationVerificationNotice = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Suspense fallback={<div className="h-16 bg-gray-900" />}>
+      <Suspense fallback={<div className="h-16 bg-white dark:bg-gray-900" />}>
         <PlatformHeader />
       </Suspense>
       <div className="flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-gray-800 rounded-lg shadow-xl p-8 text-center">
+        <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8 text-center">
         {/* Icon */}
         <div className="w-20 h-20 bg-blue-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
           <Mail className="w-10 h-10 text-blue-500" />
         </div>
 
         {/* Title */}
-        <h1 className="text-2xl font-bold text-white mb-4">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
           Verify Your Organisation
         </h1>
 
         {/* Main Message */}
         {emailSent ? (
-          <p className="text-gray-400 mb-6">
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
             We've sent a verification email to activate your organisation.
             Please check your inbox and click the verification link to continue.
           </p>
@@ -138,11 +138,11 @@ const OrganisationVerificationNotice = () => {
         )}
 
         {/* Why Verification Box */}
-        <div className="bg-gray-700 rounded-lg p-4 mb-6 text-left">
+        <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-6 text-left">
           <div className="flex items-start gap-3 mb-3">
             <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-            <div className="text-sm text-gray-300">
-              <strong className="text-white">Why verification?</strong>
+            <div className="text-sm text-gray-700 dark:text-gray-300">
+              <strong className="text-gray-900 dark:text-white">Why verification?</strong>
               <p className="mt-1">
                 This ensures one email = one organisation and prevents duplicate accounts.
               </p>
@@ -176,18 +176,18 @@ const OrganisationVerificationNotice = () => {
         <button
           onClick={handleResend}
           disabled={resending}
-          className="flex items-center justify-center gap-2 w-full bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed mb-6"
+          className="flex items-center justify-center gap-2 w-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white font-medium py-3 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed mb-6"
         >
           <RefreshCw className={`w-4 h-4 ${resending ? 'animate-spin' : ''}`} />
           {resending ? 'Resending...' : 'Resend Verification Email'}
         </button>
 
         {/* Help Text */}
-        <div className="space-y-3 text-sm text-gray-400">
+        <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
           <div className="flex items-start gap-2 text-left">
             <AlertCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
             <p>
-              <strong className="text-gray-300">Didn't receive the email?</strong>
+              <strong className="text-gray-700 dark:text-gray-300">Didn't receive the email?</strong>
               <br />
               Check your spam folder or wait a few minutes before resending.
             </p>
@@ -196,7 +196,7 @@ const OrganisationVerificationNotice = () => {
           <div className="flex items-start gap-2 text-left">
             <AlertCircle className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
             <p>
-              <strong className="text-gray-300">Still having issues?</strong>
+              <strong className="text-gray-700 dark:text-gray-300">Still having issues?</strong>
               <br />
               Contact support at{' '}
               <a href="mailto:support@projectnidus.com" className="text-blue-400 hover:underline">
@@ -207,7 +207,7 @@ const OrganisationVerificationNotice = () => {
         </div>
 
         {/* Additional Info */}
-        <div className="mt-8 pt-6 border-t border-gray-700">
+        <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
           <p className="text-xs text-gray-500 dark:text-gray-400">
             The verification link will expire in 24 hours.
             <br />

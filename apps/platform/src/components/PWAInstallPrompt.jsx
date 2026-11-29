@@ -128,13 +128,13 @@ export default function PWAInstallPrompt() {
             </div>
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold text-white mb-1">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
               Install Project Nidus
             </h3>
             {isIOS ? (
-              <div className="text-xs text-gray-400 mb-3 space-y-2">
+              <div className="text-xs text-gray-600 dark:text-gray-400 mb-3 space-y-2">
                 <p>On iPhone or iPad, use Safari:</p>
-                <ol className="list-decimal list-inside space-y-1 text-gray-300">
+                <ol className="list-decimal list-inside space-y-1 text-gray-700 dark:text-gray-300">
                   <li>Tap the Share icon (square with arrow).</li>
                   <li>Scroll and tap &quot;Add to Home Screen&quot;.</li>
                   <li>Confirm the name, then tap Add.</li>
@@ -142,17 +142,17 @@ export default function PWAInstallPrompt() {
                 <p className="text-gray-500 dark:text-gray-400">{iosInstructions.safari}</p>
               </div>
             ) : isAndroid ? (
-              <div className="text-xs text-gray-400 mb-3 space-y-2">
-                <p className="text-gray-300">Android — try one of these:</p>
+              <div className="text-xs text-gray-600 dark:text-gray-400 mb-3 space-y-2">
+                <p className="text-gray-700 dark:text-gray-300">Android — try one of these:</p>
                 <ul className="list-disc list-inside space-y-1">
-                  <li><span className="text-gray-300">Chrome:</span> {androidInstructions.chrome}</li>
-                  <li><span className="text-gray-300">Edge:</span> {androidInstructions.edge}</li>
-                  <li><span className="text-gray-300">Samsung Internet:</span> Menu → Add page to → Home screen.</li>
+                  <li><span className="text-gray-700 dark:text-gray-300">Chrome:</span> {androidInstructions.chrome}</li>
+                  <li><span className="text-gray-700 dark:text-gray-300">Edge:</span> {androidInstructions.edge}</li>
+                  <li><span className="text-gray-700 dark:text-gray-300">Samsung Internet:</span> Menu → Add page to → Home screen.</li>
                 </ul>
               </div>
             ) : (
-              <div className="text-xs text-gray-400 mb-3 space-y-2">
-                <p className="text-gray-300">Desktop — Chrome or Edge:</p>
+              <div className="text-xs text-gray-600 dark:text-gray-400 mb-3 space-y-2">
+                <p className="text-gray-700 dark:text-gray-300">Desktop — Chrome or Edge:</p>
                 <ul className="list-disc list-inside space-y-1">
                   <li>Look for the install icon in the address bar, or open the menu → Install this site as an app.</li>
                 </ul>
@@ -175,7 +175,7 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="px-3 py-1.5 bg-gray-700 text-gray-200 text-xs font-medium rounded-lg hover:bg-gray-600"
+                className="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium rounded-lg hover:bg-gray-600"
               >
                 Not now
               </button>

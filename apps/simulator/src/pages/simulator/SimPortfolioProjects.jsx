@@ -108,8 +108,8 @@ export default function SimPortfolioProjects() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Practice Portfolio Projects</h1>
-          <p className="text-gray-400 text-sm mt-1">All practice projects across all portfolios</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Practice Portfolio Projects</h1>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">All practice projects across all portfolios</p>
         </div>
         <div className="flex items-center gap-2">
           <ExportListMenu data={filtered} columns={exportColumns} baseFilename="sim-portfolio-projects" />
@@ -130,26 +130,26 @@ export default function SimPortfolioProjects() {
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search projects or portfolios…"
-            className="w-full pl-9 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+            className="w-full pl-9 pr-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
         </div>
         <select value={filterPortfolio} onChange={e => setFilterPortfolio(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Portfolios</option>
           {portfolios.map(p => <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>)}
         </select>
         <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none">
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none">
           <option value="">All Statuses</option>
           {['active', 'removed', 'proposed', 'pending'].map(s => <option key={s} value={s}>{s}</option>)}
         </select>
-        <button onClick={load} className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm">
+        <button onClick={load} className="px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg text-sm">
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40"><RefreshCw className="w-7 h-7 animate-spin text-blue-400" /></div>
         ) : filtered.length === 0 ? (
@@ -158,7 +158,7 @@ export default function SimPortfolioProjects() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-700 text-gray-400">
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
                 <TableRowNumberHeader className="!normal-case" />
                   {['Project Name', 'Code', 'Portfolio', 'Status', 'Methodology', 'Start', 'End', ''].map(h => (
                     <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>
@@ -169,13 +169,13 @@ export default function SimPortfolioProjects() {
                 {filtered.map((r, i) => (
                   <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td className="px-4 py-3 text-white font-medium">{r.project?.project_name || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300 font-mono text-xs">{r.project?.project_code || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.project?.project_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">{r.project?.project_code || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
                     <td className="px-4 py-3">{statusBadge(r.project?.project_status)}</td>
-                    <td className="px-4 py-3 text-gray-300 capitalize">{r.project?.methodology || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.project?.start_date || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.project?.end_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300 capitalize">{r.project?.methodology || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.project?.start_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.project?.end_date || '—'}</td>
                     <td className="px-4 py-3">
                       {r.assignment_status === 'active' && (
                         <button
@@ -196,32 +196,32 @@ export default function SimPortfolioProjects() {
       {/* Add Modal */}
       {showAdd && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-md p-6 space-y-4">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-md p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-white font-semibold text-lg">Assign Practice Project</h2>
-              <button onClick={() => { setShowAdd(false); setAddError(null) }} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+              <h2 className="text-gray-900 dark:text-white font-semibold text-lg">Assign Practice Project</h2>
+              <button onClick={() => { setShowAdd(false); setAddError(null) }} className="text-gray-600 dark:text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
             {addError && <p className="text-red-400 text-sm">{addError}</p>}
             <div className="space-y-3">
               <div>
-                <FieldLabelWithHelp helpKey="sim.portfolio_projects.portfolio_id" htmlFor="fh-portfolio-projects-portfolio-id" className="block text-gray-400 text-sm mb-1" listOptions={false}>Portfolio *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="sim.portfolio_projects.portfolio_id" htmlFor="fh-portfolio-projects-portfolio-id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" listOptions={false}>Portfolio *</FieldLabelWithHelp>
                 <select id="fh-portfolio-projects-portfolio-id" value={addForm.portfolio_id} onChange={e => setAddForm(f => ({ ...f, portfolio_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
                   <option value="">Select portfolio…</option>
                   {portfolios.map(p => <option key={p.id} value={p.id}>{p.portfolio_code} — {p.portfolio_name}</option>)}
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="sim.portfolio_projects.project_id" htmlFor="fh-portfolio-projects-project-id" className="block text-gray-400 text-sm mb-1" listOptions={false}>Practice Project *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="sim.portfolio_projects.project_id" htmlFor="fh-portfolio-projects-project-id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" listOptions={false}>Practice Project *</FieldLabelWithHelp>
                 <select id="fh-portfolio-projects-project-id" value={addForm.project_id} onChange={e => setAddForm(f => ({ ...f, project_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
                   <option value="">Select project…</option>
                   {allProjects.map(p => <option key={p.id} value={p.id}>{p.project_code} — {p.project_name}</option>)}
                 </select>
               </div>
             </div>
             <div className="flex justify-end gap-3 pt-2">
-              <button onClick={() => { setShowAdd(false); setAddError(null) }} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
+              <button onClick={() => { setShowAdd(false); setAddError(null) }} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
               <button onClick={handleAdd} disabled={adding || !addForm.portfolio_id || !addForm.project_id}
                 className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg">
                 {adding ? 'Assigning…' : 'Assign'}
@@ -234,11 +234,11 @@ export default function SimPortfolioProjects() {
       {/* Remove Confirm */}
       {removeTarget && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
-            <h2 className="text-white font-semibold">Remove Project?</h2>
-            <p className="text-gray-400 text-sm">Remove <strong className="text-white">{removeTarget.name}</strong> from this portfolio?</p>
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
+            <h2 className="text-gray-900 dark:text-white font-semibold">Remove Project?</h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">Remove <strong className="text-gray-900 dark:text-white">{removeTarget.name}</strong> from this portfolio?</p>
             <div className="flex justify-end gap-3">
-              <button onClick={() => setRemoveTarget(null)} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg">Cancel</button>
+              <button onClick={() => setRemoveTarget(null)} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg">Cancel</button>
               <button onClick={handleRemove} disabled={removing}
                 className="px-4 py-2 text-sm bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg">
                 {removing ? 'Removing…' : 'Remove'}

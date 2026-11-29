@@ -140,8 +140,8 @@ function PortfolioProjectsBody() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Portfolio Projects</h1>
-          <p className="text-gray-400 text-sm mt-1">All projects across all portfolios</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Portfolio Projects</h1>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">All projects across all portfolios</p>
         </div>
         <div className="flex items-center gap-2">
           <ExportListMenu data={filtered} columns={exportColumns} filename="portfolio-projects" />
@@ -174,18 +174,18 @@ function PortfolioProjectsBody() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search projects or portfolios…"
-            className="w-full pl-9 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full pl-9 pr-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
         <select
           value={filterPortfolio}
           onChange={e => setFilterPortfolio(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none"
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none"
         >
           <option value="">All Portfolios</option>
           {portfolios.map(p => (
@@ -195,21 +195,21 @@ function PortfolioProjectsBody() {
         <select
           value={filterStatus}
           onChange={e => setFilterStatus(e.target.value)}
-          className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none"
+          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none"
         >
           <option value="">All Statuses</option>
           {STATUS_OPTS.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
         <button
           onClick={load}
-          className="flex items-center gap-2 px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm rounded-lg transition-colors"
+          className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white text-sm rounded-lg transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-40">
             <RefreshCw className="w-7 h-7 animate-spin text-blue-400" />
@@ -220,7 +220,7 @@ function PortfolioProjectsBody() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-700 text-gray-400">
+                <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
                 <TableRowNumberHeader className="!normal-case" />
                   {['Project Name', 'Code', 'Portfolio', 'Status', 'Methodology', 'Start', 'End', ''].map(h => (
                     <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>
@@ -231,13 +231,13 @@ function PortfolioProjectsBody() {
                 {filtered.map((r, i) => (
                   <tr key={r.id} className={`border-b border-gray-700/50 hover:bg-gray-700/30 ${i % 2 ? 'bg-gray-700/10' : ''}`}>
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td className="px-4 py-3 text-white font-medium">{r.project?.project_name || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300 font-mono text-xs">{r.project?.project_code || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-900 dark:text-white font-medium">{r.project?.project_name || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">{r.project?.project_code || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.portfolio?.portfolio_name || '—'}</td>
                     <td className="px-4 py-3">{statusBadge(r.project?.project_statuses?.status_name)}</td>
-                    <td className="px-4 py-3 text-gray-300 capitalize">{r.project?.delivery_methodology || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.project?.planned_start_date || '—'}</td>
-                    <td className="px-4 py-3 text-gray-300">{r.project?.planned_end_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300 capitalize">{r.project?.delivery_methodology || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.project?.planned_start_date || '—'}</td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{r.project?.planned_end_date || '—'}</td>
                     <td className="px-4 py-3">
                       {r.assignment_status === 'active' && (
                         <button
@@ -260,21 +260,21 @@ function PortfolioProjectsBody() {
       {/* Add Modal */}
       {showAdd && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-md p-6 space-y-4">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-md p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-white font-semibold text-lg">Assign Project to Portfolio</h2>
-              <button onClick={() => { setShowAdd(false); setAddError(null) }} className="text-gray-400 hover:text-white">
+              <h2 className="text-gray-900 dark:text-white font-semibold text-lg">Assign Project to Portfolio</h2>
+              <button onClick={() => { setShowAdd(false); setAddError(null) }} className="text-gray-600 dark:text-gray-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             {addError && <p className="text-red-400 text-sm">{addError}</p>}
             <div className="space-y-3">
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_projects.portfolio_id" className="block text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_projects.portfolio_id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required listOptions={false}>Portfolio *</FieldLabelWithHelp>
                 <select
                   value={addForm.portfolio_id}
                   onChange={e => setAddForm(f => ({ ...f, portfolio_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
                 >
                   <option value="">Select portfolio…</option>
                   {portfolios.map(p => (
@@ -283,11 +283,11 @@ function PortfolioProjectsBody() {
                 </select>
               </div>
               <div>
-                <FieldLabelWithHelp helpKey="public.portfolio_projects.project_id" className="block text-gray-400 text-sm mb-1" required listOptions={false}>Project *</FieldLabelWithHelp>
+                <FieldLabelWithHelp helpKey="public.portfolio_projects.project_id" className="block text-gray-600 dark:text-gray-400 text-sm mb-1" required listOptions={false}>Project *</FieldLabelWithHelp>
                 <select
                   value={addForm.project_id}
                   onChange={e => setAddForm(f => ({ ...f, project_id: e.target.value }))}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
                 >
                   <option value="">Select project…</option>
                   {allProjects.map(p => (
@@ -299,7 +299,7 @@ function PortfolioProjectsBody() {
             <div className="flex justify-end gap-3 pt-2">
               <button
                 onClick={() => { setShowAdd(false); setAddError(null) }}
-                className="px-4 py-2 text-sm text-gray-300 hover:text-white bg-gray-700 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-white bg-gray-100 dark:bg-gray-700 rounded-lg transition-colors"
               >
                 Cancel
               </button>
@@ -318,13 +318,13 @@ function PortfolioProjectsBody() {
       {/* Remove Confirm */}
       {removeTarget && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 border border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
-            <h2 className="text-white font-semibold">Remove Project?</h2>
-            <p className="text-gray-400 text-sm">
-              Remove <strong className="text-white">{removeTarget.name}</strong> from this portfolio? The project itself will not be deleted.
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-sm p-6 space-y-4">
+            <h2 className="text-gray-900 dark:text-white font-semibold">Remove Project?</h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              Remove <strong className="text-gray-900 dark:text-white">{removeTarget.name}</strong> from this portfolio? The project itself will not be deleted.
             </p>
             <div className="flex justify-end gap-3">
-              <button onClick={() => setRemoveTarget(null)} className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg">Cancel</button>
+              <button onClick={() => setRemoveTarget(null)} className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg">Cancel</button>
               <button
                 onClick={handleRemove}
                 disabled={removing}

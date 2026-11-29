@@ -68,7 +68,7 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Resource Allocation</h3>
-        <div className="h-80 flex items-center justify-center text-gray-400">
+        <div className="h-80 flex items-center justify-center text-gray-600 dark:text-gray-400">
           <div className="text-center">
             <Users className="w-12 h-12 mx-auto mb-2 opacity-50" />
             <p>No resource allocation data</p>
@@ -106,17 +106,17 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg max-w-xs">
           <p className="text-gray-900 dark:text-gray-100 font-semibold mb-2">{resource?.name || label}</p>
           <div className="space-y-1 text-sm">
-            <p className="text-gray-300">
+            <p className="text-gray-700 dark:text-gray-300">
               Total Allocation: <span className="font-semibold">{payload[0]?.value}%</span>
             </p>
-            <p className="text-gray-300">
+            <p className="text-gray-700 dark:text-gray-300">
               Projects: <span className="font-semibold">{payload[1]?.value}</span>
             </p>
             {resource && resource.projects.length > 0 && (
-              <div className="mt-2 pt-2 border-t border-gray-700">
-                <p className="text-gray-400 text-xs mb-1">Project Allocations:</p>
+              <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
+                <p className="text-gray-600 dark:text-gray-400 text-xs mb-1">Project Allocations:</p>
                 {resource.projects.map((project, idx) => (
-                  <p key={idx} className="text-gray-300 text-xs">
+                  <p key={idx} className="text-gray-700 dark:text-gray-300 text-xs">
                     • {project.projectName}: {project.allocation}%
                   </p>
                 ))}
@@ -148,15 +148,15 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="text-center p-3 bg-red-900/20 rounded-lg border border-red-500/30">
           <div className="text-2xl font-bold text-red-400">{overAllocated}</div>
-          <div className="text-xs text-gray-400 mt-1">Over-allocated (&gt;100%)</div>
+          <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Over-allocated (&gt;100%)</div>
         </div>
         <div className="text-center p-3 bg-green-900/20 rounded-lg border border-green-500/30">
           <div className="text-2xl font-bold text-green-400">{optimallyAllocated}</div>
-          <div className="text-xs text-gray-400 mt-1">Optimal (50-100%)</div>
+          <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Optimal (50-100%)</div>
         </div>
-        <div className="text-center p-3 bg-gray-700/50 rounded-lg border border-gray-600">
-          <div className="text-2xl font-bold text-gray-400">{underUtilized}</div>
-          <div className="text-xs text-gray-400 mt-1">Under-utilized (&lt;50%)</div>
+        <div className="text-center p-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg border border-gray-300 dark:border-gray-600">
+          <div className="text-2xl font-bold text-gray-600 dark:text-gray-400">{underUtilized}</div>
+          <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Under-utilized (&lt;50%)</div>
         </div>
       </div>
 
@@ -202,19 +202,19 @@ const ResourceAllocationChart = memo(function ResourceAllocationChart({ organiza
       <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded bg-red-500"></div>
-          <span className="text-gray-400">Over-allocated (&gt;100%)</span>
+          <span className="text-gray-600 dark:text-gray-400">Over-allocated (&gt;100%)</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded bg-yellow-500"></div>
-          <span className="text-gray-400">High (80-100%)</span>
+          <span className="text-gray-600 dark:text-gray-400">High (80-100%)</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded bg-green-500"></div>
-          <span className="text-gray-400">Optimal (50-80%)</span>
+          <span className="text-gray-600 dark:text-gray-400">Optimal (50-80%)</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded bg-gray-500"></div>
-          <span className="text-gray-400">Under-utilized (&lt;50%)</span>
+          <span className="text-gray-600 dark:text-gray-400">Under-utilized (&lt;50%)</span>
         </div>
       </div>
     </div>

@@ -360,7 +360,7 @@ function DependencyFormBody({ dependency, onSave, onCancel, onEdit, usePageLayou
       <div className="flex items-center justify-center py-24">
         <div className="text-center">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto mb-4" />
-          <p className="text-gray-400">Loading form...</p>
+          <p className="text-gray-600 dark:text-gray-400">Loading form...</p>
         </div>
       </div>
     );
@@ -368,13 +368,13 @@ function DependencyFormBody({ dependency, onSave, onCancel, onEdit, usePageLayou
 
   if (lookupError) {
     return (
-      <div className="bg-gray-800 rounded-lg border border-red-800 p-6 text-center">
+      <div className="bg-white dark:bg-gray-800 rounded-lg border border-red-800 p-6 text-center">
         <AlertTriangle className="h-12 w-12 text-red-400 mx-auto mb-3" />
         <p className="text-red-200 mb-4">{lookupError}</p>
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg"
+          className="px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white rounded-lg"
         >
           Back
         </button>

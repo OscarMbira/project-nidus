@@ -83,14 +83,14 @@ function Detail({ caseId, projectId }) {
   if (err) return <p className="text-red-400">{err}</p>
   if (notFound || !tc) {
     return (
-      <div className="rounded-xl border border-gray-800 bg-gray-900/40 p-6 space-y-3 text-gray-300 text-sm">
-        <p className="text-white font-medium">Test case not found</p>
-        <p className="text-gray-400">
+      <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/40 p-6 space-y-3 text-gray-700 dark:text-gray-300 text-sm">
+        <p className="text-gray-900 dark:text-white font-medium">Test case not found</p>
+        <p className="text-gray-600 dark:text-gray-400">
           This link may be out of date. Open the case from{' '}
           <Link to={`${SIM_TESTING_BASE}/cases`} className="text-emerald-400 hover:underline">
             Test cases
           </Link>{' '}
-          or use the ref in the URL (<code className="text-gray-300">TC-…</code>).
+          or use the ref in the URL (<code className="text-gray-700 dark:text-gray-300">TC-…</code>).
         </p>
       </div>
     )
@@ -157,16 +157,16 @@ function Detail({ caseId, projectId }) {
         />
       ) : (
         <>
-          <div className="rounded-xl border border-gray-800 p-4 space-y-2">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-2">
             <p className="text-xs text-gray-500 dark:text-gray-400">{tc.test_case_ref}</p>
-            <h2 className="text-xl font-bold text-white">{tc.title}</h2>
-            <p className="text-sm text-gray-300 whitespace-pre-wrap">{tc.description}</p>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">{tc.title}</h2>
+            <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{tc.description}</p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-gray-300 mb-2">Steps</h3>
-            <ol className="list-decimal list-inside space-y-2 text-sm text-gray-200">
+            <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Steps</h3>
+            <ol className="list-decimal list-inside space-y-2 text-sm text-gray-800 dark:text-gray-200">
               {(tc.steps || []).map((s) => (
-                <li key={s.id} className="border border-gray-800 rounded-lg p-2">
+                <li key={s.id} className="border border-gray-200 dark:border-gray-800 rounded-lg p-2">
                   <span className="text-emerald-500 font-medium">{s.step_number}.</span> {s.action}
                   {s.expected_result && (
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Expect: {s.expected_result}</p>

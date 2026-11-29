@@ -68,9 +68,9 @@ function CasesBody({ projectId }) {
       {loading ? (
         <p className="text-gray-500 dark:text-gray-400">Loading…</p>
       ) : (
-        <div className="rounded-xl border border-gray-800 overflow-x-auto">
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-x-auto">
           <table className="min-w-full text-sm">
-            <thead className="bg-gray-900 text-gray-400 text-left">
+            <thead className="bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 text-left">
               <tr>
                 <TableRowNumberHeader className="!normal-case" />
                 <th className="p-3">Ref</th>
@@ -82,15 +82,15 @@ function CasesBody({ projectId }) {
             </thead>
             <tbody>
               {rows.map((r, index) => (
-                <tr key={r.id} className="border-t border-gray-800">
+                <tr key={r.id} className="border-t border-gray-200 dark:border-gray-800">
                     <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                  <td className="p-3 text-gray-400">{r.test_case_ref}</td>
+                  <td className="p-3 text-gray-600 dark:text-gray-400">{r.test_case_ref}</td>
                   <td className="p-3">
                     <Link className="text-emerald-400 hover:underline" to={`${SIM_TESTING_BASE}/cases/${testCaseDetailPathSegment(r)}`}>
                       {r.title}
                     </Link>
                   </td>
-                  <td className="p-3 text-gray-400 max-w-md align-top">
+                  <td className="p-3 text-gray-600 dark:text-gray-400 max-w-md align-top">
                     {r.description?.trim() ? (
                       <p className="line-clamp-2 text-xs leading-relaxed whitespace-pre-wrap" title={r.description}>
                         {r.description}
@@ -99,8 +99,8 @@ function CasesBody({ projectId }) {
                       <span className="text-gray-600">—</span>
                     )}
                   </td>
-                  <td className="p-3 text-gray-300">{r.priority}</td>
-                  <td className="p-3 text-gray-300">{r.status}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-300">{r.priority}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-300">{r.status}</td>
                 </tr>
               ))}
             </tbody>

@@ -1598,7 +1598,7 @@ function FormTemplateBuilderBody({ mode = 'platform' }) {
                   type="checkbox"
                   checked={form.is_active}
                   onChange={(e) => updateForm({ is_active: e.target.checked })}
-                  className="rounded border-gray-600"
+                  className="rounded border-gray-300 dark:border-gray-600"
                 />
                 Active (published to project managers)
               </FieldLabelWithHelp>
@@ -1856,7 +1856,7 @@ function FormTemplateBuilderBody({ mode = 'platform' }) {
                                 item.fieldKey,
                                 e.target.checked,
                               )}
-                              className="rounded border-gray-600"
+                              className="rounded border-gray-300 dark:border-gray-600"
                             />
                             {saving ? 'Saving…' : enabled ? 'Enabled' : 'Disabled'}
                           </label>
@@ -1873,7 +1873,7 @@ function FormTemplateBuilderBody({ mode = 'platform' }) {
                                 item.fieldKey,
                                 e.target.checked,
                               )}
-                              className="rounded border-gray-600"
+                              className="rounded border-gray-300 dark:border-gray-600"
                             />
                             Required
                           </label>
