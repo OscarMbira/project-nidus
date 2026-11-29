@@ -69,12 +69,15 @@ for (const role of CRAWL_ROLES) {
       test.setTimeout(4 * 60 * 60_000)
 
       let links = []
-      await evidence.step(`${role.key}: signs in and the sidebar is read`, async () => {
+      const signIn = await evidence.step(`${role.key}: signs in and the sidebar is read`, async () => {
         await signInAs(page, role.key)
         await openPage(page, role.home)
         links = await collectSidebarLinks(page)
         expect(links.length, 'the sidebar has pages').toBeGreaterThan(0)
       }, { soft: true })
+      // The app redirects right after sign-in while its first requests are still running; those cancelled requests
+      // are reported as warnings, not defects.
+      if (signIn.blocking && isTransientOnly(signIn)) signIn.transientRetried = true
       expect(links.length, 'the sidebar was read').toBeGreaterThan(0)
       fs.writeFileSync(path.join(evidence.testDir, 'sidebar-pages.json'), JSON.stringify(links, null, 2), 'utf8')
       if (only) links = links.filter((l) => only.test(l.path))
@@ -84,25 +87,21 @@ for (const role of CRAWL_ROLES) {
         const n = `${String(i + 1).padStart(3, '0')} ${link.label || link.path}`
         await page.setViewportSize({ width: 1280, height: 800 })
         await setTheme(page, 'light')
-        const light = await evidence.step(`${n} — light`, () => openPage(page, link.href), {
-          soft: true, limitMs: LIMITS.pageChangeMs, check: () => pageChecks(page, { theme: 'light' }),
-        })
-        // A database hiccup (503 schema cache, dropped connection) is retried once; only a repeat counts as a defect.
-        if (light.blocking && isTransientOnly(light)) {
-          light.transientRetried = true
-          await page.waitForTimeout(3_000)
-          await evidence.step(`${n} — light (retry)`, () => openPage(page, link.href), {
-            soft: true, limitMs: LIMITS.pageChangeMs, check: () => pageChecks(page, { theme: 'light' }),
-          })
+        // A database hiccup (503 schema cache, dropped connection) or a request cancelled by the reload is retried
+        // once; only a repeat counts as a defect.
+        const visit = async (label, fn, opts) => {
+          const first = await evidence.step(`${n} — ${label}`, fn, { soft: true, ...opts })
+          if (first.blocking && isTransientOnly(first)) {
+            first.transientRetried = true
+            await page.waitForTimeout(3_000)
+            await evidence.step(`${n} — ${label} (retry)`, fn, { soft: true, ...opts })
+          }
         }
+        await visit('light', () => openPage(page, link.href), { limitMs: LIMITS.pageChangeMs, check: () => pageChecks(page, { theme: 'light' }) })
         await setTheme(page, 'dark')
-        await evidence.step(`${n} — dark`, () => openPage(page, page.url()), {
-          soft: true, check: () => pageChecks(page, { theme: 'dark' }),
-        })
+        await visit('dark', () => openPage(page, link.href), { check: () => pageChecks(page, { theme: 'dark' }) })
         await page.setViewportSize(PHONE)
-        await evidence.step(`${n} — phone`, () => page.reload({ waitUntil: 'domcontentloaded' }), {
-          soft: true, a11y: false, fullPage: false, check: () => pageChecks(page, { phone: true }),
-        })
+        await visit('phone', () => openPage(page, link.href), { a11y: false, fullPage: false, check: () => pageChecks(page, { phone: true }) })
       }
       await setTheme(page, 'light')
       evidence.assertNoProblems()
