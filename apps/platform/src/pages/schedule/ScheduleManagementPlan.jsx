@@ -218,8 +218,9 @@ function ScheduleManagementPlanBody() {
             </select>
           </div>
           <div>
-            <FieldLabelWithHelp helpKey="public.schedule_management_plans.version" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Version</FieldLabelWithHelp>
+            <FieldLabelWithHelp htmlFor="schedule-management-plan-version" helpKey="public.schedule_management_plans.version" className="mb-1 block text-xs text-gray-600 dark:text-gray-400">Version</FieldLabelWithHelp>
             <input
+              id="schedule-management-plan-version"
               value={form.version}
               onChange={(e) => setForm((f) => ({ ...f, version: e.target.value }))}
               disabled={!canEdit}

@@ -20,7 +20,7 @@ vi.mock('../../services/ppdAcceptanceCriteriaService', () => ({
 
 vi.mock('@nidus/shared/utils/ppdExport', () => ({ exportAcceptanceReportToCSV: vi.fn() }))
 
-import { getOrCreatePPD } from '../../services/projectProductDescriptionService'
+import { getOrCreatePPD, getPPDByProject } from '../../services/projectProductDescriptionService'
 import { getCriteria, getAcceptanceStatus } from '../../services/ppdAcceptanceCriteriaService'
 
 const criteria = [
@@ -64,7 +64,7 @@ function renderPage() {
 describe('AcceptanceTestingPage — Card / Table-List view toggle', () => {
   beforeEach(() => {
     localStorage.clear()
-    getOrCreatePPD.mockResolvedValue({ id: 'ppd-1' })
+    getPPDByProject.mockResolvedValue({ id: 'ppd-1' })
     getCriteria.mockResolvedValue(criteria)
     getAcceptanceStatus.mockResolvedValue(null)
   })
@@ -108,5 +108,12 @@ describe('AcceptanceTestingPage — Card / Table-List view toggle', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Card grid view' }))
     expect(screen.queryByText('Driver app sync')).toBeNull()
     expect(screen.getByText('Route accuracy')).toBeInTheDocument()
+  })
+
+  it('does not create a product description when none exists (v1360 F17)', async () => {
+    getPPDByProject.mockResolvedValue(null)
+    renderPage()
+    expect(await screen.findByText('No Project Product Description')).toBeInTheDocument()
+    expect(getOrCreatePPD).not.toHaveBeenCalled()
   })
 })

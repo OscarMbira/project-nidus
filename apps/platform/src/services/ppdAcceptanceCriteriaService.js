@@ -37,16 +37,12 @@ export async function addCriteria(ppdId, criteriaData) {
       ? existingCriteria[0].criteria_number + 1
       : 1
 
-    // Generate reference
-    const { data: reference } = await supabase.rpc('generate_criteria_reference', {
-      p_ppd_id: ppdId
-    })
-
     const insertData = {
       ...criteriaData,
       ppd_id: ppdId,
       criteria_number: criteriaData.criteria_number || nextNumber,
-      criteria_reference: reference || `AC-${String(nextNumber).padStart(3, '0')}`,
+      // Blank: the Admin ID Generation trigger assigns criteria_reference after insert (rule 16.2, v756b).
+      criteria_reference: '',
       created_by: userData.id,
       updated_by: userData.id
     }

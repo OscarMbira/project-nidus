@@ -154,9 +154,18 @@ build. Owner actions: rotate the service key if any build made before the fix wa
   requested the register with `.single()` → 406 when a project has none (now `.maybeSingle()`, both apps);
   Scenario Planning queried `plan_scenarios` with the project code → 400 (now resolved to the id); dark table
   headers (gray-400 on gray-700) in 65 files, "Testing & QA" label, Teams tab, planning Project picker label.
-- F17 *defect, owner decision:* Acceptance (`/platform/ppd/acceptance`) creates the product description on open;
+- F17 *defect, fixed (owner chose the recommendation 2026-11-30; SQL v1619 run; PM creates + edits, Team Member reads, Team Member edit refused):* Acceptance (`/platform/ppd/acceptance`) creates the product description on open;
   `project_product_descriptions` INSERT (v178) allows only `user_projects` owner / admin and PMO Admin, so the
   Project Manager gets 403.
+  Fix: the Acceptance page only reads the description and shows its empty state with a link to the Project
+  Product Description page (test added); v1619 lets the project's managers create / edit it (same rule as adding
+  members), lets anyone on the project read it and its child tables, and limits admin access to the admin's own
+  organisation. Check: scratchpad probe ppd-probe.mjs (PM creates + edits, Team Member reads, Team Member edit refused).
+- F18 *defects, fixed in code; SQL v1620 written:* left over from the v756b ID migration — createPPD sent no ppd_reference (NOT NULL,
+  no default) so creating a product description failed for everyone; acceptance criteria called the dropped
+  generate_criteria_reference() and hand-minted "AC-001". Both now insert '' and the Admin ID trigger assigns the
+  reference (rule 16.2). SQL v1620 (owner to run) fixes create_ppd_from_mandate() (v177), which called the dropped generate_ppd_reference(),
+  so "create from mandate" failed at run time; the reference is now left blank for the Admin ID trigger.
 - Watch: short bursts of 500 / statement timeouts (57014) right after the reset (project_memberships, projects,
   work_packages, milestones) — the same queries take 0.25–0.45 s when replayed.
 - Known, not mine: `aiInsightsService.test.js › getOrgInsightsEnabled` already failed before these changes.

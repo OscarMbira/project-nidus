@@ -17,6 +17,8 @@ export async function createPPD(projectId, ppdData) {
     if (!user) throw new Error('User not authenticated')
 
     const insertData = {
+      // Blank: the Admin ID Generation trigger assigns ppd_reference after insert (rule 16.2, v756b).
+      ppd_reference: '',
       ...ppdData,
       project_id: projectId,
       created_by: user.id,

@@ -348,6 +348,7 @@ export default function ProjectDocumentsRegisterPage() {
           />
         </div>
         <select
+          aria-label="Filter by status"
           className="rounded border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}

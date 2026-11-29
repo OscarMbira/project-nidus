@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 
 import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId.js'
 import { CheckCircle, XCircle, Clock, AlertCircle, Target, FileText, Download } from 'lucide-react'
-import { getPPDByProject, getOrCreatePPD } from '../services/projectProductDescriptionService'
+import { getPPDByProject } from '../services/projectProductDescriptionService'
 import { getCriteria, recordAcceptance, getAcceptanceStatus } from '../services/ppdAcceptanceCriteriaService'
 import { format } from 'date-fns'
 import { exportAcceptanceReportToCSV } from '@nidus/shared/utils/ppdExport'
@@ -54,7 +54,9 @@ export default function AcceptanceTestingPage() {
     try {
       setLoading(true)
       
-      const ppdData = await getOrCreatePPD(projectId)
+      // Read only: opening this page must not create the product description (v1360 F17).
+      // Without one, the empty state below links to the Project Product Description page.
+      const ppdData = await getPPDByProject(projectId)
       setPpd(ppdData)
 
       if (ppdData) {
@@ -116,14 +118,14 @@ export default function AcceptanceTestingPage() {
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Project Product Description
           </h3>
-          <p className="text-gray-500 dark:text-gray-400 mb-4">
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
             Please create a Project Product Description first.
           </p>
           <button
-            onClick={() => navigate(`/projects/${projectId}/ppd`)}
+            onClick={() => navigate(`/platform/ppd?projectId=${encodeURIComponent(routeKey || projectId)}`)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg"
           >
-            Go to PPD
+            Go to Project Product Description
           </button>
         </div>
       </div>
