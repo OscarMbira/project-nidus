@@ -964,7 +964,7 @@ function DependencyFormBody({ dependency, onSave, onCancel, onEdit, usePageLayou
               <button
                 type="button"
                 onClick={onEdit}
-                className="px-6 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-medium transition-colors"
+                className="px-6 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-medium transition-colors"
               >
                 Edit
               </button>

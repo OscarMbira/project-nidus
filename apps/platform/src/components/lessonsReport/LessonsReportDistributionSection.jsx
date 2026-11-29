@@ -276,7 +276,7 @@ function LessonsReportDistributionSectionBody({
                             handleApproval(approval.id, 'approve', comments)
                           }
                         }}
-                        className="px-2 py-1 text-xs bg-green-600 hover:bg-green-700 text-white rounded"
+                        className="px-2 py-1 text-xs bg-green-700 hover:bg-green-800 text-white rounded"
                       >
                         Approve
                       </button>

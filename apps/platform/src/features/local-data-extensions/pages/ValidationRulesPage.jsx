@@ -74,7 +74,7 @@ export default function ValidationRulesPage() {
               />
               <button
                 type="button"
-                className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm"
+                className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm"
                 onClick={() => saveRules(d)}
               >
                 Save validation

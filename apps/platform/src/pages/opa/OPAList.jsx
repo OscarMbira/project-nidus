@@ -207,7 +207,7 @@ export default function OPAList() {
           {!templateOnly && (
             <Link
               to="/platform/opa/new"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-sm font-medium hover:bg-sky-700 min-h-[44px]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white text-sm font-medium hover:bg-sky-800 min-h-[44px]"
             >
               <Plus className="h-5 w-5" /> Add OPA
             </Link>
@@ -369,7 +369,7 @@ export default function OPAList() {
               <button type="button" className="px-4 py-2 rounded-lg border" onClick={() => setPickOpaId(null)}>
                 Cancel
               </button>
-              <button type="button" className="px-4 py-2 rounded-lg bg-sky-600 text-white" onClick={confirmUseInProject} disabled={!pickProjectId}>
+              <button type="button" className="px-4 py-2 rounded-lg bg-sky-700 text-white" onClick={confirmUseInProject} disabled={!pickProjectId}>
                 Continue
               </button>
             </div>

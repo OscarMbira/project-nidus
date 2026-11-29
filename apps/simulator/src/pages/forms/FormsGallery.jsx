@@ -675,7 +675,7 @@ export default function FormsGallery({ mode = 'sim', basePath = '/simulator/pm/p
                 type="button"
                 onClick={openBulkApprove}
                 disabled={!selectedDraftCount || bulkApproveBusy}
-                className="rounded bg-green-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-green-500 disabled:opacity-40"
+                className="rounded bg-green-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-green-500 disabled:opacity-40"
               >
                 Approve selected drafts ({selectedDraftCount})
               </button>
@@ -906,7 +906,7 @@ export default function FormsGallery({ mode = 'sim', basePath = '/simulator/pm/p
                 type="button"
                 disabled={bulkApproveBusy || !isNonEmptyJustification(bulkApproveComment)}
                 onClick={confirmBulkApprove}
-                className="rounded bg-green-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-500 disabled:opacity-40"
+                className="rounded bg-green-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-500 disabled:opacity-40"
               >
                 {bulkApproveBusy ? 'Approving…' : 'Approve'}
               </button>

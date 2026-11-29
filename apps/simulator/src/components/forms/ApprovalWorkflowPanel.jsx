@@ -92,7 +92,7 @@ export default function ApprovalWorkflowPanel({
           type="button"
           disabled={!canApprove || busy || !onApprove || !justificationOk}
           onClick={() => run((c) => onApprove?.(c), { requireComments: true })}
-          className="rounded bg-green-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-500 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded bg-green-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-500 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Approve
         </button>
@@ -100,7 +100,7 @@ export default function ApprovalWorkflowPanel({
           type="button"
           disabled={!canReject || busy || !onReject || !justificationOk}
           onClick={() => run((c) => onReject?.(c), { requireComments: true })}
-          className="rounded bg-amber-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded bg-amber-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Reject
         </button>

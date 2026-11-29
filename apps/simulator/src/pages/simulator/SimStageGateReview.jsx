@@ -41,7 +41,7 @@ export default function SimStageGateReview() {
         <button type="button" className="rounded bg-gray-700 px-3 py-2 text-white text-sm" onClick={() => load()}>
           Refresh checklist
         </button>
-        <button type="button" className="rounded bg-green-600 px-3 py-2 text-white text-sm" onClick={() => submitBoard('authorized')}>
+        <button type="button" className="rounded bg-green-700 px-3 py-2 text-white text-sm" onClick={() => submitBoard('authorized')}>
           Submit — board authorizes (stub)
         </button>
       </div>

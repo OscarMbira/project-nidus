@@ -43,7 +43,7 @@ export default function CommsHub() {
         <div className="flex flex-wrap gap-3">
           <Link
             to={`${basePath}/messages`}
-            className="inline-flex items-center px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium min-h-[44px]"
+            className="inline-flex items-center px-4 py-2 rounded-lg bg-cyan-700 text-white text-sm font-medium min-h-[44px]"
           >
             Open messages
           </Link>

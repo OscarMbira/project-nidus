@@ -64,7 +64,7 @@ export default function SimOPAEdit() {
       ) : (
       <>
       <input className="w-full rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-white" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <button type="button" onClick={save} className="px-4 py-2 bg-sky-600 text-white rounded-lg">
+      <button type="button" onClick={save} className="px-4 py-2 bg-sky-700 text-white rounded-lg">
         Save
       </button>
       </>

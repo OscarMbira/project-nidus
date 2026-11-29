@@ -128,7 +128,7 @@ export default function BusinessCaseApprovals({ caseId, canApprove = false, case
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActionModal({ approval, action: 'approve' })}
-                    className="px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700"
+                    className="px-2 py-1 text-xs bg-green-700 text-white rounded hover:bg-green-800"
                   >
                     Approve
                   </button>

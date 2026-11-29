@@ -207,7 +207,7 @@ export default function TimesheetEntryDetail() {
           )}
           {entry.status === 'draft' && (
             <button type="button" onClick={handleSubmit}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-2 text-sm font-medium text-white min-h-[40px]">
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 px-3 py-2 text-sm font-medium text-white min-h-[40px]">
               Submit
             </button>
           )}

@@ -241,7 +241,7 @@ const Documentation = () => {
                 </span>
                 <div 
                   className="h-0.5 mt-0.5"
-                  style={isPMPlatform ? { background: '#E63946' } : { background: '#34d399' }}
+                  style={isPMPlatform ? { background: '#D83642' } : { background: '#047857' }}
                 ></div>
               </div>
             </div>
@@ -293,11 +293,11 @@ const Documentation = () => {
               asChild
               className="text-white shadow-lg transition-colors"
               style={isPMPlatform 
-                ? { background: '#E63946' }
-                : { background: '#059669' }
+                ? { background: '#D83642' }
+                : { background: '#047857' }
               }
-              onMouseEnter={(e) => e.currentTarget.style.background = isPMPlatform ? '#d62839' : '#047857'}
-              onMouseLeave={(e) => e.currentTarget.style.background = isPMPlatform ? '#E63946' : '#059669'}
+              onMouseEnter={(e) => e.currentTarget.style.background = isPMPlatform ? '#B8293A' : '#065F46'}
+              onMouseLeave={(e) => e.currentTarget.style.background = isPMPlatform ? '#D83642' : '#047857'}
             >
               <Link to="/register">Sign Up</Link>
             </Button>

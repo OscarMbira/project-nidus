@@ -160,7 +160,7 @@ export default function SimulationSetup() {
             type="button"
             disabled={loading}
             onClick={launch}
-            className="rounded bg-green-600 px-6 py-3 text-white font-medium disabled:opacity-60"
+            className="rounded bg-green-700 px-6 py-3 text-white font-medium disabled:opacity-60"
           >
             {loading ? 'Launching…' : 'Launch simulation'}
           </button>

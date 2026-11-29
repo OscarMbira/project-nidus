@@ -127,7 +127,7 @@ export default function FieldGroupsPage() {
         <button
           type="button"
           onClick={saveNew}
-          className="mt-3 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium"
+          className="mt-3 px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-medium"
         >
           Save group
         </button>

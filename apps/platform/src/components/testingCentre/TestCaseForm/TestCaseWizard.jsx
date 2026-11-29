@@ -334,7 +334,7 @@ export default function TestCaseWizard({ mode = 'platform', testCaseId = null, p
               type="button"
               disabled={saving}
               onClick={() => doSave('ready')}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded bg-green-600 text-white"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded bg-green-700 text-white"
             >
               {testCaseId ? 'Save' : 'Publish (ready)'}
             </button>

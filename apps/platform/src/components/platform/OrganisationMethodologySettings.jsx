@@ -172,7 +172,7 @@ function OrganisationMethodologySettingsBody({ accountId, onSaved }) {
         type="button"
         onClick={handleSave}
         disabled={saving}
-        className="px-4 py-2 rounded-lg text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+        className="px-4 py-2 rounded-lg text-sm font-medium bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-600"
       >
         {saving ? 'Saving…' : 'Save Organisation Settings'}
       </button>

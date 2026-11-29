@@ -732,7 +732,7 @@ export default function StakeholderForm({ stakeholder, projectId, onSave, onCanc
         <div className="mb-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 flex items-center justify-between gap-2 flex-wrap">
           <span className="text-sm text-amber-800 dark:text-amber-200">You have a saved draft. Restore it to continue editing.</span>
           <div className="flex gap-2">
-            <button type="button" onClick={handleRestoreDraft} className="px-3 py-1.5 text-sm bg-amber-600 hover:bg-amber-700 text-white rounded-lg">Restore</button>
+            <button type="button" onClick={handleRestoreDraft} className="px-3 py-1.5 text-sm bg-amber-700 hover:bg-amber-800 text-white rounded-lg">Restore</button>
             <button type="button" onClick={dismissExistingDraft} className="px-3 py-1.5 text-sm border border-amber-600 text-amber-700 dark:text-amber-300 rounded-lg">Dismiss</button>
           </div>
         </div>

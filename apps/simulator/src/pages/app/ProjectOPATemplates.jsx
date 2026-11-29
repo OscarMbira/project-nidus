@@ -110,7 +110,7 @@ export default function ProjectOPATemplates() {
           </Link>
           <Link
             to={`${base}/new`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-sm min-h-[44px]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white text-sm min-h-[44px]"
           >
             <Plus className="h-5 w-5" /> New from template
           </Link>
@@ -213,7 +213,7 @@ export default function ProjectOPATemplates() {
       {!loading && !displayRows.length && (
         <div className="text-center text-gray-500 dark:text-gray-400 py-12 space-y-4">
           <p>No tailored templates yet. Browse PMO templates and copy one into this project.</p>
-          <Link to={opaBrowsePath} className="inline-flex px-4 py-2 rounded-lg bg-sky-600 text-white text-sm">
+          <Link to={opaBrowsePath} className="inline-flex px-4 py-2 rounded-lg bg-sky-700 text-white text-sm">
             Browse OPA templates
           </Link>
         </div>

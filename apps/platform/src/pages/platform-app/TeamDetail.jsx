@@ -783,7 +783,7 @@ function TeamDetailBody({ mode: modeProp }) {
                   <button
                     type="button"
                     onClick={addMemberRow}
-                    className="px-3 py-2 rounded bg-sky-600 text-white text-sm min-h-[44px]"
+                    className="px-3 py-2 rounded bg-sky-700 text-white text-sm min-h-[44px]"
                   >
                     Add member
                   </button>
@@ -998,7 +998,7 @@ function TeamDetailBody({ mode: modeProp }) {
               <button
                 type="submit"
                 disabled={saving || !isDirty}
-                className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white disabled:opacity-50 min-h-[44px]"
+                className="px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white disabled:opacity-50 min-h-[44px]"
               >
                 {saving ? 'Saving…' : 'Save changes'}
               </button>

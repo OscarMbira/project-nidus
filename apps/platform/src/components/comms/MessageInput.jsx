@@ -29,7 +29,7 @@ export default function MessageInput({ onSend, disabled, placeholder = 'Messageâ
         type="button"
         onClick={submit}
         disabled={disabled || !text.trim()}
-        className="shrink-0 inline-flex items-center justify-center h-11 w-11 rounded-lg bg-cyan-600 text-white disabled:opacity-40"
+        className="shrink-0 inline-flex items-center justify-center h-11 w-11 rounded-lg bg-cyan-700 text-white disabled:opacity-40"
         aria-label="Send"
       >
         <Send className="h-5 w-5" />

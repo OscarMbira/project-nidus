@@ -1286,7 +1286,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
               type="button"
               onClick={handleSubmit}
               disabled={saving}
-              className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Save className="h-4 w-4" />
               {saving ? 'Saving...' : risk ? 'Update Risk' : 'Create Risk'}

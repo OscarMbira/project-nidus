@@ -495,7 +495,7 @@ function HighlightReportFormBody({
               type="button"
               onClick={handleSubmit}
               disabled={saving}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg disabled:opacity-50"
             >
               <Save className="h-4 w-4" />
               {saving ? 'Saving…' : isCreate ? 'Create Report' : 'Save Changes'}

@@ -28,7 +28,7 @@ export default function SequenceWarningDialog({ isOpen, warnings = [], busy = fa
             type="button"
             onClick={() => onConfirm(reason.trim())}
             disabled={busy || !reason.trim()}
-            className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-700 disabled:opacity-50"
+            className="rounded-lg bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-800 disabled:opacity-50"
           >
             {busy ? 'Saving…' : 'Carry on and save'}
           </button>

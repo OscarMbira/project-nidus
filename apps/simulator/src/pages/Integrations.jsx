@@ -301,7 +301,7 @@ export default function Integrations() {
                     {integration.sync_enabled && (
                       <button
                         onClick={() => handleSyncNow(integration)}
-                        className="px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg flex items-center gap-1"
+                        className="px-3 py-2 bg-green-700 hover:bg-green-800 text-white text-sm rounded-lg flex items-center gap-1"
                         title="Sync Now"
                       >
                         <RefreshCw className="h-4 w-4" />

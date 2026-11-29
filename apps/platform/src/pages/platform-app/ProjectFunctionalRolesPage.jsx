@@ -200,7 +200,7 @@ export default function ProjectFunctionalRolesPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={createPath}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[44px]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[44px]"
             onClick={(e) => {
               if (isDirty) {
                 e.preventDefault()
@@ -266,7 +266,7 @@ export default function ProjectFunctionalRolesPage() {
               <button
                 type="submit"
                 disabled={saving || !isDirty}
-                className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white disabled:opacity-50 min-h-[44px]"
+                className="px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white disabled:opacity-50 min-h-[44px]"
               >
                 {saving ? 'Saving…' : 'Save Changes'}
               </button>

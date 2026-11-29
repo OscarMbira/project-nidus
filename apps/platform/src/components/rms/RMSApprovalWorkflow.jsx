@@ -218,7 +218,7 @@ function RMSApprovalWorkflowBody({ rms, onUpdate }) {
                 <button
                   onClick={() => handleApprove(approval.id, approval.approver_id)}
                   disabled={approving === approval.id}
-                  className="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded text-sm flex items-center gap-2 disabled:opacity-50"
+                  className="px-3 py-1.5 bg-green-700 hover:bg-green-800 text-white rounded text-sm flex items-center gap-2 disabled:opacity-50"
                 >
                   <CheckCircle className="h-4 w-4" />
                   {approving === approval.id ? 'Approving...' : 'Approve'}

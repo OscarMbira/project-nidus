@@ -181,7 +181,7 @@ export default function SimMandateView() {
               <button
                 onClick={handleCreatePracticeProject}
                 disabled={creatingProject}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+                className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
               >
                 <Rocket className="w-4 h-4 mr-2" />
                 {creatingProject ? 'Creating Practice Project...' : 'Create Practice Project'}

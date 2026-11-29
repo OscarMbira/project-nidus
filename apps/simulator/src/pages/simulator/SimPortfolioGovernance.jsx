@@ -439,7 +439,7 @@ function SimPortfolioGovernanceBody() {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white rounded-lg"
+                className="px-4 py-2 text-sm bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white rounded-lg"
               >
                 {saving ? 'Saving…' : 'Save'}
               </button>

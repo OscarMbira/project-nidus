@@ -265,7 +265,7 @@ export default function OrganisationIndustrySettings() {
               type="button"
               onClick={handleBecomePmoAdmin}
               disabled={becomingPmoAdmin}
-              className="flex items-center gap-2 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50 flex-shrink-0"
+              className="flex items-center gap-2 px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50 flex-shrink-0"
             >
               {becomingPmoAdmin ? <Loader className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
               Become PMO Admin

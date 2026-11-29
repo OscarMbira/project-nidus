@@ -74,7 +74,7 @@ export default function DefectCommentSection({
         <button
           type="submit"
           disabled={saving || !currentUserId}
-          className="self-end px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm disabled:opacity-50"
+          className="self-end px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm disabled:opacity-50"
         >
           Post
         </button>

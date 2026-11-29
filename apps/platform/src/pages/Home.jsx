@@ -376,7 +376,7 @@ const Home = () => {
       </motion.section>
 
       {/* Footer */}
-      <footer className="bg-green-600 dark:bg-green-700 text-white">
+      <footer className="bg-green-700 dark:bg-green-700 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Column 1: Logo and Social */}

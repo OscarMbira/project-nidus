@@ -157,7 +157,7 @@ export default function EscalateToIssueDialog({ risk, onClose, onSuccess }) {
           <button
             onClick={handleEscalate}
             disabled={escalating}
-            className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ArrowRight className="h-4 w-4" />
             {escalating ? 'Escalating...' : 'Escalate to Issue'}

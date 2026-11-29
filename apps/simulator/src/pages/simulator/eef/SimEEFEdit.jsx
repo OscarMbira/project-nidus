@@ -134,7 +134,7 @@ export default function SimEEFEdit() {
             </option>
           ))}
         </select>
-        <button type="button" disabled={saving} onClick={save} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white">
+        <button type="button" disabled={saving} onClick={save} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white">
           <Save className="h-4 w-4" /> Save
         </button>
       </div>

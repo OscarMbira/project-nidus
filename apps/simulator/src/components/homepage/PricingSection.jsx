@@ -80,7 +80,7 @@ const PricingSection = () => {
               <p className="text-gray-600 dark:text-gray-300 mb-6 flex-grow">
                 {simulatorStartingPrice != null ? `Starting at $${simulatorStartingPrice}/month` : 'View pricing'}
               </p>
-              <Button asChild className="w-full bg-green-600 hover:bg-green-700 text-white">
+              <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white">
                 <Link to="/simulator/pricing">View Pricing →</Link>
               </Button>
             </div>

@@ -305,7 +305,7 @@ export default function ProjectMandateView() {
                 type="button"
                 onClick={handleConfirmWithoutFormalApproval}
                 disabled={confirmingWithoutApproval || submittingForApproval}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 flex items-center"
+                className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 disabled:opacity-50 flex items-center"
                 title="For verbal or statement instruction — formal approval is optional"
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
@@ -327,7 +327,7 @@ export default function ProjectMandateView() {
             {canCreate && (
               <button
                 onClick={handleCreateProject}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center"
+                className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 flex items-center"
               >
                 <FileText className="w-4 h-4 mr-2" />
                 Create Project

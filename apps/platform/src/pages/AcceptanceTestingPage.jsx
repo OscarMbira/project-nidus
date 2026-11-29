@@ -361,7 +361,7 @@ export default function AcceptanceTestingPage() {
                     <td className="px-3 py-4 text-sm text-gray-600 dark:text-gray-400">{criterion.is_measurable ? 'Yes' : 'No'}</td>
                     <td className="px-3 py-4 text-right whitespace-nowrap">
                       <div className="inline-flex gap-2">
-                        <button onClick={() => handleRecordAcceptance(criterion.id, 'passed')} className="px-2 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs">Pass</button>
+                        <button onClick={() => handleRecordAcceptance(criterion.id, 'passed')} className="px-2 py-1 bg-green-700 hover:bg-green-800 text-white rounded text-xs">Pass</button>
                         <button onClick={() => handleRecordAcceptance(criterion.id, 'failed')} className="px-2 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs">Fail</button>
                         <button onClick={() => handleRecordAcceptance(criterion.id, 'waived')} className="px-2 py-1 bg-yellow-600 hover:bg-yellow-700 text-white rounded text-xs">Waive</button>
                         <button onClick={() => handleRecordAcceptance(criterion.id, 'deferred')} className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs">Defer</button>
@@ -436,7 +436,7 @@ export default function AcceptanceTestingPage() {
                 <div className="flex flex-col gap-2 ml-4">
                   <button
                     onClick={() => handleRecordAcceptance(criterion.id, 'passed')}
-                    className="px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm flex items-center gap-2"
+                    className="px-3 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg text-sm flex items-center gap-2"
                   >
                     <CheckCircle className="h-4 w-4" />
                     Pass

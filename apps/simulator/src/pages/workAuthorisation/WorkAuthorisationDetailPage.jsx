@@ -218,9 +218,9 @@ export default function WorkAuthorisationDetailPage() {
           )}
           {row.status === 'in_review' && perm.approve && (
             <>
-              <button type="button" onClick={() => run('approve')} className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm">Approve</button>
+              <button type="button" onClick={() => run('approve')} className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm">Approve</button>
               <button type="button" onClick={() => run('reject')} className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm">Reject</button>
-              <button type="button" onClick={() => run('defer')} className="px-4 py-2 rounded-lg bg-amber-600 text-white text-sm">Defer</button>
+              <button type="button" onClick={() => run('defer')} className="px-4 py-2 rounded-lg bg-amber-700 text-white text-sm">Defer</button>
             </>
           )}
           {row.status === 'approved' && perm.request && (

@@ -121,7 +121,7 @@ const AuthorisationActions = ({
         <button
           onClick={onAuthorise}
           disabled={!canAuthorise || isProcessing}
-          className="flex items-center gap-2 px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 px-6 py-2 bg-green-700 hover:bg-green-800 text-white font-medium rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
           title={!canAuthorise ? 'Project must pass readiness validation first' : ''}
         >
           <CheckCircle className="h-4 w-4" />
@@ -140,7 +140,7 @@ const AuthorisationActions = ({
         <button
           onClick={() => setShowSuspendModal(true)}
           disabled={isProcessing}
-          className="flex items-center gap-2 px-6 py-2 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 px-6 py-2 bg-amber-700 hover:bg-amber-800 text-white font-medium rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
         >
           <PauseCircle className="h-4 w-4" />
           Suspend Project
@@ -279,7 +279,7 @@ const AuthorisationActions = ({
                 <button
                   onClick={handleSuspend}
                   disabled={isProcessing}
-                  className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? 'Suspending...' : 'Suspend Project'}
                 </button>

@@ -508,7 +508,7 @@ function ScopeStatementBody() {
                     type="button"
                     disabled={saving}
                     onClick={() => save(false)}
-                    className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white disabled:opacity-50"
+                    className="rounded-lg bg-emerald-700 px-4 py-2 text-sm text-white disabled:opacity-50"
                   >
                     {saving ? 'Saving…' : 'Save'}
                   </button>

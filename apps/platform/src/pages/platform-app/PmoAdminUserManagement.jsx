@@ -254,7 +254,7 @@ export default function PmoAdminUserManagement() {
               type="button"
               disabled={busy || !transferUserId}
               onClick={handleTransfer}
-              className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-700 disabled:opacity-50"
+              className="rounded-lg bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-800 disabled:opacity-50"
             >
               Transfer ownership
             </button>

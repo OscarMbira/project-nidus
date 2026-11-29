@@ -65,7 +65,7 @@ export default function DailyLogExport({ projectId, filters = {} }) {
         <button
           onClick={() => handleExport('csv')}
           disabled={exporting}
-          className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 disabled:opacity-50"
         >
           <FileSpreadsheet className="w-4 h-4" />
           {exporting && exportType === 'csv' ? 'Exporting...' : 'Export CSV'}

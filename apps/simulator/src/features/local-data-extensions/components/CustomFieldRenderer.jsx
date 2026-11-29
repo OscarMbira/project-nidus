@@ -123,7 +123,7 @@ export default function CustomFieldRenderer({
             type="button"
             onClick={onSaveAll}
             disabled={saving || loading}
-            className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-sm font-medium"
+            className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-500 disabled:opacity-50 text-white text-sm font-medium"
           >
             {saving ? 'Saving…' : 'Save local fields'}
           </button>

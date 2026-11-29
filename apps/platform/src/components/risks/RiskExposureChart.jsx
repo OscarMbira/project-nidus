@@ -129,7 +129,7 @@ export default function RiskExposureChart({ projectId }) {
               )}
               {opportunitiesExposure > 0 && (
                 <div
-                  className="bg-green-600 flex items-center justify-center text-xs text-white font-medium"
+                  className="bg-green-700 flex items-center justify-center text-xs text-white font-medium"
                   style={{ width: `${(opportunitiesExposure / totalExposure) * 100}%` }}
                   title={`Opportunities: ${opportunitiesExposure.toFixed(2)}`}
                 >

@@ -231,7 +231,7 @@ function TestRunFormBody({
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-500 text-white text-sm font-medium disabled:opacity-50"
             >
               {saving ? 'Saving…' : isEdit ? 'Save run' : 'Create run'}
             </button>

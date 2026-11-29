@@ -203,7 +203,7 @@ export default function PPDView() {
                 />
                 <button
                   onClick={() => navigate(`/projects/${projectId}/ppd/acceptance`)}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2"
+                  className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg flex items-center gap-2"
                 >
                   <Target className="h-4 w-4" />
                   Acceptance Testing
@@ -556,7 +556,7 @@ export default function PPDView() {
                     </p>
                     <button
                       onClick={() => navigate(`/projects/${projectId}/ppd/acceptance`)}
-                      className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2 mx-auto"
+                      className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg flex items-center gap-2 mx-auto"
                     >
                       <Target className="w-4 h-4" />
                       Go to Acceptance Testing

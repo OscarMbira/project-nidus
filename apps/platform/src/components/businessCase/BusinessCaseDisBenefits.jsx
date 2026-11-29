@@ -74,7 +74,7 @@ function BusinessCaseDisBenefitsBody({ caseId, disBenefits = [], readOnly = fals
         {!readOnly && !adding && (
           <button
             onClick={() => setAdding(true)}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs bg-orange-600 text-white rounded-lg hover:bg-orange-700"
+            className="flex items-center gap-1 px-3 py-1.5 text-xs bg-orange-700 text-white rounded-lg hover:bg-orange-800"
           >
             <Plus className="w-3 h-3" /> Add Dis-benefit
           </button>
@@ -158,7 +158,7 @@ function BusinessCaseDisBenefitsBody({ caseId, disBenefits = [], readOnly = fals
                 Cancel
               </button>
               <button onClick={handleAdd} disabled={saving}
-                className="px-3 py-1.5 text-sm rounded bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-50">
+                className="px-3 py-1.5 text-sm rounded bg-orange-700 text-white hover:bg-orange-800 disabled:opacity-50">
                 {saving ? 'Saving...' : 'Add Dis-benefit'}
               </button>
             </div>

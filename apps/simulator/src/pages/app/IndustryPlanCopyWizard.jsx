@@ -200,7 +200,7 @@ export default function IndustryPlanCopyWizard({ isSim = false }) {
               <button type="button" disabled={saving} onClick={() => save(true)} className="rounded border px-3 py-1 text-sm">
                 Put on hold
               </button>
-              <button type="button" disabled={saving} onClick={() => save(false)} className="rounded bg-green-600 px-3 py-1 text-sm text-white">
+              <button type="button" disabled={saving} onClick={() => save(false)} className="rounded bg-green-700 px-3 py-1 text-sm text-white">
                 Save plan
               </button>
             </>

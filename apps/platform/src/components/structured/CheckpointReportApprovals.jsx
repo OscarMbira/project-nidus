@@ -125,7 +125,7 @@ export default function CheckpointReportApprovals({ reportId, onApprove, onRejec
         <div className="flex gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
           <button
             onClick={() => onApprove && onApprove()}
-            className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2"
+            className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg flex items-center gap-2"
           >
             <CheckCircle className="h-4 w-4" />
             Approve

@@ -226,7 +226,7 @@ export default function RequirementsRegister() {
               </button>
               <Link
                 to={`/simulator/practice-projects/${projectId}/scope/requirements/new`}
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white hover:bg-emerald-700"
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-4 py-2 text-sm text-white hover:bg-emerald-800"
               >
                 <Plus className="h-4 w-4" /> New
               </Link>
@@ -352,7 +352,7 @@ export default function RequirementsRegister() {
               >
                 Cancel
               </button>
-              <button type="button" onClick={runBulk} className="rounded-lg bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700">
+              <button type="button" onClick={runBulk} className="rounded-lg bg-emerald-700 px-4 py-2 text-white hover:bg-emerald-800">
                 Import
               </button>
             </div>

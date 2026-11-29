@@ -406,7 +406,7 @@ function ProjectOPACopyBody() {
           <button
             type="button"
             onClick={() => setStep((s) => s + 1)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white min-h-[44px]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white min-h-[44px]"
           >
             Next <ArrowRight className="h-4 w-4" />
           </button>
@@ -415,7 +415,7 @@ function ProjectOPACopyBody() {
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-600 text-white min-h-[44px] disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-700 text-white min-h-[44px] disabled:opacity-50"
           >
             <Check className="h-4 w-4" /> {saving ? 'Saving…' : editId ? 'Update' : 'Save'}
           </button>

@@ -106,7 +106,7 @@ export default function TestEvidenceSettingCard({ scope, targetId, canManage = f
             type="button"
             onClick={save}
             disabled={saving || value === null}
-            className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm disabled:opacity-50"
+            className="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm disabled:opacity-50"
           >
             {saving ? 'Saving…' : 'Save'}
           </button>

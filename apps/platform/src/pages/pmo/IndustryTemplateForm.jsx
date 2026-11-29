@@ -598,7 +598,7 @@ export default function IndustryTemplateForm() {
                 type="button"
                 disabled={saving}
                 onClick={() => save(true)}
-                className="rounded bg-green-600 px-4 py-2 text-sm text-white"
+                className="rounded bg-green-700 px-4 py-2 text-sm text-white"
               >
                 Publish
               </button>

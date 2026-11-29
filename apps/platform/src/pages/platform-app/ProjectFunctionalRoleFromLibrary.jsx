@@ -448,7 +448,7 @@ function ProjectFunctionalRoleFromLibraryBody() {
             type="button"
             onClick={handleAddSelected}
             disabled={!canAdd || saving}
-            className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white disabled:opacity-50 min-h-[44px]"
+            className="px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white disabled:opacity-50 min-h-[44px]"
           >
             {saving ? 'Adding…' : `Add ${tickedCount || ''} selected`}
           </button>

@@ -85,7 +85,7 @@ export default function EPRPrintView({
         </button>
         <button
           onClick={handleExportWord}
-          className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2"
+          className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg flex items-center gap-2"
         >
           <FileText className="h-5 w-5" />
           Export Word

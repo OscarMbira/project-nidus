@@ -259,7 +259,7 @@ function MeetingScheduleBody() {
         <button
           type="submit"
           disabled={saving}
-          className="w-full py-3 rounded-lg bg-cyan-600 text-white font-medium disabled:opacity-50 min-h-[44px]"
+          className="w-full py-3 rounded-lg bg-cyan-700 text-white font-medium disabled:opacity-50 min-h-[44px]"
         >
           {saving ? 'Saving…' : (meetingId ? 'Save meeting' : 'Create meeting')}
         </button>

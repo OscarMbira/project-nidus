@@ -65,7 +65,7 @@ export default function DirectMessages() {
             <button
               type="button"
               onClick={() => startDm(p.id)}
-              className="text-sm px-3 py-1.5 rounded-lg bg-cyan-600 text-white min-h-[44px]"
+              className="text-sm px-3 py-1.5 rounded-lg bg-cyan-700 text-white min-h-[44px]"
             >
               Message
             </button>

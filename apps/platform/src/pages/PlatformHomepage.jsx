@@ -126,7 +126,7 @@ const PlatformHomepage = memo(() => {
               size="lg"
               asChild
               className="text-white shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all"
-              style={{ background: '#E63946' }}
+              style={{ background: '#D83642' }}
             >
               <Link to="/platform/register">
                 Start Your Free Project Today <ArrowRight className="ml-2 h-5 w-5" />

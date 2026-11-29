@@ -145,7 +145,7 @@ export default function PlanApprovalSection({ planId, planType }) {
             {approval.approval_status === 'pending' && (
               <button
                 onClick={() => handleApprove(approval.id)}
-                className="px-3 py-1 text-sm font-medium text-white bg-green-600 rounded hover:bg-green-700"
+                className="px-3 py-1 text-sm font-medium text-white bg-green-700 rounded hover:bg-green-800"
               >
                 Approve
               </button>

@@ -563,7 +563,7 @@ function SuccessToast({ message, details, onClose }) {
   }, [onClose])
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 bg-green-600 text-white rounded-lg shadow-lg px-5 py-3 flex items-start gap-3 max-w-sm">
+    <div className="fixed bottom-6 right-6 z-50 bg-green-700 text-white rounded-lg shadow-lg px-5 py-3 flex items-start gap-3 max-w-sm">
       <div className="flex-1">
         <p className="text-sm font-semibold">{message}</p>
         {details && <p className="text-xs mt-0.5 opacity-80">{details}</p>}

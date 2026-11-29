@@ -117,7 +117,7 @@ const VerifyOrganisation = () => {
               onClick={() => navigate('/onboarding/project-type-selection', {
                 state: { organisationId }
               })}
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-lg transition flex items-center justify-center gap-2"
+              className="w-full bg-green-700 hover:bg-green-800 text-white font-medium py-3 px-4 rounded-lg transition flex items-center justify-center gap-2"
             >
               Continue to Project Setup
               <ArrowRight className="w-4 h-4" />

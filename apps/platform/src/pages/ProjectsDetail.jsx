@@ -427,7 +427,7 @@ export default function ProjectsDetail() {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg transition-colors shadow-sm"
+              className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-500 text-white font-medium rounded-lg transition-colors shadow-sm"
             >
               Back to Projects
             </button>

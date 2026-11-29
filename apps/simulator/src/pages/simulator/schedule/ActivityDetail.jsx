@@ -393,7 +393,7 @@ function ActivityDetailBody() {
             <button type="button" disabled={saving} onClick={() => save(true)} className="rounded-lg border border-amber-600 px-4 py-2 text-sm text-amber-800 dark:text-amber-200">
               Put on hold
             </button>
-            <button type="button" disabled={saving || !form.name.trim()} onClick={() => save(false)} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white disabled:opacity-50">
+            <button type="button" disabled={saving || !form.name.trim()} onClick={() => save(false)} className="rounded-lg bg-emerald-700 px-4 py-2 text-sm text-white disabled:opacity-50">
               {saving ? 'Saving…' : 'Save'}
             </button>
           </div>

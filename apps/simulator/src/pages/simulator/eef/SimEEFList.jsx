@@ -151,7 +151,7 @@ export default function SimEEFList() {
           <Link to={`${base}/bulk-upload`} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm min-h-[44px]">
             Bulk upload
           </Link>
-          <Link to={`${base}/new`} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-sm min-h-[44px]">
+          <Link to={`${base}/new`} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white text-sm min-h-[44px]">
             <Plus className="h-5 w-5" /> Add EEF
           </Link>
         </div>

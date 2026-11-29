@@ -156,7 +156,7 @@ export default function TestBulkUploadWizard({
               type="button"
               disabled={busy || validation.validRows.length === 0}
               onClick={runImport}
-              className="px-4 py-2 rounded-lg bg-emerald-600 text-white disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-emerald-700 text-white disabled:opacity-50"
             >
               {busy ? 'Importing…' : `Import ${validation.validRows.length} rows`}
             </button>

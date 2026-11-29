@@ -179,7 +179,7 @@ export default function RiskAttachments({ riskId }) {
             <button
               onClick={handleUpload}
               disabled={uploading || !selectedFile}
-              className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {uploading ? 'Uploading...' : 'Upload'}
             </button>

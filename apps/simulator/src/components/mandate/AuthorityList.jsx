@@ -149,7 +149,7 @@ const AuthorityItem = memo(function AuthorityItem({ authority, index, onUpdate, 
         <button
           type="button"
           onClick={handleSave}
-          className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm"
+          className="px-3 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors text-sm"
         >
           Save
         </button>

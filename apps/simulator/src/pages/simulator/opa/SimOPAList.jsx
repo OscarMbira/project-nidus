@@ -192,7 +192,7 @@ export default function SimOPAList() {
               <Link to={`${base}/bulk-upload`} className="px-4 py-2 rounded-lg border min-h-[44px]">
                 Bulk
               </Link>
-              <Link to={`${base}/new`} className="px-4 py-2 rounded-lg bg-sky-600 text-white inline-flex items-center gap-1">
+              <Link to={`${base}/new`} className="px-4 py-2 rounded-lg bg-sky-700 text-white inline-flex items-center gap-1">
                 <Plus className="h-5 w-5" /> Add
               </Link>
             </>
@@ -311,7 +311,7 @@ export default function SimOPAList() {
               <button type="button" className="px-4 py-2 border rounded-lg" onClick={() => setPickOpaId(null)}>
                 Cancel
               </button>
-              <button type="button" className="px-4 py-2 bg-sky-600 text-white rounded-lg" onClick={confirmUseInProject} disabled={!pickProjectId}>
+              <button type="button" className="px-4 py-2 bg-sky-700 text-white rounded-lg" onClick={confirmUseInProject} disabled={!pickProjectId}>
                 Continue
               </button>
             </div>

@@ -85,7 +85,7 @@ export default function MeetingList() {
           <ViewToggle value={viewMode} onChange={setViewMode} />
           <Link
             to={`${basePath}/meetings/new`}
-            className="inline-flex px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm min-h-[44px] items-center"
+            className="inline-flex px-4 py-2 rounded-lg bg-cyan-700 text-white text-sm min-h-[44px] items-center"
           >
             Schedule
           </Link>

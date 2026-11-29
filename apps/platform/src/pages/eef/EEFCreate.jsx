@@ -101,7 +101,7 @@ function EEFCreateBody() {
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">Record ID: {success.id}</p>
           <button
             type="button"
-            className="mt-6 px-4 py-2 rounded-lg bg-sky-600 text-white"
+            className="mt-6 px-4 py-2 rounded-lg bg-sky-700 text-white"
             onClick={() => navigate(`/platform/eef/${success.id}`)}
           >
             View record
@@ -293,7 +293,7 @@ function EEFCreateBody() {
               <button
                 type="button"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white"
                 onClick={() => submit(false)}
               >
                 <Save className="h-4 w-4" /> Create

@@ -158,7 +158,7 @@ function WBSBuilderBody() {
           <button
             type="button"
             onClick={() => { setEditNode(null); setParentForNew(null); setFormOpen(true) }}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white"
+            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm text-white"
           >
             Add root node
           </button>

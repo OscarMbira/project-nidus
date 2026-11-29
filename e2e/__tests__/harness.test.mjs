@@ -147,3 +147,9 @@ test('readiness reporter: uses the evidence record, keeps the last retry, record
     process.env = env
   }
 })
+
+test('stepProblems: a page retried after a temporary backend failure reports that attempt as warnings', () => {
+  const p = stepProblems(cleanStep({ transientRetried: true, failedRequests: ['503 GET https://x.example/rest/v1/users'] }), { limits: LIMITS })
+  assert.equal(p.errors.length, 0)
+  assert.match(p.warnings[0], /^Temporary \(retried\): Failed request: 503/)
+})

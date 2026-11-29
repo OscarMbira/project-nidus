@@ -88,7 +88,7 @@ export default function SwitchEditionPage() {
           <label data-help="exempt" className="block text-sm">Type SWITCH to confirm
             <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} className="mt-1 w-40 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800" />
           </label>
-          <button type="button" disabled={!ready || busy} onClick={switchNow} className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm disabled:opacity-50">
+          <button type="button" disabled={!ready || busy} onClick={switchNow} className="px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm disabled:opacity-50">
             {busy ? 'Switching…' : 'Switch to Project Planner'}
           </button>
         </div>

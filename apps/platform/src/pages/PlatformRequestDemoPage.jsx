@@ -280,9 +280,9 @@ const PlatformRequestDemoPage = () => {
                   type="submit" 
                   className="w-full text-white" 
                   size="lg"
-                  style={{ background: '#E63946' }}
+                  style={{ background: '#D83642' }}
                   onMouseEnter={(e) => e.currentTarget.style.background = '#d62839'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = '#E63946'}
+                  onMouseLeave={(e) => e.currentTarget.style.background = '#D83642'}
                 >
                   <Calendar className="w-5 h-5 inline-block mr-2" />
                   Request Platform Demo

@@ -81,7 +81,7 @@ function SimEEFCreateBody() {
         <div className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 p-6">
           <p className="text-green-800 dark:text-green-200 font-medium">EEF created.</p>
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">Record ID: {success.id}</p>
-          <button type="button" className="mt-6 px-4 py-2 rounded-lg bg-sky-600 text-white" onClick={() => navigate(`/simulator/eef/${success.id}`)}>
+          <button type="button" className="mt-6 px-4 py-2 rounded-lg bg-sky-700 text-white" onClick={() => navigate(`/simulator/eef/${success.id}`)}>
             View
           </button>
         </div>
@@ -141,7 +141,7 @@ function SimEEFCreateBody() {
           <button type="button" disabled={saving} className="px-4 py-2 rounded-lg border border-amber-500 text-amber-700" onClick={() => submit(true)}>
             <Save className="h-4 w-4 inline" /> On hold
           </button>
-          <button type="button" disabled={saving} className="px-4 py-2 rounded-lg bg-sky-600 text-white" onClick={() => submit(false)}>
+          <button type="button" disabled={saving} className="px-4 py-2 rounded-lg bg-sky-700 text-white" onClick={() => submit(false)}>
             Create
           </button>
         </div>

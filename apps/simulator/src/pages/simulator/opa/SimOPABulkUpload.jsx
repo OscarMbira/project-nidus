@@ -31,7 +31,7 @@ export default function SimOPABulkUpload() {
       </button>
       <h1 className="text-xl font-bold text-white my-4">OPA bulk upload</h1>
       <input type="file" accept=".csv" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-      <button type="button" disabled={busy} onClick={run} className="ml-4 px-4 py-2 bg-sky-600 text-white rounded-lg">
+      <button type="button" disabled={busy} onClick={run} className="ml-4 px-4 py-2 bg-sky-700 text-white rounded-lg">
         Import
       </button>
       {result && <p className="mt-4 text-gray-300">Imported {result.imported}</p>}

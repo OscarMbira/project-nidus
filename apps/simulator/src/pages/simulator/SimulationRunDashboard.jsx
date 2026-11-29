@@ -72,7 +72,7 @@ export default function SimulationRunDashboard() {
             {run.sim_start_date ? ` · started ${run.sim_start_date}` : ''}
           </p>
         </div>
-        <button type="button" onClick={advance} className="rounded-lg bg-green-600 px-4 py-2 text-white text-sm font-medium">
+        <button type="button" onClick={advance} className="rounded-lg bg-green-700 px-4 py-2 text-white text-sm font-medium">
           Advance day
         </button>
       </div>

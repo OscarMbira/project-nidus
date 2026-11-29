@@ -32,6 +32,9 @@ export function stepProblems(step, { perfMode = 'warn', limits = LIMITS } = {}) 
     const text = `${m.metric} ${m.metric === 'CLS' ? m.value : fmtMs(m.value)} over the limit ${m.metric === 'CLS' ? m.limit : fmtMs(m.limit)}${m.detail ? ` (${m.detail})` : ''}`
     ;(perfMode === 'fail' ? errors : warnings).push(text)
   }
+  // The crawler retried this page after a temporary backend failure; the retry is its own step, so this attempt
+  // is reported as a warning only.
+  if (step.transientRetried) return { errors: [], warnings: [...warnings, ...errors.map((e) => `Temporary (retried): ${e}`)] }
   return { errors, warnings }
 }
 

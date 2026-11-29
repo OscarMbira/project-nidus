@@ -179,7 +179,7 @@ const SimulatorHomepage = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6, duration: 0.5 }}
               >
-                <Button size="lg" asChild className="bg-green-600 hover:bg-green-700 text-white">
+                <Button size="lg" asChild className="bg-green-700 hover:bg-green-800 text-white">
                   <Link to="/simulator">Start free simulation</Link>
                 </Button>
                 <Button size="lg" asChild className="bg-emerald-700 hover:bg-emerald-600 text-white shadow-md">
@@ -269,7 +269,7 @@ const SimulatorHomepage = () => {
               >
                 <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 border-gray-200 dark:border-gray-700 hover:border-green-500 dark:hover:border-green-500">
                   <div className="p-6">
-                    <div className="w-12 h-12 bg-green-600 text-white rounded-xl flex items-center justify-center text-2xl font-bold mb-6">
+                    <div className="w-12 h-12 bg-green-700 text-white rounded-xl flex items-center justify-center text-2xl font-bold mb-6">
                       {step.number}
                     </div>
                     <h3 className="text-xl font-bold mb-3">{step.title}</h3>
@@ -369,7 +369,7 @@ const SimulatorHomepage = () => {
               >
                 <Card className={`h-full flex flex-col relative ${tier.popular ? 'border-2 border-green-600 shadow-xl' : 'border-gray-200 dark:border-gray-700'}`}>
                   {tier.popular && (
-                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-1 rounded-full text-sm font-semibold">
+                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-700 text-white px-6 py-1 rounded-full text-sm font-semibold">
                       Most Popular
                     </div>
                   )}

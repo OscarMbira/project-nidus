@@ -347,7 +347,7 @@ function StageGatesBody() {
                   {gate.status === 'not_started' || gate.status === 'in_preparation' ? (
                     <button
                       onClick={() => handleSubmitForApproval(gate.id)}
-                      className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors flex items-center gap-2"
+                      className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white font-medium rounded-lg transition-colors flex items-center gap-2"
                     >
                       <Send className="h-4 w-4" />
                       Submit for Approval
@@ -692,7 +692,7 @@ function GateDetailsModal({ gate, projectId, onClose, onUpdate }) {
                         <div className="flex gap-2">
                           <button
                             onClick={() => handleApprove(approval.id)}
-                            className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-sm rounded"
+                            className="px-3 py-1 bg-green-700 hover:bg-green-800 text-white text-sm rounded"
                           >
                             Approve
                           </button>

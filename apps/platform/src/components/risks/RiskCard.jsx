@@ -166,7 +166,7 @@ export default function RiskCard({ risk, onEdit, onDelete, onEscalate, rowNumber
           </button>
           <button
             onClick={handleViewDetails}
-            className="px-3 py-1.5 bg-sky-600 text-white rounded hover:bg-sky-700 text-sm"
+            className="px-3 py-1.5 bg-sky-700 text-white rounded hover:bg-sky-800 text-sm"
           >
             View Details
           </button>

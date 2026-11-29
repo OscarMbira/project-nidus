@@ -238,7 +238,7 @@ export default function EEFList() {
             </Link>
             <Link
               to="/platform/eef/new"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-sm font-medium hover:bg-sky-700 min-h-[44px]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 text-white text-sm font-medium hover:bg-sky-800 min-h-[44px]"
             >
               <Plus className="h-5 w-5" /> Add EEF
             </Link>

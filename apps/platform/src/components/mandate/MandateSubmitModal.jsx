@@ -56,7 +56,7 @@ export default function MandateSubmitModal({ mandate, onConfirm, onCancel, submi
           <button
             onClick={onConfirm}
             disabled={submitting}
-            className="px-4 py-2 text-sm rounded-lg bg-amber-600 text-white hover:bg-amber-700 disabled:opacity-50 flex items-center gap-2"
+            className="px-4 py-2 text-sm rounded-lg bg-amber-700 text-white hover:bg-amber-800 disabled:opacity-50 flex items-center gap-2"
           >
             <FileText className="w-4 h-4" />
             {submitting ? 'Submitting...' : 'Submit for Approval'}

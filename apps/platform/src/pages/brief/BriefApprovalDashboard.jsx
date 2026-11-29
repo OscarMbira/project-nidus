@@ -144,7 +144,7 @@ export default function BriefApprovalDashboard() {
                   <button
                     onClick={() => handleApprove(approval.id, approval.approver_id, approval.brief_id)}
                     disabled={processingId === approval.id}
-                    className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center disabled:opacity-50"
+                    className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg flex items-center disabled:opacity-50"
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Approve

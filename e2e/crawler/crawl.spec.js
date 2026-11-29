@@ -25,6 +25,9 @@ const limit = Number(process.env.E2E_CRAWL_LIMIT || 0)
 // Re-check only matching pages after a fix, e.g. E2E_CRAWL_ONLY='^/pmo/(procurement|admin)'
 const only = process.env.E2E_CRAWL_ONLY ? new RegExp(process.env.E2E_CRAWL_ONLY) : null
 const PHONE = { width: 390, height: 844 }
+// Temporary backend / network failures (not app defects): a 502-504 response, PostgREST's schema-cache reload,
+// a dropped connection. A genuine 4xx never matches. Failed requests are stored as '503 GET <url>'.
+const TRANSIENT = /^50[234] |status of 50[234]|PGRST002|schema cache|ERR_FAILED|ERR_CONNECTION|ERR_NETWORK|Failed to fetch|blocked by CORS/i
 const CRASH = /Something went wrong|Page failed to load|Module unavailable|Unexpected Application Error/i
 
 /** Problems a person would see that the browser does not report as errors. */
@@ -51,6 +54,11 @@ async function openPage(page, href) {
   await page.locator('[aria-busy="true"], .animate-spin').first().waitFor({ state: 'hidden', timeout: 10_000 }).catch(() => {})
 }
 
+/** True when every problem of a step is a temporary backend or network failure. */
+export function isTransientOnly(step) {
+  const all = [...(step.failedRequests || []), ...(step.consoleErrors || []), ...(step.pageErrors || []), ...(step.problems || [])]
+  return all.length > 0 && all.every((t) => TRANSIENT.test(t))
+}
 const setTheme = (page, theme) => page.evaluate((t) => { try { localStorage.setItem('theme', t) } catch { /* blocked */ } }, theme)
 
 for (const role of CRAWL_ROLES) {
@@ -76,9 +84,17 @@ for (const role of CRAWL_ROLES) {
         const n = `${String(i + 1).padStart(3, '0')} ${link.label || link.path}`
         await page.setViewportSize({ width: 1280, height: 800 })
         await setTheme(page, 'light')
-        await evidence.step(`${n} — light`, () => openPage(page, link.href), {
+        const light = await evidence.step(`${n} — light`, () => openPage(page, link.href), {
           soft: true, limitMs: LIMITS.pageChangeMs, check: () => pageChecks(page, { theme: 'light' }),
         })
+        // A database hiccup (503 schema cache, dropped connection) is retried once; only a repeat counts as a defect.
+        if (light.blocking && isTransientOnly(light)) {
+          light.transientRetried = true
+          await page.waitForTimeout(3_000)
+          await evidence.step(`${n} — light (retry)`, () => openPage(page, link.href), {
+            soft: true, limitMs: LIMITS.pageChangeMs, check: () => pageChecks(page, { theme: 'light' }),
+          })
+        }
         await setTheme(page, 'dark')
         await evidence.step(`${n} — dark`, () => openPage(page, page.url()), {
           soft: true, check: () => pageChecks(page, { theme: 'dark' }),

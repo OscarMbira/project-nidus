@@ -445,7 +445,7 @@ function TasksDetailBody() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
+                  className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white font-medium rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
                 >
                   <Save className="h-4 w-4" />
                   {saving ? 'Saving...' : 'Save'}
@@ -550,7 +550,7 @@ function TasksDetailBody() {
             <div className="flex gap-2 flex-wrap">
               <button
                 onClick={() => setShowIssueForm(true)}
-                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg flex items-center gap-2 text-sm"
+                className="px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white rounded-lg flex items-center gap-2 text-sm"
               >
                 <AlertCircle className="h-4 w-4" />
                 Create Related Issue

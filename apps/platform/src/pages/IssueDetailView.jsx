@@ -394,7 +394,7 @@ export default function IssueDetailView() {
                 )}
                 <button
                   onClick={() => setShowTransferDialog(true)}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg flex items-center gap-2"
+                  className="px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white rounded-lg flex items-center gap-2"
                 >
                   <Link2 className="h-4 w-4" />
                   Transfer to Risk
@@ -448,7 +448,7 @@ export default function IssueDetailView() {
           {issue.status === 'approved' && (
             <button
               onClick={() => handleStatusChange('in_progress')}
-              className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-sm disabled:cursor-not-allowed disabled:opacity-50"
+              className="px-3 py-1 bg-green-700 hover:bg-green-800 text-white rounded text-sm disabled:cursor-not-allowed disabled:opacity-50"
               disabled={lifecycleLocked}
             >
               Start Resolution
@@ -466,7 +466,7 @@ export default function IssueDetailView() {
           {issue.status === 'closed' && (
             <button
               onClick={() => handleStatusChange('raised')}
-              className="px-3 py-1 bg-orange-600 hover:bg-orange-700 text-white rounded text-sm"
+              className="px-3 py-1 bg-orange-700 hover:bg-orange-800 text-white rounded text-sm"
             >
               Reopen Issue
             </button>

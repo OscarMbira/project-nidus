@@ -2260,7 +2260,7 @@ function FormTemplateBuilderBody({ mode = 'platform' }) {
                 type="button"
                 onClick={handleSaveDefaults}
                 disabled={defaultsSaving || !organisationId}
-                className="rounded bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+                className="rounded bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
               >
                 {defaultsSaving ? 'Saving defaults…' : 'Save defaults'}
               </button>

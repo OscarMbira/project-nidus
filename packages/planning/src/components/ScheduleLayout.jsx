@@ -72,7 +72,7 @@ export function ConflictBanner({ message, onReload }) {
         <p className="font-medium">This plan changed since you opened it.</p>
         <p className="mt-1">Someone else saved a change first. Reload to see the latest plan, then apply your change again.</p>
       </div>
-      <button type="button" onClick={onReload} className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-sm font-medium">
+      <button type="button" onClick={onReload} className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg text-sm font-medium">
         Reload plan
       </button>
     </div>

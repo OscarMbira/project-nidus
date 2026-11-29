@@ -275,7 +275,7 @@ function ProjectBudgetPageBody() {
                     type="button"
                     disabled={saving || project?.budget_approval_status === 'approved'}
                     onClick={() => handleApprovalChange('approved')}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm font-medium disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-700 text-white text-sm font-medium disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-4 w-4" /> Approve
                   </button>

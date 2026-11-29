@@ -303,7 +303,7 @@ export default function CustomFieldAdminBuilder({
           </button>
           <button
             type="button"
-            className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-medium disabled:opacity-50"
             disabled={saving}
             onClick={() => save(false)}
           >

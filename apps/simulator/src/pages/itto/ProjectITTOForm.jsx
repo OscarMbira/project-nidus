@@ -496,7 +496,7 @@ function ProjectITTOFormBody({
                 <button
                   type="button"
                   onClick={() => setStep((s) => s + 1)}
-                  className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-sky-600 text-white"
+                  className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-sky-700 text-white"
                 >
                   Next <ChevronRight className="h-4 w-4" />
                 </button>
@@ -506,7 +506,7 @@ function ProjectITTOFormBody({
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-emerald-600 text-white disabled:opacity-50 min-h-[44px]"
+              className="px-4 py-2 rounded-lg bg-emerald-700 text-white disabled:opacity-50 min-h-[44px]"
             >
               {saving ? 'Saving…' : 'Save'}
             </button>

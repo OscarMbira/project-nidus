@@ -99,7 +99,7 @@ function Detail({ runId }) {
           />
           <Link
             to={`${SIM_TESTING_BASE}/runs/${runId}/execute`}
-            className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm"
+            className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm"
           >
             Execute
           </Link>

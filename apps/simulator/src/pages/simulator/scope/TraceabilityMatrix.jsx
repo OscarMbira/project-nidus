@@ -92,7 +92,7 @@ function TraceabilityMatrixBody() {
         <div className="flex gap-2">
           <ExportListMenu columns={COLS} data={tableData} baseFilename={`Traceability_${projectId}`} />
           {canEdit && (
-            <button type="button" onClick={openNew} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white">
+            <button type="button" onClick={openNew} className="rounded-lg bg-emerald-700 px-4 py-2 text-sm text-white">
               Add row
             </button>
           )}
@@ -189,7 +189,7 @@ function TraceabilityMatrixBody() {
               <button type="button" onClick={() => setEditing(null)} className="rounded-lg border border-gray-500 px-4 py-2 text-gray-300">
                 Cancel
               </button>
-              <button type="button" onClick={save} className="rounded-lg bg-emerald-600 px-4 py-2 text-white">
+              <button type="button" onClick={save} className="rounded-lg bg-emerald-700 px-4 py-2 text-white">
                 Save
               </button>
             </div>

@@ -194,7 +194,7 @@ function SimPortfolioReportsBody() {
           <ExportListMenu data={filtered} columns={exportColumns} baseFilename="sim-portfolio-reports" />
           <button
             onClick={openAdd}
-            className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm rounded-lg transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white text-sm rounded-lg transition-colors"
           >
             <Plus className="w-4 h-4" />
             Create Report
@@ -462,7 +462,7 @@ function SimPortfolioReportsBody() {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-4 py-2 text-sm bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white rounded-lg"
+                className="px-4 py-2 text-sm bg-orange-700 hover:bg-orange-800 disabled:opacity-50 text-white rounded-lg"
               >
                 {saving ? 'Saving…' : 'Save'}
               </button>

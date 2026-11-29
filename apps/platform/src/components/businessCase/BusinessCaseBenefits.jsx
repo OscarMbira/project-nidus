@@ -87,7 +87,7 @@ function BusinessCaseBenefitsBody({ caseId, benefits = [], readOnly = false, onR
         {!readOnly && !adding && (
           <button
             onClick={() => setAdding(true)}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs bg-green-600 text-white rounded-lg hover:bg-green-700"
+            className="flex items-center gap-1 px-3 py-1.5 text-xs bg-green-700 text-white rounded-lg hover:bg-green-800"
           >
             <Plus className="w-3 h-3" /> Add Benefit
           </button>
@@ -179,7 +179,7 @@ function BusinessCaseBenefitsBody({ caseId, benefits = [], readOnly = false, onR
                 Cancel
               </button>
               <button onClick={handleAdd} disabled={saving}
-                className="px-3 py-1.5 text-sm rounded bg-green-600 text-white hover:bg-green-700 disabled:opacity-50">
+                className="px-3 py-1.5 text-sm rounded bg-green-700 text-white hover:bg-green-800 disabled:opacity-50">
                 {saving ? 'Saving...' : 'Add Benefit'}
               </button>
             </div>

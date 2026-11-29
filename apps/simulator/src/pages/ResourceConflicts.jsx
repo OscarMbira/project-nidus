@@ -462,7 +462,7 @@ export default function ResourceConflicts() {
                 <button
                   onClick={() => handleResolve(selectedConflict, 'resolved')}
                   disabled={resolving}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg disabled:opacity-50"
+                  className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg disabled:opacity-50"
                 >
                   {resolving ? 'Resolving...' : 'Mark as Resolved'}
                 </button>

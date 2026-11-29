@@ -647,7 +647,7 @@ export default function DailyLogView() {
                 {entry.status !== 'completed' && (
                   <button
                     onClick={() => handleCompleteEntry(entry.id)}
-                    className="px-3 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700"
+                    className="px-3 py-1 bg-green-700 text-white rounded text-sm hover:bg-green-800"
                   >
                     Complete
                   </button>

@@ -155,7 +155,7 @@ function PortfolioResourcesBody() {
           <ExportListMenu data={filtered} columns={exportColumns} baseFilename="portfolio-resources" />
           <button
             onClick={() => setShowAdd(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm rounded-lg transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-sm rounded-lg transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add Member
@@ -342,7 +342,7 @@ function PortfolioResourcesBody() {
               <button onClick={() => { setShowAdd(false); setAddError(null) }}
                 className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
               <button onClick={handleAdd} disabled={adding || !addForm.portfolio_id || !addForm.user_email}
-                className="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white rounded-lg">
+                className="px-4 py-2 text-sm bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white rounded-lg">
                 {adding ? 'Adding…' : 'Add Member'}
               </button>
             </div>

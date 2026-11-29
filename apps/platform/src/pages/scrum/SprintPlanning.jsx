@@ -475,7 +475,7 @@ function PlanningTab({
               <>
                 <button
                   onClick={() => navigate(`/projects/${projectId}/scrum/sprint/${activeSprint.id}/board`)}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg"
+                  className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg"
                 >
                   View Board
                 </button>

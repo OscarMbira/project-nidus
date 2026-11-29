@@ -341,7 +341,7 @@ export default function IssueList({ issues, onEdit, onRefresh, projectId, viewMo
               {issue.status !== 'resolved' && issue.status !== 'closed' && (
                 <button
                   onClick={() => handleStatusChange(issue.id, 'resolved')}
-                  className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-sm flex items-center gap-1"
+                  className="px-3 py-1 bg-green-700 hover:bg-green-800 text-white rounded text-sm flex items-center gap-1"
                 >
                   <CheckCircle className="h-3 w-3" />
                   Resolve

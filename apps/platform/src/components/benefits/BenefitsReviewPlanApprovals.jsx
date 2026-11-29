@@ -253,7 +253,7 @@ function BenefitsReviewPlanApprovalsBody({ planId, planStatus, onUpdate }) {
                               const comments = prompt('Enter approval comments (optional):');
                               handleApprovalDecision(approval.id, 'approved', comments || '');
                             }}
-                            className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs"
+                            className="px-3 py-1 bg-green-700 hover:bg-green-800 text-white rounded text-xs"
                             title="Approve"
                           >
                             Approve

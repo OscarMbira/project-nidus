@@ -58,7 +58,7 @@ function CasesBody({ projectId }) {
               ? `${SIM_TESTING_BASE}/cases/new?suite=${encodeURIComponent(suiteFilter)}`
               : `${SIM_TESTING_BASE}/cases/new`
           }
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm hover:bg-emerald-500"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm hover:bg-emerald-500"
         >
           <Plus className="h-4 w-4" />
           New case

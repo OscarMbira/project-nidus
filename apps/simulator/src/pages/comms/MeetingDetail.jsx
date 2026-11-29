@@ -38,7 +38,7 @@ export default function MeetingDetail() {
         <div className="flex flex-wrap gap-2">
           <Link
             to={`${basePath}/meetings/${meetingId}/room`}
-            className="inline-flex px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm min-h-[44px] items-center"
+            className="inline-flex px-4 py-2 rounded-lg bg-cyan-700 text-white text-sm min-h-[44px] items-center"
           >
             Join room
           </Link>

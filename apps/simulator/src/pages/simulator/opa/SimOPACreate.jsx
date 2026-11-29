@@ -73,7 +73,7 @@ export default function SimOPACreate() {
           </option>
         ))}
       </select>
-      <button type="button" onClick={save} className="px-4 py-2 bg-sky-600 text-white rounded-lg">
+      <button type="button" onClick={save} className="px-4 py-2 bg-sky-700 text-white rounded-lg">
         Create
       </button>
       </>

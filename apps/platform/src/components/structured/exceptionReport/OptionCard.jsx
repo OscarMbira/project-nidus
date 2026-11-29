@@ -204,7 +204,7 @@ function OptionCardBody({ option, onEdit, onDelete, onSetRecommended, isEditing,
                     placeholder="Add pro..."
                     className="flex-1 px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
                   />
-                  <button onClick={handleAddPro} className="px-3 py-2 bg-green-600 text-white rounded-lg">Add</button>
+                  <button onClick={handleAddPro} className="px-3 py-2 bg-green-700 text-white rounded-lg">Add</button>
                 </div>
               </div>
             </div>

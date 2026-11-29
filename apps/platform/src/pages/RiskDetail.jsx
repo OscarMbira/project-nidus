@@ -322,7 +322,7 @@ export default function RiskDetail() {
             {risk.status_enum !== 'closed' && risk.status_enum !== 'occurred' && (
               <button
                 onClick={() => setShowEscalateDialog(true)}
-                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg flex items-center gap-2"
+                className="px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white rounded-lg flex items-center gap-2"
               >
                 <AlertTriangle className="h-4 w-4" />
                 Escalate to Issue

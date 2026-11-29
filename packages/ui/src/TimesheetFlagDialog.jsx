@@ -31,7 +31,7 @@ export default function TimesheetFlagDialog({ open, entryLabel = '', reasons = [
             Cancel
           </button>
           <button type="button" onClick={submit} disabled={!picked.length || saving}
-            className="rounded-lg bg-amber-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-amber-700 disabled:opacity-50">
+            className="rounded-lg bg-amber-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-amber-800 disabled:opacity-50">
             {saving ? 'Flagging…' : 'Flag for approver'}
           </button>
         </div>

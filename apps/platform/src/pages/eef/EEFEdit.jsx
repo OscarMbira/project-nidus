@@ -134,7 +134,7 @@ function EEFEditBody() {
         <div className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 p-6">
           <p className="text-green-800 dark:text-green-200 font-medium">EEF updated successfully.</p>
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">Record ID: {success.id}</p>
-          <button type="button" className="mt-6 px-4 py-2 rounded-lg bg-sky-600 text-white" onClick={() => navigate(`/platform/eef/${success.id}`)}>
+          <button type="button" className="mt-6 px-4 py-2 rounded-lg bg-sky-700 text-white" onClick={() => navigate(`/platform/eef/${success.id}`)}>
             View record
           </button>
         </div>

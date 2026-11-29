@@ -664,7 +664,7 @@ function TeamsBody() {
               <button
                 type="button"
                 onClick={() => navigate(createPath)}
-                className="flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg transition-colors min-h-[44px]"
+                className="flex items-center gap-2 px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white rounded-lg transition-colors min-h-[44px]"
               >
                 <Plus className="h-5 w-5" />
                 Create Team
@@ -749,7 +749,7 @@ function TeamsBody() {
                 <button
                   type="button"
                   onClick={() => navigate(createPath)}
-                  className="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-lg transition-colors"
+                  className="px-6 py-3 bg-sky-700 hover:bg-sky-800 text-white rounded-lg transition-colors"
                 >
                   Create Team
                 </button>
@@ -981,7 +981,7 @@ function TeamsBody() {
                 Phone
                 <input value={editingDirectory.phone_number} onChange={(e) => setEditingDirectory((d) => ({ ...d, phone_number: e.target.value }))} className="mt-1 block w-40 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm" />
               </FieldLabelWithHelp>
-              <button type="button" onClick={handleSaveDirectory} className="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]">Save</button>
+              <button type="button" onClick={handleSaveDirectory} className="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]">Save</button>
               <button type="button" onClick={() => setEditingDirectory(null)} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm min-h-[40px]">Cancel</button>
             </div>
           )}
@@ -1037,7 +1037,7 @@ function TeamsBody() {
                                 className="h-10 w-10 rounded-full mr-3"
                               />
                             ) : (
-                              <div className="h-10 w-10 rounded-full bg-sky-600 flex items-center justify-center text-white font-semibold mr-3">
+                              <div className="h-10 w-10 rounded-full bg-sky-700 flex items-center justify-center text-white font-semibold mr-3">
                                 {resource.full_name?.charAt(0) || '?'}
                               </div>
                             )}
@@ -1088,7 +1088,7 @@ function TeamsBody() {
                   setNewSkillLevel(3)
                   setAddingSkill((v) => !v)
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]"
               >
                 <Plus className="h-4 w-4" /> Add my skill
               </button>
@@ -1116,7 +1116,7 @@ function TeamsBody() {
               <button
                 type="button"
                 onClick={handleAddCatalogSkill}
-                className="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]"
+                className="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]"
               >
                 Add to catalog
               </button>
@@ -1142,7 +1142,7 @@ function TeamsBody() {
               >
                 {[1, 2, 3, 4, 5].map((lvl) => <option key={lvl} value={lvl}>Level {lvl}</option>)}
               </select>
-              <button type="button" onClick={handleAddMySkill} className="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]">{editingSkill ? 'Update' : 'Save'}</button>
+              <button type="button" onClick={handleAddMySkill} className="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]">{editingSkill ? 'Update' : 'Save'}</button>
               <button type="button" onClick={() => { setAddingSkill(false); setEditingSkill(null) }} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm min-h-[40px]">Cancel</button>
             </div>
           )}
@@ -1214,7 +1214,7 @@ function TeamsBody() {
               setEditingCapacity(null)
               setAddingCapacity((v) => !v)
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]"
           >
             <Plus className="h-4 w-4" /> Set my capacity
           </button>
@@ -1227,7 +1227,7 @@ function TeamsBody() {
               <FieldLabelWithHelp helpKey="public.users.default_hours_per_week" className="text-sm text-gray-700 dark:text-gray-200">Hours/week
                 <input type="number" min="0" max="168" value={newHoursPerWeek} onChange={(e) => setNewHoursPerWeek(e.target.value)} className="ml-2 w-20 px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm" />
               </FieldLabelWithHelp>
-              <button type="button" onClick={handleAddMyCapacity} className="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]">{editingCapacity ? 'Update' : 'Save'}</button>
+              <button type="button" onClick={handleAddMyCapacity} className="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]">{editingCapacity ? 'Update' : 'Save'}</button>
               <button type="button" onClick={() => { setAddingCapacity(false); setEditingCapacity(null) }} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm min-h-[40px]">Cancel</button>
             </div>
           )}
@@ -1301,7 +1301,7 @@ function TeamsBody() {
               setNewLeaveEnd('')
               setAddingLeave((v) => !v)
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]"
           >
             <Plus className="h-4 w-4" /> Add my leave
           </button>
@@ -1313,7 +1313,7 @@ function TeamsBody() {
               </select>
               <RegionalDateInput eventStyle value={newLeaveStart} onChange={(e) => setNewLeaveStart(e.target.value)} className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm" />
               <RegionalDateInput eventStyle value={newLeaveEnd} onChange={(e) => setNewLeaveEnd(e.target.value)} className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm" />
-              <button type="button" onClick={handleAddMyLeave} className="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium min-h-[40px]">{editingLeave ? 'Update' : 'Save'}</button>
+              <button type="button" onClick={handleAddMyLeave} className="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium min-h-[40px]">{editingLeave ? 'Update' : 'Save'}</button>
               <button type="button" onClick={() => { setAddingLeave(false); setEditingLeave(null) }} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm min-h-[40px]">Cancel</button>
             </div>
           )}

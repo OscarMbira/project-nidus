@@ -16,7 +16,7 @@ export default function WorkPlanReviewPanel({ processing, onConfirm, onCancel })
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-sm text-gray-600 dark:text-slate-300">Approve or reject this plan:</span>
         <button type="button" onClick={() => setDecision('approved')}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-700 dark:hover:bg-emerald-600 px-3 py-2 text-sm text-white">
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600 px-3 py-2 text-sm text-white">
           <CheckCircle className="h-4 w-4" /> Approve
         </button>
         <button type="button" onClick={() => setDecision('rejected')}

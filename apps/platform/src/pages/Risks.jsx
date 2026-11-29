@@ -305,7 +305,7 @@ export default function Risks() {
             <button
               type="button"
               onClick={() => setPageTab('register')}
-              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-sm font-medium"
+              className="px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white rounded-lg text-sm font-medium"
             >
               Open Register →
             </button>
@@ -402,7 +402,7 @@ export default function Risks() {
             <button
               type="button"
               onClick={handleCreateRisk}
-              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg flex items-center gap-2"
+              className="px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white rounded-lg flex items-center gap-2"
             >
               <Plus className="h-4 w-4" />
               Create Risk

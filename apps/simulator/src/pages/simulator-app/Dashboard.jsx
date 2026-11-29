@@ -104,7 +104,7 @@ export default function SimulatorDashboard() {
         </button>
         <button
           onClick={() => navigate('/simulator/leaderboard')}
-          className="flex items-center gap-3 p-4 bg-amber-600 hover:bg-amber-700 text-white rounded-lg transition-colors text-left"
+          className="flex items-center gap-3 p-4 bg-amber-700 hover:bg-amber-800 text-white rounded-lg transition-colors text-left"
         >
           <Trophy className="h-6 w-6" />
           <div>

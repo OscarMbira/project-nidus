@@ -292,7 +292,7 @@ function PortfolioGovernanceBody() {
               <button onClick={() => { setEditPortfolioId(null); setEditRow(null) }}
                 className="px-4 py-2 text-sm text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600">Cancel</button>
               <button onClick={handleSave} disabled={saving}
-                className="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white rounded-lg flex items-center gap-2">
+                className="px-4 py-2 text-sm bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white rounded-lg flex items-center gap-2">
                 {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                 {saving ? 'Saving…' : 'Save'}
               </button>

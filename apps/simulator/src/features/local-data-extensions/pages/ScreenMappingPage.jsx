@@ -72,7 +72,7 @@ export default function ScreenMappingPage() {
         type="button"
         disabled={!fieldId || !pickedScreen}
         onClick={attach}
-        className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm disabled:opacity-50"
+        className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm disabled:opacity-50"
       >
         Attach to screen
       </button>

@@ -637,7 +637,7 @@ export default function ProductDescriptionForm({
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="flex items-center px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center px-4 py-2 text-sm font-medium text-white bg-green-700 rounded-lg hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
                 {saving ? 'Saving...' : 'Save & Complete'}

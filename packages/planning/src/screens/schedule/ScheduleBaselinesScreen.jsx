@@ -35,7 +35,7 @@ function ApproveDialog({ baseline, onCancel, onApprove, busy }) {
         <textarea id="baseline-approval-notes" className={field} rows={3} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Steering committee approved CR-0012 on 10 Oct" />
         <div className="mt-4 flex justify-end gap-2">
           <button type="button" onClick={onCancel} className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-800">Cancel</button>
-          <button type="button" disabled={busy || !notes.trim()} onClick={() => onApprove(notes)} className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm disabled:opacity-50">
+          <button type="button" disabled={busy || !notes.trim()} onClick={() => onApprove(notes)} className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg text-sm disabled:opacity-50">
             {busy ? 'Approving…' : 'Approve'}
           </button>
         </div>

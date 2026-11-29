@@ -160,7 +160,7 @@ export default function UnlinkedMandatesList() {
                   <button
                     onClick={() => handleCreateProject(mandate.mandate_id)}
                     disabled={creatingProject === mandate.mandate_id}
-                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+                    className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                     title="Create Project from Mandate"
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />

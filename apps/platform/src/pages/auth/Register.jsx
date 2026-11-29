@@ -114,7 +114,7 @@ export default function Register() {
               <div className="mt-4">
                 <button
                   type="button"
-                  className="w-full py-2 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors"
+                  className="w-full py-2 px-4 bg-green-700 hover:bg-green-800 text-white rounded-lg font-medium transition-colors"
                 >
                   Register for Simulator
                 </button>

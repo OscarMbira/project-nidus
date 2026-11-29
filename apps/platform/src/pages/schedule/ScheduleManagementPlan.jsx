@@ -228,7 +228,7 @@ function ScheduleManagementPlanBody() {
             <button type="button" disabled={saving} onClick={() => save(true)} className="rounded-lg border border-gray-400 px-4 py-2 text-sm dark:border-gray-500">
               Save as draft
             </button>
-            <button type="button" disabled={saving} onClick={() => save(false)} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white disabled:opacity-50">
+            <button type="button" disabled={saving} onClick={() => save(false)} className="rounded-lg bg-emerald-700 px-4 py-2 text-sm text-white disabled:opacity-50">
               {saving ? 'Saving…' : 'Save'}
             </button>
           </div>
