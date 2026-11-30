@@ -186,8 +186,7 @@ export default function SimulatorPMOOversightRiskRegister() {
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-600">
                   {risks.length === 0 ? (
                     <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                      <td colSpan={selectedProjectId ? 6 : 7} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400 text-sm">
+                      <td colSpan={selectedProjectId ? 7 : 8} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400 text-sm">
                         {selectedProjectId ? 'No risks for this project.' : 'No risks. Select a project or add risks from a project.'}
                       </td>
                     </tr>

@@ -273,8 +273,7 @@ function FundingSourcesBody() {
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {sources.length === 0 ? (
                 <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                  <td colSpan={4} className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
+                  <td colSpan={5} className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
                     No funding sources. Add one to use in project budget categories.
                   </td>
                 </tr>

@@ -162,8 +162,7 @@ export default function FieldGroupsPage() {
             ))}
             {!groups.length && (
               <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                <td colSpan={4} className="p-6 text-center text-gray-500 dark:text-gray-400">
+                <td colSpan={5} className="p-6 text-center text-gray-500 dark:text-gray-400">
                   No groups yet.
                 </td>
               </tr>

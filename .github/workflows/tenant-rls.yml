@@ -1,0 +1,36 @@
+name: Tenant Isolation Check
+
+# v1362 (CLAUDE.md rule 81): every row-level security rule limits rows to the reader's own organisation.
+# Fails on new SQL (v1654 on) with an unscoped admin / role check, a rule that never asks who the reader is,
+# a public / sim table without row-level security, or a view without security_invoker.
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'SQL/**'
+      - 'scripts/check-tenant-rls.mjs'
+      - 'scripts/__tests__/check-tenant-rls.test.mjs'
+      - '.github/workflows/tenant-rls.yml'
+  pull_request:
+    paths:
+      - 'SQL/**'
+      - 'scripts/check-tenant-rls.mjs'
+      - 'scripts/__tests__/check-tenant-rls.test.mjs'
+      - '.github/workflows/tenant-rls.yml'
+
+jobs:
+  tenant-rls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Script unit tests
+        run: node --test scripts/__tests__/check-tenant-rls.test.mjs
+
+      - name: New SQL keeps every organisation's rows private
+        run: node scripts/check-tenant-rls.mjs

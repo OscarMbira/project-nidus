@@ -14,6 +14,7 @@ import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { useNavigate } from 'react-router-dom';
 import { Plus, ArrowLeft, Save, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { isSharedSystemRow, SHARED_SYSTEM_ROW_MESSAGE } from '@nidus/shared/utils/sharedSystemRow'
 import { getAssignmentRoles, createAssignmentRole, updateAssignmentRole, deleteAssignmentRole } from '../../services/assignmentRoleService';
 import { RowActionButton } from '@nidus/ui';
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table';
@@ -80,6 +81,7 @@ function AssignmentRolesBody() {
   }, []);
 
   const handleEdit = useCallback((role) => {
+    if (isSharedSystemRow(role)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     setEditingRole(role);
     setFormTab('details');
     setFormData({
@@ -93,6 +95,7 @@ function AssignmentRolesBody() {
   }, []);
 
   const handleDelete = useCallback(async (role) => {
+    if (isSharedSystemRow(role)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     if (!window.confirm(`Delete the "${role.name}" assignment role? This action cannot be undone.`)) return;
     try {
       const result = await deleteAssignmentRole(role.id);

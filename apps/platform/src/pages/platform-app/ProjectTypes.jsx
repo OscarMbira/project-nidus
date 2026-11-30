@@ -15,6 +15,7 @@ import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { useNavigate } from 'react-router-dom';
 import { Plus, Edit, Trash2, ArrowLeft, Save, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { isSharedSystemRow, SHARED_SYSTEM_ROW_MESSAGE } from '@nidus/shared/utils/sharedSystemRow'
 import { getProjectTypes, createProjectType, updateProjectType, deleteProjectType } from '../../services/projectTypeService';
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
@@ -142,6 +143,7 @@ function ProjectTypesBody() {
 
   // Memoize handleEdit to prevent recreation
   const handleEdit = useCallback((type) => {
+    if (isSharedSystemRow(type)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     setEditingType(type);
     setFormTab('details');
     setFormData({
@@ -158,6 +160,7 @@ function ProjectTypesBody() {
 
   // Memoize handleDelete to prevent recreation
   const handleDelete = useCallback(async (type) => {
+    if (isSharedSystemRow(type)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     if (!confirm(`Are you sure you want to delete "${type.type_name}"? This action cannot be undone.`)) {
       return;
     }
@@ -437,8 +440,7 @@ function ProjectTypesBody() {
               <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {sortedTypes.length === 0 ? (
                   <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td colSpan="5" className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
+                    <td colSpan="6" className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
                       No project types found. Click "Add Project Type" to create one.
                     </td>
                   </tr>

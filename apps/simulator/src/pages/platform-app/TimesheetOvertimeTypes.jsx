@@ -12,6 +12,7 @@ import { FieldHelpScope } from '@nidus/shared/context/FieldHelpContext'
 import { useNavigate } from 'react-router-dom';
 import { Plus, ArrowLeft, Save, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { isSharedSystemRow, SHARED_SYSTEM_ROW_MESSAGE } from '@nidus/shared/utils/sharedSystemRow'
 import { getOvertimeTypes, createOvertimeType, updateOvertimeType, deleteOvertimeType } from '../../services/timesheetOvertimeTypeService';
 import { RowActionButton } from '@nidus/ui';
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table';
@@ -78,6 +79,7 @@ function TimesheetOvertimeTypesBody() {
   }, []);
 
   const handleEdit = useCallback((type) => {
+    if (isSharedSystemRow(type)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     if (type.is_system) return;
     setEditingType(type);
     setFormTab('details');
@@ -92,6 +94,7 @@ function TimesheetOvertimeTypesBody() {
   }, []);
 
   const handleDelete = useCallback(async (type) => {
+    if (isSharedSystemRow(type)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     if (type.is_system) return;
     if (!window.confirm(`Delete the "${type.name}" overtime type? This action cannot be undone.`)) return;
     try {

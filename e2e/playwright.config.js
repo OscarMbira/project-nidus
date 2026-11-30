@@ -95,6 +95,12 @@ export default defineConfig({
       testMatch: /crawler[\/]crawl.spec.js$/,
       use: { ...devices['Desktop Firefox'], baseURL: platformUrl },
     },
+    // v1362 stage 5: a user of another organisation must read none of the test organisation's rows (API only).
+    {
+      name: 'tenant-isolation',
+      dependencies: ['setup-provision'],
+      testMatch: /security[\/]tenant-isolation.spec.js$/,
+    },
     {
       name: 'setup-platform',
       dependencies: ['setup-provision'],

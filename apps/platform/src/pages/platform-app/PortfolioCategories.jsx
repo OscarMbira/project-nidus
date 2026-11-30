@@ -331,8 +331,7 @@ function PortfolioCategoriesBody() {
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {items.length === 0 ? (
                 <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                  <td colSpan={5} className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
+                  <td colSpan={6} className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
                     No portfolio categories. Add one to start classifying portfolios.
                   </td>
                 </tr>

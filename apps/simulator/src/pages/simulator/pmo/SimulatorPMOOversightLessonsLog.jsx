@@ -176,8 +176,7 @@ export default function SimulatorPMOOversightLessonsLog() {
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-600">
                   {entries.length === 0 ? (
                     <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                      <td colSpan={selectedProjectId ? 5 : 6} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400 text-sm">
+                      <td colSpan={selectedProjectId ? 6 : 7} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400 text-sm">
                         No lesson entries. Select a project and add lessons from the lessons log.
                       </td>
                     </tr>

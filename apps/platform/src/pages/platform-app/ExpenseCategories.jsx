@@ -10,6 +10,7 @@ import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { useNavigate } from 'react-router-dom';
 import { Plus, Edit, Trash2, ArrowLeft, Save, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { isSharedSystemRow, SHARED_SYSTEM_ROW_MESSAGE } from '@nidus/shared/utils/sharedSystemRow'
 import {
   getExpenseCategories,
   createExpenseCategory,
@@ -76,6 +77,7 @@ function ExpenseCategoriesBody() {
   }, []);
 
   const handleEdit = useCallback((category) => {
+    if (isSharedSystemRow(category)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     setEditing(category);
     setFormTab('details');
     setFormData({
@@ -89,6 +91,7 @@ function ExpenseCategoriesBody() {
   }, []);
 
   const handleDelete = useCallback(async (category) => {
+    if (isSharedSystemRow(category)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     if (!confirm(`Are you sure you want to delete "${category.category_name}"? This action cannot be undone.`)) {
       return;
     }

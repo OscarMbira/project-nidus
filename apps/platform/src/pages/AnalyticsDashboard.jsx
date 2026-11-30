@@ -274,7 +274,7 @@ function TableWidget({ widget }) {
         </thead>
         <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
           <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
+                    <TableRowNumberCell number={getDisplayRowNumber(0)} />
             <td className="px-4 py-2 text-sm text-gray-900 dark:text-white">Data 1</td>
             <td className="px-4 py-2 text-sm text-gray-900 dark:text-white">Data 2</td>
           </tr>

@@ -115,8 +115,7 @@ export default function FieldDefinitionsPage() {
               ))}
               {!displayed.length && (
                 <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                  <td colSpan={5} className="p-6 text-center text-gray-500 dark:text-gray-400">
+                  <td colSpan={6} className="p-6 text-center text-gray-500 dark:text-gray-400">
                     No fields yet.
                   </td>
                 </tr>

@@ -12,6 +12,8 @@
  * Exit code 1 when the outsider can read any row of a listed table. Needs e2e/.env.local (E2E_SUPABASE_URL,
  * E2E_SUPABASE_ANON_KEY) and the provisioned persona passwords (e2e/.auth/personas.json).
  */
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { config, signIn, loadPasswords } from '../setup/provision-lib.mjs'
 import { PERSONAS } from '../setup/personas.js'
 
@@ -21,14 +23,28 @@ export const DEFAULT_TABLES = [
   'project_product_descriptions', 'unified_approvals_v', 'unified_governance_actions_v',
   'sim.practice_projects', 'sim.practice_programmes', 'sim.practice_portfolios', 'sim.unified_approvals_v',
   'sim.pmo_legacy_document_templates', 'sim.record_authorisers',
+  // v1362 stage 2b (open read rules)
+  'user_roles', 'portfolio_projects', 'programme_projects', 'stage_gate_reviews', 'risks_history',
+  'issues_history', 'tasks_history', 'stakeholder_relationships', 'strategic_reports', 'workstream_plans',
+  'org_menu_bundles', 'budget_categories', 'funding_sources', 'skill_catalog',
 ]
+// Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
+// templates have no organisation), so a non-zero count there is expected, not a leak.
+// user_roles: the person's own roles are left out of the count (OWN_ROWS below).
 const OUTSIDER = 'learner'
 const INSIDERS = ['owner', 'pmo', 'pm', 'member']
 
-/** Rows visible to one session in schema.table (count only; -1 with the error when the read is refused). */
-export async function countRows(cfg, token, qualified) {
+// Rows a person may always see about themselves are not a leak: leave them out of the count.
+const OWN_ROWS = { user_roles: (me) => `&user_id=neq.${me}` }
+
+/**
+ * Rows visible to one session in schema.table (count only; -1 with the error when the read is refused).
+ * `me` = the session's public.users id, used to leave out the person's own rows (OWN_ROWS).
+ */
+export async function countRows(cfg, token, qualified, me = null) {
   const [schema, table] = qualified.includes('.') ? qualified.split('.') : ['public', qualified]
-  const res = await fetch(`${cfg.url}/rest/v1/${table}?select=*`, {
+  const own = me && schema === 'public' && OWN_ROWS[table] ? OWN_ROWS[table](me) : ''
+  const res = await fetch(`${cfg.url}/rest/v1/${table}?select=*${own}`, {
     headers: { apikey: cfg.anonKey, Authorization: `Bearer ${token}`, 'Accept-Profile': schema, Prefer: 'count=exact', Range: '0-0' },
   })
   if (!res.ok && res.status !== 206 && res.status !== 416) {
@@ -49,13 +65,17 @@ async function main() {
   const sessions = {}
   for (const key of [OUTSIDER, ...INSIDERS]) {
     const persona = PERSONAS[key]
-    sessions[key] = (await signIn(cfg, persona.email, pw[persona.email])).token
+    const s = await signIn(cfg, persona.email, pw[persona.email])
+    const users = await fetch(`${cfg.url}/rest/v1/users?auth_user_id=eq.${s.authUserId}&select=id`, {
+      headers: { apikey: cfg.anonKey, Authorization: `Bearer ${s.token}` },
+    }).then((r) => r.json()).catch(() => [])
+    sessions[key] = { token: s.token, me: Array.isArray(users) && users[0] ? users[0].id : null }
   }
   const rows = []
   for (const table of list) {
     const row = { table }
     for (const key of [OUTSIDER, ...INSIDERS]) {
-      const { count, error } = await countRows(cfg, sessions[key], table)
+      const { count, error } = await countRows(cfg, sessions[key].token, table, sessions[key].me)
       row[key] = count
       if (error) row[`${key}_error`] = error
     }
@@ -76,4 +96,7 @@ async function main() {
   process.exit(leaks.length ? 1 : 0)
 }
 
-main().catch((e) => { console.error(e.message); process.exit(2) })
+// Run only when called directly (the gate's tenant-isolation spec imports countRows / DEFAULT_TABLES).
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e.message); process.exit(2) })
+}

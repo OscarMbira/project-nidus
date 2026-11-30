@@ -15,6 +15,7 @@ import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { useNavigate } from 'react-router-dom';
 import { Plus, Edit, Trash2, ArrowLeft, Save, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { isSharedSystemRow, SHARED_SYSTEM_ROW_MESSAGE } from '@nidus/shared/utils/sharedSystemRow'
 import { getProjectStatuses, createProjectStatus, updateProjectStatus, deleteProjectStatus } from '../../services/projectStatusService';
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
@@ -169,6 +170,7 @@ function ProjectStatusesBody() {
 
   // Memoize handleEdit to prevent recreation
   const handleEdit = useCallback((status) => {
+    if (isSharedSystemRow(status)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     setEditingStatus(status);
     setFormTab('details');
     setFormData({
@@ -188,6 +190,7 @@ function ProjectStatusesBody() {
 
   // Memoize handleDelete to prevent recreation
   const handleDelete = useCallback(async (status) => {
+    if (isSharedSystemRow(status)) { toast.error(SHARED_SYSTEM_ROW_MESSAGE); return; }
     if (!confirm(`Are you sure you want to delete "${status.status_name}"? This action cannot be undone.`)) {
       return;
     }
@@ -508,8 +511,7 @@ function ProjectStatusesBody() {
               <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {sortedStatuses.length === 0 ? (
                   <tr>
-                    <TableRowNumberCell number={getDisplayRowNumber(index)} />
-                    <td colSpan="6" className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
+                    <td colSpan="7" className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
                       No project statuses found. Click "Add Project Status" to create one.
                     </td>
                   </tr>
