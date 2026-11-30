@@ -48,17 +48,21 @@ describe('managerAssignmentService', () => {
     vi.clearAllMocks()
   })
 
-  it('getSystemAssignmentLimit parses setting_value', async () => {
-    mockFrom.mockReturnValue(
-      chainSingle({ setting_value: '12' })
-    )
+  it('getSystemAssignmentLimit parses the platform default', async () => {
+    mockFrom.mockReturnValue(chainList([{ setting_value: '12', account_id: null }]))
     const n = await managerAssignmentService.getSystemAssignmentLimit()
     expect(n).toBe(12)
     expect(mockFrom).toHaveBeenCalledWith('system_settings')
   })
 
+  it("getSystemAssignmentLimit prefers the organisation's own value (v1362)", async () => {
+    mockFrom.mockReturnValue(chainList([{ setting_value: '12', account_id: null }, { setting_value: '3', account_id: 'org-1' }]))
+    const n = await managerAssignmentService.getSystemAssignmentLimit()
+    expect(n).toBe(3)
+  })
+
   it('getSystemAssignmentLimit defaults to 5 when missing', async () => {
-    mockFrom.mockReturnValue(chainSingle(null))
+    mockFrom.mockReturnValue(chainList([]))
     const n = await managerAssignmentService.getSystemAssignmentLimit()
     expect(n).toBe(5)
   })
@@ -68,19 +72,24 @@ describe('managerAssignmentService', () => {
     await expect(managerAssignmentService.updateSystemAssignmentLimit(1000)).rejects.toThrow()
   })
 
-  it('updateSystemAssignmentLimit updates system_settings', async () => {
-    const update = vi.fn().mockResolvedValue({ error: null })
-    mockFrom.mockReturnValue({
-      update,
-      eq: vi.fn().mockResolvedValue({ error: null }),
-    })
-    mockFrom.mockReturnValue({
-      update: vi.fn().mockReturnValue({
-        eq: vi.fn().mockResolvedValue({ error: null }),
-      }),
-    })
+  it("updateSystemAssignmentLimit updates the organisation's own row (v1362)", async () => {
+    const eq = vi.fn().mockResolvedValue({ error: null })
+    const update = vi.fn().mockReturnValue({ eq })
+    mockFrom
+      .mockReturnValueOnce(chainList([{ id: 'def', account_id: null }, { id: 'own', account_id: 'org-1' }]))
+      .mockReturnValueOnce({ update })
     await managerAssignmentService.updateSystemAssignmentLimit(7)
-    expect(mockFrom).toHaveBeenCalledWith('system_settings')
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ setting_value: '7' }))
+    expect(eq).toHaveBeenCalledWith('id', 'own')
+  })
+
+  it('updateSystemAssignmentLimit creates the organisation row on first save, never changing the default (v1362)', async () => {
+    const insert = vi.fn().mockResolvedValue({ error: null })
+    mockFrom
+      .mockReturnValueOnce(chainList([{ id: 'def', account_id: null, setting_name: 'PM limit' }]))
+      .mockReturnValueOnce({ insert })
+    await managerAssignmentService.updateSystemAssignmentLimit(7)
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ setting_key: 'pm_max_concurrent_assignments', setting_value: '7', setting_name: 'PM limit' }))
   })
 
   it('listProgrammesForPortfolioManager returns empty when userId missing', async () => {

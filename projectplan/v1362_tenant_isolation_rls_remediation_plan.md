@@ -283,7 +283,35 @@ to every persona — stage 4a complete.
 **Code follow-up done:** `@nidus/shared/utils/sharedSystemRow` (`isSharedSystemRow`, message; 2 tests) — Edit / Delete
 on a shared system row (account_id null) on the 6 PMO configuration pages × Platform + Simulator (project statuses /
 types, assignment roles, expense categories, timesheet overtime types / work categories) now explains "shared default
-used by all organisations" instead of a database refusal. Remaining stage 4: project-less mandates / briefs (interim creator scope works),
+used by all organisations" instead of a database refusal. Pushed `2622db85`.
+
+**Stage 4b written — system_settings:** `SQL/v1656_tenant_isolation_system_settings_per_organisation.sql`.
+`policy_system_settings_admin_all` let anyone holding system_admin / System Admin / super_admin in ANY organisation
+change EVERY platform setting → false (Admin app only, Q1); public settings readable for platform defaults only; the PM
+concurrent-assignment limit becomes per organisation (account_id, unique (account_id, setting_key), trigger fills the
+organisation; members read, PMO admins insert / update their own row). Code (Platform + Simulator
+`managerAssignmentService`): read prefers the organisation's value over the default; save updates / creates the
+organisation's own row; tests updated (12 pass in each app). **Order: run v1656 before deploying this code** (before
+it, a first save would insert a duplicate key).
+**v1656 run 2026-11-30:** 6 rule changes; every persona reads the default limit (5) and the 45 public settings; the
+owner's attempt to change the platform default changed 0 rows (refused). **Bug found by the write test:** the owner's
+own limit row was refused — duplicate key `idx_system_settings_key_unique`. v1654 / v1656 compared `pg_index.indkey`
+(0-based int2vector) with a 1-based array, so standalone unique INDEXES were never dropped (constraints were): the old
+global code indexes still exist on project statuses / types, assignment roles, expense categories and the timesheet
+lists too. `SQL/v1657_tenant_isolation_drop_global_code_indexes.sql` drops them (compares `indkey[0]`; keeps
+timesheet_work_categories). **v1657 run:** the owner's own limit row saves (organisation filled by the trigger), the
+member sees it, the outsider does not; the default still cannot be changed by a customer — stage 4b complete.
+
+**Insider crawl (owner, final rules):** 62 pages — no permission-denied, no crash; only API schema-reload 503s (SQL
+run during the crawl) and one contrast issue (PMO Users "Transfer ownership" text — fixed, Platform only).
+
+**Stage 4c written:** `SQL/v1658_tenant_isolation_remaining_admin_anywhere_rules.sql` — the manual-list rules that DO
+grant access: `accounts_methodology_update_admin_only` (an admin anywhere could UPDATE ANY organisation's accounts row
+→ own organisations as PMO admin); GDPR export registries (platform list; any PMO admin could change it → Admin app
+only); plan approvals / distribution (→ plan on an accessible project, own approval / distribution kept); quality
+activity actions / records (→ review / inspection project accessible, own assigned / created kept). Not changed: rules
+comparing `user_roles.user_id = auth.uid()` (scenarios, stakeholder roles, PMO industry templates, audit trails, session
+logs, workflows) — never match (user_roles.user_id is the public.users id): broken, not open — follow-up. Remaining stage 4: project-less mandates / briefs (interim creator scope works),
 system_settings (per-organisation setting stored globally — needs code), quality activity records / actions, plan
 approvals / distribution, audit trails, session logs, workflows, GDPR registry, sim scenarios / stakeholder roles.
 Original description: creates the pure text

@@ -65,14 +65,17 @@ async function getNonFinalProjectStatusIds() {
  * @returns {Promise<number>}
  */
 export async function getSystemAssignmentLimit() {
+  // v1362: the organisation's own value (account_id set) wins over the platform default (account_id null);
+  // row-level security returns only the default and the reader's organisation's row.
   const { data, error } = await platformDb
     .from('system_settings')
-    .select('setting_value')
+    .select('setting_value, account_id')
     .eq('setting_key', SETTING_KEY)
     .eq('is_active', true)
-    .maybeSingle()
   if (error) throw error
-  const raw = data?.setting_value ?? '5'
+  const rows = data || []
+  const own = rows.find((r) => r.account_id)
+  const raw = (own || rows.find((r) => !r.account_id))?.setting_value ?? '5'
   const n = parseInt(String(raw), 10)
   return Number.isFinite(n) && n > 0 ? n : 5
 }
@@ -85,10 +88,31 @@ export async function updateSystemAssignmentLimit(value) {
   if (!Number.isFinite(n) || n < 1 || n > 999) {
     throw new Error('Limit must be between 1 and 999')
   }
-  const { error } = await platformDb
+  // v1362: save the organisation's own row; the platform default (account_id null) changes only in the Admin app.
+  const { data: rows, error: readError } = await platformDb
     .from('system_settings')
-    .update({ setting_value: String(n), updated_at: new Date().toISOString() })
+    .select('id, account_id, setting_name, setting_description, setting_value_type, setting_category')
     .eq('setting_key', SETTING_KEY)
+  if (readError) throw readError
+  const own = (rows || []).find((r) => r.account_id)
+  if (own) {
+    const { error } = await platformDb
+      .from('system_settings')
+      .update({ setting_value: String(n), updated_at: new Date().toISOString() })
+      .eq('id', own.id)
+    if (error) throw error
+    return n
+  }
+  const base = (rows || []).find((r) => !r.account_id) || {}
+  const { error } = await platformDb.from('system_settings').insert({
+    setting_key: SETTING_KEY,
+    setting_name: base.setting_name || 'PM maximum concurrent assignments',
+    setting_description: base.setting_description ?? null,
+    setting_value_type: base.setting_value_type || 'number',
+    setting_category: base.setting_category ?? null,
+    setting_value: String(n),
+    is_active: true,
+  }) // account_id is filled by the database (the signed-in user's organisation)
   if (error) throw error
   return n
 }

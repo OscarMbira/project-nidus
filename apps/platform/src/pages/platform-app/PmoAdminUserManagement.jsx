@@ -236,7 +236,7 @@ export default function PmoAdminUserManagement() {
       {access.isOwner && admins.length > 1 && (
         <section className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-5">
           <h2 className="text-lg font-semibold mb-2">Transfer ownership</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+          <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
             Move legal account ownership to another PMO administrator. Billing delegates will be revoked.
           </p>
           <div className="flex flex-wrap gap-2">
