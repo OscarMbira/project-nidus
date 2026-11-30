@@ -9,7 +9,7 @@ import { test as setup, expect } from '../fixtures/evidence.js'
 import { mustClick, mustSee } from '../helpers/strict.js'
 import { LIMITS } from '../helpers/vitals.js'
 import { provision, passwordFor } from './provision-lib.mjs'
-import { ORGANISATION, PERSONAS } from './personas.js'
+import { ORGANISATION, LEARNER_ORGANISATION, PERSONAS } from './personas.js'
 
 /**
  * A SearchableSelect (@nidus/ui): its button shows the chosen value or the placeholder. Nothing to do when it already
@@ -22,16 +22,26 @@ async function pickSearchable(page, placeholder, searchLabel, option) {
   await mustClick(page.getByRole('option', { name: new RegExp(`^${option}`, 'i') }).first(), `the option "${option}"`)
 }
 
-async function registerOrganisation(page, evidence) {
-  const owner = PERSONAS.owner
+const PLATFORM_SIGN_IN = { who: 'Owner', base: '', loginPath: '/platform/login', button: /Sign in to Platform/i }
+// The Simulator learner registers their own workspace in the Simulator (S2).
+const SIMULATOR_SIGN_IN = {
+  who: 'Simulator learner',
+  base: process.env.E2E_SIMULATOR_URL || 'http://localhost:5174',
+  loginPath: '/simulator/login',
+  button: /Sign in to Simulator/i,
+}
 
-  await evidence.step('Owner signs in (no organisation yet)', async () => {
-    await page.goto('/platform/login')
+async function registerOrganisation(page, evidence, { persona = PERSONAS.owner, org = ORGANISATION, signIn = PLATFORM_SIGN_IN } = {}) {
+  const owner = persona
+  const ORGANISATION = org
+
+  await evidence.step(`${signIn.who} signs in (no organisation yet)`, async () => {
+    await page.goto(`${signIn.base}${signIn.loginPath}`)
     await page.locator('#email').fill(owner.email)
     await page.locator('#password').fill(passwordFor(owner.email))
-    await mustClick(page.getByRole('button', { name: /Sign in to Platform/i }), 'Sign in to Platform')
+    await mustClick(page.getByRole('button', { name: signIn.button }), signIn.button.source)
     await page.waitForURL(/\/onboarding\//, { timeout: 45_000 })
-    if (!/organisation-setup/.test(page.url())) await page.goto('/onboarding/organisation-setup')
+    if (!/organisation-setup/.test(page.url())) await page.goto(`${signIn.base}/onboarding/organisation-setup`)
     await mustSee(page.getByRole('heading', { name: /Create Your Organisation/i }), 'the organisation step')
   }, { limitMs: LIMITS.signInMs, a11y: 'advisory' })
 
@@ -88,4 +98,10 @@ setup('provision the test organisation and users', async ({ page, evidence }) =>
   }
   expect(state.needsOnboarding, 'the test organisation exists').toBe(false)
   expect(state.accountId, 'the test organisation id').toBeTruthy()
+  if (state.workspaces && state.workspaces.learner === null) {
+    await page.context().clearCookies()
+    await registerOrganisation(page, evidence, { persona: PERSONAS.learner, org: LEARNER_ORGANISATION, signIn: SIMULATOR_SIGN_IN })
+    state = await provision({ reset: false })
+    expect(state.workspaces?.learner, 'the learner workspace exists').toBeTruthy()
+  }
 })

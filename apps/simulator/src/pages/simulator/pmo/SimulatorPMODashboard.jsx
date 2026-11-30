@@ -35,8 +35,8 @@ export default function SimulatorPMODashboard() {
       // Load summary counts from practice tables in sim schema
       const [projectsRes, risksRes, issuesRes] = await Promise.all([
         simDb.from('practice_projects').select('id', { count: 'exact', head: true }),
-        simDb.from('practice_risks').select('id', { count: 'exact', head: true }).eq('risk_status', 'open'),
-        simDb.from('practice_issues').select('id', { count: 'exact', head: true }).eq('issue_status', 'open')
+        simDb.from('practice_risks').select('id', { count: 'exact', head: true }).not('status', 'in', '(closed,realized)'),
+        simDb.from('practice_issues').select('id', { count: 'exact', head: true }).not('status', 'in', '(resolved,closed,cancelled)')
       ])
 
       setStats({

@@ -3,7 +3,6 @@ import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { FieldHelpScope } from '@nidus/shared/context/FieldHelpContext'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { supabase, appDb, simDb } from '../../services/supabaseClient'
-import SSOLoginButton from '../../components/security/SSOLoginButton'
 import PlatformSelector from '../../components/PlatformSelector'
 import { login, getRecommendedPlatform, switchPlatform, getUserPlatformAccess } from '../../services/unifiedAuthService'
 import { registerForPlatform, PLATFORMS } from '../../services/unifiedSubscriptionService'
@@ -19,7 +18,6 @@ function SimulatorLoginBody() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [ssoLoading, setSsoLoading] = useState(false)
   const [infoMessage, setInfoMessage] = useState(location.state?.message || null)
   const [showPlatformSelector, setShowPlatformSelector] = useState(false)
   const [userPlatforms, setUserPlatforms] = useState([])
@@ -122,57 +120,6 @@ function SimulatorLoginBody() {
     }
   }
 
-  const handleSSOLoginStart = () => {
-    setSsoLoading(true)
-    setError(null)
-  }
-
-  const handleSSOLoginComplete = async (error, data) => {
-    setSsoLoading(false)
-    
-    if (error) {
-      setError(error.message || 'SSO login failed')
-      return
-    }
-
-    if (data?.user) {
-      try {
-        // Check platform access
-        let platformAccessResult = await getUserPlatformAccess(data.user.id)
-        let hasSimulator = platformAccessResult.success && platformAccessResult.platforms && 
-                          platformAccessResult.platforms.some(p => p.platform === 'simulator' && p.has_registered)
-        
-        // If no platform access found, try to recover/create it
-        if (!hasSimulator) {
-          try {
-            console.log('Simulator access not found for SSO user, attempting to register...')
-            await registerForPlatform(data.user.id, PLATFORMS.SIMULATOR)
-            
-            // Re-check platform access
-            platformAccessResult = await getUserPlatformAccess(data.user.id)
-            hasSimulator = platformAccessResult.success && platformAccessResult.platforms && 
-                          platformAccessResult.platforms.some(p => p.platform === 'simulator' && p.has_registered)
-          } catch (recoveryError) {
-            console.error('Error recovering platform access for SSO:', recoveryError)
-          }
-        }
-        
-        // Verify user has Simulator access after recovery attempts
-        if (!hasSimulator) {
-          setError('You do not have access to the Simulator. Please register for Simulator access first.')
-          return
-        }
-
-        // Get simulator post-login route
-        const routeResult = await getSimulatorPostLoginRoute(data.user.id)
-        navigate(routeResult.route, { replace: true })
-      } catch (err) {
-        console.error('Error after SSO login:', err)
-        setError('An error occurred after login')
-      }
-    }
-  }
-
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
       <SimulatorHeader />
@@ -204,35 +151,8 @@ function SimulatorLoginBody() {
         </div>
 
         <div className="mt-8">
-          {/* SSO Login Options */}
-          <SSOLoginButton 
-            onLoginStart={handleSSOLoginStart}
-            onLoginComplete={handleSSOLoginComplete}
-          />
-
-          {ssoLoading && (
-            <div className="mt-4 flex items-center justify-center">
-              <Loader className="h-5 w-5 animate-spin text-green-600" />
-              <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">
-                Redirecting to SSO provider...
-              </span>
-            </div>
-          )}
-
-          {/* Divider */}
-          <div className="mt-6 relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300 dark:border-gray-700"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400">
-                Or continue with email
-              </span>
-            </div>
-          </div>
-
           {/* Traditional Login Form */}
-          <form className="mt-6 space-y-6" onSubmit={handleLogin}>
+          <form className="space-y-6" onSubmit={handleLogin}>
             {infoMessage && (
               <div className="rounded-md bg-green-50 dark:bg-green-900/20 p-4">
                 <div className="flex">

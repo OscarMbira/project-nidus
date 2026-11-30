@@ -4,20 +4,30 @@
  * (axe), and on the phone pass no sideways page scroll. Problems are recorded per page and the crawl goes on; the
  * test fails at the end if any page had a blocking problem. Results go to the readiness report.
  *
- * Roles: E2E_CRAWL_ROLES (comma list, default all): owner (Account Owner + PMO Admin), pm, member.
+ * Roles: E2E_CRAWL_ROLES (comma list, default all): owner (Account Owner + PMO Admin), pm, member (Platform),
+ * learner (Simulator, own workspace).
  * Quick checks: E2E_CRAWL_LIMIT=5 visits the first five pages of each role; E2E_CRAWL_ONLY=<regex on the path>.
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { test, expect } from '../fixtures/evidence.js'
 import { LIMITS } from '../helpers/vitals.js'
-import { collectSidebarLinks } from './sidebar.js'
+import { collectSidebarLinks, collectHeaderLinks } from './sidebar.js'
 import { signInAs } from '../helpers/signin.js'
 
 export const CRAWL_ROLES = [
   { key: 'owner', title: 'Account Owner / PMO Admin', home: '/platform/dashboard' },
   { key: 'pm', title: 'Project Manager', home: '/platform/dashboard' },
   { key: 'member', title: 'Team Member', home: '/platform/dashboard' },
+  // The Simulator learner, in their own workspace (created by setup-provision). Simulator pages, absolute URLs.
+  {
+    key: 'learner',
+    title: 'Simulator Learner',
+    base: process.env.E2E_SIMULATOR_URL || 'http://localhost:5174',
+    home: '/simulator/dashboard',
+    signIn: { path: '/simulator/login', button: /Sign in to Simulator/i },
+    headerNav: true,
+  },
 ]
 
 const wanted = (process.env.E2E_CRAWL_ROLES || '').split(',').map((s) => s.trim()).filter(Boolean)
@@ -70,14 +80,20 @@ for (const role of CRAWL_ROLES) {
 
       let links = []
       const signIn = await evidence.step(`${role.key}: signs in and the sidebar is read`, async () => {
-        await signInAs(page, role.key)
-        await openPage(page, role.home)
+        const base = role.base || ''
+        await signInAs(page, role.key, role.signIn ? { path: `${base}${role.signIn.path}`, button: role.signIn.button } : undefined)
+        await openPage(page, `${base}${role.home}`)
         links = await collectSidebarLinks(page)
         if (!links.length) { // menu still loading (slow first load): one more read after a pause
           await page.waitForTimeout(5_000)
           links = await collectSidebarLinks(page)
         }
         expect(links.length, 'the sidebar has pages').toBeGreaterThan(0)
+        if (role.headerNav) { // the Simulator's main navigation is in the page header
+          await openPage(page, `${base}${role.home}`)
+          const seen = new Set(links.map((l) => l.path))
+          for (const l of await collectHeaderLinks(page)) if (!seen.has(l.path)) { seen.add(l.path); links.push(l) }
+        }
       }, { soft: true })
       // The app redirects right after sign-in while its first requests are still running; those cancelled requests
       // are reported as warnings, not defects.

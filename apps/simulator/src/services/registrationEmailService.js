@@ -349,7 +349,7 @@ export async function sendPaymentSuccessEmail(
  */
 function generateWelcomeEmail(firstName, branding = null) {
   const btnColor = branding?.primary_color || '#667eea'
-  const dashboardLink = `${window.location.origin}/platform/getting-started`
+  const dashboardLink = `${window.location.origin}/simulator/dashboard`
   return `
     <!DOCTYPE html>
     <html>

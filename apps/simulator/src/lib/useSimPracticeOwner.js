@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { getPracticeProjectById } from '../services/sim/practiceProjectService'
-import { simDb } from '@nidus/supabase'
+import { simDb, platformDb } from '@nidus/supabase'
 
 /**
  * True if current Simulator user owns the practice project (full planning CRUD).
@@ -22,7 +22,7 @@ export function useSimPracticeOwner(practiceProjectId) {
         setCanEdit(false)
         return
       }
-      const u = await simDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
+      const u = await platformDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
       const internalId = u.data?.id
       const res = await getPracticeProjectById(practiceProjectId)
       if (!res.success || !res.data) {

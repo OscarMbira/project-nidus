@@ -55,17 +55,44 @@ export async function collectSidebarLinks(page, { maxClicks = 400 } = {}) {
     }
   }
 
-  await harvest()
-  for (let i = 0; i < maxClicks; i += 1) {
-    // Collapsed section buttons, "Expand submenu" chevrons, and section rows linking to "#".
-    const candidates = await nav.locator('button[aria-expanded="false"], [aria-label="Expand submenu"], a[href="#"]').evaluateAll((els) =>
-      els.map((el, idx) => ({ idx, key: `${el.tagName}:${(el.closest('a,button')?.innerText || el.innerText || '').trim()}`, expanded: el.getAttribute('aria-expanded') })))
-    const next = candidates.find((c) => !clicked.has(c.key))
-    if (!next) break
-    clicked.add(next.key)
-    await nav.locator('button[aria-expanded="false"], [aria-label="Expand submenu"], a[href="#"]').nth(next.idx).click({ timeout: 5_000 }).catch(() => {})
-    await page.waitForTimeout(150)
+  const EXPANDERS = 'button[aria-expanded="false"], [aria-label="Expand submenu"], a[href="#"]'
+  const expandAll = async (zone) => {
     await harvest()
+    for (let i = 0; i < maxClicks; i += 1) {
+      // Collapsed section buttons, "Expand submenu" chevrons, and section rows linking to "#".
+      const candidates = await nav.locator(EXPANDERS).evaluateAll((els) =>
+        els.map((el, idx) => ({ idx, key: `${el.tagName}:${(el.closest('a,button')?.innerText || el.innerText || '').trim()}` })))
+      const next = candidates.find((c) => !clicked.has(`${zone}|${c.key}`))
+      if (!next) break
+      clicked.add(`${zone}|${next.key}`)
+      await nav.locator(EXPANDERS).nth(next.idx).click({ timeout: 5_000 }).catch(() => {})
+      await page.waitForTimeout(150)
+      await harvest()
+    }
+  }
+
+  await expandAll('start')
+  // Zone tabs (v982: My Work / Delivery / Organisation) each swap the whole menu, and may navigate to the zone's
+  // landing page: open every zone and read it too.
+  const zoneNames = await nav.locator('[role="tab"]').evaluateAll((els) => els.map((el) => el.innerText.trim()).filter(Boolean))
+  for (const zone of zoneNames) {
+    await nav.locator('[role="tab"]').filter({ hasText: zone }).first().click({ timeout: 5_000 }).catch(() => {})
+    await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {})
+    await nav.locator('a[href]:not([href="#"])').first().waitFor({ state: 'attached', timeout: 15_000 }).catch(() => {})
+    await expandAll(zone)
+  }
+  return [...links.values()]
+}
+
+/** In-app page links in the page header (the Simulator's main navigation: Scenarios, My Simulations, …). */
+export async function collectHeaderLinks(page) {
+  const origin = new URL(page.url()).origin
+  const rows = await page.locator('header a[href]').evaluateAll((els) => els.map((a) => ({ href: a.getAttribute('href'), text: a.innerText })))
+  const links = new Map()
+  for (const r of rows) {
+    if (!isCrawlable(r.href, origin)) continue
+    const key = pageKey(r.href, origin)
+    if (!links.has(key)) links.set(key, { label: cleanLabel(r.text), path: key, href: new URL(r.href, origin).toString() })
   }
   return [...links.values()]
 }

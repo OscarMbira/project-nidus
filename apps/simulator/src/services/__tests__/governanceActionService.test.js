@@ -12,7 +12,7 @@ import {
   GOVERNANCE_ACTION_TYPES,
   GOVERNANCE_ACTION_STATUSES,
 } from '../governanceActionService'
-import { simDb } from '@nidus/supabase'
+import { simDb, platformDb } from '@nidus/supabase'
 
 function makeActionsQueryBuilder(result) {
   const builder = {
@@ -77,6 +77,8 @@ const USERS = [
 describe('getGovernanceActions (simulator)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // People are a Platform table: their names come through platformDb (v1360 F29).
+    platformDb.from.mockImplementation(() => makeUsersQueryBuilder({ data: USERS, error: null }))
     simDb.from.mockImplementation((table) => {
       if (table === 'users') return makeUsersQueryBuilder({ data: USERS, error: null })
       return makeActionsQueryBuilder({ data: ROWS, error: null })

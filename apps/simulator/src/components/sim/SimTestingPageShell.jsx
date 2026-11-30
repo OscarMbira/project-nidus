@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { FlaskConical, ChevronLeft } from 'lucide-react'
-import { simDb } from '../../services/supabase/supabaseClient'
+import { simDb, platformDb } from '../../services/supabase/supabaseClient'
 import { getMyPracticeProjects } from '../../services/sim/practiceProjectService'
 import SearchableProjectSelect from '../testing/SearchableProjectSelect'
 
@@ -19,7 +19,7 @@ export default function SimTestingPageShell({ title, subtitle, children }) {
       data: { user },
     } = await simDb.auth.getUser()
     if (!user) return
-    const u = await simDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
+    const u = await platformDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
     if (!u.data?.id) return
     const res = await getMyPracticeProjects(u.data.id)
     if (res.success) setProjects(res.data || [])

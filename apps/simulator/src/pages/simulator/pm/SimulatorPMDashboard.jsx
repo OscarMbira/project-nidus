@@ -42,8 +42,8 @@ export default function SimulatorPMDashboard() {
       // scope as the existing risks/issues counts below — this dashboard has no project-selector
       // context of its own.
       const [risksRes, issuesRes, milestonesRes, pendingIssueActionsRes] = await Promise.all([
-        simDb.from('practice_risks').select('id', { count: 'exact', head: true }).eq('risk_status', 'open'),
-        simDb.from('practice_issues').select('id', { count: 'exact', head: true }).eq('issue_status', 'open'),
+        simDb.from('practice_risks').select('id', { count: 'exact', head: true }).not('status', 'in', '(closed,realized)'),
+        simDb.from('practice_issues').select('id', { count: 'exact', head: true }).not('status', 'in', '(resolved,closed,cancelled)'),
         simDb.from('milestones').select('status'),
         simDb.from('practice_issue_actions').select('id', { count: 'exact', head: true }).in('status', ['pending', 'in_progress']),
       ])

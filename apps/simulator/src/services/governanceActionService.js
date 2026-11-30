@@ -12,7 +12,7 @@
  * @see projectplan/v966_core_pm_menu_rationalisation_plan.md Phase 12
  */
 
-import { simDb } from '@nidus/supabase'
+import { simDb, platformDb } from '@nidus/supabase'
 
 const ACTION_TYPE_LABELS = {
   issue: 'Issue',
@@ -47,7 +47,7 @@ export function buildActionViewPath(row) {
 async function resolveUserNames(userIds) {
   const ids = [...new Set((userIds || []).filter(Boolean))]
   if (!ids.length) return {}
-  const { data, error } = await simDb.from('users').select('id, full_name, email').in('id', ids)
+  const { data, error } = await platformDb.from('users').select('id, full_name, email').in('id', ids)
   if (error || !data) return {}
   const map = {}
   for (const u of data) map[u.id] = u.full_name || u.email || null

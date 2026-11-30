@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Copy, Eye, Loader2, Search } from 'lucide-react'
 import toast from 'react-hot-toast'
-import { simDb } from '@nidus/supabase'
+import { simDb, platformDb } from '@nidus/supabase'
 import ViewToggle from '@nidus/ui/ViewToggle'
 import ExportListMenu from '@nidus/ui/ExportListMenu'
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
@@ -124,7 +124,7 @@ export default function TemplateLibraryPage() {
     try {
       const accountId = await getCurrentUserAccountId()
       if (accountId) {
-        const { data: acct } = await simDb
+        const { data: acct } = await platformDb
           .from('accounts')
           .select('default_methodology, allow_project_methodology_override')
           .eq('id', accountId)

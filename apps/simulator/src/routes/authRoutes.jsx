@@ -544,7 +544,6 @@ import {
   EmailVerificationStep,
   RegistrationReviewStep,
   WorkspaceSetupStep,
-  GettingStarted,
   OrganisationVerificationNotice,
   VerifyOrganisation,
   ProjectTypeSelection,
@@ -976,15 +975,6 @@ export function AuthRouteElements() {
                     <ThemeProvider>
                       <ProtectedRoute>
                         <WorkspaceSetupStep />
-                      </ProtectedRoute>
-                    </ThemeProvider>
-                  </Suspense>
-                } />
-                <Route path="platform/getting-started" element={
-                  <Suspense fallback={<LoadingFallback />}>
-                    <ThemeProvider>
-                      <ProtectedRoute>
-                        <GettingStarted />
                       </ProtectedRoute>
                     </ThemeProvider>
                   </Suspense>

@@ -14,6 +14,15 @@ export const ORGANISATION = {
   industry: null, // first industry offered (S1); case studies add their own
 }
 
+/** The Simulator learner's own workspace, created in the Simulator's registration wizard on their first sign-in (S2). */
+export const LEARNER_ORGANISATION = {
+  name: 'Example Learning Ltd',
+  type: 'Company',
+  country: 'United Kingdom',
+  contactPerson: 'Simulator Learner',
+  address: '2 Example Street, London, EC1A 1AB, United Kingdom',
+}
+
 /** role: organisation role given through a real invitation (null = founder or not in the organisation). */
 export const PERSONAS = {
   owner: { email: `e2e.owner@${TEST_DOMAIN}`, fullName: 'Account Owner', app: 'platform', role: null, founder: true },

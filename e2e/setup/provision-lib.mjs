@@ -170,6 +170,13 @@ export async function flagOrganisation(cfg, accountId) {
   return call(cfg, '/rest/v1/rpc/e2e_flag_test_organisation', { method: 'POST', body: { p_account_id: accountId, p_flag: true } })
 }
 
+/** The organisation a person owns, flagged as a test organisation (email suppression, SQL v1613); null if none. */
+export async function ensureFlaggedWorkspace(cfg, userId) {
+  const own = await findOwnedOrganisation(cfg, userId)
+  if (own && !own.is_e2e_test) await flagOrganisation(cfg, own.id)
+  return own
+}
+
 /** Delete the test organisation's project data (SQL v1613), in time-limited calls until done. */
 export async function resetOrganisation(cfg, accountId, { maxCalls = 120, log = () => {} } = {}) {
   let deleted = 0
@@ -333,7 +340,15 @@ export async function provision({ reset = true, log = console.log, personas = PE
   }
   const baselineProjectId = await ensureBaselineProject(cfg, { owner, people, accountId: organisation.id, log })
   log(`baseline project ready: ${BASELINE_PROJECT}`)
-  return writeState({ accountId: organisation.id, accountName: organisation.account_name, needsOnboarding: false, baselineProjectId, personas: strip(people) })
+  // Simulator users run their own workspace (created in the Simulator's wizard on first sign-in): flag it.
+  const workspaces = {}
+  for (const [key, persona] of Object.entries(personas)) {
+    if (persona.app !== 'simulator') continue
+    const own = await ensureFlaggedWorkspace(cfg, people[key].userId)
+    workspaces[key] = own?.id || null
+    log(own ? `${key} workspace: ${own.account_name} (flagged)` : `${key} has no workspace yet — the Simulator wizard must run (browser)`)
+  }
+  return writeState({ accountId: organisation.id, accountName: organisation.account_name, needsOnboarding: false, baselineProjectId, workspaces, personas: strip(people) })
 }
 
 const strip = (people) => Object.fromEntries(Object.entries(people).map(([k, { session, ...rest }]) => [k, rest]))

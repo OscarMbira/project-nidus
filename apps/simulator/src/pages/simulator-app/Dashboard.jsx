@@ -89,7 +89,7 @@ export default function SimulatorDashboard() {
           <Play className="h-6 w-6" />
           <div>
             <div className="font-semibold">Start Scenario</div>
-            <div className="text-sm text-purple-100">Begin a new simulation</div>
+            <div className="text-sm text-white">Begin a new simulation</div>
           </div>
         </button>
         <button
@@ -99,7 +99,7 @@ export default function SimulatorDashboard() {
           <Target className="h-6 w-6" />
           <div>
             <div className="font-semibold">Continue Simulation</div>
-            <div className="text-sm text-blue-100">Resume active scenarios</div>
+            <div className="text-sm text-white">Resume active scenarios</div>
           </div>
         </button>
         <button
@@ -109,7 +109,7 @@ export default function SimulatorDashboard() {
           <Trophy className="h-6 w-6" />
           <div>
             <div className="font-semibold">Leaderboard</div>
-            <div className="text-sm text-amber-100">View rankings</div>
+            <div className="text-sm text-white">View rankings</div>
           </div>
         </button>
       </div>

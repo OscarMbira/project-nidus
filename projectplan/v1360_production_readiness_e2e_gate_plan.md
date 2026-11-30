@@ -110,7 +110,9 @@ build. Owner actions: rotate the service key if any build made before the fix wa
       by cause. Owner: 60 pages.
 - [~] Roles: Account Owner / PMO Admin, Project Manager, Team Member (Platform) — baseline project created and
       authorised by provisioning after every reset (owner decision 2026-11-28; crawl again after PS-01 adds its
-      project). Simulator learner and Planner user: next.
+      project). Simulator learner: added 2026-11-30 (crawler role `learner`; signs in at `/simulator/login`; their own
+      workspace *Example Learning Ltd*, created once by `setup-provision` through the Simulator's registration wizard
+      and flagged as a test organisation). Planner user: next.
 - [ ] Admin crawler with the two-factor code generated from `E2E_ADMIN_TOTP_SECRET`.
 
 **Findings and fixes from the S2 runs (D9):**
@@ -173,6 +175,85 @@ build. Owner actions: rotate the service key if any build made before the fix wa
   looked up the risk register with .single(), so a project without a register gave HTTP 406 on Risk Register; now
   .maybeSingle() (both functions already handle "no register"). Not otherwise Firefox-specific. riskResponseService
   unit tests: 4 of 5 failed before this change too (pre-existing, unchanged).
+- F20 *defect, fixed (code):* the Simulator's registration wizard ended on `/platform/getting-started`, a route whose
+  page was never registered in the Simulator (undefined element → crash screen, React #130) — every new Simulator
+  workspace landed on a crash. v1349 then removed the page as unreachable (routes reach pages via `LP.*`, which the
+  checker does not follow). The old page's buttons all pointed at Platform routes, so it was not restored: the
+  wizard now opens `/simulator/dashboard`, the dead route is removed, and the Simulator welcome email links to the
+  Simulator dashboard. Not changed: the Simulator payment-success email still links `/platform/dashboard`.
+- F21 *defect, fixed (SQL v1621 run 2026-11-30, check passed; learner read of sim.simulation_runs now 200):* every read of `sim.simulation_runs` failed with 42P17
+  "infinite recursion detected in policy for relation collaborative_session_participants" (v743) — the Simulator
+  dashboard could not load anyone's runs (500). v1621 moves the membership checks into SECURITY DEFINER helpers
+  (row_security off) with the same intended access, and fixes two v743 comparisons (one always true, one against
+  the wrong id).
+- F22 *defect, fixed (code):* the Simulator login pages still showed the retired v51 SSO provider list, which reads
+  `public.sso_providers` (dropped; 404 / 42P01 on every visit). SSO is Platform + Planner only (v1356 D11): the SSO
+  block is removed from both Simulator login pages and the unused `SSOLoginButton` / `ssoService` deleted (rule 78).
+  Also: Simulator dashboard action buttons — subtitles on brand-coloured backgrounds now white (contrast).
+- Crawler: the sidebar reader now opens every zone tab (v982 My Work / Delivery / Organisation — each swaps the
+  menu) and, for the learner, adds the Simulator's header navigation. Learner pages found: 3 → 49. The Platform
+  roles also have zone tabs, so their earlier crawls covered only the zone their start page opened: re-crawl.
+- F23 *defect, fixed (SQL v1622 run 2026-11-30, check passed; memberships, milestones, learning paths now 200):* `sim.practice_project_memberships` (v389) reads itself in
+  its own rule — 42P17 on memberships and on every table whose rule reads it (`sim.milestones`: PM dashboard
+  milestone summary 500). v1622 keeps v389's access with SECURITY DEFINER helpers.
+- F24 *defect, fixed (SQL v1622 run 2026-11-30):* `sim.learning_paths` / `sim.learning_path_progress` (v734_02) were never
+  granted to signed-in users — Learning Path 403.
+- F25 *security, fix written (SQL v1623, owner to run):* v415 `practice_projects_pmo_admin_select` (and the programme /
+  portfolio equivalents) let any PMO admin read every practice project, programme and portfolio in the system — a
+  learner who founded their own workspace saw another user's 4 seed practice projects. Owner decision 2026-11-30:
+  a PMO admin sees only their own organisation's practice records. Practice records have no organisation column,
+  so v1623 scopes by the record owner: readable when the PMO admin and the owner share an organisation (owner or
+  accepted invitation, as v1618). Run 2026-11-30, check passed; the learner now sees no other user's practice records.
+- F27 *security, fixed (SQL v1624 run 2026-11-30; probe: owner / PM / member still pass, learner from another
+  organisation now refused):* v841 `public.auth_user_can_access_project` began with the
+  unscoped `is_pmo_admin_user()`, so a PMO admin of any organisation passed for every organisation's project
+  (confirmed: the learner, PMO admin of their own workspace, passed for the Platform baseline project). The function
+  backs the RLS of many project tables (65 SQL files). Owner decision 2026-11-30 (as F25): own organisation only.
+  v1624 swaps that branch for v1618's `auth_user_is_pmo_admin_of_project`. Follow-up: policies that call
+  `is_pmo_admin_user()` directly (≈ 53 SQL files) — v1624's second check lists the live ones. The files use it in
+  several ways (master templates under v632 / v804 / v842, organisation settings, RFP, custom fields, expense
+  approvals, helper functions), some already paired with an organisation check. Read-only audit
+  `SQL/v1625_pmo_admin_scope_audit_query.sql` lists every live policy and function with its organisation / project
+  columns, to fix the unscoped ones in batches. First run 2026-11-30: 484 rows — waiting for the CSV export.
+- F28 *security, fix written (SQL v1626, owner to run):* `public|sim.unified_approvals_v` and
+  `public|sim.unified_governance_actions_v` (v964a/b, v966z/aa) had no security_invoker, so they skipped the source
+  tables' RLS: a learner in no Platform organisation read 31 Platform approvals, 4 Platform governance actions and
+  5 Simulator approvals of other organisations. v1626 sets security_invoker = true (as v1274 / v1569); its second
+  check lists every other readable view still running with its owner's rights.
+  v1626 run 2026-11-30 (check 1 passed): the views now apply the source tables' rules — which exposed F30 and F31.
+- F30 *security, critical, preview written (SQL v1627, read-only):* every person who signs up and creates a workspace
+  is its PMO admin, and the unscoped PMO checks give them every organisation's rows. Probe 2026-11-30, learner (no
+  Platform organisation): 1,319 risks, 658 issues, 57 issue registers, 56 benefits review plans, 11 mandates,
+  33 mandate deliverables of other organisations. v1627 previews a mechanical rewrite of every live policy
+  (unscoped check → own project / own organisation helpers); v1628 will apply it after review. Separately, v162's
+  `policy_project_mandates_auth_select` (USING is_deleted = FALSE) lets anyone signed in read every mandate.
+  Review of the two audit CSVs (2026-11-30, `CSV Files/pmo_admin_scope_rewrite_preview.csv`,
+  `CSV Files/open_tenant_policies_audit.csv`):
+  - unscoped PMO checks: 461 rules on 224 tables — 350 rewritable mechanically (table has project / organisation
+    column); 111 need individual decisions (catalogues such as template categories, skill catalogue, integration
+    catalogue, notification templates; RFP attachments / line items; person-level tables; rules already limited
+    through a parent row's account check).
+  - open rules on organisation / project tables (after removing the 307 Planner-wall restrictive rules and rules
+    that call access helpers): ~60. Worst: `stakeholders_anon_select` (anonymous visitors read every stakeholder);
+    Simulator `pmo_legacy_document_templates`, `pmo_legacy_structured_lists`, `record_authorisers`,
+    `record_lifecycle_config`, `record_archive_config` — `FOR ALL … true` (anyone signed in can change any
+    organisation's rows); risks / issues / tasks / defects / change requests history and archive; stakeholder
+    tables; workstream plans; stage-gate reviews; portfolio / programme project links; strategic reports.
+  - role-only rules (v837, `user_has_pmo_role` / `user_has_pm_role`): 26 rules on mandates, briefs, benefits review
+    plans, and risk / quality / communication / configuration management strategies.
+- F31 *defect:* `sim.practice_change_requests` / `practice_change_approvals` (and the other v794 practice change
+  tables) were never granted to signed-in users (403) — Simulator change pages and approvals fail for everyone.
+- F29 *defect, fixed (code):* Simulator pages read Platform tables through the sim-schema client (404 on 21 pages):
+  `menu_items` (shared `getMenuLabel` now always uses platformDb), Signatory Requirements (`menu_items`,
+  `database_tables`, `roles`), Template Library (`accounts`), approvals / governance action people names (`users`),
+  testing pages and practice owner lookup (`users`). Tests updated.
+- Full learner crawl 2026-11-30 (49 pages, Chromium): besides F29, accessibility to fix next — selects without a
+  name (16 pages), links shown by colour only (12), green text contrast (4), plus one phone sideways scroll
+  (documentation getting-started). learning_paths 403 / milestones 500 in that run predate v1622.
+- F26 *defect, fixed (code):* the Simulator PMO and PM dashboards counted open risks / issues with columns that do
+  not exist (`risk_status`, `issue_status`; 400). Now `status` not closed / realised (risks) and not resolved /
+  closed / cancelled (issues). Also noted, not changed: the PMO dashboard shows a hard-coded "Practice Governance
+  Baselines 5" (rule 25.1 / 26) — needs a real source.
 - Watch: short bursts of 500 / statement timeouts (57014) right after the reset (project_memberships, projects,
   work_packages, milestones) — the same queries take 0.25–0.45 s when replayed.
 - Known, not mine: `aiInsightsService.test.js › getOrgInsightsEnabled` already failed before these changes.

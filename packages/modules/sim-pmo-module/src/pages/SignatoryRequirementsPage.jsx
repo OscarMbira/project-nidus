@@ -20,7 +20,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { simDb } from '@nidus/supabase'
+import { simDb, platformDb } from '@nidus/supabase'
 import { getCurrentUserAccountId, getCurrentUserInternalUserId } from '@nidus/shared/utils/accountResolution'
 import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import SearchableSelect from '@nidus/ui/SearchableSelect'
@@ -238,7 +238,7 @@ function SignatoryRequirementsPageBody() {
 
   useEffect(() => {
     let cancelled = false
-    simDb
+    platformDb
       .from('menu_items')
       .select('menu_label, menu_code')
       .eq('menu_code', 'sim_tpl_signatory_requirements')
@@ -253,7 +253,7 @@ function SignatoryRequirementsPageBody() {
   }, [])
 
   useEffect(() => {
-    simDb
+    platformDb
       .from('database_tables')
       .select('table_name, table_description')
       .in('table_name', DOCUMENT_TABLES)
@@ -274,7 +274,7 @@ function SignatoryRequirementsPageBody() {
 
   useEffect(() => {
     let cancelled = false
-    simDb
+    platformDb
       .from('roles')
       .select('role_name, role_display_name')
       .eq('is_deleted', false)

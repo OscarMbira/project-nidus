@@ -9,7 +9,6 @@ import { getPostLoginRoute } from '../../services/postLoginRouter'
 import { Mail, Lock, AlertCircle, Loader, LogIn } from 'lucide-react'
 
 // Lazy load heavy components to prevent blocking initial render
-const SSOLoginButton = lazy(() => import('../../components/security/SSOLoginButton'))
 const PlatformSelector = lazy(() => import('../../components/PlatformSelector'))
 const PlatformHeader = lazy(() => import('../../components/homepage/PlatformHeader'))
 const PlatformFooter = lazy(() => import('../../components/homepage/PlatformFooter'))
@@ -21,7 +20,6 @@ function PlatformLogin() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [ssoLoading, setSsoLoading] = useState(false)
   const [infoMessage, setInfoMessage] = useState(location.state?.message || null)
   const [showPlatformSelector, setShowPlatformSelector] = useState(false)
   const [userPlatforms, setUserPlatforms] = useState([])
@@ -126,58 +124,6 @@ function PlatformLogin() {
     }
   }
 
-  const handleSSOLoginStart = useCallback(() => {
-    setSsoLoading(true)
-    setError(null)
-  }, [])
-
-  const handleSSOLoginComplete = useCallback(async (error, data) => {
-    setSsoLoading(false)
-    
-    if (error) {
-      setError(error.message || 'SSO login failed')
-      return
-    }
-
-    if (data?.user) {
-      try {
-        // Check platform access
-        let platformAccessResult = await getUserPlatformAccess(data.user.id)
-        let hasPlatform = platformAccessResult.success && platformAccessResult.platforms && 
-                          platformAccessResult.platforms.some(p => p.platform === 'platform' && p.has_registered)
-        
-        // If no platform access found, try to recover/create it
-        if (!hasPlatform) {
-          try {
-            console.log('Platform access not found for SSO user, attempting to register...')
-            await registerForPlatform(data.user.id, PLATFORMS.PLATFORM)
-            
-            // Re-check platform access
-            platformAccessResult = await getUserPlatformAccess(data.user.id)
-            hasPlatform = platformAccessResult.success && platformAccessResult.platforms && 
-                          platformAccessResult.platforms.some(p => p.platform === 'platform' && p.has_registered)
-          } catch (recoveryError) {
-            console.error('Error recovering platform access for SSO:', recoveryError)
-          }
-        }
-        
-        // Verify user has Platform access after recovery attempts
-        if (!hasPlatform) {
-          setError('You do not have access to the Platform. Please register for Platform access first.')
-          return
-        }
-
-        // Get post-login route
-        const returnTo = new URLSearchParams(window.location.search).get('returnTo')
-        const routeResult = await getPostLoginRoute(data.user.id, returnTo)
-        navigate(routeResult.route, { replace: true })
-      } catch (err) {
-        console.error('Error after SSO login:', err)
-        setError('An error occurred after login')
-      }
-    }
-  }, [navigate])
-
   const handleClosePlatformSelector = useCallback(() => {
     setShowPlatformSelector(false)
   }, [])
@@ -217,37 +163,8 @@ function PlatformLogin() {
         </div>
 
         <div className="mt-8">
-          {/* SSO Login Options - Lazy loaded */}
-          <Suspense fallback={null}>
-            <SSOLoginButton 
-              onLoginStart={handleSSOLoginStart}
-              onLoginComplete={handleSSOLoginComplete}
-            />
-          </Suspense>
-
-          {ssoLoading && (
-            <div className="mt-4 flex items-center justify-center">
-              <Loader className="h-5 w-5 animate-spin text-blue-600" />
-              <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">
-                Redirecting to SSO provider...
-              </span>
-            </div>
-          )}
-
-          {/* Divider */}
-          <div className="mt-6 relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300 dark:border-gray-700"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400">
-                Or continue with email
-              </span>
-            </div>
-          </div>
-
           {/* Traditional Login Form */}
-          <form className="mt-6 space-y-6" onSubmit={handleLogin}>
+          <form className="space-y-6" onSubmit={handleLogin}>
             {infoMessage && (
               <div className="rounded-md bg-blue-50 dark:bg-blue-900/20 p-4">
                 <div className="flex">
