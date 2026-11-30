@@ -230,7 +230,7 @@ function EmailSenderProfilesBody() {
               <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Sender Profiles</h1>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                 Map project types to From Email and From Name. Provider credentials are configured in{' '}
-                <Link to="/platform/admin/email-settings" className="text-blue-700 dark:text-blue-400 hover:underline">
+                <Link to="/platform/admin/email-settings" className="text-blue-700 dark:text-blue-400 underline hover:no-underline">
                   Email Settings
                 </Link>
                 .

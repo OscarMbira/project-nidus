@@ -161,11 +161,18 @@ build. Owner actions: rotate the service key if any build made before the fix wa
   Product Description page (test added); v1619 lets the project's managers create / edit it (same rule as adding
   members), lets anyone on the project read it and its child tables, and limits admin access to the admin's own
   organisation. Check: scratchpad probe ppd-probe.mjs (PM creates + edits, Team Member reads, Team Member edit refused).
-- F18 *defects, fixed in code; SQL v1620 written:* left over from the v756b ID migration — createPPD sent no ppd_reference (NOT NULL,
+- F18 *defects, fixed (code + SQL v1620 run 2026-11-30):* left over from the v756b ID migration — createPPD sent no ppd_reference (NOT NULL,
   no default) so creating a product description failed for everyone; acceptance criteria called the dropped
   generate_criteria_reference() and hand-minted "AC-001". Both now insert '' and the Admin ID trigger assigns the
-  reference (rule 16.2). SQL v1620 (owner to run) fixes create_ppd_from_mandate() (v177), which called the dropped generate_ppd_reference(),
+  reference (rule 16.2). SQL v1620 (run 2026-11-30, check passed) fixes create_ppd_from_mandate() (v177), which called the dropped generate_ppd_reference(),
   so "create from mandate" failed at run time; the reference is now left blank for the Admin ID trigger.
+- F19 *Firefox crawl (owner, PM, member), 2026-11-30:* the database service was unreachable for part of the run
+  (503 / 521 / CORS errors / NS_ERROR_NET_RESET on every request, about 20 pages). The 500s on lessons_learned,
+  project_memberships, benefits and projects came at the same time; replayed as each role they all return within 0.6 s,
+  so they are not app defects. One real defect: getPendingResponses / getOverdueResponses (riskResponseService.js)
+  looked up the risk register with .single(), so a project without a register gave HTTP 406 on Risk Register; now
+  .maybeSingle() (both functions already handle "no register"). Not otherwise Firefox-specific. riskResponseService
+  unit tests: 4 of 5 failed before this change too (pre-existing, unchanged).
 - Watch: short bursts of 500 / statement timeouts (57014) right after the reset (project_memberships, projects,
   work_packages, milestones) — the same queries take 0.25–0.45 s when replayed.
 - Known, not mine: `aiInsightsService.test.js › getOrgInsightsEnabled` already failed before these changes.

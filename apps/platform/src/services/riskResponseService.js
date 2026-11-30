@@ -201,7 +201,7 @@ export async function getPendingResponses(projectId) {
       .select('id')
       .eq('project_id', projectId)
       .eq('is_deleted', false)
-      .single();
+      .maybeSingle();
 
     if (!register) {
       return { success: true, data: [] };
@@ -253,7 +253,7 @@ export async function getOverdueResponses(projectId) {
       .select('id')
       .eq('project_id', projectId)
       .eq('is_deleted', false)
-      .single();
+      .maybeSingle();
 
     if (!register) {
       return { success: true, data: [] };
