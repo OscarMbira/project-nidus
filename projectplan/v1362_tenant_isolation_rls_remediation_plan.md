@@ -311,7 +311,16 @@ grant access: `accounts_methodology_update_admin_only` (an admin anywhere could 
 only); plan approvals / distribution (→ plan on an accessible project, own approval / distribution kept); quality
 activity actions / records (→ review / inspection project accessible, own assigned / created kept). Not changed: rules
 comparing `user_roles.user_id = auth.uid()` (scenarios, stakeholder roles, PMO industry templates, audit trails, session
-logs, workflows) — never match (user_roles.user_id is the public.users id): broken, not open — follow-up. Remaining stage 4: project-less mandates / briefs (interim creator scope works),
+logs, workflows) — never match (user_roles.user_id is the public.users id): broken, not open — follow-up.
+**v1658 run 2026-11-30:** 16 rules changed. Probe: the outsider cannot see or update the test organisation's accounts
+row (0 rows); the owner updates their own (1 row, same value written back); plan approvals / distribution and quality
+actions / records 0 for the outsider; GDPR export registry readable by all (platform list, no personal data — now
+read-only for customers). **Stage 4c complete.** Pushed `b751963b`.
+**Follow-up written:** `SQL/v1659_tenant_isolation_dead_admin_rules_explicit.sql` — the never-matching admin-anywhere
+rules (sim scenarios / stakeholder roles, PMO industry templates + 6 children, audit trails, session logs, workflows)
+become explicit false (Admin app only, Q1) so a later id-type fix cannot open them; no change for users today.
+**v1659 run 2026-11-30:** all 19 rules changed.
+Remaining stage 4: project-less mandates / briefs (interim creator scope works),
 system_settings (per-organisation setting stored globally — needs code), quality activity records / actions, plan
 approvals / distribution, audit trails, session logs, workflows, GDPR registry, sim scenarios / stakeholder roles.
 Original description: creates the pure text
@@ -320,3 +329,48 @@ anywhere" EXISTS check only when it tests admin roles only and is not tied to a 
 blocks) and lists every rule's current / proposed text with action rewrite / partly / manual. (The earlier
 `CSV Files/inline_role_check_rules.csv` was overwritten with v1633's result; the preview recomputes from the live
 database.)
+
+### Stage 5 — write rules (insert / update / delete), 2026-11-30
+
+Earlier stages fixed read rules; write rules had not been audited.
+- **v1660 run:** Project Managers and PMO admins create projects in their own organisation (F32, owner decision).
+- **v1661 run:** dropped `projects_insert_authenticated` (anyone signed in could create a project in any organisation);
+  probe after: PM 201, Team Member 403, outsider 403. Audit → `CSV Files/open_write_rules_audit.csv`, 121 rules:
+  - **open** (`true`, `is_deleted = false`, "signed in"): ~70 rules on stakeholders, milestones, stage gates,
+    workstreams, business cases, portfolio / programme links, strategy tables, notifications, activity log,
+    invitations, subscriptions, resources, practice stakeholder tables, **user_roles**;
+  - **admin / permission held anywhere:** benefits approve, two mandate rules, Testing Centre permission (public
+    runs, sim cases / suites), template-copy insert (`is_pmo_admin_user()` inside), local registers ('pmo' /
+    'organisation' scope);
+  - **own row only** (`user_id = me`): drafts, Gantt settings, imports / exports, timesheets, messages — low risk,
+    but an insert can attach a row to another organisation's project;
+  - scoped helpers (billing, risk catalogue, delays, work authorisations, portfolio roles) — fine.
+- **v1662 (urgent, written):** `user_roles` insert `true` let an outsider give themselves a role on our project and
+  then read it (probe: 0 → 201 → 1 row; removed). New insert / update rule: project roles by a PMO admin of the
+  organisation or the project's manager / owner; organisation roles by a PMO admin for people in their
+  organisations, or self-assigned only when owning an organisation (account_owner / pmo_admin) or accepting an
+  invitation to that role (`auth_user_self_assignable_role_ids()`).
+- **Next:** staged preview / apply for the remaining open write rules (same pattern as v1643 / v1644).
+- **Found, to size next:** `auth_user_pmo_admin_account_ids()` uses `is_user_pmo_admin()` (admin role held
+  anywhere), so a PMO admin of one organisation who is a member of another is treated as admin of both. Needs a
+  read-only impact preview before any change (real admins could lose rights).
+- **v1662 run** → every user_roles write failed with "infinite recursion" (the rule read projects / users under
+  their own rules). **v1663 run:** rule rebuilt on row-rule-free helpers (`auth_user_managed_project_ids()`,
+  `auth_internal_user_id()`), and the old `user_roles_insert` / `user_roles_update` ("any role row about myself")
+  dropped. Probe: outsider self-grant 403; owner assigns a project role 201. Read probe still clean.
+- **v1664 / v1665 run:** 78 write rules on 37 tables staged and applied (0 failed). Probe: outsider insert into the
+  test project refused by the row rule on stakeholders, milestones, stage gates, workstreams, business cases,
+  strategic reports, alignment scores, activity log; PM passes the row rule on all of them (activity log only
+  without read-back — the app never inserts it from the browser).
+
+### Stage 6 — "PMO admin of an organisation" = admin of THAT organisation, 2026-11-30
+
+- **v1666 (read-only) run:** 7 (person, organisation) pairs treated as PMO admin; all have direct evidence
+  (owner or invited as admin) — none would lose rights.
+- **v1667 run:** `auth_user_pmo_admin_account_ids()` now counts an organisation only when the reader owns it, was
+  invited to it as admin, is admin on one of its projects, or was granted an organisation-level admin role by its
+  owner / an invited admin (before: every organisation the reader belonged to, once admin anywhere).
+  Checks after: admin organisations per persona unchanged (owner 1, pmo 1, pm 0, member 0, learner 1); project
+  create PM 201 / member 403 / outsider 403; user_roles outsider 403 / owner 201; read probe clean.
+- **Left:** sim.local_registers write rules (learner registers have no organisation); own-row update / delete rules
+  (low risk); project-less mandates / briefs organisation column (stage 4).

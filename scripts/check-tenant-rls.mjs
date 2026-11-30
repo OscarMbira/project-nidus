@@ -57,7 +57,10 @@ export function statements(sql) {
 const UNSCOPED_CALL = /\b(is_pmo_admin_user\s*\(|is_user_pmo_admin\s*\(|user_has_pmo_role\s*\(|user_has_pm_role\s*\()/i
 const INLINE_ROLE = /user_roles[\s\S]*role_name[\s\S]*(pmo_admin|pmo admin|system admin|system_admin|org_admin|super_admin)/i
 const SCOPED = /(auth_user_accessible_project_ids|auth_user_account_ids|auth_user_pmo_admin_project_ids|auth_user_pmo_admin_account_ids|auth_user_colleague_ids|auth_user_visible_practice_project_ids|auth_pmo_admin_practice_project_ids|_of_project\s*\(|_of_account\s*\(|belongs_to_account\s*\()/i
-const OPEN_USING = /\bUSING\s*\(\s*(true|\(?\s*is_deleted\s*=\s*false\s*\)?|\(?\s*auth\.role\(\)\s*=\s*'authenticated'(::text)?\s*\)?)\s*\)\s*(WITH\s+CHECK|$)/i
+const OPEN_EXPR = String.raw`(true|\(?\s*is_deleted\s*=\s*false\s*\)?|\(?\s*auth\.role\(\)\s*=\s*'authenticated'(::text)?\s*\)?|\(?\s*auth\.uid\(\)\s+IS\s+NOT\s+NULL\s*\)?)`
+const OPEN_USING = new RegExp(String.raw`\bUSING\s*\(\s*${OPEN_EXPR}\s*\)\s*(WITH\s+CHECK|$)`, 'i')
+// v1661: an insert / update check that only asks "is signed in" lets anyone write into any organisation
+const OPEN_CHECK = new RegExp(String.raw`\bWITH\s+CHECK\s*\(\s*${OPEN_EXPR}\s*\)\s*$`, 'i')
 
 /** Problems in one SQL file's text. */
 export function checkSql(sql, file = 'sql') {
@@ -71,7 +74,7 @@ export function checkSql(sql, file = 'sql') {
       const name = (/POLICY\s+("?[^"\s]+"?)/i.exec(s) || [])[1] || '?'
       if (UNSCOPED_CALL.test(s)) problems.push(`${file}: rule ${name} uses an unscoped admin / role check — use the organisation-scoped helpers`)
       else if (INLINE_ROLE.test(s) && !SCOPED.test(s)) problems.push(`${file}: rule ${name} tests an admin role held anywhere (inline user_roles lookup) — scope it to the row's project / organisation`)
-      if (/^CREATE\s+POLICY\b/i.test(s) && OPEN_USING.test(s) && !allowed) problems.push(`${file}: rule ${name} never asks who the reader is — scope it, or mark a shared lookup with "-- tenant-rls: allow <reason>"`)
+      if (/^CREATE\s+POLICY\b/i.test(s) && (OPEN_USING.test(s) || OPEN_CHECK.test(s)) && !allowed) problems.push(`${file}: rule ${name} never asks who the reader is — scope it, or mark a shared lookup with "-- tenant-rls: allow <reason>"`)
     }
   }
   // Tables created without row-level security switched on in the same file.

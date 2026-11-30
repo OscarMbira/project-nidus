@@ -250,6 +250,16 @@ build. Owner actions: rotate the service key if any build made before the fix wa
 - Full learner crawl 2026-11-30 (49 pages, Chromium): besides F29, accessibility to fix next — selects without a
   name (16 pages), links shown by colour only (12), green text contrast (4), plus one phone sideways scroll
   (documentation getting-started). learning_paths 403 / milestones 500 in that run predate v1622.
+- **Insider crawl on the final v1362 rules (2026-11-30, Chromium; owner 62 pages, PM 163, member, learner 49):** no
+  permission-denied (401 / 403 / 42501) anywhere — tenant isolation took nobody's own data away; member passed. Left:
+  API schema-reload 503s while SQL ran, accessibility (mostly Simulator: unnamed selects 16 pages, colour-only links 12,
+  contrast), one phone sideways scroll. Empty-state crash on 15 list pages surfaced by isolation and fixed (v1362 plan).
+- F32 *defect, fixed (code + SQL v1660, owner decision 2026-11-30: PMs create projects):* the PM sidebar's "Create
+  Project" bounced the PM to their dashboard — the page sat in the organisation area (RoleScopeGate), required an
+  OWNED organisation, and `projects` only allowed inserts by the owner. Now: route `/pm/projects/create` (PM link
+  rewritten in `sidebarRouteUtils`, test added), organisation resolved by membership, a PM lands on their project
+  dashboard after saving, and SQL v1660 lets a PMO admin of the organisation or a member with the Project Manager role
+  create a project they own.
 - F26 *defect, fixed (code):* the Simulator PMO and PM dashboards counted open risks / issues with columns that do
   not exist (`risk_status`, `issue_status`; 400). Now `status` not closed / realised (risks) and not resolved /
   closed / cancelled (issues). Also noted, not changed: the PMO dashboard shows a hard-coded "Practice Governance

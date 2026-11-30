@@ -178,6 +178,11 @@ describe('sidebarRouteUtils', () => {
     ).toBe(true)
   })
 
+  it('resolveMenuRoutePathForLayout sends a PM to Create Project inside the PM area (v1362)', () => {
+    expect(resolveMenuRoutePathForLayout('/platform/projects/create', '/pm/dashboard', 'pm')).toBe('/pm/projects/create')
+    expect(resolveMenuRoutePathForLayout('/platform/projects/create', '/platform/projects', 'pmo')).toBe('/platform/projects/create')
+  })
+
   it('resolveMenuRoutePathForLayout rewrites PM dashboard links', () => {
     expect(
       resolveMenuRoutePathForLayout('/platform/dashboard', '/platform/projects', 'pm')

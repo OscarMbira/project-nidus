@@ -92,6 +92,8 @@ export function resolveMenuRoutePath(routePath, pathname, fallbackProjectId = nu
 const PM_LAYOUT_ROUTE_REWRITES = {
   '/platform/dashboard': '/pm/dashboard',
   '/platform/executive/dashboard': '/pm/dashboard',
+  // v1362 / owner decision 2026-11-30: a Project Manager creates projects inside the PM area.
+  '/platform/projects/create': '/pm/projects/create',
 }
 
 /**

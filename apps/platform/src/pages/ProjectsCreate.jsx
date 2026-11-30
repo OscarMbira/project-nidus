@@ -420,7 +420,9 @@ export default function ProjectsCreate() {
         // Old code: sequential isPmoAdmin(users→user_roles) then serial getOrganisationUsers
         // New code: org + user_roles in parallel — just 2 queries total
         const [orgResult, userRolesResult] = await Promise.all([
-          supabase.from('accounts').select('id, organisation_verified').eq('owner_user_id', internalUserId).maybeSingle(),
+          // v1362 / owner decision 2026-11-30: Project Managers create projects too — resolve the organisation
+          // by membership (owner, accepted invitation, project role), as saving already does, not by ownership.
+          getCurrentUserAccountId().then((id) => ({ data: id ? { id } : null })),
           supabase.from('user_roles').select('is_active, roles:role_id(role_name)').eq('user_id', internalUserId).eq('is_active', true),
         ])
 
@@ -946,7 +948,10 @@ export default function ProjectsCreate() {
 
       // Only navigate if not saving as draft
       if (!isDraft) {
-        navigate(`/app/projects/${project.id}`)
+        // A Project Manager works in the PM area; /app/projects/* is in the organisation area they cannot open.
+        navigate(isPmoAdmin
+          ? `/app/projects/${project.id}`
+          : `/pm/dashboard?projectId=${encodeURIComponent(project.project_code || project.id)}`)
       }
     } catch (error) {
       const errorMessage = error.message || error.details || 'Failed to create project. Please try again.'

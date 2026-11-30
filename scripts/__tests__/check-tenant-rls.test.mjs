@@ -34,6 +34,12 @@ test('open rules fail unless marked as a shared lookup', () => {
   assert.equal(checkSql('CREATE POLICY p ON public.t FOR SELECT USING (project_id IN (SELECT public.auth_user_accessible_project_ids()));').length, 0)
 })
 
+test('an insert rule that only asks "is signed in" fails (v1661)', () => {
+  assert.equal(checkSql('CREATE POLICY p ON public.projects FOR INSERT TO authenticated WITH CHECK (auth.uid() IS NOT NULL);').length, 1)
+  assert.equal(checkSql('CREATE POLICY p ON public.t FOR SELECT USING (auth.uid() IS NOT NULL);').length, 1)
+  assert.equal(checkSql('CREATE POLICY p ON public.t FOR INSERT WITH CHECK (account_id IN (SELECT public.auth_user_account_ids()));').length, 0)
+})
+
 test('new tables need row-level security switched on', () => {
   assert.equal(checkSql('CREATE TABLE IF NOT EXISTS public.widgets (id uuid);').length, 1)
   assert.equal(checkSql('CREATE TABLE public.widgets (id uuid); ALTER TABLE public.widgets ENABLE ROW LEVEL SECURITY;').length, 0)

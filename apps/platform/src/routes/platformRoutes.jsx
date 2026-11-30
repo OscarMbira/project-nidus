@@ -5663,6 +5663,9 @@ export function PlatformRouteElements() {
                 }>
                   {/* v982 Phase 5: framework-composed Project Manager Home — route unchanged */}
                   <Route path="pm/dashboard" element={<ProjectManagerHome />} />
+                  {/* v1362 / owner decision 2026-11-30: Project Managers create projects from the PM area
+                      (/platform/projects/create is in the organisation area, which a PM cannot open). */}
+                  <Route path="pm/projects/create" element={<ProjectsCreate />} />
                   <Route path="pm/team-members" element={<ProjectUsers />} />
                   <Route path="pm/invitation-tracker" element={<PMInvitationTracker />} />
                   <Route path="pm/invitation-tracker/view" element={<InvitationDetailPage />} />
