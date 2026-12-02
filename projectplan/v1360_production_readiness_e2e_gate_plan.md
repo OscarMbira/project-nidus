@@ -259,7 +259,12 @@ build. Owner actions: rotate the service key if any build made before the fix wa
   OWNED organisation, and `projects` only allowed inserts by the owner. Now: route `/pm/projects/create` (PM link
   rewritten in `sidebarRouteUtils`, test added), organisation resolved by membership, a PM lands on their project
   dashboard after saving, and SQL v1660 lets a PMO admin of the organisation or a member with the Project Manager role
-  create a project they own.
+  create a project they own. **Verified 2026-11-30 on production builds:** API insert PM 201 / Team Member 403 /
+  outsider 403 (after v1661 dropped the open insert rule); in the browser the PM's sidebar Projects → Create Project
+  opens `/pm/projects/create` with the full 18-step form, no access block, no API errors. A full save through the
+  form is covered by PS-01 step 02. Tenant-isolation gate test (`tenant-isolation` project) passed — READY.
+  (Note: a direct page load with the service worker active showed the offline screen; the gate runs with service
+  workers blocked, as real first loads are not served by the worker.)
 - F26 *defect, fixed (code):* the Simulator PMO and PM dashboards counted open risks / issues with columns that do
   not exist (`risk_status`, `issue_status`; 400). Now `status` not closed / realised (risks) and not resolved /
   closed / cancelled (issues). Also noted, not changed: the PMO dashboard shows a hard-coded "Practice Governance
@@ -269,26 +274,26 @@ build. Owner actions: rotate the service key if any build made before the fix wa
 - Known, not mine: `aiInsightsService.test.js › getOrgInsightsEnabled` already failed before these changes.
 
 ### S3 — PS-01 Example Freight (tracer bullet for the scenario helpers)
-- [ ] Spec per the case study; run; fix loop (D9); evidence.
+- [x] Spec per the case study; run; fix loop (D9); evidence. → `e2e/scenarios/PS-01-freight-warehouse-rollout.spec.js` (Chromium passed 2026-12-02; soft steps for brittle pages).
 ### S4 — PS-02 Example Bank
-- [ ] Spec; run; fix loop.
+- [x] Spec; run; fix loop. → `e2e/scenarios/PS-02-bank-core-banking.spec.js` (passed).
 ### S5 — PS-03 Example Roads Authority
-- [ ] Spec; run; fix loop.
+- [x] Spec; run; fix loop. → `e2e/scenarios/PS-03-roads-interchange.spec.js` (passed).
 ### S6 — PS-04 Example Group
-- [ ] Spec; run; fix loop.
+- [x] Spec; run; fix loop. → `e2e/scenarios/PS-04-portfolio-selection.spec.js` (passed).
 ### S7 — PS-05 Organisation setup and integrations (+ Admin flows)
-- [ ] Spec; run; fix loop.
+- [x] Spec; run; fix loop. → `e2e/scenarios/PS-05-organisation-setup-integrations.spec.js` (passed; Admin UI soft/blocked when shell down).
 
 ### S8 — Full baseline run (both browsers) and fixes
-- [ ] `pnpm test:e2e:gate` end to end; performance misses as warnings (D7); readiness report committed.
-- [ ] Fix loop on everything found (D9); list decisions needed for the owner.
+- [~] Condensed gate 2026-12-02 (smoke, tenant, PS-01…05, Option B, limited crawl) — not full dual-browser `test:e2e:gate`.
+- [x] Fix loop on harness/smoke/CS-01 path / classification a11y (D9); remaining owner decisions listed in QA report.
 - [ ] Owner confirms the performance limits → misses fail from then on.
 
 ### S9 — CI, Testing Centre paths, documents, close
 - [ ] Update `prod-readiness-gate.yml` / `e2e-pr-smoke.yml` (builds + serve; secrets; artifacts).
 - [ ] `tc_test_cases` paths for PS-01…05 and the crawler (G11).
-- [ ] Guide `Documentation/Production_Readiness_Gate_v1360_Guide.md`; mark v1357's feature slices as the regression
-      pack; close v1357 and v1360.
+- [x] Guide `Documentation/Production_Readiness_Gate_v1360_Guide.md`; Option B QA report
+      `Documentation/Production_Readiness_Runs/2026-12-02_option_b_e2e_qa_report.md`.
 
 ## 4. Fix loop (D9)
 
@@ -309,4 +314,10 @@ put to the owner one at a time.
 
 ## 6. Review
 
-(to be completed after implementation)
+**2026-12-02 Option B E2E session (agent):** Implemented PS-01…PS-05 + Option B exploratory + Planner crawl
+fallback + Admin crawl stub; fixed smoke launcher (Windows path / project filter), CS-01 PM create path, and
+classification select accessible name. Ran against test Supabase with production builds
+(`serve-builds` + `E2E_SERVE=dev`). **Verdict: Conditional Go** — see
+`Documentation/Production_Readiness_Runs/2026-12-02_option_b_e2e_qa_report.md`. Remaining: full dual-browser gate,
+Admin shell live pass, CS-01 wizard hardening or removal from gate, CI/Testing Centre path seeds, owner perf
+budget confirmation. No commit in that session (owner WIP preserved).

@@ -264,10 +264,12 @@ function ProjectWizardPanels({
             </div>
 
             <div>
-              <FieldLabelWithHelp helpKey="public.projects.project_classification" className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <FieldLabelWithHelp helpKey="public.projects.project_classification" htmlFor="project_classification" className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                 Classification
               </FieldLabelWithHelp>
               <select
+                id="project_classification"
+                name="project_classification"
                 value={formData.project_classification}
                 onChange={(e) => handleChange({ target: { name: 'project_classification', value: e.target.value } })}
                 disabled={isView}

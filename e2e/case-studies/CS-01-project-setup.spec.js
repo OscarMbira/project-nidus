@@ -11,7 +11,8 @@ import {
 import { setTheme, assertReadableThemeSurfaces } from '../helpers/theme.js'
 import { BUDGETS, assertWithinBudget } from '../fixtures/budgets.js'
 
-const createPath = optionalEnv('E2E_PROJECT_CREATE_PATH', '/platform/projects/create')
+// PM storageState uses the project_manager persona — organisation-area /platform/projects/create is blocked (F32 / v1660).
+const createPath = optionalEnv('E2E_PROJECT_CREATE_PATH', '/pm/projects/create')
 
 test.describe('CS-01 Project setup & governance baseline', () => {
   test('create project validation, success modal, audit, theme', async ({ page, evidence }) => {
@@ -32,13 +33,14 @@ test.describe('CS-01 Project setup & governance baseline', () => {
     await expectValidationOrNoSuccess(page)
     await evidence.stepScreenshot('CS01-04-validation-empty')
 
+    // Re-open create after empty-save (wizard may have advanced or scrolled away from the name field).
+    await page.goto(createPath)
+    await expect(page.getByText(/project|create|new/i).first()).toBeVisible({ timeout: 30_000 })
+
     const name = `East Hub Rollout ${Date.now()}`
-    const nameField = page.locator('#project_name, #name, input[name="project_name"], input[name="name"]').first()
-    if (await nameField.count()) {
-      await nameField.fill(name)
-    } else {
-      await page.getByLabel(/project name|name/i).first().fill(name)
-    }
+    const nameField = page.locator('#project_name').or(page.locator('input[name="project_name"]')).first()
+    await expect(nameField).toBeVisible({ timeout: 15_000 })
+    await nameField.fill(name)
 
     const desc = page.locator('textarea').first()
     if (await desc.count()) {

@@ -86,13 +86,15 @@ export default defineConfig({
     {
       name: 'crawl-chromium',
       dependencies: ['setup-provision'],
-      testMatch: /crawler[\/]crawl.spec.js$/,
+      testMatch: /crawler[\/\\](crawl|admin-crawl)\.spec\.js$/,
+      timeout: 4 * 60 * 60_000,
       use: { ...devices['Desktop Chrome'], baseURL: platformUrl },
     },
     {
       name: 'crawl-firefox',
       dependencies: ['setup-provision'],
-      testMatch: /crawler[\/]crawl.spec.js$/,
+      testMatch: /crawler[\/\\](crawl|admin-crawl)\.spec\.js$/,
+      timeout: 4 * 60 * 60_000,
       use: { ...devices['Desktop Firefox'], baseURL: platformUrl },
     },
     // v1362 stage 5: a user of another organisation must read none of the test organisation's rows (API only).
@@ -128,7 +130,8 @@ export default defineConfig({
     {
       name: 'platform-chromium',
       dependencies: ['setup-platform'],
-      testMatch: /case-studies\/CS-0[1-4].*|smoke\/pr-smoke/,
+      // [\/] so Windows backslash paths still match (smoke was "No tests found" otherwise).
+      testMatch: /case-studies[\/\\]CS-0[1-4].*|smoke[\/\\]pr-smoke/,
       use: {
         ...devices['Desktop Chrome'],
         baseURL: platformUrl,
@@ -138,7 +141,7 @@ export default defineConfig({
     {
       name: 'platform-firefox',
       dependencies: ['setup-platform'],
-      testMatch: /case-studies\/CS-0[1-4].*|smoke\/pr-smoke/,
+      testMatch: /case-studies[\/\\]CS-0[1-4].*|smoke[\/\\]pr-smoke/,
       use: {
         ...devices['Desktop Firefox'],
         baseURL: platformUrl,
@@ -148,7 +151,7 @@ export default defineConfig({
     {
       name: 'platform-gate-chromium',
       dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
-      testMatch: /CS-05-parity-performance-gate|case-studies\/industry\//,
+      testMatch: /CS-05-parity-performance-gate|case-studies[\/\\]industry[\/\\]/,
       use: {
         ...devices['Desktop Chrome'],
         baseURL: platformUrl,
@@ -158,7 +161,29 @@ export default defineConfig({
     {
       name: 'platform-gate-firefox',
       dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
-      testMatch: /CS-05-parity-performance-gate|case-studies\/industry\//,
+      testMatch: /CS-05-parity-performance-gate|case-studies[\/\\]industry[\/\\]/,
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'scenarios-chromium',
+      dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
+      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b).*/,
+      timeout: 30 * 60_000,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'scenarios-firefox',
+      dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
+      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b).*/,
+      timeout: 30 * 60_000,
       use: {
         ...devices['Desktop Firefox'],
         baseURL: platformUrl,

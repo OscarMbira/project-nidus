@@ -21,10 +21,14 @@ let args = ['test', `--config=${path.join('e2e', 'playwright.config.js')}`]
 
 if (mode === 'smoke') {
   env.E2E_GATE_MODE = 'smoke'
+  // platform-chromium already depends on setup-platform / setup-provision. Passing
+  // setup-platform as an explicit project together with a smoke file path makes
+  // Playwright report "No tests found" (setup projects do not match that file).
+  // Use forward slashes: Playwright treats file args as regex, and Windows `\s`
+  // would be read as a whitespace class ("No tests found").
   args = args.concat([
-    '--project=setup-platform',
     '--project=platform-chromium',
-    path.join('e2e', 'smoke', 'pr-smoke.spec.js'),
+    'e2e/smoke/pr-smoke.spec.js',
   ])
 } else if (mode === 'gate') {
   env.E2E_GATE_MODE = 'full'
