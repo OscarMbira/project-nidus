@@ -1,6 +1,6 @@
 # Production readiness QA report — 2026-12-02 (Option B)
 
-**Verdict (updated 2026-12-05, §10): Conditional Go.** All SQL is run, and Option B and PS-01 to PS-04 are READY in Chromium. Still needed: refresh the Admin test account (PS-05, F50), confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
+**Verdict (updated 2026-12-05, §10): Conditional Go.** All SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). Still needed: a clean Admin crawl (F61 fixed, re-run pending), confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
 
 | | |
 |---|---|
@@ -124,7 +124,7 @@ Harness unit tests: **16/16 pass**. Owner Chromium crawl did pass once (~2.9h) a
 
 The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testing_Prompt.md`. The 12/12 "passed" scenario results in §2–§3 **overstated readiness**. The scenario specs used soft steps but never failed the test on them, so PS-01 had 7 failed steps and PS-05 had 2 while both were reported green (G1). Gaps G1–G6 and findings F33–F54 are listed in `projectplan/v1360_production_readiness_e2e_gate_plan.md` §S10.
 
-**Verdict (2026-12-05): Conditional Go.** The SQL is run and the P1 write refusals (F39, F47) are fixed: Option B and PS-01 to PS-04 are READY. Go needs the Admin test account (F50), the performance limits (G5) and one green full gate (G6). *Earlier verdict (2026-12-04): No-Go for production until the owner actions below were done, then Conditional Go subject to one green full gate (G6).* There is no tenant-isolation leak and no confirmed data loss. On 2026-12-04, P1 defects stopped a Project Manager or team member of a **new** organisation from logging defects, risks (empty Author / Owner lists), change requests and lessons (F39), and from saving a schedule baseline (F47). These are now fixed (SQL v1674 / v1675).
+**Verdict (2026-12-05): Conditional Go.** The SQL is run and the P1 write refusals (F39, F47) are fixed: Option B and PS-01 to PS-05 are READY. Go needs a clean Admin crawl (F61), the performance limits (G5) and one green full gate (G6). *Earlier verdict (2026-12-04): No-Go for production until the owner actions below were done, then Conditional Go subject to one green full gate (G6).* There is no tenant-isolation leak and no confirmed data loss. On 2026-12-04, P1 defects stopped a Project Manager or team member of a **new** organisation from logging defects, risks (empty Author / Owner lists), change requests and lessons (F39), and from saving a schedule baseline (F47). These are now fixed (SQL v1674 / v1675).
 
 ### 10.1 What changed in the harness
 
@@ -170,14 +170,15 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | PS-03 roads interchange | **READY** | — |
 | PS-04 portfolio | **READY** (after v1676) | PMO admin and portfolio manager each create a portfolio; the portfolio manager can edit theirs |
 | PS-02 core banking | **READY** (after v1674) | — |
-| PS-05 organisation setup | NOT READY — 1 problem | Admin sign-in refused (F50, test credentials) |
+| PS-05 organisation setup | **READY** — 11/11 steps, 0 problems (2026-12-05) | Admin sign-in with two-factor passes with the new test account (F50 closed). Warnings: 2 unlabelled number inputs on Manage Roles (F48 class), load times (G5) |
+| Admin crawl (System Admin) | NOT READY — stopped at sign-in | The Admin sign-in page asked `admin.field_help` for help before anyone was signed in and got 401 five times (F61). Fixed in Admin; re-run pending. Also: low colour contrast on 8 small grey texts on the sign-in page (advisory) |
 | PS-01 freight rollout | **READY** — 28/28 steps, 0 problems (2026-12-05, after v1674 / v1675 / v1677 and F58 / F60) | 43 warnings: load-time and layout-shift limits (G5), unlabelled charter fields (`version_number`, `author_id`, F48 class) and the slow `unified_governance_actions_v` request (F45) |
 | G4 robustness | 7/10 pass | 500s from `unified_governance_actions_v` (F45 timeout) and `lessons_learned` HEAD during the session / access / server-error tests |
 
 ### 10.5 Owner actions
 
 1. ~~Run SQL v1668, v1673–v1677~~ — done (v1676 / v1677 checked 2026-12-05: the portfolio manager creates and edits a portfolio; the finance user's project sidebar lists Clients, Rate cards, Tax codes, Client invoices, Revenue and margin).
-2. Refresh the `E2E_ADMIN_*` test account (F50).
+2. ~~Refresh the `E2E_ADMIN_*` test account (F50)~~ — done 2026-12-05: the configured email had no account at all; a System Admin test user was invited, set up with two-factor and activated.
 3. ~~Decide F34 and F40~~ — decided 2026-12-04: finance gets the project sidebar; portfolio managers create portfolios.
 4. Confirm the performance limits (G5).
 5. Then run the full dual-browser gate (`node e2e/run.mjs gate --skip-build`). A green run moves the verdict to **Go**.
