@@ -6,6 +6,7 @@
 import { platformDb } from '@nidus/supabase'
 import { resolveAccountIdFromOrganisationInvitation } from '../services/billingAccessService'
 import { clearSidebarCache } from './menuCacheUtils'
+import { getInternalUserIdForAuthUser, writeCachedInternalUserId } from './internalUserId'
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -40,8 +41,10 @@ export async function getCurrentUserInternalUserId() {
   // components' own effects firing within the same tick, that's the same query fired
   // many times over. Collapsing concurrent callers onto one shared request is exactly
   // the pattern userProfileService.js's getAuthSessionUserId() already uses for the
-  // identical reason. Deliberately NOT a persistent cache — no staleness risk, a call
-  // a moment later still does a fresh lookup.
+  // identical reason.
+  // v1360 F45: calls a moment apart repeated the lookup 15 times per sign-in, so a found id
+  // is also kept in sessionStorage per auth user (shared cache in ./internalUserId.js) (users.id never changes for a login; a
+  // not-yet-linked user is not cached, so linking later is still picked up).
   if (_internalUserIdInFlight) return _internalUserIdInFlight
 
   _internalUserIdInFlight = (async () => {
@@ -57,12 +60,9 @@ export async function getCurrentUserInternalUserId() {
     const user = session?.user
     if (!user) return null
 
-    const { data: userRow } = await platformDb
-      .from('users')
-      .select('id')
-      .eq('auth_user_id', user.id)
-      .maybeSingle()
-    if (userRow?.id) return userRow.id
+    // Shared per-login lookup (cache + one request for simultaneous callers, ./internalUserId.js).
+    const linkedId = await getInternalUserIdForAuthUser(user.id)
+    if (linkedId) return linkedId
 
     if (user.email) {
       const { data: byEmail } = await platformDb
@@ -70,7 +70,10 @@ export async function getCurrentUserInternalUserId() {
         .select('id')
         .eq('email', user.email)
         .maybeSingle()
-      if (byEmail?.id) return byEmail.id
+      if (byEmail?.id) {
+        writeCachedInternalUserId(user.id, byEmail.id)
+        return byEmail.id
+      }
     }
 
     return null
@@ -152,13 +155,25 @@ async function resolveAccountFromProjects(userRowId) {
  * @param {string|null} [internalUserId]
  * @returns {Promise<string|null>} accounts.id or null
  */
+// v1360 F45: about 8 components asked at once on sign-in, before the first answer was cached,
+// so each ran the whole waterfall. Callers asking at the same time now share one lookup.
+const _accountInFlight = new Map()
+
 export async function resolveAccountIdForAuthUser(authUserId, internalUserId = null) {
+  if (!authUserId) return null
+  const cached = readCachedAccountId(authUserId)
+  if (cached) return cached
+  const pending = _accountInFlight.get(authUserId)
+  if (pending) return pending
+  const lookup = resolveAccountIdUncached(authUserId, internalUserId).finally(() => {
+    _accountInFlight.delete(authUserId)
+  })
+  _accountInFlight.set(authUserId, lookup)
+  return lookup
+}
+
+async function resolveAccountIdUncached(authUserId, internalUserId) {
   try {
-    if (!authUserId) return null
-
-    const cached = readCachedAccountId(authUserId)
-    if (cached) return cached
-
     let userRowId = internalUserId
     if (!userRowId) {
       userRowId = await getCurrentUserInternalUserId()

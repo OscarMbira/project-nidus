@@ -6,6 +6,7 @@
  */
 
 import { platformDb } from './supabase/supabaseClient'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { getDashboardRouteByRole } from './roleRouter'
 import {
   resolveBillingAccess,
@@ -27,13 +28,8 @@ function persistMenuScopeForRoute(route) {
 
 async function getUserId(authUserId) {
   try {
-    const { data, error } = await platformDb
-      .from('users')
-      .select('id')
-      .eq('auth_user_id', authUserId)
-      .maybeSingle()
-
-    if (data?.id) return data.id
+    const linkedId = await getInternalUserIdForAuthUser(authUserId)
+    if (linkedId) return linkedId
 
     const { data: { user: authUser } } = await platformDb.auth.getUser()
     if (authUser?.email) {
@@ -45,7 +41,7 @@ async function getUserId(authUserId) {
       if (byEmail?.id) return byEmail.id
     }
 
-    console.error('Error fetching user ID:', error)
+    console.error('Error fetching user ID: no users row linked to this login')
     return null
   } catch (error) {
     console.error('Exception fetching user ID:', error)

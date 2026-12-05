@@ -4,6 +4,7 @@
  */
 
 import { platformDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from '../utils/internalUserId.js'
 import { getCurrentUserAccountId } from '../utils/accountResolution.js'
 import {
   REGIONAL_FORMAT_DEFAULTS,
@@ -15,8 +16,7 @@ async function currentUserRowId() {
   const { data: auth } = await platformDb.auth.getUser()
   const authId = auth?.user?.id
   if (!authId) return null
-  const { data } = await platformDb.from('users').select('id').eq('auth_user_id', authId).maybeSingle()
-  return data?.id || null
+  return getInternalUserIdForAuthUser(authId)
 }
 
 async function userHasPmoOrOwner(accountId) {

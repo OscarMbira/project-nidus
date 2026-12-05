@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { platformDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from '../utils/internalUserId'
 import { fetchUserRoleNamesForAuthUser } from '@nidus/shared/utils/menuLayoutUtils'
 
 /** Roles that keep full Capture/Edit/Retire/Restore rights on project documents (v849). */
@@ -56,8 +57,7 @@ export function useProjectDocumentAccess({ db = platformDb, projectId = null, sc
       const t = MEMBERSHIP_TABLES[schema] || MEMBERSHIP_TABLES.public
       let membershipUserId = authUser.id
       if (t.userIdMode === 'internal') {
-        const { data: userRow } = await platformDb.from('users').select('id').eq('auth_user_id', authUser.id).maybeSingle()
-        membershipUserId = userRow?.id || null
+        membershipUserId = (await getInternalUserIdForAuthUser(authUser.id)) || null
       }
       let isMember = false
       if (membershipUserId) {

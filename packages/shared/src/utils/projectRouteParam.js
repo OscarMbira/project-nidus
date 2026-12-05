@@ -82,6 +82,32 @@ export function platformIssuePath(projectKeyDecoded, issueKeyDecoded) {
   return `${platformProjectPath(pk, 'issues', encodeURIComponent(ik))}`;
 }
 
+// v1360 F45: every component using usePlatformProjectId resolved the same project again (8 of a PM
+// sign-in's 13 projects requests). Answers are kept briefly and simultaneous callers share one
+// request. Only found values are kept, and only for a minute (a project can be renamed or deleted).
+const PROJECT_KEY_TTL_MS = 60_000;
+const projectKeyMemo = new Map();
+
+function memoProjectKey(cacheKey, load) {
+  const hit = projectKeyMemo.get(cacheKey);
+  if (hit && (hit.pending || Date.now() - hit.at < PROJECT_KEY_TTL_MS)) return hit.pending || Promise.resolve(hit.value);
+  const pending = load().then((value) => {
+    if (value) projectKeyMemo.set(cacheKey, { value, at: Date.now() });
+    else projectKeyMemo.delete(cacheKey);
+    return value;
+  }, (err) => {
+    projectKeyMemo.delete(cacheKey);
+    throw err;
+  });
+  projectKeyMemo.set(cacheKey, { pending });
+  return pending;
+}
+
+/** Tests only: forget remembered project keys. */
+export function clearProjectKeyMemo() {
+  projectKeyMemo.clear();
+}
+
 /**
  * Resolve URL segment to projects.id (UUID).
  * @param {string} segment — decoded project code or uuid
@@ -90,6 +116,10 @@ export function platformIssuePath(projectKeyDecoded, issueKeyDecoded) {
 export async function resolveProjectIdFromRouteSegment(segment) {
   const key = String(segment || '').trim();
   if (!key) return null;
+  return memoProjectKey(`id:${key}`, () => lookupProjectIdFromRouteSegment(key));
+}
+
+async function lookupProjectIdFromRouteSegment(key) {
   // A UUID is only a project id when that project row exists. Record ids
   // (assumptions, risks, …) are also UUIDs and must not be treated as projects.
   if (looksLikeProjectUuid(key)) {
@@ -143,6 +173,10 @@ export async function resolveProjectRouteKeyFromId(idOrSegment) {
   const key = String(idOrSegment || '').trim();
   if (!key) return null;
   if (!looksLikeProjectUuid(key)) return key;
+  return memoProjectKey(`code:${key}`, () => lookupProjectRouteKeyFromId(key));
+}
+
+async function lookupProjectRouteKeyFromId(key) {
 
   const { data, error } = await platformDb
     .from('projects')

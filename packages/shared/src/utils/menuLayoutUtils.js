@@ -1,5 +1,6 @@
 import { resolvePmProfile } from '@nidus/config/methodologyMenuUtils'
 import { platformDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from './internalUserId'
 
 export const PMO_LAYOUT_ROLES = new Set([
   'pmo_admin',
@@ -381,14 +382,36 @@ export function menuStateKey(userId, layoutScope) {
  * Fetch this auth user's role names from the DB (users -> user_roles -> roles).
  * Single source of truth — useMenu.js forks call this instead of keeping a private copy.
  */
+// v1360 F45: the menu, role-scope guard and layout each asked for the same role names on sign-in.
+// Simultaneous callers share one lookup and a non-empty answer is kept for 30 s (an empty one is
+// not, so a role granted just now, e.g. to a new organisation owner, shows at once).
+const ROLE_NAMES_TTL_MS = 30_000
+const roleNamesMemo = new Map()
+
+/** Tests only: forget remembered role names. */
+export function clearRoleNamesMemo() {
+  roleNamesMemo.clear()
+}
+
 export async function fetchUserRoleNamesForAuthUser(authUser) {
   if (!authUser?.id) return []
-  const { data: userRow } = await platformDb
-    .from('users')
-    .select('id')
-    .eq('auth_user_id', authUser.id)
-    .maybeSingle()
-  if (!userRow?.id) return []
+  const hit = roleNamesMemo.get(authUser.id)
+  if (hit && (hit.pending || Date.now() - hit.at < ROLE_NAMES_TTL_MS)) return hit.pending || hit.value
+  const pending = lookupUserRoleNames(authUser).then((value) => {
+    if (value.length) roleNamesMemo.set(authUser.id, { value, at: Date.now() })
+    else roleNamesMemo.delete(authUser.id)
+    return value
+  }, (err) => {
+    roleNamesMemo.delete(authUser.id)
+    throw err
+  })
+  roleNamesMemo.set(authUser.id, { pending })
+  return pending
+}
+
+async function lookupUserRoleNames(authUser) {
+  const userRow = { id: await getInternalUserIdForAuthUser(authUser.id) }
+  if (!userRow.id) return []
 
   const { data: roleRows } = await platformDb
     .from('user_roles')

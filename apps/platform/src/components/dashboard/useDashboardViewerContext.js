@@ -16,6 +16,7 @@
  */
 import { useState, useEffect } from 'react'
 import { platformDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
 import { getUserSystemRoles } from '../../services/roleService'
 import { normalizeRoleName } from './dashboardWidgetContract'
@@ -71,7 +72,7 @@ export function useDashboardViewerContext(extra = {}) {
       let accountType = null
       let isAccountOwner = false
       if (accountId) {
-        const { data: userRow } = await platformDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
+        const userRow = { id: await getInternalUserIdForAuthUser(user.id) }
         const { data: account } = await platformDb
           .from('accounts')
           .select('account_type, owner_user_id')

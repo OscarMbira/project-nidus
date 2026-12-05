@@ -9,6 +9,7 @@
  */
 
 import { supabase } from './supabaseClient'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { unionProjectRoleRows } from '@nidus/shared/services/projectRoleRows.js'
 
 /**
@@ -360,11 +361,10 @@ export async function getUserProjectRoles(authUserId) {
   const run = (async () => {
     try {
       // Get internal user ID
-      const { data: user, error: userError } = await supabase
-        .from('users')
-        .select('id')
-        .eq('auth_user_id', authUserId)
-        .single()
+      // v1360 F45: shared per-login lookup instead of a users query per call.
+      const internalUserId = await getInternalUserIdForAuthUser(authUserId)
+      const user = internalUserId ? { id: internalUserId } : null
+      const userError = null
 
       if (userError || !user) {
         return { success: false, data: [], error: 'User not found' }
@@ -438,11 +438,10 @@ export async function getUserSystemRoles(authUserId) {
   const run = (async () => {
     try {
       // Get internal user ID
-      const { data: user, error: userError } = await supabase
-        .from('users')
-        .select('id')
-        .eq('auth_user_id', authUserId)
-        .single()
+      // v1360 F45: shared per-login lookup instead of a users query per call.
+      const internalUserId = await getInternalUserIdForAuthUser(authUserId)
+      const user = internalUserId ? { id: internalUserId } : null
+      const userError = null
 
       if (userError || !user) {
         return { success: false, data: [], error: 'User not found' }
@@ -477,8 +476,13 @@ export async function getUserSystemRoles(authUserId) {
         error: error.message || 'Failed to get user system roles'
       }
     }
-  })().finally(() => {
-    _systemRolesInFlight.delete(authUserId)
+  })().then((result) => {
+    // v1360 F45: keep a successful answer for 30 s so the sign-in's several callers (role router,
+    // header, dashboard) share it; a failure or an empty list (e.g. a new organisation owner whose
+    // role is about to be granted) is forgotten at once. The database rules still decide access.
+    if (result?.success && result.data?.length) setTimeout(() => _systemRolesInFlight.delete(authUserId), 30_000)
+    else _systemRolesInFlight.delete(authUserId)
+    return result
   })
 
   _systemRolesInFlight.set(authUserId, run)

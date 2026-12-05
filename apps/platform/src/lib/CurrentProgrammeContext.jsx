@@ -5,6 +5,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { getAuthenticatedUser } from '@nidus/shared/utils/authSession'
 import { platformDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 
 const STORAGE_KEY = 'nidus:currentProgrammeId'
 const CurrentProgrammeContext = createContext(null)
@@ -39,7 +40,7 @@ export function CurrentProgrammeProvider({ children }) {
         setLoading(false)
         return
       }
-      const { data: userRow } = await platformDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
+      const userRow = { id: await getInternalUserIdForAuthUser(user.id) }
       if (!userRow?.id) {
         setProgrammes([])
         setLoading(false)

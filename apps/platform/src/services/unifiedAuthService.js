@@ -7,6 +7,7 @@
  */
 
 import { appDb, supabase } from './supabase/supabaseClient'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { getPlatformAccess, canAccessPlatform, updatePlatformAccess } from './unifiedSubscriptionService'
 
 /**
@@ -35,11 +36,7 @@ export async function login(email, password) {
     }
 
     // Run platform access check and org check in parallel
-    const { data: userRow } = await appDb
-      .from('users')
-      .select('id')
-      .eq('auth_user_id', data.user.id)
-      .maybeSingle()
+    const userRow = { id: await getInternalUserIdForAuthUser(data.user.id) }
 
     const [platformsData, orgResult] = await Promise.all([
       getPlatformAccess(data.user.id),

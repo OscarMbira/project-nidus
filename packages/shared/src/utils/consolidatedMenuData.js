@@ -10,6 +10,7 @@
  * `menu_placement_version`, which changes the cache key.
  */
 import { platformDb, simDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from './internalUserId'
 import { buildConsolidatedMenu, resolvePlacementKey, COMPACT_PLACEMENT_KEYS } from '@nidus/config/consolidatedMenu'
 
 const BUNDLE_CACHE_PREFIX = 'nidus:menuPlacements:'
@@ -203,7 +204,7 @@ function orderIndustries(rows, dateKey) {
 /** The user's roles with project scope and custom-role "menu based on" (D25, D26). */
 export async function loadUserMenuRoles(authUserId) {
   if (!authUserId) return []
-  const { data: userRow } = await platformDb.from('users').select('id').eq('auth_user_id', authUserId).maybeSingle()
+  const userRow = { id: await getInternalUserIdForAuthUser(authUserId) }
   if (!userRow?.id) return []
   const { data: urRows, error } = await platformDb
     .from('user_roles')

@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useRef, createElement }
 import { useLocation } from 'react-router-dom'
 import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId'
 import { platformDb } from '../services/supabaseClient'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
 import {
   clearConsolidatedMenuSwitchCache,
@@ -520,11 +521,9 @@ export async function fetchMenuFromDB(user, { raw = false, pathname = '', layout
   // instead of sitting on the critical path (see fetchAllActiveMenuItemRows's comment).
   const allMenuItemsPromise = fetchAllActiveMenuItemRows()
 
-  let { data: userRow, error: userError } = await platformDb
-    .from('users')
-    .select('id')
-    .eq('auth_user_id', user.id)
-    .maybeSingle()
+  // v1360 F45: shared per-login lookup (the retry below after link_auth_account still queries fresh).
+  let userRow = { id: await getInternalUserIdForAuthUser(user.id) }
+  let userError = null
 
   if (userError || !userRow?.id) {
     // auth_user_id not linked yet (invited user) — attempt repair then retry once

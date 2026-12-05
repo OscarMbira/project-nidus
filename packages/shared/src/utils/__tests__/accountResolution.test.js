@@ -26,6 +26,8 @@ function chainable(result) {
   return obj
 }
 
+const USER_ROW = '7d1c2b3a-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+
 describe('accountResolution', () => {
   describe('isValidAccountId', () => {
     it('rejects null, undefined, empty, and literal "null"', () => {
@@ -43,14 +45,15 @@ describe('accountResolution', () => {
   describe('getCurrentUserInternalUserId', () => {
     beforeEach(() => {
       vi.clearAllMocks()
+      sessionStorage.clear()
       mockPlatformDb.auth.getSession.mockResolvedValue({
         data: { session: { user: { id: 'auth-1', email: 'pat@example.com' } } },
       })
-      mockPlatformDb.from.mockReturnValue(chainable({ data: { id: 'user-row-1' }, error: null }))
+      mockPlatformDb.from.mockReturnValue(chainable({ data: { id: USER_ROW }, error: null }))
     })
 
     it('resolves the internal user id', async () => {
-      expect(await getCurrentUserInternalUserId()).toBe('user-row-1')
+      expect(await getCurrentUserInternalUserId()).toBe(USER_ROW)
     })
 
     it('de-dupes concurrent calls into a single underlying users query — this function is', async () => {
@@ -62,18 +65,30 @@ describe('accountResolution', () => {
         getCurrentUserInternalUserId(),
         getCurrentUserInternalUserId(),
       ])
-      expect(a).toBe('user-row-1')
-      expect(b).toBe('user-row-1')
-      expect(c).toBe('user-row-1')
+      expect(a).toBe(USER_ROW)
+      expect(b).toBe(USER_ROW)
+      expect(c).toBe(USER_ROW)
       expect(mockPlatformDb.from).toHaveBeenCalledTimes(1)
     })
 
-    it('is not a persistent cache — a later call after the first resolves runs fresh', async () => {
+    it('v1360 F45: a later call reuses the id kept for this login (no second users query)', async () => {
+      await getCurrentUserInternalUserId()
       await getCurrentUserInternalUserId()
       expect(mockPlatformDb.from).toHaveBeenCalledTimes(1)
+      expect(sessionStorage.getItem('nidus:uid:auth-1')).toBe(USER_ROW)
+    })
 
+    it('v1360 F45: the kept id belongs to one login only — another login looks itself up', async () => {
+      await getCurrentUserInternalUserId()
+      mockPlatformDb.auth.getSession.mockResolvedValue({ data: { session: { user: { id: 'auth-2', email: 'sam@example.com' } } } })
       await getCurrentUserInternalUserId()
       expect(mockPlatformDb.from).toHaveBeenCalledTimes(2)
+    })
+
+    it('v1360 F45: a user with no linked row is not kept, so linking later is picked up', async () => {
+      mockPlatformDb.from.mockReturnValue(chainable({ data: null, error: null }))
+      expect(await getCurrentUserInternalUserId()).toBe(null)
+      expect(sessionStorage.getItem('nidus:uid:auth-1')).toBe(null)
     })
   })
 
@@ -101,6 +116,17 @@ describe('accountResolution', () => {
       // resolution still lands on the SAME account the pre-v995 waterfall would have found.
       expect(mockPlatformDb.from).toHaveBeenCalledWith('users')
       expect(mockPlatformDb.from).toHaveBeenCalledWith('accounts')
+    })
+
+    it('v1360 F45: callers asking at the same time share one lookup', async () => {
+      mockPlatformDb.from.mockImplementation((table) => {
+        if (table === 'users') return chainable({ data: { last_active_account_id: null }, error: null })
+        if (table === 'accounts') return chainable({ data: { id: '42a1c47a-c1bf-4ea3-a78c-cd278270458d' }, error: null })
+        throw new Error(`Unexpected table in this test: ${table}`)
+      })
+      const results = await Promise.all([1, 2, 3, 4].map(() => resolveAccountIdForAuthUser('auth-1', 'internal-user-1')))
+      expect(new Set(results)).toEqual(new Set(['42a1c47a-c1bf-4ea3-a78c-cd278270458d']))
+      expect(mockPlatformDb.from).toHaveBeenCalledTimes(2) // one users + one accounts query, not four of each
     })
 
     it('the session cache still wins first, exactly as before v995 (no extra query at all when cached)', async () => {

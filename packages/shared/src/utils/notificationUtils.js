@@ -4,6 +4,7 @@
  */
 
 import { supabase } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from './internalUserId'
 import { getAuthenticatedUser } from './authSession'
 
 /**
@@ -235,13 +236,10 @@ export async function getUnreadCount() {
     const { user } = await getAuthenticatedUser()
     if (!user) return 0
 
-    const { data: userRecord, error: userError } = await supabase
-      .from('users')
-      .select('id')
-      .eq('auth_user_id', user.id)
-      .maybeSingle()
+    const internalUserId = await getInternalUserIdForAuthUser(user.id)
+    const userRecord = internalUserId ? { id: internalUserId } : null
 
-    if (userError || !userRecord) {
+    if (!userRecord) {
       // User record not found, return 0 silently
       return 0
     }

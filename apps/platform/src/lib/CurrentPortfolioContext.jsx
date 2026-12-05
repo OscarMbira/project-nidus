@@ -9,6 +9,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { getAuthenticatedUser } from '@nidus/shared/utils/authSession'
 import { platformDb } from '@nidus/supabase'
+import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 
 const STORAGE_KEY = 'nidus:currentPortfolioId'
 const CurrentPortfolioContext = createContext(null)
@@ -43,7 +44,7 @@ export function CurrentPortfolioProvider({ children }) {
         setLoading(false)
         return
       }
-      const { data: userRow } = await platformDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
+      const userRow = { id: await getInternalUserIdForAuthUser(user.id) }
       if (!userRow?.id) {
         setPortfolios([])
         setLoading(false)
