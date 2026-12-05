@@ -31,3 +31,26 @@ test.describe('PR smoke', () => {
     evidence.assertNoPageErrors()
   })
 })
+
+// v1360 S10 G2: with the app's service worker active, a reload / deep link must load the app, not the offline page
+// (the worker's navigateFallback used to be offline.html, which answered every page load). No sign-in needed.
+test.describe('PWA reload with the service worker active', () => {
+  test.use({ serviceWorkers: 'allow' })
+
+  test('reload and deep link load the app, not the offline page', async ({ page }) => {
+    await page.goto(LOGIN_PATHS.platform)
+    // Wait until the worker controls this page (clientsClaim) — only then are page loads served by it.
+    const controlled = await page.waitForFunction(
+      () => 'serviceWorker' in navigator && navigator.serviceWorker.controller !== null,
+      null,
+      { timeout: 30_000 },
+    ).then(() => true).catch(() => false)
+    expect(controlled, 'the app service worker should take control of the page (PWA, rule 39)').toBe(true)
+
+    for (const target of [LOGIN_PATHS.platform, '/platform/dashboard']) {
+      await page.goto(target)
+      await expect(page.getByText(/You are offline/i)).toHaveCount(0, { timeout: 5_000 })
+      await expect(page.locator('#root > *').first(), `the app should render for ${target}`).toBeVisible({ timeout: 30_000 })
+    }
+  })
+})

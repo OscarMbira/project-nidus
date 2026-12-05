@@ -54,11 +54,21 @@ export async function getPracticeBusinessCaseById(caseId) {
   }
 }
 
+// Blank form fields arrive as ''. Dates and checked lists refuse '' (22007 / 23514), so send null
+// (v1360 F46, same as the Platform business case). case_reference stays '' so the Admin ID trigger fills it (rule 16.2).
+export function blankToNull(row) {
+  const out = { ...row }
+  for (const [key, value] of Object.entries(out)) {
+    if (value === '' && key !== 'case_reference') out[key] = null
+  }
+  return out
+}
+
 export async function createPracticeBusinessCase(projectId, caseData) {
   try {
     const userId = await getCurrentUserId()
     const insertData = {
-      ...caseData,
+      ...blankToNull(caseData),
       practice_project_id: projectId || null,
       user_id: userId,
       created_by: userId,
@@ -82,7 +92,7 @@ export async function updatePracticeBusinessCase(caseId, updates) {
     const userId = await getCurrentUserId()
     const { data, error } = await simDb
       .from('practice_business_cases')
-      .update({ ...updates, updated_by: userId, updated_at: new Date().toISOString() })
+      .update({ ...blankToNull(updates), updated_by: userId, updated_at: new Date().toISOString() })
       .eq('id', caseId)
       .select()
       .single()

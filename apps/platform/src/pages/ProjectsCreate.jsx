@@ -35,6 +35,7 @@ import { getOrgIndustryOptions } from '../services/organisationIndustryService.j
 import { replaceProjectIndustries } from '../services/projectIndustryService.js'
 import { listProjectAttributeOptions } from '@nidus/shared/services/projectAttributeOptionsService'
 import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
+import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 
 // Removed skeleton loader for faster initial render
 
@@ -123,6 +124,7 @@ const FIELD_TO_TAB = {
 
 export default function ProjectsCreate() {
   const navigate = useNavigate()
+  const { showSuccess, modal: successModal } = useSuccessModal()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const fromMandate = location.state?.fromMandate || null
@@ -949,16 +951,23 @@ export default function ProjectsCreate() {
       // Only navigate if not saving as draft
       if (!isDraft) {
         // A Project Manager works in the PM area; /app/projects/* is in the organisation area they cannot open.
-        navigate(isPmoAdmin
+        // Rule 16: confirm the save with the project's reference, then open the project.
+        const target = isPmoAdmin
           ? `/app/projects/${project.id}`
-          : `/pm/dashboard?projectId=${encodeURIComponent(project.project_code || project.id)}`)
+          : `/pm/dashboard?projectId=${encodeURIComponent(project.project_code || project.id)}`
+        showSuccess({
+          recordId: project.project_code || project.project_name,
+          operation: 'created',
+          message: `Project "${project.project_name}" was created.`,
+          onOk: () => navigate(target),
+        })
       }
     } catch (error) {
       const errorMessage = error.message || error.details || 'Failed to create project. Please try again.'
       setErrors({ submit: errorMessage })
       setLoading(false)
     }
-  }, [formData, validateForm, isPmoAdmin, navigate, fromMandate, selectedPortfolioId, selectedProgrammeId, applyFieldTemplateInheritance, createdProjectId])
+  }, [formData, validateForm, isPmoAdmin, navigate, showSuccess, fromMandate, selectedPortfolioId, selectedProgrammeId, applyFieldTemplateInheritance, createdProjectId])
 
   // Phase 3: Readiness validation handler
   const handleValidateReadiness = useCallback(async () => {
@@ -1437,6 +1446,7 @@ export default function ProjectsCreate() {
           </div>
         </div>
       </form>
+      {successModal}
     </div>
   )
 }

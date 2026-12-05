@@ -7,7 +7,7 @@ import { readableBackground } from '@nidus/shared/utils/colorContrast'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FolderKanban, Plus, Search } from 'lucide-react'
-import { simDb } from '../../services/supabase/supabaseClient'
+import { simDb, platformDb } from '../../services/supabase/supabaseClient'
 import { getMyPracticeProjects } from '../../services/sim/practiceProjectService'
 import ExportListMenu from '@nidus/ui/ExportListMenu'
 import { useViewMode } from '@nidus/shared/hooks/useViewMode'
@@ -170,7 +170,8 @@ export default function PracticeProjects() {
         navigate('/auth/login')
         return
       }
-      const { data: userRecord } = await simDb.from('users').select('id').eq('auth_user_id', user.id).single()
+      // users lives in public (not sim) — same pattern as useSimPracticeOwner
+      const { data: userRecord } = await platformDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
       if (userRecord) setUserId(userRecord.id)
     } catch (error) {
       console.error('Error loading user:', error)

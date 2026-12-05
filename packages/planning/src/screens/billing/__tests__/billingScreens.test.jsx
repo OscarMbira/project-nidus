@@ -34,6 +34,8 @@ vi.mock('@nidus/supabase', () => ({
   simDb: { from() { return this }, select() { return this }, eq() { return this }, then(resolve) { resolve({ data: [] }) } },
 }))
 vi.mock('@nidus/shared/hooks/useBranding', () => ({ useBranding: () => ({ branding: { app_display_name: 'Example Freight Ltd', primary_logo_url: null } }) }))
+// v1360 F38: the screen resolves ?projectId= (a project code, rule 16.1) to the project's id through this hook.
+vi.mock('../../../hooks/useSchedule.js', () => ({ useScheduleProjectId: () => ({ projectId: 'p1' }) }))
 vi.mock('@nidus/shared/hooks/useSuccessModal', () => ({ useSuccessModal: () => ({ showSuccess: vi.fn(), modal: null }) }))
 
 import { InvoicesScreen, InvoiceDetailScreen, RevenueScreen } from '../BillingScreens.jsx'
@@ -171,9 +173,11 @@ describe('billing screens', () => {
       { id: 'i1', invoice_reference: 'INV-001', status: 'issued', client_id: 'c1', clients: { name: 'Example Freight Ltd' }, due_date: '2099-01-01', gross_amount: 120 },
       { id: 'i2', invoice_reference: 'INV-002', status: 'draft', client_id: 'c1', clients: { name: 'Example Freight Ltd' }, gross_amount: 50 },
     ])
-    renderAt('/invoices?status=billed&projectId=p1', <InvoicesScreen />)
+    renderAt('/invoices?status=billed&projectId=PRJ-0001', <InvoicesScreen />)
     expect(await screen.findByText(/Showing billed \(issued, part paid and paid\) invoices/)).toBeTruthy()
+    // The code in the address is resolved to the id before the list is read (never queried as the project id).
     await waitFor(() => expect(api.listInvoices).toHaveBeenCalledWith('p1'))
+    expect(api.listInvoices).not.toHaveBeenCalledWith('PRJ-0001')
     fireEvent.click(screen.getByRole('button', { name: 'Show all' }))
     expect(screen.queryByText(/Showing billed/)).toBeNull()
   })

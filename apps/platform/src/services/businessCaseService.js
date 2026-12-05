@@ -113,13 +113,28 @@ export async function getBusinessCaseByReference(reference) {
 }
 
 /**
+ * Untouched fields arrive as '' — Postgres refuses '' for date columns (22007) and for checked lists such as
+ * overall_risk_rating (23514), so a business case with any field left blank could not be saved (v1360 F46).
+ * Send null for blank fields. The reference is set separately: '' so the Admin ID trigger fills it (rule 16.2).
+ */
+function blankToNull(row) {
+  const out = { ...row }
+  for (const [key, value] of Object.entries(out)) {
+    if (value === '' && key !== 'case_reference') out[key] = null
+  }
+  return out
+}
+
+/**
  * Create a new business case.
  */
 export async function createBusinessCase(caseData) {
   const userId = await getCurrentUserId()
 
   const payload = {
-    ...caseData,
+    ...blankToNull(caseData),
+    // Blank reference: the Admin ID Generation trigger fills it after insert (rule 16.2); the column is NOT NULL.
+    case_reference: caseData.case_reference || '',
     created_by: userId,
     updated_by: userId,
     document_status: 'draft',
@@ -158,7 +173,7 @@ export async function updateBusinessCase(caseId, updates) {
 
   const { data, error } = await platformDb
     .from('business_cases')
-    .update({ ...updates, updated_by: userId })
+    .update({ ...blankToNull(updates), updated_by: userId })
     .eq('id', caseId)
     .select()
     .single()

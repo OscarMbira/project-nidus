@@ -3,8 +3,9 @@
  * Multi-section form matching the Platform Business Case form.
  */
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import { ArrowLeft, ArrowRight, ChevronLeft } from 'lucide-react'
 import { createPracticeBusinessCase } from '../../services/sim/practiceBusinessCaseService'
 import DetailAuditTabList from '@nidus/ui/DetailAuditTabList'
@@ -59,6 +60,9 @@ export default function PracticeBusinessCaseCreate() {
   const projectId = searchParams.get('projectId')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const { showSuccess, modal: successModal } = useSuccessModal()
+  // A double-click fires two clicks before `disabled` re-renders; this stops the second save.
+  const savingRef = useRef(false)
   const [activeSection, setActiveSection] = useState(0)
   const [formTab, setFormTab] = useState('wizard')
   const [formData, setFormData] = useState(INITIAL_FORM)
@@ -78,11 +82,13 @@ export default function PracticeBusinessCaseCreate() {
   }
 
   const handleSubmit = async () => {
+    if (savingRef.current) return
     if (!formData.case_title.trim()) {
       setError('Case title is required.')
       setActiveSection(0)
       return
     }
+    savingRef.current = true
     setLoading(true)
     setError(null)
     try {
@@ -96,13 +102,19 @@ export default function PracticeBusinessCaseCreate() {
       }
       const result = await createPracticeBusinessCase(projectId || null, payload)
       if (result.success) {
-        navigate(`/simulator/practice-business-cases/${result.data.id}`)
+        showSuccess({
+          recordId: result.data.case_reference || result.data.case_title,
+          operation: 'created',
+          message: `Business case "${result.data.case_title || formData.case_title}" was created.`,
+          onOk: () => navigate(`/simulator/practice-business-cases/${result.data.id}`),
+        })
       } else {
         setError(result.error || 'Failed to create business case')
       }
     } catch (err) {
       setError(err.message || 'Unexpected error')
     } finally {
+      savingRef.current = false
       setLoading(false)
     }
   }
@@ -468,6 +480,7 @@ export default function PracticeBusinessCaseCreate() {
       </>
       )}
       </FieldHelpScope>
+      {successModal}
     </div>
   )
 }

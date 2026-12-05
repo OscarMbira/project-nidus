@@ -2,11 +2,21 @@
  * Admin crawler (v1360 S2 remaining) — sign in with TOTP and visit a bounded set of Admin sidebar pages.
  */
 import { test, expect } from '../fixtures/evidence.js'
-import { generateTotp } from '../helpers/totp.js'
+import { signInAdminApp } from '../helpers/signin.js'
 import { LIMITS } from '../helpers/vitals.js'
 
 const ADMIN_URL = process.env.E2E_ADMIN_URL || 'http://localhost:5175'
 const LIMIT = Number(process.env.E2E_CRAWL_LIMIT || 12)
+const CRASH = /Something went wrong|Page failed to load|Module unavailable|Unexpected Application Error/i
+
+/** Problems on an Admin page: crash screen, or sent back to sign-in (v1360 S10 G1 — the page must really load). */
+async function adminPageChecks(page) {
+  const found = []
+  const text = await page.locator('body').innerText().catch(() => '')
+  if (CRASH.test(text)) found.push(`Crash screen: "${(text.match(CRASH) || [''])[0]}"`)
+  if (/\/login\b/.test(new URL(page.url()).pathname)) found.push('Sent to the sign-in page (signed out or not allowed)')
+  return found
+}
 
 test.describe('Admin crawl', () => {
   test('sign in with TOTP and visit sidebar pages', async ({ page, evidence }) => {
@@ -17,17 +27,8 @@ test.describe('Admin crawl', () => {
     test.skip(!user || !password || !secret, 'Admin credentials not configured')
 
     await evidence.step('Admin sign-in', async () => {
-      await page.goto(`${ADMIN_URL}/login`)
-      await page.locator('#email, input[name="email"], input[type="email"]').first().fill(user)
-      await page.locator('#password, input[name="password"], input[type="password"]').first().fill(password)
-      await page.getByRole('button', { name: /Sign in|Log in|Continue/i }).first().click()
-      const totp = page.locator('#totp, input[name="totp"], input[name="code"], input[autocomplete="one-time-code"]').first()
-      if (await totp.count()) {
-        await totp.fill(generateTotp(secret))
-        await page.getByRole('button', { name: /Verify|Continue|Sign in|Submit/i }).first().click()
-      }
-      await expect(page).not.toHaveURL(/\/login/i, { timeout: 60_000 })
-    }, { soft: true, limitMs: LIMITS.navMs })
+      await signInAdminApp(page, { url: ADMIN_URL, user, password, secret })
+    }, { limitMs: LIMITS.navMs })
 
     const links = await page.locator('aside a[href], nav a[href]').evaluateAll((els) =>
       [...new Set(els.map((a) => a.getAttribute('href')).filter((h) => h && h.startsWith('/')))]
@@ -46,8 +47,11 @@ test.describe('Admin crawl', () => {
       await evidence.step(`Admin ${String(i + 1).padStart(3, '0')} ${link.path}`, async () => {
         await page.goto(`${ADMIN_URL}${link.href}`)
         await page.waitForLoadState('domcontentloaded')
-        await expect(page.locator('body')).toBeVisible()
-      }, { soft: true, a11y: 'advisory', limitMs: LIMITS.pageChangeMs })
+        await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
+      }, { soft: true, a11y: 'advisory', limitMs: LIMITS.pageChangeMs, check: () => adminPageChecks(page) })
     }
+
+    // v1360 S10 G1: every visited page must have loaded without a crash screen or a bounce to sign-in.
+    evidence.assertNoProblems()
   })
 })

@@ -4,11 +4,12 @@
  * Route: /pmo/initiation/business-case/create
  */
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { FileText, Save, ArrowLeft } from 'lucide-react'
 import { createBusinessCase } from '../../services/businessCaseService'
 import { useToastContext } from '@nidus/shared/context/ToastContext'
+import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import BusinessCaseForm from '../../components/businessCase/BusinessCaseForm'
 import { resolveInitiationBasePath } from '@nidus/shared/utils/initiationRouteUtils'
 import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId'
@@ -54,6 +55,9 @@ export default function BusinessCaseCreate() {
   const navigate = useNavigate()
   const location = useLocation()
   const toast = useToastContext()
+  const { showSuccess, modal: successModal } = useSuccessModal()
+  // A double-click fires two clicks before `disabled` re-renders; this stops the second save.
+  const savingRef = useRef(false)
   const { projectId: currentProjectId } = usePlatformProjectId()
 
   const basePath = resolveInitiationBasePath(location.pathname)
@@ -80,6 +84,7 @@ export default function BusinessCaseCreate() {
   }
 
   const handleSave = async () => {
+    if (savingRef.current) return
     const errs = validate()
     if (Object.keys(errs).length > 0) {
       setErrors(errs)
@@ -87,6 +92,7 @@ export default function BusinessCaseCreate() {
       return
     }
 
+    savingRef.current = true
     setSaving(true)
     try {
       const payload = {
@@ -110,12 +116,17 @@ export default function BusinessCaseCreate() {
       }
 
       const created = await createBusinessCase(payload)
-      toast.success(`Business Case ${created.case_reference} created successfully`)
-      navigate(`${basePath}/${created.id}/view`)
+      showSuccess({
+        recordId: created.case_reference || created.case_title,
+        operation: 'created',
+        message: `Business case "${created.case_title || form.case_title}" was created.`,
+        onOk: () => navigate(`${basePath}/${created.id}/view`),
+      })
     } catch (err) {
       console.error('Error creating business case:', err)
       toast.error(err.message || 'Failed to create business case')
     } finally {
+      savingRef.current = false
       setSaving(false)
     }
   }
@@ -174,6 +185,7 @@ export default function BusinessCaseCreate() {
           </button>
         </div>
       </div>
+      {successModal}
     </div>
   )
 }

@@ -290,8 +290,8 @@ build. Owner actions: rotate the service key if any build made before the fix wa
 - [ ] Owner confirms the performance limits → misses fail from then on.
 
 ### S9 — CI, Testing Centre paths, documents, close
-- [ ] Update `prod-readiness-gate.yml` / `e2e-pr-smoke.yml` (builds + serve; secrets; artifacts).
-- [ ] `tc_test_cases` paths for PS-01…05 and the crawler (G11).
+- [x] Update `prod-readiness-gate.yml` / `e2e-pr-smoke.yml` (builds + serve; secrets; artifacts) — S10.
+- [x] `tc_test_cases` paths for PS-01…05 and the crawler (G11) — SQL v1673 (owner runs).
 - [x] Guide `Documentation/Production_Readiness_Gate_v1360_Guide.md`; Option B QA report
       `Documentation/Production_Readiness_Runs/2026-12-02_option_b_e2e_qa_report.md`.
 
@@ -315,9 +315,86 @@ put to the owner one at a time.
 ## 6. Review
 
 **2026-12-02 Option B E2E session (agent):** Implemented PS-01…PS-05 + Option B exploratory + Planner crawl
-fallback + Admin crawl stub; fixed smoke launcher (Windows path / project filter), CS-01 PM create path, and
-classification select accessible name. Ran against test Supabase with production builds
-(`serve-builds` + `E2E_SERVE=dev`). **Verdict: Conditional Go** — see
-`Documentation/Production_Readiness_Runs/2026-12-02_option_b_e2e_qa_report.md`. Remaining: full dual-browser gate,
-Admin shell live pass, CS-01 wizard hardening or removal from gate, CI/Testing Centre path seeds, owner perf
-budget confirmation. No commit in that session (owner WIP preserved).
+fallback + Admin crawl (TOTP); fixed smoke launcher (Windows path / project filter), CS-01 PM create path, and
+classification select accessible name. Ran against test Supabase with `serve-builds` + `E2E_SERVE=dev`.
+
+**Full dual-browser gate completed** (`2026-12-02T12-05-23-890Z`, ~7.3 h, exit 1): **27 passed / 15 failed /
+8–9 skipped**. Green: Admin crawl ×2, planner crawl ×2, tenant isolation, CS-03/04/smoke ×2, Option B + PS-01…05
+×2 browsers. Failed: role crawls (`assertNoProblems` a11y debt), CS-01/02/05 ×2, `setup-planner` `#email`
+timeout. Industry CS skipped. Harness auto-verdict **NOT READY**; product Option B **Conditional Go**.
+
+See `Documentation/Production_Readiness_Runs/2026-12-02_option_b_e2e_qa_report.md` and
+`Documentation/Production_Readiness_Runs/2026-12-02_2026-12-02T12-05-23-890Z.md`. Remaining: crawl a11y triage,
+CS-01/02/05 harden or retire, planner auth flake, CI/Testing Centre path seeds, owner perf budget confirmation.
+E2E harness commit `e4f8e2c3` pushed earlier; further CS/config fixes uncommitted unless requested.
+
+### S10 — Gap audit and closure (2026-12-04, against `Documents/PMIS_End_to_End_Testing_Prompt.md`)
+
+Audit of the 2026-12-02 Option B work (`e4f8e2c3` + QA report) and the step records under `test-results/prod-gate`:
+
+| # | Gap | Severity |
+|---|---|---|
+| G1 | Scenario specs use `soft: true` steps but never call `evidence.assertNoProblems()`, so a failed step does not fail the test. Last full gate: PS-01 7/27 steps failed (charter export, schedule tasks ×3, create risk, create change, Simulator parity) and PS-05 2/10 (Admin TOTP, Planner sign-in) while both were reported "passed". | P1 test integrity |
+| G2 | PWA service worker `navigateFallback` = `offline.html` (`vite.base.config.js`) answers every page load with the offline page once the worker is active — reload / deep link shows "You are offline" while online (found 2026-11-30, still open). | P1 product |
+| G3 | Case studies define 85 steps; specs perform ~38, most as "page loads". Missing: PS-01 09–10, 12, 16, 17–24 actions; PS-02 03–14, 16; PS-03 02–15; PS-04 01–14; PS-05 04–11, 13, 16. | Coverage |
+| G4 | Prompt §3/§6/§7 checks with no test: two-session edit conflict, expired session, access revoked while a form is open, API error structure / no stack traces, audit records for privileged actions, keyboard-only journey, phone-width journey. | Coverage |
+| G5 | S9 not started (CI workflows, Testing Centre paths); performance limits not confirmed by the owner. | Open |
+| G6 | No full gate has finished green; the 2026-12-03 re-gate failed at provisioning (test database timeouts / schema cache). | Open |
+
+Batches: (1) G1 + G2 + fix the hidden failures; (2) G3 missing steps with persisted-data checks; (3) G4; (4) G5 docs / CI, full gate, QA report update.
+
+**Progress (2026-12-04):**
+- [x] G1 — every spec with soft steps ends with `evidence.assertNoProblems()`; Admin crawl sign-in is a hard step and
+      each page is checked for a crash screen / bounce to sign-in. Guarded by `e2e/__tests__/spec-rules.test.mjs`
+      (in `pnpm test:e2e:unit`): soft steps need `assertNoProblems()`; scenarios may not use `mustSee(body)`.
+- [x] G2 — `navigateFallback` is the app's own `index.html`; PR smoke test "PWA reload with the service worker active".
+- [x] G3 — `mustLoadPage(page, heading)` (no sign-in bounce, no crash / not-found / access-denied screen, the page's own
+      heading) replaces "the page has a body"; `expectSaved(table, query)` checks the database with the service key;
+      `fillRequiredFields`, `createRiskViaWizard` helpers. PS-01 rewritten on the real routes found by crawling the PM
+      sidebar (most old fallback URLs did not exist). PS-02…05 and Option B rewritten the same way (real routes and
+      headings; defect, portfolio, webhook, business-case rows checked in the database; webhook `http://` refused;
+      Admin / Planner noted, not failed, when not served in a smoke run and required in a full gate).
+      Re-test 2026-12-04: Option B and PS-03 READY; PS-02 / 04 / 05 one problem each (F39, F40, F50); PS-01's six
+      failing steps are all refused writes waiting on v1674 / v1675 (F39 / F47). QA report §10.
+- [x] G4 — `e2e/robustness/G4-robustness.spec.js` (project `robustness-chromium`): double-click Save creates one
+      record; two sessions editing one task (second save refused, first not overwritten, version on Audit tab); a
+      session that ends while a form is open; access removed while a form is open (restored afterwards); a server error
+      shown, not a crash; API error structure (code + message, no stack, refused writes 401/403, no token reads
+      nothing); keyboard-only sign-in and sidebar with visible focus; phone width (390 px) without sideways scrolling.
+- [x] G5 (CI / Testing Centre) — `e2e-pr-smoke.yml` and `prod-readiness-gate.yml` use service-key provisioning (no
+      per-user secrets), run the harness unit tests and spec rules first, one gate at a time; SQL
+      `v1673_tc_prod_readiness_scenario_paths.sql` (owner runs) adds PS-01…05, Option B, crawlers, tenant isolation
+      and robustness to the Testing Centre. Performance limits still await the owner.
+
+**New findings (2026-12-04):**
+
+| # | Finding | Severity | Status |
+|---|---|---|---|
+| F33 | Billing pages (Clients, Rate cards, Tax codes, Client invoices, Revenue and margin) are granted and placed for PM / PMO / finance but never reach any sidebar: they are parentless root rows and `reorganizeMenuRoots` dropped roots with no inferred category. | P1 | Fixed in `packages/config/src/pmoMenuHierarchyUtils.js` (+ unit test); Simulator inference always returns a category (not affected) |
+| F34 | The finance persona (`finance_billing`, no project) sees only Home, Ask Nidus and Calendar — none of its 17 granted finance pages. | P1 | Owner decision 2026-12-04: finance gets the **project** sidebar. SQL `v1677_finance_role_project_sidebar.sql` sets `roles.menu_layout_key = 'pm'` for Finance / Billing and adds a "Finance / Billing" project role template (Add Team Member). Finance users are added to the projects they bill; with a project open, Money & Resources shows the granted finance pages. Test: PS01-22b; setup puts the finance persona on the baseline project. **Owner runs v1677.** |
+| F35 | "My Work" zone sidebar links contain an unfilled route placeholder (`/platform/projects/:id/schedule/calendar`, `…/calendar/exceptions`). | P2 | Open |
+| F36 | Risk create and change request create open in-page forms on the register URL, not routed pages (rule 65, adopt when next amended). | P3 | Open |
+| F37 | Billing (Platform): `ownerScope` resolved the organisation with the wrong lookup, so billing screens saved / listed under the wrong owner. | P1 | Fixed in `packages/planning/src/services/billingData.js` |
+| F38 | Billing Invoices / Billing portal read `?projectId=PRJ-…` as a raw id (friendly code passed to queries). | P2 | Fixed — both screens use `useScheduleProjectId()` (rule 16.1); `billingScreens.test.jsx` |
+| F39 | ~60 tables and screens (defects, the risk form's Author / Owner lists, test cases / suites / runs / environments, lessons, daily logs, issue reports, plans, quality strategies, work packages …) still admit people only through the legacy `user_projects` table, which no screen writes. A PM or team member of a new organisation gets HTTP 403 (PS-02: PM cannot log a defect). | P1 | Fix written — `SQL/v1674_user_projects_sync_from_project_access.sql` keeps `user_projects` in step with the named PM, project roles and accepted memberships (+ back-fill). **Owner runs.** |
+| F40 | Portfolio managers are shown **Create Portfolio**, but the portfolios insert rule admits only the organisation's PMO admins (unchanged by v1362), so the save fails with a raw 403 message. | P2 | Owner decision 2026-12-04: portfolio managers may create portfolios. SQL `v1676_portfolio_managers_create_portfolios.sql`: insert rule admits PMO admins **or portfolio managers of that organisation** (new set helper `auth_user_portfolio_manager_account_ids()`, rule 81); update rule also admits the creator while still a portfolio manager there (the form leaves Owner / Manager blank). PS04-02b now creates and opens one. **Owner runs v1676.** |
+| F41 | Project create (Platform) and practice project create (Simulator) went straight to the dashboard with no success confirmation (rule 16). | P2 | Fixed — `useSuccessModal()` with the project reference, OK opens the project (both apps) |
+| F42 | Defect form labels were not linked to their inputs (screen readers announce an unnamed field; WCAG 1.3.1 / 4.1.2). | P2 | Fixed — `htmlFor` / `id` on every field of `DefectForm.jsx` (both apps) |
+| F43 | PMO persona: `/platform/pmo/dashboard` and `/platform/pmo/oversight/risk-register` render an empty main area (no heading, no message). | P2 | Open — PS-02 uses the PMO's `/platform/dashboard` |
+| F44 | Business case form (Platform): no field label is linked to its input (17 labels, `field()` gives no `id`) — same WCAG 1.3.1 / 4.1.2 gap as F42. | P2 | Open — the file has another session's uncommitted changes; fix with `htmlFor` / `id` when that work lands. Tests use the placeholder meanwhile. |
+| F45 | `unified_governance_actions_v` (PM dashboard "Upcoming actions") takes 5–8 s on every PM sign-in and hit a statement timeout (57014, HTTP 500) with two people signed in at once (OB-04). | P2 perf | Open — profile the view (likely a per-row access check or missing index) |
+| F46 | Business case create / edit (Platform) failed whenever Start or End date was left blank: the form sent `''` for a date column (Postgres 22007, HTTP 400). | P1 | Fixed — `businessCaseService.js` sends every blank field as null (dates 22007, then `overall_risk_rating` check 23514), keeping `case_reference` `''` for the Admin ID trigger; Simulator `practiceBusinessCaseService.js` the same (`target_*_date`). Unit tests both apps. |
+| F47 | `public.project_baselines` has only a read rule (v139): nobody can save a schedule baseline on Platform (HTTP 403). The Simulator twin has a full rule. | P1 | Fix written — `SQL/v1675_project_baselines_write_rules.sql` (insert / update for people on the project). **Owner runs.** |
+| F48 | Field labels not linked to inputs across many forms (`FieldLabelWithHelp` without `htmlFor`): confirmed on the change request (ChangeRequestForm) and lesson (LessonForm) forms, plus F42 / F44. Screen readers announce unnamed fields. | P2 a11y | Open — fix per form when next touched (`htmlFor` + `id`); scenario helper `inputByLabel` falls back to the field after the label meanwhile |
+| F49 | Simulator `pages/businessCase/*` import `../../services/businessCaseService`, which does not exist in the Simulator app. | P3 | Open — check whether these pages are rendered (rule 78) and delete or fix |
+| F50 | Gate configuration: the `E2E_ADMIN_*` account in `e2e/.env.local` is refused by the Admin app ("Invalid credentials"), so PS05-12 and the Admin crawl cannot sign in. | Config | Owner — refresh the Admin test user's password / TOTP secret |
+| F51 | Sidebar (consolidated menu): group headers ("Projects", "Project Setup" …) are links to `/pm/dashboard` with an "Expand submenu" `role=button` span inside the link — a nested control (WCAG 4.1.2); Enter on the header opens the dashboard instead of the group. | P3 a11y | Open |
+| F52 | Business case create (Platform and Simulator practice) gave no success confirmation (Platform: toast then straight to the record; Simulator: straight to the record) and a double-click could send two saves before `disabled` re-rendered. | P2 | Fixed — `useSuccessModal()` with the case reference, OK opens the case; a `useRef` guard stops a second save (both apps). Option B OB-03 now READY (one row). |
+| F53 | Portfolio create / update (Platform `PortfolioFormPage.jsx`) confirms with a toast passed through navigation state, not the success modal (rule 16). | P3 | Open — adopt `useSuccessModal()` when the portfolio save flow is next amended. |
+| F54 | Harness: second windows opened by a spec (`browser.newContext`) did not get the fixture's start-up script, so the "install this app" prompt covered Create / Save buttons after 3 s (PS04-02 and PS01-17 click timeouts). | Harness | Fixed — `e2e/helpers/window.js` `newWindow(browser, options)` used by every spec; the fixture uses the same `prepareWindow`. `withWindowShot` puts the window path and awaited locator on the report's first line. |
+| F55 | Time entry (Platform `TimesheetEntryForm.jsx`): success was a toast followed by an automatic redirect (rule 16). Opened without `?projectId=` (e.g. a direct link) the form refuses the save with "No project selected" and offers no project picker. | P2 / P3 | Success modal fixed (OK returns to the timesheet list; Simulator does not render this form). Project settings were looked up with the friendly code (HTTP 400) — now with the resolved UUID. A member's insert is refused (403) until v1674 (F39). Project picker open — add one when the form is next amended. |
+| F56 | The floating Feedback button (bottom-right) covers part of a form's bottom-right Save button at 1280 px (seen on Add New Lesson). | P3 UX | Fixed — `<main>` bottom padding `pb-24` at every width (was `pb-16 md:pb-0`) in both apps' `Layout.jsx`, so the last row scrolls clear of the widget (it blocked the Save Lesson click in PS01-23). |
+| F57 | Lesson form (`LessonForm.jsx`): Category and Scope options are hard-coded arrays (`CATEGORIES`, `SCOPES`) rather than reference data (rule 25.1); the Category select has no `required` attribute and, left blank, Save just returns to the Details tab with no message saying why. | P3 | Open — show the Category error and move the lists to reference data when the lesson form is next amended. |
+| F58 | Lesson create (`lessonService.createLesson`): after `create_lessons_log_for_project` it re-read the log with `.single()` instead of using the id the RPC returns; when the reader cannot see `lessons_logs` (read rule on `user_projects`, F39) this failed with HTTP 406 and the lesson was never saved. | P2 | Fixed — uses the RPC's id, `maybeSingle()` fallback, clear error (unit test `lessonService.test.js`). The read rule itself waits on v1674. |
+| F59 | Portfolio create / edit form (`PortfolioForm.jsx`): axe reports selects without an accessible name (`portfolio_status` and 4 others), 3 unlabelled inputs and an icon button with no name; Resource levelling has an unnamed select. Same class as F48. | P2 a11y | Open — `htmlFor` / `id` or `aria-label` when the form is next amended. |
+| F60 | Signed-in users saw "Connection timed out. Check your network and try again." in place of a page (PS01-03 Project Details, PS01-23 Lessons Log). `ProtectedRoute` (both apps) reused its last result for only 60 s, so any page opened a minute after the last check ran the full sign-in / organisation / access check chain blocking, and gave up at 15 s on a slow connection. A failed auth request ("Failed to fetch", `AuthRetryableFetchError`) was also treated as signed out and sent the user to sign-in. | P1 (slow networks) | Fixed (both apps) — last good result reused for 30 min while the check re-runs in the background, dropped on sign-out or user change; a network failure shows Retry (background checks keep the page). Unit test `apps/platform/src/components/__tests__/ProtectedRoute.test.jsx` (3 pass). |

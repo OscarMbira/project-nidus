@@ -106,7 +106,11 @@ export function createBaseViteConfig({
         workbox: {
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,webmanifest}'],
-          navigateFallback: `${pwaScope || '/'}offline.html`,
+          // Every page load inside the worker's scope is answered with this file, online or not, so it must be the
+          // app itself (cached), not offline.html — with offline.html every reload / deep link showed "You are
+          // offline" once the worker was active (v1360 S10 G2). Offline, the cached app loads and shows its own
+          // offline indicator.
+          navigateFallback: `${pwaScope || '/'}index.html`,
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: pwaRuntimeCaching(),
           importScripts: ['/push-notifications-sw.js'],

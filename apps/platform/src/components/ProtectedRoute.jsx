@@ -16,13 +16,30 @@ const AUTH_CHECK_TIMEOUT_MS = 15000
 // behind a spinner every time — only the first check in a while needs to be blocking. Later
 // mounts within AUTH_CACHE_TTL_MS reuse the last result instantly and revalidate silently in the
 // background, so a real logout/access change is still caught, just without a visible flash.
-const AUTH_CACHE_TTL_MS = 60000
+// v1360 PS01-03 / PS01-23: with a 60 s window, every page opened more than a minute after the last check
+// ran the whole check chain blocking, and on a slow connection a signed-in user saw "Connection timed out"
+// in place of the page. The last good result of this session is now reused for 30 minutes (the check
+// still runs in the background on every page), and it is dropped when the user signs out or changes.
+const AUTH_CACHE_TTL_MS = 30 * 60_000
 const authResultCache = new Map() // key: requiredPlatform || 'none' -> { authenticated, currentUser, redirectTo, showPlatformModal, timestamp }
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') { authResultCache.clear(); return }
+  const userId = session?.user?.id
+  for (const entry of authResultCache.values()) {
+    if (entry.currentUser?.id && entry.currentUser.id !== userId) { authResultCache.clear(); return }
+  }
+})
 
 function getCachedAuth(cacheKey) {
   const entry = authResultCache.get(cacheKey)
   if (!entry || Date.now() - entry.timestamp > AUTH_CACHE_TTL_MS) return null
   return entry
+}
+
+/** supabase-js reports a failed request ("Failed to fetch") as AuthRetryableFetchError / status 0. */
+function isNetworkAuthError(error) {
+  return Boolean(error) && (error.name === 'AuthRetryableFetchError' || error.status === 0)
 }
 
 function delay(ms) {
@@ -63,6 +80,8 @@ export default function ProtectedRoute({
         // Step 1: Auth check (must be first)
         const { data: { user }, error: authError } = await supabase.auth.getUser()
 
+        // A network failure is not a sign-out: show Retry (or keep the page, when checking in the background).
+        if (isNetworkAuthError(authError)) throw new Error('Auth check timeout')
         if (authError || !user) {
           setAuthenticated(false)
           setLoading(false)

@@ -4,6 +4,7 @@ import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Save, CheckCircle, Clock } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import { platformDb } from '@nidus/supabase'
 import { getTimesheetEntry, createTimesheetEntry, updateTimesheetEntry, computeHoursFromTimeRange } from '../../../services/timesheetService'
 import { getWorkCategories } from '../../../services/timesheetWorkCategoryService'
@@ -108,6 +109,7 @@ function TimesheetEntryFormBody() {
   const [searchParams] = useSearchParams()
   const projectId = searchParams.get('projectId')
   const navigate = useNavigate()
+  const { showSuccess, modal: successModal } = useSuccessModal()
   const isEdit = Boolean(id)
   const billableTouched = useRef(false)
 
@@ -133,12 +135,14 @@ function TimesheetEntryFormBody() {
   const [projectUuid, setProjectUuid] = useState(null)
   const [settings, setSettings] = useState(null)
 
+  // ?projectId= may be a friendly project_code (rule 16.1); project settings are keyed by the UUID, so wait for it.
   useEffect(() => {
+    if (projectId && !projectUuid) return
     getCurrentUserAccountId()
-      .then((accountId) => (accountId ? resolveTimesheetSettings(accountId, projectId) : null))
+      .then((accountId) => (accountId ? resolveTimesheetSettings(accountId, projectUuid) : null))
       .then((s) => s && setSettings(s))
       .catch(() => {})
-  }, [projectId])
+  }, [projectId, projectUuid])
 
   // Timesheet period picker — lets the user change which week this entry falls into without
   // typing an exact date, same Month/Week dropdown pair as WeeklyTimesheetGrid.jsx's page-level
@@ -309,15 +313,18 @@ function TimesheetEntryFormBody() {
       }
       if (record?.is_overtime) payload.overtime_type_code = form.overtime_type_code || null
 
-      if (isEdit) {
-        await updateTimesheetEntry(id, { ...payload, status: form.status })
-      } else {
-        await createTimesheetEntry(payload)
-      }
+      const row = isEdit
+        ? await updateTimesheetEntry(id, { ...payload, status: form.status })
+        : await createTimesheetEntry(payload)
 
       setSaved(true)
-      toast.success(isEdit ? 'Entry updated' : submitAfter ? 'Entry logged and submitted' : 'Entry saved as draft')
-      setTimeout(() => navigate(`/platform/timesheets?projectId=${projectId}`), 1000)
+      // Rule 16: blocking success confirmation; OK returns to the timesheet list.
+      showSuccess({
+        recordId: `${hrs} h on ${form.entry_date}`,
+        operation: isEdit ? 'updated' : 'created',
+        message: isEdit ? 'Time entry updated.' : submitAfter ? 'Time entry logged and submitted for approval.' : 'Time entry saved as a draft.',
+        onOk: () => navigate(`/platform/timesheets?projectId=${projectId || row?.project_id || ''}`),
+      })
     } catch (e) {
       toast.error(e?.message || 'Save failed')
     } finally {
@@ -533,6 +540,7 @@ function TimesheetEntryFormBody() {
           </div>
         )}
       </div>
+      {successModal}
     </div>
   )
 }

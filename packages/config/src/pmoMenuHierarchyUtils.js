@@ -537,7 +537,7 @@ function inferPlatformCategoryId(node = {}) {
     return 'pmo-cat-agile-lean'
   }
   if (
-    /\/platform\/reports|\/pm\/reports|\/financial|highlight report|exception report|analytics|dashboard builder|scheduled report|checkpoint report/.test(
+    /\/platform\/reports|\/pm\/reports|\/financial|\/billing\/|highlight report|exception report|analytics|dashboard builder|scheduled report|checkpoint report/.test(
       signal
     )
   ) {
@@ -883,7 +883,9 @@ function inferPmPlatformCategoryId(node = {}) {
   if (/plat_grp_pm_reporting|report library|report builder|analytics dashboard|custom metrics/.test(signal)) {
     return 'plat_grp_pm_reporting'
   }
-  if (/plat_grp_pm_financial|financial management|my expenses|expense approval|financial report/.test(signal)) {
+  // v1360 F33: the v1577 billing pages (Clients, Rate cards, Tax codes, Client invoices, Revenue and margin) are
+  // root rows with no parent; without a category they were dropped here and never reached the sidebar.
+  if (/plat_grp_pm_financial|financial management|my expenses|expense approval|financial report|^(plat|sim)_fin_(clients|rates|tax|invoices|revenue)\b|\/billing\//.test(signal)) {
     return 'plat_grp_pm_financial'
   }
   if (/plat_grp_pm_auth|pending my approval|submitted records|approval chain|authorisation/.test(signal)) {

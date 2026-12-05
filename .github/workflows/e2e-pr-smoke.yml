@@ -1,5 +1,11 @@
 name: E2E PR smoke
 
+# v1360 S9: on every pull request — the e2e harness unit tests and spec rules (no secrets needed), then, when the
+# test Supabase secrets are configured, the PR smoke against production builds (login, empty-save validation,
+# PWA reload with the service worker active).
+# Secrets: E2E_SUPABASE_URL, E2E_SUPABASE_SERVICE_ROLE_KEY, E2E_SUPABASE_ANON_KEY (the TEST project, never production).
+# Test users and passwords are created by the provisioning setup; no per-user secrets.
+
 on:
   pull_request:
     branches: [main, master, develop]
@@ -8,7 +14,15 @@ on:
 jobs:
   pr-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    env:
+      E2E_GATE_MODE: smoke
+      E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      E2E_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
+      E2E_SUPABASE_ANON_KEY: ${{ secrets.E2E_SUPABASE_ANON_KEY }}
+      # The apps are built against the same test project.
+      VITE_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.E2E_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -24,22 +38,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Harness unit tests and spec rules
+        run: pnpm test:e2e:unit
+
       - name: Install Playwright Chromium
+        if: env.E2E_SUPABASE_SERVICE_ROLE_KEY != ''
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run PR smoke
-        env:
-          E2E_GATE_MODE: smoke
-          E2E_PLATFORM_URL: ${{ vars.E2E_PLATFORM_URL }}
-          E2E_PLATFORM_USER: ${{ secrets.E2E_PLATFORM_USER }}
-          E2E_PLATFORM_PASSWORD: ${{ secrets.E2E_PLATFORM_PASSWORD }}
-        run: |
-          if [ -z "$E2E_PLATFORM_USER" ]; then
-            echo "E2E_PLATFORM_USER secret not configured — listing tests only."
-            pnpm test:e2e:list
-            exit 0
-          fi
-          pnpm test:e2e:smoke
+      - name: Run PR smoke (builds, provisions test users, serves builds)
+        if: env.E2E_SUPABASE_SERVICE_ROLE_KEY != ''
+        run: pnpm test:e2e:smoke
+
+      - name: Smoke skipped
+        if: env.E2E_SUPABASE_SERVICE_ROLE_KEY == ''
+        run: echo "E2E_SUPABASE_* secrets not configured — browser smoke skipped (unit tests and spec rules ran)."
 
       - uses: actions/upload-artifact@v4
         if: always()

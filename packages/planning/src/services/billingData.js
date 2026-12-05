@@ -42,8 +42,8 @@ export function createBillingData(isSim) {
     const authId = auth?.user?.id || null
     if (!authId) return { authId: null, ownerId: null }
     if (isSim) return { authId, ownerId: authId }
-    const { data } = await platformDb.from('users').select('account_id').eq('auth_user_id', authId).maybeSingle()
-    return { authId, ownerId: data?.account_id || null }
+    // v1360 F37: users has no account_id column (400 on every billing page) — use the shared, cached resolver.
+    return { authId, ownerId: (await getCurrentUserAccountId()) || null }
   }
 
   async function canIssue(accountId) {

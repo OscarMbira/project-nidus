@@ -25,7 +25,7 @@
     "test:e2e:list": "node e2e/run.mjs list",
     "test:runner": "node test-runner/runner.mjs",
     "test:runner:unit": "node --test test-runner/__tests__/result-parser.test.mjs",
-    "test:e2e:unit": "node --test e2e/__tests__/harness.test.mjs",
+    "test:e2e:unit": "node --test e2e/__tests__/harness.test.mjs e2e/__tests__/spec-rules.test.mjs",
     "e2e:serve": "node e2e/serve-builds.mjs",
     "lint": "turbo lint",
     "clean": "turbo clean",

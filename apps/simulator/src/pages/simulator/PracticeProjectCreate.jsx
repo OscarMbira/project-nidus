@@ -21,8 +21,10 @@ const PRACTICE_PROJECT_HELP_KEYS = [
 
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
+import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 export default function PracticeProjectCreate() {
   const navigate = useNavigate()
+  const { showSuccess, modal: successModal } = useSuccessModal()
   const [loading, setLoading] = useState(false)
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState({
@@ -102,7 +104,13 @@ export default function PracticeProjectCreate() {
             console.error('Failed to save practice project industries:', err)
           }
         }
-        navigate(`/simulator/practice-projects/${result.data.id}`)
+        // Rule 16: confirm the save with the project's reference, then open the project.
+        showSuccess({
+          recordId: result.data.project_code || result.data.project_name,
+          operation: 'created',
+          message: `Practice project "${result.data.project_name}" was created.`,
+          onOk: () => navigate(`/simulator/practice-projects/${result.data.id}`),
+        })
       } else {
         alert('Error creating project: ' + result.error)
       }
@@ -259,6 +267,7 @@ export default function PracticeProjectCreate() {
       </form>
       </FieldHelpScope>
       )}
+      {successModal}
     </div>
   )
 }

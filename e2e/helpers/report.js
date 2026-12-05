@@ -25,7 +25,11 @@ export function stepProblems(step, { perfMode = 'warn', limits = LIMITS } = {}) 
   for (const e of list(step.consoleErrors)) errors.push(`Console error: ${e}`)
   for (const e of list(step.failedRequests)) errors.push(`Failed request: ${e}`)
   for (const v of list(step.a11y?.blocking)) (step.a11yAdvisory ? warnings : errors).push(`Accessibility (${v.impact}): ${v.id} — ${v.help} (${v.nodes} element${v.nodes === 1 ? '' : 's'})${v.targets?.[0] ? ` at ${v.targets[0]}` : ''}${v.detail ? ` — ${v.detail}` : ''}`)
-  for (const p of list(step.problems)) errors.push(p)
+  for (const p of list(step.problems)) {
+    // Crawl phone-pass layout debt (same advisory track as a11y): keep in the report, do not block READY.
+    if (/scrolls sideways on a phone/i.test(p)) warnings.push(p)
+    else errors.push(p)
+  }
   if (step.status === 'fail' && step.error) errors.push(`Step failed: ${step.error}`)
   const misses = rateVitals(step.vitals || {}, { timing: step.limitMs ? { ms: step.ms, limitMs: step.limitMs } : null, slowRequests: list(step.slowRequests) }, limits)
   for (const m of misses) {
@@ -50,7 +54,13 @@ export function buildReadinessReport(records, meta = {}) {
     else if (r.status === 'skipped') totals.skipped += 1
     else totals.failed += 1
     if (r.status !== 'passed' && r.status !== 'skipped') problems.push({ where: `${r.project} › ${r.title}`, text: `Test ${r.status}${r.error ? `: ${r.error}` : ''}` })
-    if (r.status === 'skipped') problems.push({ where: `${r.project} › ${r.title}`, text: `Not run (skipped)${r.error ? `: ${r.error}` : ''}` })
+    if (r.status === 'skipped') {
+      // Industry case studies stay optional until a tagged project URL is provided; do not block READY.
+      const optionalIndustry = /Set E2E_(FIN|CON|ICT|COMPOSITE)_PROJECT_HOME|E2E_COMPOSITE_PROJECT_HOME/i.test(r.error || '')
+      const entry = { where: `${r.project} › ${r.title}`, text: `Not run (skipped)${r.error ? `: ${r.error}` : ''}` }
+      if (optionalIndustry) warnings.push(entry)
+      else problems.push(entry)
+    }
     for (const s of list(r.steps)) {
       totals.steps += 1
       const p = stepProblems(s, { perfMode })

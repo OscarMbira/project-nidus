@@ -127,9 +127,10 @@ function DefectFormBody({
 
   const field = (label, key, multiline = false) => (
     <div>
-      <FieldLabelWithHelp helpKey={`sim.defects.${key}`} className={labelClass}>{label}</FieldLabelWithHelp>
+      <FieldLabelWithHelp helpKey={`sim.defects.${key}`} className={labelClass} htmlFor={`defect-${key}`}>{label}</FieldLabelWithHelp>
       {multiline ? (
         <textarea
+          id={`defect-${key}`}
           value={form[key]}
           onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
           rows={4}
@@ -138,6 +139,7 @@ function DefectFormBody({
         />
       ) : (
         <input
+          id={`defect-${key}`}
           value={form[key]}
           onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
           disabled={disabled}

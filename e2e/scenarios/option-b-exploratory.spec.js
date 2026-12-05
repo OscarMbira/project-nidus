@@ -1,21 +1,28 @@
 /**
- * Option B exploratory passes — Save/Confirm sample, concurrent edit, bounded load.
- * Beyond the PS scenario scripts (PMIS_End_to_End_Testing_Prompt §3 / §5).
+ * Option B exploratory passes — Save/Confirm sample, two people at once, bounded load (PMIS prompt §3 / §5).
+ * Rewritten v1360 S10 G3: real routes and headings, and the double-click check counts rows in the database.
+ * Deeper robustness (edit conflict, expired session, access removed mid-form, server error) is in
+ * e2e/robustness/G4-robustness.spec.js.
  */
+import { newWindow } from '../helpers/window.js'
 import { test, expect } from '../fixtures/evidence.js'
 import { LIMITS } from '../helpers/vitals.js'
 import {
   signInPm,
   signInMember,
-  fillByHints,
-  clickSave,
-  expectEmptySaveRefused,
   mustSee,
+  mustClick,
+  mustLoadPage,
+  expectSaved,
+  saved,
   openDialog,
+  expectSuccessAndDismiss,
 } from './helpers.js'
 
+const RUN = Date.now().toString().slice(-6)
+
 test.describe('Option B exploratory', () => {
-  test('Save/Confirm sample + concurrent edit + bounded load', async ({ page, evidence, browser }) => {
+  test('Save/Confirm sample + two sessions + bounded load', async ({ page, evidence, browser }) => {
     test.setTimeout(20 * 60_000)
 
     await evidence.step('OB-01 PM sign in', async () => {
@@ -23,55 +30,58 @@ test.describe('Option B exploratory', () => {
       await mustSee(page.locator('aside[aria-label="Sidebar navigation"]'), 'sidebar')
     }, { limitMs: LIMITS.navMs })
 
-    // Save / Confirm: empty create project refused; double-click save does not open two success dialogs
-    await evidence.step('OB-02 empty save refused on create project', async () => {
+    await evidence.step('OB-02 empty project save refused', async () => {
       await page.goto('/pm/projects/create')
-      await mustSee(page.locator('#project_name, input[name="project_name"]').first(), 'project name', 30_000)
-      await expectEmptySaveRefused(page)
+      await mustLoadPage(page, /Create New Project/i, 'Create New Project')
+      await mustClick(page.getByRole('button', { name: /^Create Project$/ }), 'Create Project')
+      await expect(openDialog(page).filter({ hasText: /created/i })).toHaveCount(0)
+      await mustSee(page.getByText(/required|must|please/i).first(), 'a validation message')
     }, { a11y: 'advisory', soft: true })
 
-    await evidence.step('OB-03 double-click save does not duplicate success', async () => {
-      const name = `OB Concurrent ${Date.now().toString().slice(-6)}`
-      await fillByHints(page, ['#project_name', 'name=project_name', 'project name'], name)
-      const save = page.getByRole('button', { name: /^(Save|Create|Submit|Next)\b/i }).first()
-      if (await save.count()) {
-        await Promise.all([save.click(), save.click().catch(() => {})])
-        await page.waitForTimeout(1500)
-        const dialogs = openDialog(page).filter({ hasText: /created|updated|saved/i })
-        const n = await dialogs.count()
-        expect(n, 'at most one success dialog after double-click').toBeLessThanOrEqual(1)
-      }
-    }, { soft: true, a11y: 'advisory' })
+    await evidence.step('OB-03 double-click save creates one business case', async () => {
+      const title = `OB double click ${RUN}`
+      await page.goto('/pm/initiation/business-case')
+      await mustLoadPage(page, /^Business Cases$/, 'Business Cases')
+      await mustClick(page.locator('main').getByRole('button', { name: /New Business Case/i }).first(), 'New Business Case')
+      await mustLoadPage(page, /New Business Case/i, 'New Business Case')
+      await page.getByPlaceholder(/clear, concise title for this business case/i) /* F44: label not linked */.fill(title)
+      const create = page.getByRole('button', { name: /^Create Business Case$/ })
+      await create.dblclick()
+      await expectSuccessAndDismiss(page, { timeout: 30_000 })
+      await expectSaved('business_cases', `case_title=eq.${encodeURIComponent(title)}&select=id`, 'the business case')
+      await page.waitForTimeout(3_000)
+      const rows = await saved('business_cases', `case_title=eq.${encodeURIComponent(title)}&select=id`)
+      expect(rows, 'one business case after a double-click').toHaveLength(1)
+    }, { a11y: 'advisory', soft: true, limitMs: LIMITS.saveMs })
 
-    // Concurrent edit: PM and Member open the same baseline project dashboard
-    await evidence.step('OB-04 concurrent sessions both load project context', async () => {
-      await page.goto('/platform/dashboard')
-      const ctx = await browser.newContext({
+    await evidence.step('OB-04 PM and team member signed in at the same time', async () => {
+      const ctx = await newWindow(browser, {
         baseURL: process.env.E2E_PLATFORM_URL || 'http://localhost:5173',
         serviceWorkers: 'block',
       })
-      const mp = await ctx.newPage()
-      await signInMember(mp)
-      await mp.goto('/platform/dashboard')
-      await mustSee(mp.locator('body'), 'member dashboard')
-      await mustSee(page.locator('body'), 'pm dashboard still open')
-      await ctx.close()
+      try {
+        const mp = await ctx.newPage()
+        await signInMember(mp)
+        await mp.goto('/platform/dashboard')
+        await mustLoadPage(mp, /Dashboard/i, 'member dashboard')
+        await page.goto('/platform/dashboard')
+        await mustLoadPage(page, /Dashboard/i, 'PM dashboard')
+      } finally {
+        await ctx.close()
+      }
     }, { soft: true, a11y: 'advisory' })
 
-    // Bounded load: open schedule / list and capture timing via evidence limitMs
-    await evidence.step('OB-05 bounded load — schedule list', async () => {
-      const t0 = Date.now()
-      await page.goto('/platform/schedule')
-      await mustSee(page.locator('body'), 'schedule')
-      const ms = Date.now() - t0
-      test.info().annotations.push({ type: 'perf', description: `schedule open ${ms}ms` })
+    await evidence.step('OB-05 bounded load — task list', async () => {
+      await page.goto('/platform/schedule/activities')
+      await mustLoadPage(page, /^Tasks$/, 'Tasks')
     }, { limitMs: LIMITS.listMs, soft: true, a11y: 'advisory' })
 
     await evidence.step('OB-06 bounded load — risk register', async () => {
-      const t0 = Date.now()
-      await page.goto('/platform/risks/register')
-      await mustSee(page.locator('body'), 'risk register')
-      test.info().annotations.push({ type: 'perf', description: `risk register open ${Date.now() - t0}ms` })
+      await page.goto('/pm/controls/risk-register')
+      await mustLoadPage(page, /^Risk Register$/, 'Risk Register')
     }, { limitMs: LIMITS.listMs, soft: true, a11y: 'advisory' })
+
+    // v1360 S10 G1: soft steps let the scenario run to the end; any failed or blocking step fails the test here.
+    evidence.assertNoProblems()
   })
 })

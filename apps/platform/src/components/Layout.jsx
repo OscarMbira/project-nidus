@@ -135,7 +135,7 @@ const Layout = ({ children, scope: scopeProp = null }) => {
         <main
           id="main-content"
           tabIndex="-1"
-          className={`flex-1 min-w-0 pb-16 md:pb-0 ${!isAuthPage ? mainContentSidebarOffsetClass(collapsed) : ''} transition-[margin] duration-300 ease-in-out overflow-y-auto overflow-x-hidden h-full`}
+          className={`flex-1 min-w-0 pb-24 ${!isAuthPage ? mainContentSidebarOffsetClass(collapsed) : ''} transition-[margin] duration-300 ease-in-out overflow-y-auto overflow-x-hidden h-full`}
         >
           {isPm && <div className="md:hidden"><PMProjectSelector /></div>}
           {/* v1341 (D23): tabs between the pages of a shared menu slot */}

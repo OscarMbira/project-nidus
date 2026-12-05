@@ -92,6 +92,10 @@ test('buildReadinessReport: READY only when every test ran and passed with clean
   assert.equal(buildReadinessReport([ok]).verdict, 'READY')
   assert.equal(buildReadinessReport([]).verdict, 'NOT READY')
   assert.equal(buildReadinessReport([ok, { ...ok, title: 'PS-02', status: 'skipped', error: 'No credentials', steps: [] }]).verdict, 'NOT READY')
+  assert.equal(
+    buildReadinessReport([ok, { ...ok, title: 'CS-IND-FIN', status: 'skipped', error: 'Set E2E_FIN_PROJECT_HOME to a FIN-tagged project URL', steps: [] }]).verdict,
+    'READY',
+  )
   const bad = buildReadinessReport([{ ...ok, steps: [cleanStep({ consoleErrors: ['boom | with pipe'] })] }])
   assert.equal(bad.verdict, 'NOT READY')
   assert.match(bad.markdown, /boom \\\| with pipe/)
@@ -152,4 +156,30 @@ test('stepProblems: a page retried after a temporary backend failure reports tha
   const p = stepProblems(cleanStep({ transientRetried: true, failedRequests: ['503 GET https://x.example/rest/v1/users'] }), { limits: LIMITS })
   assert.equal(p.errors.length, 0)
   assert.match(p.warnings[0], /^Temporary \(retried\): Failed request: 503/)
+})
+
+test('stepProblems: phone sideways scroll is advisory (warning), not a blocking error', () => {
+  const p = stepProblems(
+    cleanStep({ problems: ['Page scrolls sideways on a phone (48px wider than the screen)'] }),
+    { limits: LIMITS },
+  )
+  assert.equal(p.errors.length, 0)
+  assert.match(p.warnings[0], /scrolls sideways on a phone/)
+})
+
+test('assertWithinBudget: warn mode logs and returns; fail mode throws', async () => {
+  const { assertWithinBudget } = await import('../fixtures/budgets.js')
+  const prev = process.env.E2E_PERF_MODE
+  try {
+    process.env.E2E_PERF_MODE = 'warn'
+    const soft = assertWithinBudget(5000, 4000, 'list')
+    assert.equal(soft.ok, false)
+    assert.match(soft.message, /5000ms > 4000ms/)
+    process.env.E2E_PERF_MODE = 'fail'
+    assert.throws(() => assertWithinBudget(5000, 4000, 'list'), /5000ms > 4000ms/)
+    assert.equal(assertWithinBudget(1000, 4000, 'list').ok, true)
+  } finally {
+    if (prev == null) delete process.env.E2E_PERF_MODE
+    else process.env.E2E_PERF_MODE = prev
+  }
 })

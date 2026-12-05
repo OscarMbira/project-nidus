@@ -45,15 +45,14 @@ export default function Portfolio() {
     }
   }, []);
 
+  // Arriving from a save: show its message. The list itself is loaded by the mount effect below — reloading it
+  // here too sent the same query twice (rule 66; v1360 PS04-02b saw the duplicate requests cut off mid-flight).
   useEffect(() => {
     if (location.state?.toast) {
       setToast(location.state.toast);
       navigate(location.pathname, { replace: true, state: {} });
-      if (location.state.toast.type === 'success') {
-        loadPortfolios(searchTerm).then(setPortfolios);
-      }
     }
-  }, [location.state?.toast, location.pathname, navigate, searchTerm, loadPortfolios]);
+  }, [location.state?.toast, location.pathname, navigate]);
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);

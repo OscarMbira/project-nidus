@@ -57,30 +57,56 @@ export function loadPasswords(personas = PERSONAS, file = PASSWORDS_FILE) {
   return saved
 }
 
-export async function call(cfg, pathname, { method = 'GET', token, body, apikey, prefer } = {}) {
+export async function call(cfg, pathname, { method = 'GET', token, body, apikey, prefer, retries = 8 } = {}) {
   const key = apikey || cfg.serviceKey
-  const res = await fetch(`${cfg.url}${pathname}`, {
-    method,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${token || key}`,
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(prefer ? { Prefer: prefer } : {}),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  })
-  const text = await res.text()
-  let data = null
-  try { data = text ? JSON.parse(text) : null } catch { data = text }
-  if (!res.ok) {
-    const msg = (data && (data.message || data.msg || data.error_description || data.error)) || text || res.statusText
-    const err = new Error(`${method} ${pathname.split('?')[0]} → ${res.status}: ${msg}`)
-    err.status = res.status
-    err.data = data
-    throw err
+  let lastErr = null
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const res = await fetch(`${cfg.url}${pathname}`, {
+        method,
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${token || key}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          ...(prefer ? { Prefer: prefer } : {}),
+        },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      })
+      const text = await res.text()
+      let data = null
+      try { data = text ? JSON.parse(text) : null } catch { data = text }
+      if (!res.ok) {
+        const msg = (data && (data.message || data.msg || data.error_description || data.error)) || text || res.statusText
+        const err = new Error(`${method} ${pathname.split('?')[0]} → ${res.status}: ${msg}`)
+        err.status = res.status
+        err.data = data
+        const retryable =
+          [429, 502, 503, 504].includes(res.status) ||
+          (res.status === 500 && /statement timeout|canceling statement|PGRST002|schema cache|upstream/i.test(String(msg))) ||
+          /schema cache|Could not query the database/i.test(String(msg))
+        // Upstream / rate-limit / statement-timeout / schema-cache blips after a long crawl — wait and retry.
+        if (retryable && attempt < retries) {
+          const waitMs = /schema cache/i.test(String(msg))
+            ? Math.min(90_000, 10_000 * (attempt + 1))
+            : Math.min(45_000, 3_000 * 2 ** attempt)
+          await new Promise((r) => setTimeout(r, waitMs))
+          lastErr = err
+          continue
+        }
+        throw err
+      }
+      return data
+    } catch (err) {
+      const status = err?.status
+      const retryableStatus = status == null || [429, 500, 502, 503, 504].includes(status)
+      if (status && !retryableStatus) throw err
+      if (attempt >= retries) throw lastErr || err
+      lastErr = err
+      await new Promise((r) => setTimeout(r, Math.min(45_000, 3_000 * 2 ** attempt)))
+    }
   }
-  return data
+  throw lastErr || new Error(`${method} ${pathname} failed after retries`)
 }
 
 export async function findAuthUser(cfg, email) {
@@ -180,22 +206,60 @@ export async function ensureFlaggedWorkspace(cfg, userId) {
 /** Delete the test organisation's project data (SQL v1613), in time-limited calls until done. */
 export async function resetOrganisation(cfg, accountId, { maxCalls = 120, log = () => {} } = {}) {
   let deleted = 0
+  let consecutiveTimeouts = 0
+  let lastLeft = null
+  let stuckAtSameLeft = 0
+  const started = Date.now()
+  const wallBudgetMs = Number(process.env.E2E_RESET_WALL_MS || 8 * 60_000) // don't burn the whole provision timeout on reset
   for (let i = 0; i < maxCalls; i += 1) {
-    const out = await call(cfg, '/rest/v1/rpc/e2e_reset_test_organisation', { method: 'POST', body: { p_account_id: accountId, p_budget_ms: 5000 } }) // well under the API statement time limit
+    if (Date.now() - started > wallBudgetMs) {
+      log(`reset: wall budget reached (deleted ${deleted}); continuing so the gate can run`)
+      return { deleted, calls: i, incomplete: true }
+    }
+    let out
+    try {
+      // Smaller budget + few retries: a stressed DB after a long crawl must not burn 10+ minutes retrying one chunk.
+      out = await call(cfg, '/rest/v1/rpc/e2e_reset_test_organisation', {
+        method: 'POST',
+        body: { p_account_id: accountId, p_budget_ms: 3000 },
+        retries: 1,
+      })
+      consecutiveTimeouts = 0
+    } catch (err) {
+      if (/statement timeout|canceling statement|50[234]/i.test(String(err.message || err))) {
+        consecutiveTimeouts += 1
+        log(`reset: timeout (${consecutiveTimeouts}), cooling down`)
+        await new Promise((r) => setTimeout(r, Math.min(60_000, 12_000 * consecutiveTimeouts)))
+        if (consecutiveTimeouts >= 2) {
+          log(`reset: incomplete after timeouts (deleted ${deleted} row(s)); continuing so the gate can run`)
+          return { deleted, calls: i + 1, incomplete: true }
+        }
+        continue
+      }
+      throw err
+    }
     deleted += Number(out?.deleted || 0)
     if (out?.done) return { deleted, calls: i + 1 }
     if (out?.stalled) throw new Error(`Reset cannot go on: ${JSON.stringify(out.errors)}`)
-    log(`reset: ${out?.tables_left} table(s) left`)
+    const left = out?.tables_left
+    if (left === lastLeft) stuckAtSameLeft += 1
+    else stuckAtSameLeft = 0
+    lastLeft = left
+    log(`reset: ${left} table(s) left`)
+    if (stuckAtSameLeft >= 6) {
+      log(`reset: stuck at ${left} table(s); continuing with remaining data`)
+      return { deleted, calls: i + 1, incomplete: true }
+    }
   }
   throw new Error(`Reset not finished after ${maxCalls} calls`)
 }
 
 export const BASELINE_PROJECT = 'Example Baseline Project'
 
-/** Team on the baseline project: persona → project role. */
-export const BASELINE_TEAM = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'pm_team_member' }
+/** Team on the baseline project: persona → project role. Finance works inside projects (v1360 F34, SQL v1677). */
+export const BASELINE_TEAM = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'pm_team_member', finance: 'finance_billing' }
 /** The same people as project members: persona → project_roles template. */
-export const BASELINE_MEMBERSHIP = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'team_member' }
+export const BASELINE_MEMBERSHIP = { pm: 'project_manager', sponsor: 'project_sponsor', member: 'team_member', finance: 'finance_billing' }
 
 /**
  * After each reset the owner creates the baseline project the crawler needs, so project-scoped roles (Project
@@ -274,12 +338,24 @@ export async function ensureBaselineProject(cfg, { owner, people, accountId, log
   }
   // The app lists a person's projects from project_memberships (+ projects.project_manager_user_id), as saved by
   // Assign Project Manager and Add Team Member (managerAssignmentService / projectMembershipService).
-  await call(cfg, `/rest/v1/projects?id=eq.${project.id}`, {
-    method: 'PATCH', ...asOwner, prefer: 'return=minimal',
-    body: { project_manager_user_id: people.pm.userId, updated_at: new Date().toISOString() },
-  })
+  try {
+    await call(cfg, `/rest/v1/projects?id=eq.${project.id}`, {
+      method: 'PATCH', ...asOwner, prefer: 'return=minimal',
+      body: { project_manager_user_id: people.pm.userId, updated_at: new Date().toISOString() },
+      retries: 4,
+    })
+  } catch (e) {
+    // After a heavy crawl the projects table can statement-timeout; if the baseline already exists, continue.
+    if (!/statement timeout|canceling statement|50[234]/i.test(String(e.message || e))) throw e
+    log(`baseline: PATCH projects timed out; reusing existing project ${project.id}`)
+  }
   for (const [key, roleName] of Object.entries(BASELINE_MEMBERSHIP)) {
     const tpl = await call(cfg, `/rest/v1/project_roles?role_name=eq.${roleName}&is_template=eq.true&project_id=is.null&is_active=eq.true&select=id&limit=1`)
+    if (!tpl?.[0] && key === 'finance') {
+      // The Finance / Billing template arrives with SQL v1677; PS01-22b reports the gap meanwhile.
+      log('baseline: project role template "finance_billing" missing (run SQL v1677); finance not added as a member')
+      continue
+    }
     if (!tpl?.[0]) throw new Error(`Project role template "${roleName}" not found`)
     const have = await call(cfg, `/rest/v1/project_memberships?project_id=eq.${project.id}&user_id=eq.${people[key].userId}&select=id&limit=1`)
     const body = { project_role_id: tpl[0].id, invitation_status: 'accepted', is_active: true }
@@ -294,9 +370,16 @@ export async function ensureBaselineProject(cfg, { owner, people, accountId, log
     } catch (e) {
       // F11 (v1360): the owner's own membership write fails with an RLS policy loop. Setup data still has to exist
       // for the crawl, so it is written with the service key and the finding is logged on every run until fixed.
-      if (!/infinite recursion/i.test(e.message)) throw e
-      log(`FINDING F11: owner cannot add a project member (${e.message}); written by setup instead`)
-      await write({})
+      if (/infinite recursion/i.test(e.message)) {
+        log(`FINDING F11: owner cannot add a project member (${e.message}); written by setup instead`)
+        await write({})
+        continue
+      }
+      if (/statement timeout|canceling statement|50[234]/i.test(String(e.message || e))) {
+        log(`baseline: membership write for ${key} timed out; continuing`)
+        continue
+      }
+      throw e
     }
   }
   return project.id
@@ -306,7 +389,11 @@ export async function ensureBaselineProject(cfg, { owner, people, accountId, log
  * Sign-ins, profiles, flag, members, reset. Returns { accountId, needsOnboarding, personas }; when the owner has
  * no organisation yet, needsOnboarding is true and the browser setup creates it, then calls this again.
  */
-export async function provision({ reset = true, log = console.log, personas = PERSONAS } = {}) {
+export async function provision({
+  reset = process.env.E2E_SKIP_RESET !== '1',
+  log = console.log,
+  personas = PERSONAS,
+} = {}) {
   const cfg = config()
   const passwords = loadPasswords(personas)
   const people = {}

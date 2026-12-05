@@ -90,11 +90,12 @@ async function registerOrganisation(page, evidence, { persona = PERSONAS.owner, 
 }
 
 setup('provision the test organisation and users', async ({ page, evidence }) => {
-  setup.setTimeout(15 * 60_000)
-  let state = await provision({ reset: true })
+  setup.setTimeout(30 * 60_000)
+  const doReset = process.env.E2E_SKIP_RESET !== '1'
+  let state = await provision({ reset: doReset })
   if (state.needsOnboarding) {
     await registerOrganisation(page, evidence)
-    state = await provision({ reset: true })
+    state = await provision({ reset: doReset })
   }
   expect(state.needsOnboarding, 'the test organisation exists').toBe(false)
   expect(state.accountId, 'the test organisation id').toBeTruthy()

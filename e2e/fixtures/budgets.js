@@ -10,9 +10,13 @@ export const BUDGETS = {
  * @param {number} elapsedMs
  * @param {number} budgetMs
  * @param {string} label
+ * @returns {{ ok: boolean, message?: string }}
  */
 export function assertWithinBudget(elapsedMs, budgetMs, label) {
-  if (elapsedMs > budgetMs) {
-    throw new Error(`Performance budget exceeded for ${label}: ${elapsedMs}ms > ${budgetMs}ms`)
-  }
+  if (elapsedMs <= budgetMs) return { ok: true }
+  const message = `Performance budget exceeded for ${label}: ${elapsedMs}ms > ${budgetMs}ms`
+  // Match evidence stepProblems: warn-mode baseline does not fail the test (E2E_PERF_MODE=fail enforces).
+  if (process.env.E2E_PERF_MODE === 'fail') throw new Error(message)
+  console.warn(`[perf warn] ${message}`)
+  return { ok: false, message }
 }

@@ -374,3 +374,6 @@ Earlier stages fixed read rules; write rules had not been audited.
   create PM 201 / member 403 / outsider 403; user_roles outsider 403 / owner 201; read probe clean.
 - **Left:** sim.local_registers write rules (learner registers have no organisation); own-row update / delete rules
   (low risk); project-less mandates / briefs organisation column (stage 4).
+- **v1668 run:** local register insert / update rules (public + sim) — a 'pmo' register needs an organisation the
+  reader is PMO admin of (`has_local_register_scope_access` 'pmo' = admin anywhere); sim registers only into the
+  reader's organisations. Probe: other organisation's PMO admin refused (public + sim); test PMO passes the rule.

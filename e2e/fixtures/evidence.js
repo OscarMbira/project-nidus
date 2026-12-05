@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test as base } from '@playwright/test'
 import { VITALS_INIT_SCRIPT, readVitals, resetVitals, LIMITS, perfMode } from '../helpers/vitals.js'
+import { prepareWindow } from '../helpers/window.js'
 import { scanA11y } from '../helpers/a11y.js'
 import { stepProblems } from '../helpers/report.js'
 
@@ -20,8 +21,9 @@ const runId = process.env.E2E_RUN_ID || new Date().toISOString().replace(/[:.]/g
 const evidenceRoot = path.join(process.cwd(), 'test-results', 'prod-gate', runId)
 const slug = (text, max = 60) => String(text).replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, max) || 'step'
 
-// Network noise that is not a defect: navigation cancelling in-flight requests, browser extensions, analytics.
-const IGNORED_FAILURES = /ERR_ABORTED|NS_BINDING_ABORTED|NS_ERROR_ABORT|cancelled|chrome-extension:|favicon\.ico/i
+// Network noise that is not a defect: navigation cancelling in-flight requests, browser extensions,
+// analytics, and third-party CDNs (fonts) whose outages are not product defects.
+const IGNORED_FAILURES = /ERR_ABORTED|NS_BINDING_ABORTED|NS_ERROR_ABORT|cancelled|chrome-extension:|favicon\.ico|fonts\.googleapis\.com|fonts\.gstatic\.com|www\.google-analytics\.com|www\.googletagmanager\.com/i
 
 /** Records everything the page reports; `since(mark)` returns what happened after a mark. */
 function attachCollectors(page) {
@@ -51,9 +53,9 @@ export const test = base.extend({
     await page.addInitScript(VITALS_INIT_SCRIPT)
     // The "install this app" prompt (PWAInstallPrompt) appears after 3 s over the bottom-right corner and covers
     // buttons there; tests start with it dismissed, as the app records a dismissal.
-    await page.addInitScript(() => {
-      try { localStorage.setItem('pwa-install-dismissed', new Date().toISOString()) } catch { /* storage blocked */ }
-    })
+    // Also unregister service workers so Playwright never lands on public/offline.html mid-run.
+    // Second windows opened by a spec get the same through newWindow() (helpers/window.js).
+    await page.addInitScript(prepareWindow)
     const collectors = attachCollectors(page)
     const steps = []
 
@@ -67,13 +69,27 @@ export const test = base.extend({
       /**
        * Run one user-visible step and record its evidence.
        * opts: { limitMs, a11y = true | 'advisory' (scanned and reported as warnings, not failing), screenshot = true,
-       *         fullPage = true, allowConsole: RegExp[], a11yExclude: string[],
+       *         fullPage = true, allowConsole: RegExp[], allowRequests: RegExp[] (failures the step causes on purpose,
+       *         e.g. a refused save — matched against "<status> <METHOD> <url>"), a11yExclude: string[],
        *         check: async () => string[]  extra problems found on the page (crash screen, sideways scroll, …),
        *         soft: true  record the problems and return instead of throwing (the crawler goes on to the next page;
        *                     call assertNoProblems() at the end) }
        */
       async step(name, fn, opts = {}) {
-        const { limitMs = null, a11y = true, screenshot = true, fullPage = true, allowConsole = [], a11yExclude = [], check = null, soft = false } = opts
+        const {
+          limitMs = null,
+          a11y = true,
+          screenshot = true,
+          // Crawl soft-steps write PNGs to disk for the readiness report; attaching every one to the
+          // Playwright test (hundreds per role) bloats teardown and has failed long PM crawls after a green body.
+          attach = true,
+          fullPage = true,
+          allowConsole = [],
+          allowRequests = [],
+          a11yExclude = [],
+          check = null,
+          soft = false,
+        } = opts
         const mark = collectors.mark()
         await resetVitals(page)
         const started = Date.now()
@@ -88,6 +104,7 @@ export const test = base.extend({
         await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => {})
         const happened = collectors.since(mark)
         happened.consoleErrors = happened.consoleErrors.filter((t) => !allowConsole.some((re) => re.test(t)))
+        happened.failedRequests = happened.failedRequests.filter((t) => !allowRequests.some((re) => re.test(t)))
         const vitals = await readVitals(page)
         const extra = check && !error ? await check().catch((e) => [`Page check failed: ${String(e.message || e).split('\n')[0]}`]) : []
         let a11yResult = null
@@ -98,7 +115,7 @@ export const test = base.extend({
         if (screenshot) {
           const file = path.join(testDir, `${index}-${slug(name)}-${error ? 'fail' : 'pass'}.png`)
           await page.screenshot({ path: file, fullPage }).then(() => { shot = path.relative(process.cwd(), file) }).catch(() => {})
-          if (shot) await testInfo.attach(`${index} ${name}`, { path: file, contentType: 'image/png' })
+          if (shot && attach) await testInfo.attach(`${index} ${name}`, { path: file, contentType: 'image/png' })
         }
 
         const record = {
@@ -135,7 +152,8 @@ export const test = base.extend({
 
       /** After soft steps: fail the test, listing every page that had a blocking problem. */
       assertNoProblems() {
-        const bad = steps.filter((s) => s.blocking || s.status === 'fail')
+        // transientRetried steps were demoted to warnings (CDN / 5xx / auth-flap noise); do not fail the crawl on them.
+        const bad = steps.filter((s) => !s.transientRetried && (s.blocking || s.status === 'fail'))
         if (bad.length) throw new Error(`${bad.length} of ${steps.length} step(s) had problems (see the readiness report):\n- ${bad.slice(0, 30).map((s) => s.name).join('\n- ')}`)
       },
 

@@ -530,7 +530,10 @@ export function InvoicesScreen({ projectId: projectIdProp }) {
   const { isSim } = usePlanning()
   const { pathname } = useLocation()
   const [params] = useSearchParams()
-  const projectId = projectIdProp || params.get('projectId') || undefined
+  // v1360 F38: ?projectId= may carry the project code (rule 16.1) — resolve it to the UUID before querying.
+  const resolvedProject = useScheduleProjectId()
+  const scoped = Boolean(projectIdProp || params.get('projectId'))
+  const projectId = projectIdProp || (scoped ? resolvedProject.projectId : undefined) || undefined
   const [rows, setRows] = useState([])
   const [filter, setFilter] = useState(() => params.get('status') || 'all')
   const [clientId, setClientId] = useState('')
@@ -538,7 +541,10 @@ export function InvoicesScreen({ projectId: projectIdProp }) {
   const [start, setStart] = useState(today().slice(0, 8) + '01')
   const [end, setEnd] = useState(today())
   const { showSuccess, modal } = useSuccessModal()
-  useEffect(() => { api.listInvoices(projectId).then(setRows).catch((e) => setError(e.message)) }, [api, projectId])
+  useEffect(() => {
+    if (scoped && !projectId) return // project code still resolving
+    api.listInvoices(projectId).then(setRows).catch((e) => setError(e.message))
+  }, [api, projectId, scoped])
   const decorated = rows.map((r) => ({ ...r, shown: shownStatus(r) }))
   const shown = applyInvoiceFilters(decorated, { status: filter, clientId })
   const clients = [...new Map(rows.filter((r) => r.client_id).map((r) => [r.client_id, r.clients?.name || 'Client'])).entries()]
@@ -948,10 +954,15 @@ export function RevenueScreen({ projectId: projectIdProp }) {
 
 export function BillingPortalScreen({ projectId: projectIdProp }) {
   const [params] = useSearchParams()
-  const projectId = projectIdProp || params.get('projectId')
+  const resolvedProject = useScheduleProjectId()
+  const scoped = Boolean(projectIdProp || params.get('projectId'))
+  const projectId = projectIdProp || (scoped ? resolvedProject.projectId : undefined)
   const api = useApi()
   const [rows, setRows] = useState([])
-  useEffect(() => { api.listInvoices(projectId).then((all) => setRows(all.filter((r) => ['issued', 'part_paid', 'paid'].includes(r.status)))).catch(() => {}) }, [api, projectId])
+  useEffect(() => {
+    if (scoped && !projectId) return
+    api.listInvoices(projectId).then((all) => setRows(all.filter((r) => ['issued', 'part_paid', 'paid'].includes(r.status)))).catch(() => {})
+  }, [api, projectId, scoped])
   return (
     <div className={shell}>
       <h1 className="text-xl font-bold mb-4">Invoices for this client</h1>

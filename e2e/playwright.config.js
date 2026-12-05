@@ -72,13 +72,16 @@ export default defineConfig({
   },
   projects: [
     // v1360 S0: the evidence fixture against a local page (no apps). Run with E2E_SERVE=dev.
-    { name: 'harness-selftest', testMatch: /__tests__[\\/]harness\.selftest\.spec\.js$/, use: { ...devices['Desktop Chrome'] } },
+    // Not part of the production gate (that run already builds/serves real apps).
+    ...(!isFullGate
+      ? [{ name: 'harness-selftest', testMatch: /__tests__[\\/]harness\.selftest\.spec\.js$/, use: { ...devices['Desktop Chrome'] } }]
+      : []),
     // v1360 S1: test sign-ins, the flagged test organisation, members, and a reset of its project data.
     // Needs E2E_SUPABASE_URL / E2E_SUPABASE_SERVICE_ROLE_KEY; every sign-in setup runs after it.
     {
       name: 'setup-provision',
       testMatch: /setup[\/]provision.setup.js$/,
-      timeout: 15 * 60_000,
+      timeout: 30 * 60_000,
       use: { ...devices['Desktop Chrome'], baseURL: platformUrl },
     },
     // v1360 S2: the crawler visits every sidebar page of each role (both browsers); each role signs in itself
@@ -88,14 +91,26 @@ export default defineConfig({
       dependencies: ['setup-provision'],
       testMatch: /crawler[\/\\](crawl|admin-crawl)\.spec\.js$/,
       timeout: 4 * 60 * 60_000,
-      use: { ...devices['Desktop Chrome'], baseURL: platformUrl },
+      // Full-gate video/trace:on + hundreds of page visits OOMs / "Invalid string length" on teardown.
+      // Screenshots on disk + readiness record remain the evidence for crawls.
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: platformUrl,
+        video: 'off',
+        trace: 'off',
+      },
     },
     {
       name: 'crawl-firefox',
       dependencies: ['setup-provision'],
       testMatch: /crawler[\/\\](crawl|admin-crawl)\.spec\.js$/,
       timeout: 4 * 60 * 60_000,
-      use: { ...devices['Desktop Firefox'], baseURL: platformUrl },
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        video: 'off',
+        trace: 'off',
+      },
     },
     // v1362 stage 5: a user of another organisation must read none of the test organisation's rows (API only).
     {
@@ -186,6 +201,19 @@ export default defineConfig({
       timeout: 30 * 60_000,
       use: {
         ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    // v1360 S10 G4: double-click, edit conflict, ended session, access removed mid-form, server errors, API error
+    // structure, audit, keyboard-only and phone-width journeys.
+    {
+      name: 'robustness-chromium',
+      dependencies: ['setup-platform'],
+      testMatch: /robustness[\/\\].*\.spec\.js$/,
+      timeout: 10 * 60_000,
+      use: {
+        ...devices['Desktop Chrome'],
         baseURL: platformUrl,
         storageState: path.join(authDir, 'platform.json'),
       },

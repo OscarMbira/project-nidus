@@ -804,6 +804,22 @@ describe('reorganizePmoMenuRoots', () => {
     expect(setup?.children?.some((c) => c.menu_code === 'plat_pm_s_project_details')).toBe(true)
   })
 
+  it('reorganizeMenuRoots keeps the parentless billing pages (v1360 F33) for pm and pmo layouts', () => {
+    const billing = [
+      { menu_code: 'plat_fin_clients', menu_label: 'Clients', route_path: '/platform/billing/clients', children: [] },
+      { menu_code: 'plat_fin_rates', menu_label: 'Rate cards', route_path: '/platform/billing/rate-cards', children: [] },
+      { menu_code: 'plat_fin_tax', menu_label: 'Tax codes', route_path: '/platform/billing/tax-codes', children: [] },
+      { menu_code: 'plat_fin_invoices', menu_label: 'Client invoices', route_path: '/platform/billing/invoices', children: [] },
+      { menu_code: 'plat_fin_revenue', menu_label: 'Revenue and margin', route_path: '/platform/billing/revenue', children: [] },
+    ]
+    const codesIn = (nodes) => nodes.flatMap((n) => [n.menu_code, ...codesIn(n.children || [])])
+    for (const layout of ['pm', 'pmo']) {
+      const { universalNodes, trackCategoryNodes } = reorganizeMenuRoots(billing.map((b) => ({ ...b })), layout)
+      const codes = codesIn([...universalNodes, ...trackCategoryNodes])
+      for (const b of billing) expect(codes, `${layout}: ${b.menu_code}`).toContain(b.menu_code)
+    }
+  })
+
   it('reorganizeMenuRoots uses PM universal rows (not PMO Executive Overview) for pm layout', () => {
     const roots = [
       {

@@ -129,16 +129,28 @@ export async function createLesson(lessonData) {
         p_user_id: userRecord.id
       });
       if (logResult.error) throw logResult.error;
-      
-      const { data: log } = await platformDb
-        .from('lessons_logs')
-        .select('id')
-        .eq('project_id', lessonData.project_id)
-        .eq('is_deleted', false)
-        .single();
-      
-      lessonData.lessons_log_id = log.id;
+
+      // The RPC returns the log id (new or existing); read it back only if it did not (v1360 PS01-23:
+      // the read-back used .single() and failed with 406 when the reader could not see the row).
+      let logId = logResult.data || null;
+      if (!logId) {
+        const { data: log } = await platformDb
+          .from('lessons_logs')
+          .select('id')
+          .eq('project_id', lessonData.project_id)
+          .eq('is_deleted', false)
+          .maybeSingle();
+        logId = log?.id || null;
+      }
+      if (!logId) throw new Error('The lessons log for this project could not be opened.');
+      lessonData.lessons_log_id = logId;
     }
+
+    // v30 columns still NOT NULL that today's form does not show (v1360 PS01-23, 23502): fill them from the
+    // fields it does capture, unless the caller gave them.
+    const whatHappened = lessonData.what_happened || lessonData.event_description || null
+    if (!lessonData.situation_description) lessonData.situation_description = whatHappened
+    if (!lessonData.lesson_learned) lessonData.lesson_learned = lessonData.recommendations || whatHappened
 
     const { data, error } = await platformDb
       .from('lessons_learned')
