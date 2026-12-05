@@ -71,8 +71,8 @@ function LoginPageBody() {
     <PublicLayout>
       <AuthCard title="Sign in" footer={<>New here? <Link to="/signup" className="text-blue-600 dark:text-blue-400 underline">Start a free trial</Link></>}>
         <form onSubmit={submit} className="space-y-3">
-          <FieldLabelWithHelp helpKey="public.sign_in.email" className="block text-sm">Email<input type="email" required autoComplete="email" className={inputCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></FieldLabelWithHelp>
-          <FieldLabelWithHelp helpKey="public.sign_in.password" className="block text-sm">Password<input type="password" required autoComplete="current-password" className={inputCls} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.sign_in.email" htmlFor="email" className="block text-sm">Email<input id="email" type="email" required autoComplete="email" className={inputCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></FieldLabelWithHelp>
+          <FieldLabelWithHelp helpKey="public.sign_in.password" htmlFor="password" className="block text-sm">Password<input id="password" type="password" required autoComplete="current-password" className={inputCls} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></FieldLabelWithHelp>
           <Err msg={error} />
           <button type="submit" disabled={busy} className={primaryBtn}>{busy ? 'Signing in…' : 'Sign in'}</button>
           <button type="button" onClick={continueSso} className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm text-gray-800 dark:text-gray-100">Continue with SSO</button>
