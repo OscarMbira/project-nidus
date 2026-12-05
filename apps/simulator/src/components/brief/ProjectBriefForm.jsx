@@ -30,6 +30,9 @@ import BriefCompletionProgress from './BriefCompletionProgress'
 import ProjectMilestonesSummary from '@nidus/ui/ProjectMilestonesSummary'
 import { listMilestones } from '../../services/milestoneService'
 import RecordCustomFields from '../shared-app/RecordCustomFields'
+import FillFromFilePanel from '@nidus/ui/migration/FillFromFilePanel.jsx'
+import { ENTITY_CATALOG } from '@nidus/shared/bulkImport'
+import { simDb } from '@nidus/supabase'
 
 /** Canonical Project Brief sections — matches the approved brief outline. */
 const BRIEF_CONTENT_TABS = [
@@ -157,6 +160,20 @@ export default function ProjectBriefForm({
     <div className="space-y-6">
       {!readOnly && formData.id && (
         <BriefCompletionProgress briefId={formData.id} />
+      )}
+
+      {!readOnly && (
+        <FillFromFilePanel
+          documentFields={ENTITY_CATALOG.charter_brief.documentFields}
+          db={simDb}
+          onApply={({ fields }) => {
+            if (!onChange || !fields) return
+            Object.entries(fields).forEach(([key, value]) => {
+              if (value == null || String(value).trim() === '') return
+              onChange({ target: { name: key, value } })
+            })
+          }}
+        />
       )}
 
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">

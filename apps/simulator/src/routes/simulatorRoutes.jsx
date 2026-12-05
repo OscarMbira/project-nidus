@@ -666,6 +666,7 @@ import {
   PracticeBriefCreate,
   PracticeBriefView,
   PracticeBriefEdit,
+  MigrationCentrePage,
   PracticeBusinessCaseList,
   PracticeBusinessCaseCreate,
   PracticeBusinessCaseView,
@@ -2255,6 +2256,32 @@ export function SimulatorRouteElements() {
                         <ProtectedRoute requiredPlatform="simulator">
                           <Layout>
                             <PracticeProjectCreate />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/practice-projects/migration-centre" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <MigrationCentrePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/practice-projects/migration-centre/:jobId" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <MigrationCentrePage />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>

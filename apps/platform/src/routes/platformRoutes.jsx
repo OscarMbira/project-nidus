@@ -317,6 +317,7 @@ import {
   ProjectOrgStructurePage,
   ProjectContactsPage,
   ProjectContactsBulkUploadPage,
+  MigrationCentrePage,
   GovernanceStructurePage,
   SteeringCommitteePage,
   ProjectBoardPage,
@@ -3092,6 +3093,20 @@ export function PlatformRouteElements() {
                                 <Suspense fallback={<LoadingFallback />}>
                                   <ProtectedRoute>
                                     <ProjectContactsBulkUploadPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="migration-centre" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <MigrationCentrePage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="migration-centre/:jobId" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <MigrationCentrePage />
                                   </ProtectedRoute>
                                 </Suspense>
                               } />

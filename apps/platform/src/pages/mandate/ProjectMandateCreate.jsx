@@ -14,6 +14,9 @@ import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId'
 import ExportRecordMenu from '@nidus/ui/ExportRecordMenu'
 import { buildMandateExportSections, buildMandateExportRecord } from '@nidus/shared/utils/mandateExportSections'
 import RecordCustomFields from '../../components/shared-app/RecordCustomFields'
+import FillFromFilePanel from '@nidus/ui/migration/FillFromFilePanel.jsx'
+import { ENTITY_CATALOG } from '@nidus/shared/bulkImport'
+import { platformDb } from '@nidus/supabase'
 
 /** Convert JSON-array / legacy text columns ↔ newline-joined MultiLineListInput value. */
 function toMultiline(value) {
@@ -231,6 +234,27 @@ function ProjectMandateCreate() {
           <p className="text-red-800 dark:text-red-200 text-sm">{errors.submit}</p>
         </div>
       )}
+
+      <div className="mb-4">
+        <FillFromFilePanel
+          documentFields={ENTITY_CATALOG.mandate.documentFields}
+          db={platformDb}
+          onApply={({ fields }) => {
+            setFormData((prev) => {
+              const next = { ...prev }
+              if (fields.title) next.mandate_title = fields.title
+              if (fields.mandate_reference) next.mandate_reference = fields.mandate_reference
+              if (fields.purpose) next.purpose = fields.purpose
+              if (fields.objectives) next.project_objectives = fromMultiline(fields.objectives)
+              if (fields.scope) next.scope = fromMultiline(fields.scope)
+              if (fields.constraints) next.constraints = fromMultiline(fields.constraints)
+              if (fields.assumptions) next.assumptions = fromMultiline(fields.assumptions)
+              if (fields.authority) next.authority = fields.authority
+              return next
+            })
+          }}
+        />
+      </div>
 
       <DetailAuditTabList
         activeTab={activeTab}

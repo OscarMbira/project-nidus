@@ -91,7 +91,8 @@ PROJECT MANAGEMENT
 │   │   ├── Project Roles & Skills (v1084; Team edit Roles tab removed — use this catalog; list + Create page v1085)
 │   │   ├── RACI
 │   │   ├── Team Structure (v1091; was Organisation Structure)
-│   │   └── Contact Directory
+│   │   ├── Contact Directory
+│   │   └── Migration Centre (v1361) → §2 Project Setup
 │   │       └── Bulk upload (v1093 — Excel/CSV/JSON; Level-4 action, not a sidebar leaf)
 │   ├── Governance
 │       ├── Governance Structure

@@ -9,6 +9,8 @@
     "./utils/*": "./src/utils/*",
     "./hooks/*": "./src/hooks/*",
     "./services/*": "./src/services/*",
+    "./bulkImport": "./src/bulkImport/index.js",
+    "./bulkImport/*": "./src/bulkImport/*",
     "./context/*": "./src/context/*",
     "./constants/*": "./src/constants/*",
     "./config/*": "./src/config/*",
@@ -24,7 +26,8 @@
     "test": "vitest run --config vitest.config.js"
   },
   "dependencies": {
-    "@nidus/supabase": "workspace:*"
+    "@nidus/supabase": "workspace:*",
+    "jszip": "^3.10.2"
   },
   "peerDependencies": {
     "react": "^18.3.1",

@@ -49,6 +49,7 @@ const PlanningHubRoutes = lazy(() => import('@nidus/planning/routes/PlanningHubR
 const AskNidusWorkspace = lazy(() => import('@nidus/ui/ai/AskNidusWorkspace.jsx'))
 const AiSettingsPage = lazy(() => import('@nidus/ui/ai/AiSettingsPage.jsx'))
 const OrganisationDataExportPage = lazy(() => import('@nidus/ui/organisationData/OrganisationDataExportPage.jsx')) // v1358
+const MigrationCentrePage = lazy(() => import('./pages/app/MigrationCentrePage.jsx')) // v1361
 const AskNidusWidget = lazy(() => import('@nidus/ui/ai/AskNidusWidget.jsx'))
 
 const Spinner = ({ text = 'Loading…' }) => <div className="p-6 text-sm text-gray-600 dark:text-gray-300">{text}</div>
@@ -138,6 +139,8 @@ export function PlannerRoutes() {
           <Route path="settings" element={<SettingsPage />} />
           <Route path="settings/ai" element={<AiSettingsPage />} />
           <Route path="settings/data" element={<OrganisationDataExportPage />} />
+          <Route path="migration-centre" element={<MigrationCentrePage />} />
+          <Route path="migration-centre/:jobId" element={<MigrationCentrePage />} />
           <Route path="settings/integrations" element={<IntegrationsLayout />}>
             <Route index element={<IntegrationsOverview />} />
             <Route path="api-keys" element={<ApiKeysPanel />} />

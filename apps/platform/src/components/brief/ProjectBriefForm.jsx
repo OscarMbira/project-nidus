@@ -31,6 +31,8 @@ import ProjectMilestonesSummary from '@nidus/ui/ProjectMilestonesSummary'
 import { listMilestones } from '../../services/milestoneService'
 import RecordCustomFields from '../shared-app/RecordCustomFields'
 import { FieldHelpScope } from '@nidus/shared/context/FieldHelpContext'
+import FillFromFilePanel from '@nidus/ui/migration/FillFromFilePanel.jsx'
+import { ENTITY_CATALOG } from '@nidus/shared/bulkImport'
 
 // v1345 slice 3: help keys for every brief section (public.<table>.<column>).
 const BRIEF_HELP_KEYS = [
@@ -186,8 +188,23 @@ export default function ProjectBriefForm({
     }
   }
 
+  const onFillFromFile = ({ fields }) => {
+    if (!onChange || !fields) return
+    Object.entries(fields).forEach(([key, value]) => {
+      if (value == null || String(value).trim() === '') return
+      onChange({ target: { name: key, value } })
+    })
+  }
+
   return (
     <div className="space-y-6">
+      {!readOnly && (
+        <FillFromFilePanel
+          documentFields={ENTITY_CATALOG.charter_brief.documentFields}
+          db={platformDb}
+          onApply={onFillFromFile}
+        />
+      )}
       {!readOnly && formData.id && (
         <BriefCompletionProgress briefId={formData.id} />
       )}

@@ -296,6 +296,12 @@ export default function ProjectContactsPage() {
           >
             <Upload className="h-4 w-4" /> Bulk upload
           </Link>
+          <Link
+            to="/platform/migration-centre?entity=contacts"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
+          >
+            Migration Centre
+          </Link>
           <button type="button" onClick={openCreate}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium">
             <Plus className="h-4 w-4" /> Add contact

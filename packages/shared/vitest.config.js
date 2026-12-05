@@ -22,6 +22,7 @@ export default defineConfig({
     },
     include: [
       'src/constants/**/*.test.js',
+      'src/bulkImport/__tests__/**/*.test.{js,jsx}',
       'src/site/__tests__/**/*.test.{js,jsx}',
       'src/utils/__tests__/**/*.test.{js,jsx}',
       'src/hooks/__tests__/**/*.test.{js,jsx}',

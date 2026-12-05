@@ -292,6 +292,7 @@ export const ProjectCharterView = lazy(() => import('../pages/projectSetup/Proje
 export const ProjectOrgStructurePage = lazy(() => import('../pages/projectSetup/ProjectOrgStructurePage'))
 export const ProjectContactsPage = lazy(() => import('../pages/projectSetup/ProjectContactsPage'))
 export const ProjectContactsBulkUploadPage = lazy(() => import('../pages/projectSetup/ProjectContactsBulkUploadPage'))
+export const MigrationCentrePage = lazy(() => import('../pages/migration/MigrationCentrePage'))
 export const GovernanceStructurePage = lazy(() => import('../pages/governanceHub/GovernanceStructurePage'))
 export const SteeringCommitteePage = lazy(() => import('../pages/governanceHub/SteeringCommitteePage'))
 export const ProjectBoardPage = lazy(() => import('../pages/governanceHub/ProjectBoardPage'))

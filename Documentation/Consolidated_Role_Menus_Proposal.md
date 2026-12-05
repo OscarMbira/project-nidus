@@ -202,6 +202,7 @@ PROJECT MANAGER
 │   ├── PID
 │   ├── Benefits Review Plan
 │   ├── Project Team            tabs: Members · Roles & Skills · RACI · Team Structure · Contact Directory
+│   ├── Migration Centre (v1361)
 │   ├── Governance Setup        tabs: Structure · Project Board · Steering Committee · PMO Oversight ·
 │   │                                 Escalation Path · Framework
 │   └── Project Settings        tabs: Regional & Format · Working Days & Holidays · Timesheet Settings ·

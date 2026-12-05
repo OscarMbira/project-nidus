@@ -365,6 +365,7 @@ export const PracticeTaskDetail = lazy(() => import('../pages/simulator/Practice
 // Practice Briefs
 export const PracticeBriefList = lazy(() => import('../pages/simulator/PracticeBriefList'))
 export const PracticeBriefCreate = lazy(() => import('../pages/simulator/PracticeBriefCreate'))
+export const MigrationCentrePage = lazy(() => import('../pages/migration/MigrationCentrePage'))
 export const PracticeBriefView = lazy(() => import('../pages/simulator/PracticeBriefView'))
 export const PracticeBriefEdit = lazy(() => import('../pages/simulator/PracticeBriefEdit'))
 // Practice Business Cases

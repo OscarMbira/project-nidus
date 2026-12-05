@@ -19,6 +19,8 @@ import MultiLineListInput from '@nidus/ui/MultiLineListInput'
 import TableListInput from '@nidus/ui/TableListInput'
 import RecordCustomFields from '../shared-app/RecordCustomFields'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
+import FillFromFilePanel from '@nidus/ui/migration/FillFromFilePanel.jsx'
+import { ENTITY_CATALOG } from '@nidus/shared/bulkImport'
 
 const KEY_MILESTONE_COLUMNS = [
   { key: 'milestone', label: 'Milestone' },
@@ -78,6 +80,27 @@ function BusinessCaseFormBody({ data, onChange, errors = {}, projectId = null })
 
   return (
     <div>
+      <div className="mb-4">
+        <FillFromFilePanel
+          documentFields={ENTITY_CATALOG.business_case.documentFields}
+          db={platformDb}
+          onApply={({ fields }) => {
+            const mapped = {}
+            if (fields.title) mapped.case_title = fields.title
+            if (fields.executive_summary) mapped.executive_summary = fields.executive_summary
+            if (fields.reasons) mapped.reasons_for_project = fields.reasons
+            if (fields.options) mapped.option_justification = fields.options
+            if (fields.expected_benefits) mapped.strategic_alignment = fields.expected_benefits
+            if (fields.risks) mapped.major_risks = fields.risks
+            if (fields.timescales) mapped.timescale_description = fields.timescales
+            if (fields.costs) mapped.option_justification = [mapped.option_justification, fields.costs].filter(Boolean).join('\n\n')
+            Object.entries(fields).forEach(([k, v]) => {
+              if (v != null && String(v).trim() && data[k] !== undefined) mapped[k] = v
+            })
+            if (Object.keys(mapped).length) onChange(mapped)
+          }}
+        />
+      </div>
       {/* Section tabs */}
       <div className="mb-6">
         <DetailAuditTabList
