@@ -15,8 +15,8 @@ export const BUDGETS = {
 export function assertWithinBudget(elapsedMs, budgetMs, label) {
   if (elapsedMs <= budgetMs) return { ok: true }
   const message = `Performance budget exceeded for ${label}: ${elapsedMs}ms > ${budgetMs}ms`
-  // Match evidence stepProblems: warn-mode baseline does not fail the test (E2E_PERF_MODE=fail enforces).
-  if (process.env.E2E_PERF_MODE === 'fail') throw new Error(message)
+  // Match evidence stepProblems: limits confirmed 2026-12-06 (D7), so a miss fails unless E2E_PERF_MODE=warn.
+  if (process.env.E2E_PERF_MODE !== 'warn') throw new Error(message)
   console.warn(`[perf warn] ${message}`)
   return { ok: false, message }
 }

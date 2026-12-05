@@ -1,6 +1,6 @@
 # Production readiness QA report — 2026-12-02 (Option B)
 
-**Verdict (updated 2026-12-06, §10): Conditional Go.** All monorepo SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). All Admin SQL is run too (v277 / v278, 2026-12-06). The full Admin crawl is READY (197 pages, 0 problems) and G4 robustness is READY (10/10), both 2026-12-06. Still needed: confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
+**Verdict (updated 2026-12-06, §10): Conditional Go.** All monorepo SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). All Admin SQL is run too (v277 / v278, 2026-12-06). The full Admin crawl is READY (197 pages, 0 problems) and G4 robustness is READY (10/10), both 2026-12-06. The performance limits were confirmed on 2026-12-06 and now fail the gate. Still needed: one green full dual-browser gate, which needs the database load fix below (F45: the smallest compute size queues the PM sign-in burst for 8–20 s). The earlier "Conditional Go" (below) overstated readiness — see §10.
 
 | | |
 |---|---|
@@ -176,13 +176,15 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | Admin crawl (System Admin) | READY — 197 pages, 0 problems, 398 advisory warnings (2026-12-06; was 193 of 197 on 2026-12-05) | The crawl now walks the whole Admin sidebar (it had only visited 4 fixed pages). Fixed in Admin: sign-in field help 401 (F61), Feature Flags crash and two more missing imports (F64), activity log column (F65), header contrast (F66). SQL for Batch Jobs list (F63 → Admin v278) and Admin crash reports (F62 → Admin v277) run 2026-12-06. Re-run 2026-12-06: Batch Jobs loads, no page problems; the Currencies "Failed to fetch" did not recur. Warnings are advisory: dark-page grey text contrast (4.16:1 on many pages), unlabelled filter selects (e.g. Error dashboard, Batch Jobs), some pages over the 3 s / 2.5 s LCP limits on the dev server. Report: `test-results/prod-gate/2026-12-05T22-13-34-499Z` |
 | PS-01 freight rollout | **READY** — 28/28 steps, 0 problems (2026-12-05, after v1674 / v1675 / v1677 and F58 / F60) | 43 warnings: load-time and layout-shift limits (G5), unlabelled charter fields (`version_number`, `author_id`, F48 class) and the slow `unified_governance_actions_v` request (F45) |
 | G4 robustness | **READY** — 10/10 pass (2026-12-06) | First run 6/10: statement timeouts (57014, HTTP 500) on `unified_governance_actions_v` and `lessons_learned` at sign-in; the Upcoming Actions widget did not catch the error (page crash, card stuck loading) and the keyboard journey found an unloaded sidebar. Widget fixed (F67); re-run 10/10, 0 problems. The view still takes 7.9–12.7 s at sign-in, close to the 8 s database limit (F45 open) |
+| Performance limits (G5) | **NOT READY** — limits confirmed 2026-12-06, misses now fail | v1678 query plans (`CSV Files/V1678 SQL Results.csv`): the Upcoming Actions view plans in 249 ms and runs in 64 ms when the database is idle. Under parallel load every query queues: 1 / 10 / 20 requests at once take 1.8 / 7.9 / 20.6 s for the view and 0.6 / 5.1 / 10.6 s for a plain `lessons_learned` read, with timeouts at 20. Cause: the smallest Supabase compute size (2 CPUs, 384 MB cache) and the dozens of requests a PM sign-in sends at once (F45). Fix: larger compute (owner), then fewer sign-in requests and lighter row-level rules |
 
 ### 10.5 Owner actions
 
 1. ~~Run SQL v1668, v1673–v1677~~ — done (v1676 / v1677 checked 2026-12-05: the portfolio manager creates and edits a portfolio; the finance user's project sidebar lists Clients, Rate cards, Tax codes, Client invoices, Revenue and margin).
 2. ~~Refresh the `E2E_ADMIN_*` test account (F50)~~ — done 2026-12-05: the configured email had no account at all; a System Admin test user was invited, set up with two-factor and activated.
 3. ~~Decide F34 and F40~~ — decided 2026-12-04: finance gets the project sidebar; portfolio managers create portfolios.
-4. Confirm the performance limits (G5).
-5. Then run the full dual-browser gate (`node e2e/run.mjs gate --skip-build`). A green run moves the verdict to **Go**.
+4. ~~Confirm the performance limits (G5).~~ Done 2026-12-06 — confirmed as proposed; misses now fail the gate.
+5. Decide the database compute size (F45): the smallest size queues the PM sign-in burst for 8–20 s, so the gate fails the 5 s request limit. Upgrade in Supabase (Project Settings › Compute and Disk), then the burst test is re-run.
+6. Then run the full dual-browser gate (`node e2e/run.mjs gate --skip-build`). A green run moves the verdict to **Go**.
 
 Open P2/P3 items that do not block on their own: F35, F36, F43, F44, F45, F48, F49, F51, F53, F55 (time entry project picker), F57 (lesson options hard-coded), F59 (portfolio form labels).

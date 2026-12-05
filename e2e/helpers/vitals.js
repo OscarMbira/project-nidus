@@ -19,8 +19,8 @@ export const LIMITS = {
   pageChangeMs: Number(process.env.E2E_LIMIT_PAGE_MS || 3000),
 }
 
-/** 'warn' (baseline run: misses are warnings) until the owner confirms the limits, then 'fail' (D7). */
-export const perfMode = () => (process.env.E2E_PERF_MODE === 'fail' ? 'fail' : 'warn')
+/** Limits confirmed by the owner on 2026-12-06 (D7): misses fail. E2E_PERF_MODE=warn turns them back into warnings (local diagnosis only). */
+export const perfMode = () => (process.env.E2E_PERF_MODE === 'warn' ? 'warn' : 'fail')
 
 export const VITALS_INIT_SCRIPT = `(() => {
   if (window.__nidusVitals) return;

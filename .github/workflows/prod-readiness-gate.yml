@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 300
     env:
       E2E_GATE_MODE: full
+      E2E_PERF_MODE: fail
       E2E_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
       E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
       E2E_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
