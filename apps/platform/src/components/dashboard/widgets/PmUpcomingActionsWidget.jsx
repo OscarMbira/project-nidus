@@ -12,6 +12,7 @@ export default function PmUpcomingActionsWidget() {
   const { currentProjectId } = useCurrentProject()
   const [actions, setActions] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
     if (!currentProjectId) {
@@ -22,10 +23,16 @@ export default function PmUpcomingActionsWidget() {
     let cancelled = false
     ;(async () => {
       setLoading(true)
-      const result = await getGovernanceActions({ projectId: currentProjectId, status: 'pending', limit: 5 })
-      if (!cancelled) {
-        setActions(result || [])
-        setLoading(false)
+      setLoadError(false)
+      try {
+        // v1360 G4: a timed-out query must not become an unhandled error or leave the card loading.
+        const result = await getGovernanceActions({ projectId: currentProjectId, status: 'pending', limit: 5 })
+        if (!cancelled) setActions(result || [])
+      } catch (err) {
+        console.warn('[PmUpcomingActionsWidget] could not load actions:', err?.message || err)
+        if (!cancelled) { setActions([]); setLoadError(true) }
+      } finally {
+        if (!cancelled) setLoading(false)
       }
     })()
     return () => { cancelled = true }
@@ -39,6 +46,8 @@ export default function PmUpcomingActionsWidget() {
       </h2>
       {loading ? (
         <p className="text-sm text-gray-500 dark:text-gray-400">Loading…</p>
+      ) : loadError ? (
+        <p className="text-sm text-red-600 dark:text-red-400" role="alert">Upcoming actions could not be loaded. Refresh the page to try again.</p>
       ) : actions.length === 0 ? (
         <p className="text-sm text-gray-500 dark:text-gray-400">No pending governance actions for this project.</p>
       ) : (

@@ -1,6 +1,6 @@
 # Production readiness QA report — 2026-12-02 (Option B)
 
-**Verdict (updated 2026-12-06, §10): Conditional Go.** All monorepo SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). All Admin SQL is run too (v277 / v278, 2026-12-06). The full Admin crawl is READY (197 pages, 0 problems, 2026-12-06). Still needed: confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
+**Verdict (updated 2026-12-06, §10): Conditional Go.** All monorepo SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). All Admin SQL is run too (v277 / v278, 2026-12-06). The full Admin crawl is READY (197 pages, 0 problems) and G4 robustness is READY (10/10), both 2026-12-06. Still needed: confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
 
 | | |
 |---|---|
@@ -175,7 +175,7 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | PS-05 organisation setup | **READY** — 11/11 steps, 0 problems (2026-12-05) | Admin sign-in with two-factor passes with the new test account (F50 closed). Warnings: 2 unlabelled number inputs on Manage Roles (F48 class), load times (G5) |
 | Admin crawl (System Admin) | READY — 197 pages, 0 problems, 398 advisory warnings (2026-12-06; was 193 of 197 on 2026-12-05) | The crawl now walks the whole Admin sidebar (it had only visited 4 fixed pages). Fixed in Admin: sign-in field help 401 (F61), Feature Flags crash and two more missing imports (F64), activity log column (F65), header contrast (F66). SQL for Batch Jobs list (F63 → Admin v278) and Admin crash reports (F62 → Admin v277) run 2026-12-06. Re-run 2026-12-06: Batch Jobs loads, no page problems; the Currencies "Failed to fetch" did not recur. Warnings are advisory: dark-page grey text contrast (4.16:1 on many pages), unlabelled filter selects (e.g. Error dashboard, Batch Jobs), some pages over the 3 s / 2.5 s LCP limits on the dev server. Report: `test-results/prod-gate/2026-12-05T22-13-34-499Z` |
 | PS-01 freight rollout | **READY** — 28/28 steps, 0 problems (2026-12-05, after v1674 / v1675 / v1677 and F58 / F60) | 43 warnings: load-time and layout-shift limits (G5), unlabelled charter fields (`version_number`, `author_id`, F48 class) and the slow `unified_governance_actions_v` request (F45) |
-| G4 robustness | 7/10 pass | 500s from `unified_governance_actions_v` (F45 timeout) and `lessons_learned` HEAD during the session / access / server-error tests |
+| G4 robustness | **READY** — 10/10 pass (2026-12-06) | First run 6/10: statement timeouts (57014, HTTP 500) on `unified_governance_actions_v` and `lessons_learned` at sign-in; the Upcoming Actions widget did not catch the error (page crash, card stuck loading) and the keyboard journey found an unloaded sidebar. Widget fixed (F67); re-run 10/10, 0 problems. The view still takes 7.9–12.7 s at sign-in, close to the 8 s database limit (F45 open) |
 
 ### 10.5 Owner actions
 
