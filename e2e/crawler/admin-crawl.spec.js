@@ -9,6 +9,46 @@ const ADMIN_URL = process.env.E2E_ADMIN_URL || 'http://localhost:5175'
 const LIMIT = Number(process.env.E2E_CRAWL_LIMIT || 12)
 const CRASH = /Something went wrong|Page failed to load|Module unavailable|Unexpected Application Error/i
 
+/**
+ * Every page link in the Admin sidebar. The sidebar is an accordion (one section open, groups and sub-sections
+ * collapsed), so links only exist in the page once their branch is open: open each collapsed branch in turn and
+ * collect the links (v1360 S10: the old collector found none and the crawl fell back to 4 fixed routes).
+ */
+async function collectAdminSidebarLinks(page) {
+  const nav = page.locator('aside nav').first()
+  await nav.waitFor({ state: 'visible', timeout: 30_000 })
+  const found = new Set()
+  const collect = async () => {
+    for (const href of await nav.locator('a[href]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
+      if (href && href.startsWith('/')) found.add(href.split('#')[0])
+    }
+  }
+  await collect()
+  // Top-level sections, one at a time (opening one closes the others), then every branch inside it.
+  const tops = nav.locator(':scope > div > button[aria-expanded]')
+  const count = await tops.count()
+  for (let i = 0; i < count; i += 1) {
+    const top = tops.nth(i)
+    if ((await top.getAttribute('aria-expanded')) !== 'true') await top.click()
+    await page.waitForTimeout(150)
+    await collect()
+    const section = top.locator('xpath=..')
+    const opened = new Set()
+    for (let round = 0; round < 200; round += 1) {
+      const closed = section.locator('button[aria-expanded="false"]')
+      const labels = (await closed.allInnerTexts()).map((t) => t.trim())
+      // Keyed by label: groups may close each other, so a path-based key would bounce between them.
+      const next = labels.findIndex((l) => !opened.has(l))
+      if (next < 0) break
+      opened.add(labels[next])
+      await closed.nth(next).click()
+      await page.waitForTimeout(150)
+      await collect()
+    }
+  }
+  return [...found]
+}
+
 /** Problems on an Admin page: crash screen, or sent back to sign-in (v1360 S10 G1 — the page must really load). */
 async function adminPageChecks(page) {
   const found = []
@@ -28,20 +68,14 @@ test.describe('Admin crawl', () => {
 
     await evidence.step('Admin sign-in', async () => {
       await signInAdminApp(page, { url: ADMIN_URL, user, password, secret })
-    }, { limitMs: LIMITS.navMs })
+    // Advisory like every Admin page below: the scan runs on whatever has loaded when sign-in ends (often the
+    // home page), so a strict check here made the result depend on timing.
+    }, { limitMs: LIMITS.navMs, a11y: 'advisory' })
 
-    const links = await page.locator('aside a[href], nav a[href]').evaluateAll((els) =>
-      [...new Set(els.map((a) => a.getAttribute('href')).filter((h) => h && h.startsWith('/')))]
-        .slice(0, Number(process.env.E2E_CRAWL_LIMIT || 12))
-        .map((path) => ({ path, href: path })),
-    ).catch(() => [])
-
-    if (!links.length) {
-      // Fallback sample Admin routes
-      for (const path of ['/', '/system/feature-flags', '/system/background-jobs', '/organisations'].slice(0, LIMIT)) {
-        links.push({ path, href: path })
-      }
-    }
+    const all = await collectAdminSidebarLinks(page)
+    expect(all.length, 'the Admin sidebar lists pages').toBeGreaterThan(0)
+    const links = all.slice(0, LIMIT).map((path) => ({ path, href: path }))
+    test.info().annotations.push({ type: 'note', description: `Admin sidebar: ${all.length} pages found, ${links.length} visited (E2E_CRAWL_LIMIT)` })
 
     for (const [i, link] of links.entries()) {
       await evidence.step(`Admin ${String(i + 1).padStart(3, '0')} ${link.path}`, async () => {

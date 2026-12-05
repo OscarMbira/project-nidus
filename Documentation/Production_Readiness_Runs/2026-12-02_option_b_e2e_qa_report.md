@@ -1,6 +1,6 @@
 # Production readiness QA report — 2026-12-02 (Option B)
 
-**Verdict (updated 2026-12-05, §10): Conditional Go.** All SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). Still needed: a clean Admin crawl (F61 fixed, re-run pending), confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
+**Verdict (updated 2026-12-05, §10): Conditional Go.** All monorepo SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). All Admin SQL is run too (v277 / v278, 2026-12-06). Still needed: a clean Admin crawl re-run (193 of 197 pages were clean before v277 / v278), confirm the performance limits, then one green full dual-browser gate. The earlier "Conditional Go" (below) overstated readiness — see §10.
 
 | | |
 |---|---|
@@ -124,7 +124,7 @@ Harness unit tests: **16/16 pass**. Owner Chromium crawl did pass once (~2.9h) a
 
 The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testing_Prompt.md`. The 12/12 "passed" scenario results in §2–§3 **overstated readiness**. The scenario specs used soft steps but never failed the test on them, so PS-01 had 7 failed steps and PS-05 had 2 while both were reported green (G1). Gaps G1–G6 and findings F33–F54 are listed in `projectplan/v1360_production_readiness_e2e_gate_plan.md` §S10.
 
-**Verdict (2026-12-05): Conditional Go.** The SQL is run and the P1 write refusals (F39, F47) are fixed: Option B and PS-01 to PS-05 are READY. Go needs a clean Admin crawl (F61), the performance limits (G5) and one green full gate (G6). *Earlier verdict (2026-12-04): No-Go for production until the owner actions below were done, then Conditional Go subject to one green full gate (G6).* There is no tenant-isolation leak and no confirmed data loss. On 2026-12-04, P1 defects stopped a Project Manager or team member of a **new** organisation from logging defects, risks (empty Author / Owner lists), change requests and lessons (F39), and from saving a schedule baseline (F47). These are now fixed (SQL v1674 / v1675).
+**Verdict (2026-12-05): Conditional Go.** The monorepo SQL is run and the P1 write refusals (F39, F47) are fixed: Option B and PS-01 to PS-05 are READY. Admin SQL v277 / v278 was run on 2026-12-06. Go needs a clean Admin crawl re-run, the performance limits (G5) and one green full gate (G6). *Earlier verdict (2026-12-04): No-Go for production until the owner actions below were done, then Conditional Go subject to one green full gate (G6).* There is no tenant-isolation leak and no confirmed data loss. On 2026-12-04, P1 defects stopped a Project Manager or team member of a **new** organisation from logging defects, risks (empty Author / Owner lists), change requests and lessons (F39), and from saving a schedule baseline (F47). These are now fixed (SQL v1674 / v1675).
 
 ### 10.1 What changed in the harness
 
@@ -151,7 +151,7 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | — | Portfolio list no longer loads twice after a save (the second request was cut off: "Failed to fetch") |
 | F54 | Harness: second windows start with the install prompt dismissed (`newWindow`) |
 
-### 10.3 SQL written (all run by the owner by 2026-12-05)
+### 10.3 SQL written (monorepo files run by the owner by 2026-12-05; Admin v277 / v278 run 2026-12-06)
 
 | File | Fixes |
 |---|---|
@@ -160,6 +160,8 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | `SQL/v1674_user_projects_sync_from_project_access.sql` | F39 — keeps `user_projects` in step with project access (named PM, project roles, accepted membership) + back-fill |
 | `SQL/v1675_project_baselines_write_rules.sql` | F47 — insert / update rules on `public.project_baselines` |
 | `SQL/v1676_portfolio_managers_create_portfolios.sql` | F40 (decided 2026-12-04) — portfolio managers create portfolios in their own organisation and edit the ones they created |
+| Admin `SQL/v277_system_error_log_allow_admin.sql` | F62 — Admin crash reports saved as `admin` (run 2026-12-06) |
+| Admin `SQL/v278_batch_jobs_list_email_type.sql` | F63 — Batch Jobs list loads (run 2026-12-06) |
 | `SQL/v1677_finance_role_project_sidebar.sql` | F34 (decided 2026-12-04) — Finance / Billing uses the project sidebar; "Finance / Billing" project role template |
 
 ### 10.4 Targeted re-test results (Chromium, smoke mode, one at a time)
@@ -171,7 +173,7 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | PS-04 portfolio | **READY** (after v1676) | PMO admin and portfolio manager each create a portfolio; the portfolio manager can edit theirs |
 | PS-02 core banking | **READY** (after v1674) | — |
 | PS-05 organisation setup | **READY** — 11/11 steps, 0 problems (2026-12-05) | Admin sign-in with two-factor passes with the new test account (F50 closed). Warnings: 2 unlabelled number inputs on Manage Roles (F48 class), load times (G5) |
-| Admin crawl (System Admin) | NOT READY — stopped at sign-in | The Admin sign-in page asked `admin.field_help` for help before anyone was signed in and got 401 five times (F61). Fixed in Admin; re-run pending. Also: low colour contrast on 8 small grey texts on the sign-in page (advisory) |
+| Admin crawl (System Admin) | NOT READY — 193 of 197 pages clean (2026-12-05) | The crawl now walks the whole Admin sidebar (it had only visited 4 fixed pages). Fixed in Admin: sign-in field help 401 (F61), Feature Flags crash and two more missing imports (F64), activity log column (F65), header contrast (F66). SQL for Batch Jobs list (F63 → Admin v278) and Admin crash reports (F62 → Admin v277) run 2026-12-06. One "could not load menus: Failed to fetch" on Currencies, a request cut off by the next page load. Re-run pending to confirm |
 | PS-01 freight rollout | **READY** — 28/28 steps, 0 problems (2026-12-05, after v1674 / v1675 / v1677 and F58 / F60) | 43 warnings: load-time and layout-shift limits (G5), unlabelled charter fields (`version_number`, `author_id`, F48 class) and the slow `unified_governance_actions_v` request (F45) |
 | G4 robustness | 7/10 pass | 500s from `unified_governance_actions_v` (F45 timeout) and `lessons_learned` HEAD during the session / access / server-error tests |
 
