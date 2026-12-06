@@ -10,6 +10,7 @@ import {
   MENU_CONTEXT_CHANGED_EVENT,
 } from '@nidus/shared/utils/consolidatedMenuData'
 import { applyConsolidatedMenuStep } from '@nidus/shared/utils/consolidatedMenuStep'
+import { prefetchConsolidatedMenu } from '@nidus/shared/utils/consolidatedMenuData'
 import { publishConsolidatedMenu } from '@nidus/shared/hooks/useConsolidatedMenu'
 import { applySimulatorRegistryFallback } from '@nidus/config/menuRegistryUtils'
 import { applySimulatorMenuTransform } from '@nidus/shared/utils/simulatorMenuTransform'
@@ -1141,6 +1142,16 @@ function useMenuProvider(layoutScopeProp = null) {
           setLoading(true)
         }
         // ── DB fetch ───────────────────────────────────────────────────────
+        // v1360 F70: start the consolidated sidebar look-ups now, alongside the role menu read;
+        // applyFetchResult reuses the answers (it used to start them only afterwards).
+        prefetchConsolidatedMenu({
+          app: 'simulator',
+          authUserId: user.id,
+          layout: layoutScope,
+          projectId: currentProjectIdRef.current || null,
+          getAccountId: getCurrentUserAccountId,
+          getPackMap: (acc) => getMenuItemIndustryPackMap(acc, null).then((r) => (r?.success ? r.data : null)),
+        })
         const { rawHierarchy, error: fetchError, layoutHint: fetchedHint, effectiveLayoutScope } =
           await withMenuLoadTimeout(
             fetchMenuFromDBShared(user, { pathname, raw: true, layoutPreference: layoutScope })

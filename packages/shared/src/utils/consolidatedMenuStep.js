@@ -5,7 +5,7 @@
  * and the extras published for the slot tab strip and Go to page search.
  * Dependencies are injectable so the step can be unit-tested without a database.
  */
-import { isConsolidatedMenuEnabled, buildConsolidatedMenuForUser } from './consolidatedMenuData'
+import { isConsolidatedMenuEnabled, buildConsolidatedMenuForUser, loadSharedPackMap } from './consolidatedMenuData'
 
 /**
  * @param {{
@@ -57,7 +57,8 @@ export async function applyConsolidatedMenuStep({
     authUserId: userId,
     layout: layoutScope,
     projectId: isProjectScoped ? (projectId || null) : null,
-    packMap: getPackMap(accountId),
+    // v1360 F70: reuses the pack map prefetchConsolidatedMenu may already have started.
+    packMap: loadSharedPackMap(accountId, getPackMap),
   })
   if (!built?.enabled || !Array.isArray(built.items) || built.items.length === 0) return null
 

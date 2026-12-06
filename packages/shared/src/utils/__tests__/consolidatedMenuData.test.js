@@ -40,8 +40,11 @@ function db(schema) {
 }
 vi.mock('@nidus/supabase', () => ({ platformDb: db('public'), simDb: db('sim') }))
 
-const { isConsolidatedMenuEnabled, buildConsolidatedMenuForUser, clearConsolidatedMenuSwitchCache, loadUserMenuRoles } =
-  await import('../consolidatedMenuData.js')
+const {
+  isConsolidatedMenuEnabled, buildConsolidatedMenuForUser, clearConsolidatedMenuSwitchCache, loadUserMenuRoles,
+  prefetchConsolidatedMenu, loadSharedPackMap, notifyMenuContextChanged,
+} = await import('../consolidatedMenuData.js')
+const { platformDb } = await import('@nidus/supabase')
 
 const node = (id, code, label, route = null, children = []) => ({ id, menu_code: code, menu_label: label, route_path: route, children })
 const TREE = [
@@ -161,6 +164,7 @@ describe('buildConsolidatedMenuForUser', () => {
     tables.public.menu_item_placements = tables.public.menu_item_placements.filter((p) => p.menu_item_id !== 'm5')
     expect((await run('prj-1')).pageIndex.map((p) => p.code)).toContain('plat_pm_s_mandate')
     tables.public.menu_placement_version[0].version = 8
+    clearConsolidatedMenuSwitchCache() // the version answer is otherwise kept for 10 s (v1360 F70)
     expect((await run('prj-1')).pageIndex.map((p) => p.code)).not.toContain('plat_pm_s_mandate')
   })
 })
@@ -233,5 +237,62 @@ describe('Simulator practice project role (v1343 D12)', () => {
       app: 'platform', tree: TREE, accountId: 'acc-on', authUserId: 'auth-1', layout: 'pm', projectId: 'prj-1', packMap: Promise.resolve(PACK_MAP),
     })
     expect(res.placementKey).toBe('pm')
+  })
+})
+
+describe('prefetchConsolidatedMenu (v1360 F70)', () => {
+  const getPackMap = vi.fn(async () => PACK_MAP)
+  const prefetch = () => prefetchConsolidatedMenu({
+    app: 'platform', authUserId: 'auth-1', layout: 'pm', projectId: 'prj-1',
+    getAccountId: async () => 'acc-on', getPackMap,
+  })
+  const build = () => buildConsolidatedMenuForUser({
+    app: 'platform', tree: TREE, accountId: 'acc-on', authUserId: 'auth-1', layout: 'pm', projectId: 'prj-1',
+    packMap: loadSharedPackMap('acc-on', getPackMap),
+  })
+
+  it('the build that follows the early start sends no request of its own', async () => {
+    getPackMap.mockClear()
+    await prefetch()
+    await Promise.resolve()
+    const from = vi.spyOn(platformDb, 'from')
+    try {
+      const res = await build()
+      expect(res.pageIndex.map((p) => p.code)).toContain('fin_reg_cutover')
+      expect(from).not.toHaveBeenCalled()
+      expect(getPackMap).toHaveBeenCalledTimes(1)
+    } finally {
+      from.mockRestore()
+    }
+  })
+
+  it('a build started while the early start is still waiting shares its requests', async () => {
+    const from = vi.spyOn(platformDb, 'from')
+    try {
+      await Promise.all([prefetch(), build()])
+      const versionReads = from.mock.calls.filter(([t]) => t === 'menu_placement_version')
+      expect(versionReads).toHaveLength(1)
+      expect(from.mock.calls.filter(([t]) => t === 'menu_item_placements')).toHaveLength(1)
+    } finally {
+      from.mockRestore()
+    }
+  })
+
+  it('a menu context change forgets the shared answers', async () => {
+    await prefetch()
+    tables.public.project_disabled_menu_items = [{ project_id: 'prj-1', menu_item_id: 'm4' }]
+    notifyMenuContextChanged()
+    expect((await build()).pageIndex.map((p) => p.code)).not.toContain('fin_reg_cutover')
+  })
+
+  it('does nothing when the consolidated sidebar is switched off', async () => {
+    tables.public.system_menu_settings[0].consolidated_menu_enabled = false
+    const from = vi.spyOn(platformDb, 'from')
+    try {
+      await prefetch()
+      expect(from.mock.calls.map(([t]) => t)).toEqual(['system_menu_settings'])
+    } finally {
+      from.mockRestore()
+    }
   })
 })

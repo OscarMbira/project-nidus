@@ -19,7 +19,41 @@ const PAGE_SIZE = 1000
 /** Event the app fires after anything that changes a project's menu (switch-off, industries). */
 export const MENU_CONTEXT_CHANGED_EVENT = 'nidus-menu-context-changed'
 
+/**
+ * v1360 F70: answers shared between the early start (prefetchConsolidatedMenu) and the build.
+ * Simultaneous callers get one request; an answer is kept for MEMO_TTL_MS only when `keep(value)`
+ * says so (empty role lists are not kept, so a role granted just now shows at once).
+ */
+const MEMO_TTL_MS = 10 * 1000
+const _memo = new Map()
+
+function shared(key, load, keep = () => true) {
+  const hit = _memo.get(key)
+  if (hit && (hit.pending || Date.now() - hit.at < MEMO_TTL_MS)) return hit.promise
+  const entry = { pending: true, at: 0, promise: null }
+  entry.promise = Promise.resolve()
+    .then(load)
+    .then((value) => {
+      if (_memo.get(key) === entry) {
+        if (keep(value)) Object.assign(entry, { pending: false, at: Date.now() })
+        else _memo.delete(key)
+      }
+      return value
+    }, (err) => {
+      if (_memo.get(key) === entry) _memo.delete(key)
+      throw err
+    })
+  _memo.set(key, entry)
+  return entry.promise
+}
+
+/** Forget every shared answer (menu context or switch changes; tests). */
+export function clearConsolidatedMenuMemo() {
+  _memo.clear()
+}
+
 export function notifyMenuContextChanged() {
+  clearConsolidatedMenuMemo()
   try {
     if (typeof window !== 'undefined') window.dispatchEvent(new Event(MENU_CONTEXT_CHANGED_EVENT))
   } catch {
@@ -79,7 +113,13 @@ export async function isConsolidatedMenuEnabled(_accountId, { force = false } = 
   if (!force) {
     const cached = readBundleCache(SWITCH_CACHE_KEY)
     if (cached && Date.now() - cached.at < SWITCH_CACHE_TTL_MS) return !!cached.enabled
+    // v1360 F70: callers asking at once share one request (then sessionStorage keeps it).
+    return shared('switch', readConsolidatedMenuSwitch, () => false)
   }
+  return readConsolidatedMenuSwitch()
+}
+
+async function readConsolidatedMenuSwitch() {
   const { data, error } = await platformDb
     .from('system_menu_settings')
     .select('consolidated_menu_enabled')
@@ -98,6 +138,7 @@ export async function isConsolidatedMenuEnabled(_accountId, { force = false } = 
 
 /** Forget the cached switch (e.g. after a menu context change). */
 export function clearConsolidatedMenuSwitchCache() {
+  clearConsolidatedMenuMemo()
   try {
     if (typeof sessionStorage === 'undefined') return
     sessionStorage.removeItem(SWITCH_CACHE_KEY)
@@ -111,7 +152,11 @@ export function clearConsolidatedMenuSwitchCache() {
   }
 }
 
-async function loadPlacementVersion() {
+function loadPlacementVersion() {
+  return shared('version', readPlacementVersion, (v) => v != null)
+}
+
+async function readPlacementVersion() {
   const { data, error } = await platformDb.from('menu_placement_version').select('version').eq('id', 1).maybeSingle()
   if (error) return null
   return data?.version ?? null
@@ -122,6 +167,11 @@ export async function loadPlacementBundle(app, placementKey, version) {
   const cacheKey = `${BUNDLE_CACHE_PREFIX}${app}:${placementKey}:${version ?? 'none'}`
   const cached = version != null ? readBundleCache(cacheKey) : null
   if (cached) return cached
+  // v1360 F70: the early start and the build share one load (sessionStorage keeps it after).
+  return shared(`bundle:${cacheKey}`, () => readPlacementBundle(app, placementKey, version, cacheKey), () => false)
+}
+
+async function readPlacementBundle(app, placementKey, version, cacheKey) {
 
   const [sectionsRes, slotsRes, placements, defaults] = await Promise.all([
     platformDb.from('menu_sections').select('section_code, label, icon, sort_order, is_footer, overflow_label, is_active').eq('app', app),
@@ -167,8 +217,12 @@ export async function loadPlacementBundle(app, placementKey, version) {
 }
 
 /** The open project's industries (primary first) and switched-off items. */
-export async function loadProjectMenuContext(app, projectId) {
-  if (!projectId) return { industries: [], disabledItemIds: [] }
+export function loadProjectMenuContext(app, projectId) {
+  if (!projectId) return Promise.resolve({ industries: [], disabledItemIds: [] })
+  return shared(`project:${app}:${projectId}`, () => readProjectMenuContext(app, projectId))
+}
+
+async function readProjectMenuContext(app, projectId) {
   if (app === 'simulator') {
     const [indRes, offRes] = await Promise.all([
       simDb.from('practice_project_industries').select('industry_category_id, is_primary, added_at').eq('practice_project_id', projectId),
@@ -202,8 +256,12 @@ function orderIndustries(rows, dateKey) {
 }
 
 /** The user's roles with project scope and custom-role "menu based on" (D25, D26). */
-export async function loadUserMenuRoles(authUserId) {
-  if (!authUserId) return []
+export function loadUserMenuRoles(authUserId) {
+  if (!authUserId) return Promise.resolve([])
+  return shared(`roles:${authUserId}`, () => readUserMenuRoles(authUserId), (r) => r.length > 0)
+}
+
+async function readUserMenuRoles(authUserId) {
   const userRow = { id: await getInternalUserIdForAuthUser(authUserId) }
   if (!userRow?.id) return []
   const { data: urRows, error } = await platformDb
@@ -263,8 +321,12 @@ async function withRegisterKeyAliases(app, slotTabs = []) {
  * (sim.practice_project_memberships stores the auth user id and a role name).
  * @returns {Promise<Array<{ role_name: string, project_id: string }>>}
  */
-export async function loadPracticeProjectRoles(practiceProjectId, authUserId) {
-  if (!practiceProjectId || !authUserId) return []
+export function loadPracticeProjectRoles(practiceProjectId, authUserId) {
+  if (!practiceProjectId || !authUserId) return Promise.resolve([])
+  return shared(`practice:${practiceProjectId}:${authUserId}`, () => readPracticeProjectRoles(practiceProjectId, authUserId), (r) => r.length > 0)
+}
+
+async function readPracticeProjectRoles(practiceProjectId, authUserId) {
   const { data, error } = await simDb
     .from('practice_project_memberships')
     .select('role_name')
@@ -273,6 +335,48 @@ export async function loadPracticeProjectRoles(practiceProjectId, authUserId) {
     .eq('is_active', true)
   if (error) return []
   return (data || []).filter((r) => r.role_name).map((r) => ({ role_name: r.role_name, project_id: practiceProjectId }))
+}
+
+/**
+ * The organisation's industry pack map, shared between the early start and the build (v1360 F70).
+ * `load(accountId)` is the app's own loader (Platform and Simulator bind different services).
+ */
+export function loadSharedPackMap(accountId, load) {
+  if (!accountId || typeof load !== 'function') return Promise.resolve(null)
+  return shared(`packs:${accountId}`, () => load(accountId), (v) => v != null)
+}
+
+/**
+ * v1360 F70: start the consolidated sidebar's look-ups while the role menu is still loading, so
+ * the build that follows finds them answered (it started them only after the whole role menu had
+ * arrived: ~1.7 s more at sign-in). Never throws; a wrong guess only warms an unused key.
+ * @param {{ app: 'platform'|'simulator', authUserId: string|null, layout: 'pm'|'tm'|'pmo'|null,
+ *   projectId: string|null, getAccountId?: () => Promise<string|null>,
+ *   getPackMap?: (accountId: string) => Promise<object|null> }} input
+ */
+export async function prefetchConsolidatedMenu({ app, authUserId, layout, projectId, getAccountId, getPackMap }) {
+  try {
+    if (!authUserId || !(await isConsolidatedMenuEnabled())) return
+    const openProjectId = layout === 'pm' || layout === 'tm' ? (projectId || null) : null
+    if (typeof getAccountId === 'function') {
+      getAccountId().then((acc) => loadSharedPackMap(acc, getPackMap)).catch(() => {})
+    }
+    loadProjectMenuContext(app, openProjectId).catch(() => {})
+    const [version, platformRoles, practiceRoles] = await Promise.all([
+      loadPlacementVersion(),
+      loadUserMenuRoles(authUserId).catch(() => []),
+      app === 'simulator' ? loadPracticeProjectRoles(openProjectId, authUserId).catch(() => []) : [],
+    ])
+    const { key } = resolvePlacementKey({
+      layout,
+      roles: [...practiceRoles, ...platformRoles],
+      projectId: openProjectId,
+      projectOpen: !!openProjectId,
+    })
+    await loadPlacementBundle(app, key, version)
+  } catch {
+    // the build loads whatever is missing
+  }
 }
 
 function collectIds(nodes, idToCode) {
