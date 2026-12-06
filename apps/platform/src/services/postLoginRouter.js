@@ -110,12 +110,15 @@ export async function getPostLoginRoute(authUserId, returnTo = null) {
       return { route: '/onboarding/organisation-setup', reason: 'user_not_found' }
     }
 
+    // v1360 F69: the role check does not depend on the organisation check, so both run at once
+    // (they were one after the other at sign-in). getDashboardRouteByRole never throws.
+    const dashboardRoutePromise = getDashboardRouteByRole(authUserId)
     const orgStatus = await checkOrganisationStatus(userId)
     if (!orgStatus.exists) {
       return { route: '/onboarding/organisation-setup', reason: 'no_organisation' }
     }
 
-    const dashboardRoute = await getDashboardRouteByRole(authUserId)
+    const dashboardRoute = await dashboardRoutePromise
 
     if (isPlatformBillingEnabled()) {
       const billingAccess = await resolveBillingAccess(authUserId, orgStatus.orgId)

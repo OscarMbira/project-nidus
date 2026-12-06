@@ -4,6 +4,7 @@ import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId'
 import { platformDb } from '../services/supabaseClient'
 import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
+import { fetchAllPagesParallel } from '@nidus/shared/utils/fetchAllPagesParallel'
 import {
   clearConsolidatedMenuSwitchCache,
   MENU_CONTEXT_CHANGED_EVENT,
@@ -366,35 +367,21 @@ const MENU_ITEM_SELECT_CORE = `
 // 2026-09-11, mirrored here for parity — see apps/platform/src/hooks/useMenu.js).
 async function fetchAllActiveMenuItemRows() {
   const withMethodology = `${MENU_ITEM_SELECT_CORE.trim()}, methodology`
-  const rows = []
-  let offset = 0
-  for (;;) {
-    let { data, error } = await platformDb
-      .from('menu_items')
-      .select(withMethodology)
-      .eq('is_active', true)
-      .eq('is_visible', true)
-      .range(offset, offset + ROLE_MENU_ITEMS_PAGE_SIZE - 1)
+  // v1360 F69: pages fetched side by side (fetchAllPagesParallel), ordered by id so none overlap.
+  const readAll = (columns) => fetchAllPagesParallel(() => platformDb
+    .from('menu_items')
+    .select(columns)
+    .eq('is_active', true)
+    .eq('is_visible', true)
+    .order('id', { ascending: true }), ROLE_MENU_ITEMS_PAGE_SIZE)
 
-    if (error && /methodology/i.test(String(error.message || ''))) {
-      const fallback = await platformDb
-        .from('menu_items')
-        .select(MENU_ITEM_SELECT_CORE)
-        .eq('is_active', true)
-        .eq('is_visible', true)
-        .range(offset, offset + ROLE_MENU_ITEMS_PAGE_SIZE - 1)
-      data = fallback.data
-      error = fallback.error
-    }
-    if (error) return { data: null, error }
-
-    const batch = data || []
-    // v1239 (D19): pln_ rows belong to the Project Planner only; never in this sidebar.
-    rows.push(...batch.filter((r) => !String(r?.menu_code || '').startsWith('pln_')))
-    if (batch.length < ROLE_MENU_ITEMS_PAGE_SIZE) break
-    offset += batch.length
+  let { data, error } = await readAll(withMethodology)
+  if (error && /methodology/i.test(String(error.message || ''))) {
+    ;({ data, error } = await readAll(MENU_ITEM_SELECT_CORE))
   }
-  return { data: rows, error: null }
+  if (error) return { data: null, error }
+  // v1239 (D19): pln_ rows belong to the Project Planner only; never in this sidebar.
+  return { data: (data || []).filter((r) => !String(r?.menu_code || '').startsWith('pln_')), error: null }
 }
 
 
@@ -791,28 +778,16 @@ export async function fetchMenuFromDB(user, { raw = false, pathname = '', layout
 const ROLE_MENU_ITEMS_PAGE_SIZE = 500
 
 async function fetchRoleMenuItemsPageForChunk(chunk) {
-  const rows = []
-  let offset = 0
-  for (;;) {
-    const { data, error } = await platformDb
-      .from('role_menu_items')
-      .select('menu_item_id, can_use')
-      .in('role_id', chunk)
-      .eq('can_view', true)
-      .eq('is_active', true)
-      .eq('is_deleted', false)
-      .range(offset, offset + ROLE_MENU_ITEMS_PAGE_SIZE - 1)
-    if (error) return { data: null, error }
-    const batch = data || []
-    rows.push(...batch)
-    // A page shorter than the requested size is necessarily the last one — stop here instead
-    // of firing one more round trip just to confirm an empty page. Saves a full round trip
-    // (400-900ms observed live) on every role whose granted-item count isn't an exact multiple
-    // of ROLE_MENU_ITEMS_PAGE_SIZE, which is the common case.
-    if (batch.length < ROLE_MENU_ITEMS_PAGE_SIZE) break
-    offset += batch.length
-  }
-  return { data: rows, error: null }
+  // v1360 F69: the first pages are fetched side by side instead of one after another (3 pages
+  // took ~2.5 s of a 13 s sign-in). Ordered by id so pages never overlap.
+  return fetchAllPagesParallel(() => platformDb
+    .from('role_menu_items')
+    .select('menu_item_id, can_use')
+    .in('role_id', chunk)
+    .eq('can_view', true)
+    .eq('is_active', true)
+    .eq('is_deleted', false)
+    .order('id', { ascending: true }), ROLE_MENU_ITEMS_PAGE_SIZE)
 }
 
 async function fetchRoleMenuRowsForRoles(roleIds = []) {

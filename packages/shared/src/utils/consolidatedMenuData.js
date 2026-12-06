@@ -144,16 +144,16 @@ export async function loadPlacementBundle(app, placementKey, version) {
   // Consolidated-only catalogue rows (is_visible = FALSE, e.g. the Project Settings sub-menu and
   // Industry Modules): hidden from today's sidebar, shown only where a placement puts them.
   const placedIds = [...new Set(placements.flatMap((p) => [p.menu_item_id, p.parent_menu_item_id]).filter(Boolean))]
-  const extraItems = []
-  for (let i = 0; i < placedIds.length; i += 100) {
-    const { data } = await platformDb
-      .from('menu_items')
-      .select('id, menu_code, menu_label, menu_icon, route_path')
-      .in('id', placedIds.slice(i, i + 100))
-      .eq('is_visible', false)
-      .eq('is_active', true)
-    extraItems.push(...(data || []))
-  }
+  // v1360 F69: the batches are fetched side by side (they were one after another: ~1.3 s at sign-in).
+  const batches = []
+  for (let i = 0; i < placedIds.length; i += 100) batches.push(placedIds.slice(i, i + 100))
+  const batchResults = await Promise.all(batches.map((ids) => platformDb
+    .from('menu_items')
+    .select('id, menu_code, menu_label, menu_icon, route_path')
+    .in('id', ids)
+    .eq('is_visible', false)
+    .eq('is_active', true)))
+  const extraItems = batchResults.flatMap(({ data }) => data || [])
 
   const bundle = {
     sections: sectionsRes.data || [],
