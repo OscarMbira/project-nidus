@@ -379,6 +379,22 @@ export async function prefetchConsolidatedMenu({ app, authUserId, layout, projec
   }
 }
 
+/**
+ * v1360 F78: read the open project's industries and switched-off menu items as soon as the project
+ * is known, instead of when the sidebar build reaches them (after the role's grants, ~0.5 s later at
+ * sign-in). Shares the answer with the build through the same 10 s memory. Never throws.
+ * @param {'platform'|'simulator'} app
+ * @param {string|null} projectId
+ */
+export async function prefetchProjectMenuContext(app, projectId) {
+  try {
+    if (!projectId || !(await isConsolidatedMenuEnabled())) return
+    await loadProjectMenuContext(app, projectId)
+  } catch {
+    // the build loads it
+  }
+}
+
 function collectIds(nodes, idToCode) {
   for (const n of nodes || []) {
     if (n?.id && n?.menu_code) idToCode.set(n.id, n.menu_code)

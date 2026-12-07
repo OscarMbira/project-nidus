@@ -42,7 +42,7 @@ vi.mock('@nidus/supabase', () => ({ platformDb: db('public'), simDb: db('sim') }
 
 const {
   isConsolidatedMenuEnabled, buildConsolidatedMenuForUser, clearConsolidatedMenuSwitchCache, loadUserMenuRoles,
-  prefetchConsolidatedMenu, loadSharedPackMap, notifyMenuContextChanged,
+  prefetchConsolidatedMenu, loadSharedPackMap, notifyMenuContextChanged, prefetchProjectMenuContext,
 } = await import('../consolidatedMenuData.js')
 const { platformDb } = await import('@nidus/supabase')
 
@@ -290,6 +290,38 @@ describe('prefetchConsolidatedMenu (v1360 F70)', () => {
     const from = vi.spyOn(platformDb, 'from')
     try {
       await prefetch()
+      expect(from.mock.calls.map(([t]) => t)).toEqual(['system_menu_settings'])
+    } finally {
+      from.mockRestore()
+    }
+  })
+})
+
+describe('prefetchProjectMenuContext (v1360 F78)', () => {
+  const build = () => buildConsolidatedMenuForUser({
+    app: 'platform', tree: TREE, accountId: 'acc-on', authUserId: 'auth-1', layout: 'pm', projectId: 'prj-1',
+    packMap: Promise.resolve(PACK_MAP),
+  })
+  const projectTables = ['project_industries', 'project_disabled_menu_items', 'projects']
+
+  it('the build reuses the project read started when the project became known', async () => {
+    await prefetchProjectMenuContext('platform', 'prj-1')
+    const from = vi.spyOn(platformDb, 'from')
+    try {
+      const res = await build()
+      expect(res.pageIndex.map((p) => p.code)).toContain('fin_reg_cutover')
+      expect(from.mock.calls.map(([t]) => t).filter((t) => projectTables.includes(t))).toEqual([])
+    } finally {
+      from.mockRestore()
+    }
+  })
+
+  it('reads nothing when the consolidated sidebar is switched off or no project is open', async () => {
+    tables.public.system_menu_settings[0].consolidated_menu_enabled = false
+    const from = vi.spyOn(platformDb, 'from')
+    try {
+      await prefetchProjectMenuContext('platform', 'prj-1')
+      await prefetchProjectMenuContext('platform', null)
       expect(from.mock.calls.map(([t]) => t)).toEqual(['system_menu_settings'])
     } finally {
       from.mockRestore()

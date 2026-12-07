@@ -10,7 +10,7 @@ import {
   MENU_CONTEXT_CHANGED_EVENT,
 } from '@nidus/shared/utils/consolidatedMenuData'
 import { applyConsolidatedMenuStep } from '@nidus/shared/utils/consolidatedMenuStep'
-import { prefetchConsolidatedMenu } from '@nidus/shared/utils/consolidatedMenuData'
+import { prefetchConsolidatedMenu, prefetchProjectMenuContext } from '@nidus/shared/utils/consolidatedMenuData'
 import { publishConsolidatedMenu } from '@nidus/shared/hooks/useConsolidatedMenu'
 import { applySimulatorRegistryFallback } from '@nidus/config/menuRegistryUtils'
 import { applySimulatorMenuTransform } from '@nidus/shared/utils/simulatorMenuTransform'
@@ -908,6 +908,14 @@ function useMenuProvider(layoutScopeProp = null) {
   currentProjectIdRef.current = currentProjectId
   const currentProjectIdLoadingRef = useRef(currentProjectIdLoading)
   currentProjectIdLoadingRef.current = currentProjectIdLoading
+
+  // v1360 F78: the open project's industries and switched-off items load as soon as the project is
+  // known; the sidebar build reuses the answer (it used to read them last, after the role's grants).
+  // The organisation-wide (PMO) sidebar does not use them.
+  useEffect(() => {
+    if (!currentProjectId || currentProjectIdLoading || layoutScopeRef.current === 'pmo') return
+    prefetchProjectMenuContext('platform', currentProjectId)
+  }, [currentProjectId, currentProjectIdLoading])
 
   // Computed once per mount (not per render — useRef, not a plain call) so a remount onto a
   // sibling Layout/MenuProvider can paint the correct sidebar on its very first render instead
