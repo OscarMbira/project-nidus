@@ -7,6 +7,7 @@
 
 import { platformDb } from './supabase/supabaseClient'
 import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
+import { peekSignInContext, activeOwnedAccount } from '@nidus/shared/utils/signInContext'
 import { getDashboardRouteByRole } from './roleRouter'
 import {
   resolveBillingAccess,
@@ -49,8 +50,29 @@ async function getUserId(authUserId) {
   }
 }
 
-async function checkOrganisationStatus(userId) {
+/**
+ * v1360 F71: the organisation answer from the sign-in look-up (SQL v1680), when it says an
+ * organisation exists. "No organisation yet" or "not verified yet" is always read fresh, so an
+ * organisation created or verified a moment ago is seen at once.
+ */
+async function organisationStatusFromSignIn(userId, authUserId) {
+  const ctx = authUserId ? await peekSignInContext(authUserId) : null
+  if (!ctx || ctx.userId !== userId) return null
+  const owned = activeOwnedAccount(ctx)
+  if (owned?.organisation_verified) {
+    return { exists: true, verified: true, orgId: owned.id, isInvitedMember: false }
+  }
+  if (ctx.ownedAccounts.length === 0 && ctx.invitedAccountId) {
+    return { exists: true, verified: true, orgId: ctx.invitedAccountId, isInvitedMember: true }
+  }
+  return null
+}
+
+async function checkOrganisationStatus(userId, authUserId = null) {
   try {
+    const fromSignIn = await organisationStatusFromSignIn(userId, authUserId)
+    if (fromSignIn) return fromSignIn
+
     const { data: org, error } = await platformDb
       .from('accounts')
       .select('id, organisation_verified')
@@ -113,7 +135,7 @@ export async function getPostLoginRoute(authUserId, returnTo = null) {
     // v1360 F69: the role check does not depend on the organisation check, so both run at once
     // (they were one after the other at sign-in). getDashboardRouteByRole never throws.
     const dashboardRoutePromise = getDashboardRouteByRole(authUserId)
-    const orgStatus = await checkOrganisationStatus(userId)
+    const orgStatus = await checkOrganisationStatus(userId, authUserId)
     if (!orgStatus.exists) {
       return { route: '/onboarding/organisation-setup', reason: 'no_organisation' }
     }
@@ -173,7 +195,7 @@ export async function checkOrganisationStatusByAuthId(authUserId) {
   if (!userId) {
     return { exists: false, verified: false, orgId: null }
   }
-  return checkOrganisationStatus(userId)
+  return checkOrganisationStatus(userId, authUserId)
 }
 
 export async function getSimulatorDashboardRouteByRole(authUserId) {
@@ -204,7 +226,7 @@ export async function getSimulatorPostLoginRoute(authUserId) {
       return { route: '/simulator/dashboard', reason: 'user_not_found' }
     }
 
-    const orgStatus = await checkOrganisationStatus(userId)
+    const orgStatus = await checkOrganisationStatus(userId, authUserId)
     if (!orgStatus.exists) {
       return { route: '/onboarding/organisation-setup', reason: 'no_organisation' }
     }

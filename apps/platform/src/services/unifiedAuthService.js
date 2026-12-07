@@ -9,6 +9,8 @@
 import { appDb, supabase } from './supabase/supabaseClient'
 import { getInternalUserIdForAuthUser } from '@nidus/shared/utils/internalUserId'
 import { getPlatformAccess, canAccessPlatform, updatePlatformAccess } from './unifiedSubscriptionService'
+import { getUserSystemRoles } from './roleService'
+import { loadSignInContext, activeOwnedAccount } from '@nidus/shared/utils/signInContext'
 
 /**
  * Login user and return platform access information
@@ -35,25 +37,36 @@ export async function login(email, password) {
       }
     }
 
-    // Run platform access check and org check in parallel
-    const userRow = { id: await getInternalUserIdForAuthUser(data.user.id) }
+    // v1360 F71: the user's roles (for the post-login route) load while the sign-in facts do.
+    getUserSystemRoles(data.user.id).catch(() => null)
 
-    const [platformsData, orgResult] = await Promise.all([
-      getPlatformAccess(data.user.id),
-      userRow?.id
-        ? appDb
-            .from('accounts')
-            .select('id, organisation_verified')
-            .eq('owner_user_id', userRow.id)
-            .eq('is_deleted', false)
-            .maybeSingle()
-        : Promise.resolve({ data: null, error: null }),
-    ])
+    // v1360 F71 (SQL v1680): platform access, owned organisation, invitation and edition in one
+    // request. Without v1680 the separate reads below run as before.
+    const ctx = await loadSignInContext(data.user.id)
+    let platformsData
+    let org
+    if (ctx) {
+      platformsData = ctx.platforms
+      org = activeOwnedAccount(ctx)
+    } else {
+      const userRow = { id: await getInternalUserIdForAuthUser(data.user.id) }
+      const [platformsRes, orgResult] = await Promise.all([
+        getPlatformAccess(data.user.id),
+        userRow?.id
+          ? appDb
+              .from('accounts')
+              .select('id, organisation_verified')
+              .eq('owner_user_id', userRow.id)
+              .eq('is_deleted', false)
+              .maybeSingle()
+          : Promise.resolve({ data: null, error: null }),
+      ])
+      platformsData = platformsRes
+      org = orgResult.data
+    }
 
     // Filter to only registered platforms
     const registeredPlatforms = platformsData.filter((p) => p.has_registered)
-
-    const org = orgResult.data
 
     // Add organisation status to response
     const result = {

@@ -69,8 +69,9 @@ function PlatformLogin() {
       const result = await login(email, password)
 
       if (result.success && result.user) {
-        // Check platform access
-        let platformAccessResult = await getUserPlatformAccess(result.user.id)
+        // Check platform access. v1360 F71: login() already read the registered platforms; reading
+        // them again (plus a subscription status this check never used) cost two more round trips.
+        let platformAccessResult = { success: true, platforms: result.platforms || [] }
         let hasPlatform = platformAccessResult.success && platformAccessResult.platforms && 
                           platformAccessResult.platforms.some(p => p.platform === 'platform' && p.has_registered)
         

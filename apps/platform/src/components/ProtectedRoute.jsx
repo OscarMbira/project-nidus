@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { supabase } from '../services/supabaseClient'
 import { hasRegisteredForPlatform, canAccessPlatform, updatePlatformAccess } from '../services/unifiedSubscriptionService'
 import { checkOrganisationStatusByAuthId } from '../services/postLoginRouter'
+import { peekSignInContext } from '@nidus/shared/utils/signInContext'
 import PlatformSelectionModal from './PlatformSelectionModal'
 import OrganisationLockGate from '@nidus/ui/organisationData/OrganisationLockGate.jsx'
 
@@ -108,7 +109,10 @@ export default function ProtectedRoute({
           // v1239 Slice 8.2: a Project Planner workspace opens the Planner's upgrade page, not the
           // PMIS. Skipped (null) when the RPC is not installed yet or fails.
           !isOnboardingRoute
-            ? supabase.rpc('auth_user_account_edition').then(r => (r.error ? null : r.data)).catch(() => null)
+            ? peekSignInContext(user.id)
+                // v1360 F71: the edition arrived with the sign-in look-up a moment ago (SQL v1680).
+                .then(ctx => (ctx ? ctx.edition : supabase.rpc('auth_user_account_edition').then(r => (r.error ? null : r.data))))
+                .catch(() => null)
             : Promise.resolve(null)
         ])
 
