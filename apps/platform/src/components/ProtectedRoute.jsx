@@ -110,7 +110,7 @@ export default function ProtectedRoute({
           // PMIS. Skipped (null) when the RPC is not installed yet or fails.
           !isOnboardingRoute
             ? peekSignInContext(user.id)
-                // v1360 F71: the edition arrived with the sign-in look-up a moment ago (SQL v1680).
+                // v1360 F75: the edition arrived with the sign-in look-up a moment ago (SQL v1680).
                 .then(ctx => (ctx ? ctx.edition : supabase.rpc('auth_user_account_edition').then(r => (r.error ? null : r.data))))
                 .catch(() => null)
             : Promise.resolve(null)

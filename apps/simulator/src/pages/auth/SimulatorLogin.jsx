@@ -59,7 +59,7 @@ function SimulatorLoginBody() {
       const result = await login(email, password)
 
       if (result.success && result.user) {
-        // Check platform access. v1360 F71: login() already read the registered platforms; reading
+        // Check platform access. v1360 F75: login() already read the registered platforms; reading
         // them again (plus a subscription status this check never used) cost two more round trips.
         let platformAccessResult = { success: true, platforms: result.platforms || [] }
         let hasSimulator = platformAccessResult.success && platformAccessResult.platforms && 

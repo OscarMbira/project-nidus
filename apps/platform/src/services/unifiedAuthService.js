@@ -37,10 +37,10 @@ export async function login(email, password) {
       }
     }
 
-    // v1360 F71: the user's roles (for the post-login route) load while the sign-in facts do.
+    // v1360 F75: the user's roles (for the post-login route) load while the sign-in facts do.
     getUserSystemRoles(data.user.id).catch(() => null)
 
-    // v1360 F71 (SQL v1680): platform access, owned organisation, invitation and edition in one
+    // v1360 F75 (SQL v1680): platform access, owned organisation, invitation and edition in one
     // request. Without v1680 the separate reads below run as before.
     const ctx = await loadSignInContext(data.user.id)
     let platformsData

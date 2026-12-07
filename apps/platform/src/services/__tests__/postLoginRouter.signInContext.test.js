@@ -25,7 +25,7 @@ function accountsQuery(row) {
   return q
 }
 
-describe('post-login route reuses the sign-in look-up (v1360 F71)', () => {
+describe('post-login route reuses the sign-in look-up (v1360 F75)', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('a verified owned organisation from the sign-in look-up needs no further read', async () => {

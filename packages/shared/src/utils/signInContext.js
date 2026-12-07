@@ -1,5 +1,5 @@
 /**
- * The signed-in user's sign-in facts in one request (v1360 F71, SQL v1680).
+ * The signed-in user's sign-in facts in one request (v1360 F75, SQL v1680).
  *
  * A sign-in used to ask, one after another, for the user's row, platform access (twice), the
  * subscription status, the owned organisation (three times), accepted invitations and the account

@@ -1,5 +1,5 @@
 -- =============================================================================
--- v1680 — One sign-in look-up for Platform and Simulator (v1360 F71, F45 part 5)
+-- v1680 — One sign-in look-up for Platform and Simulator (v1360 F75, F45 part 5)
 -- =============================================================================
 -- A sign-in ran about 11 checks one after another (~0.27 s each on the current
 -- database): the user's row, platform access (twice), subscription status, the
@@ -68,7 +68,7 @@ REVOKE ALL ON FUNCTION public.auth_sign_in_context() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.auth_sign_in_context() TO authenticated;
 
 COMMENT ON FUNCTION public.auth_sign_in_context() IS
-  'v1360 F71: the signed-in user''s sign-in facts (user row id, platform access, owned organisations, accepted invitation, edition) in one call. SECURITY INVOKER: row-level rules apply as for the separate reads it replaces.';
+  'v1360 F75: the signed-in user''s sign-in facts (user row id, platform access, owned organisations, accepted invitation, edition) in one call. SECURITY INVOKER: row-level rules apply as for the separate reads it replaces.';
 
 -- Check (run as a signed-in user from the app, not here): rpc('auth_sign_in_context')
 -- returns user_id, platforms, owned_accounts, invited_account_id and edition.

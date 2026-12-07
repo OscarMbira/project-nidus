@@ -19,7 +19,7 @@ const ROW = {
   edition: 'platform',
 }
 
-describe('signInContext (v1360 F71)', () => {
+describe('signInContext (v1360 F75)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     clearSignInContext()

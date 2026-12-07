@@ -51,7 +51,7 @@ async function getUserId(authUserId) {
 }
 
 /**
- * v1360 F71: the organisation answer from the sign-in look-up (SQL v1680), when it says an
+ * v1360 F75: the organisation answer from the sign-in look-up (SQL v1680), when it says an
  * organisation exists. "No organisation yet" or "not verified yet" is always read fresh, so an
  * organisation created or verified a moment ago is seen at once.
  */
