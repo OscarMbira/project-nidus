@@ -9,6 +9,7 @@
  */
 import { platformDb } from './supabase/supabaseClient'
 import { computeEvmMetrics } from './evmService'
+import { loadPmDashboardCounts, countOf } from './pmDashboardCountsService'
 
 const OPEN_RISK_STATUSES = ['identified', 'assessed', 'mitigated', 'monitored']
 const OPEN_ISSUE_STATUSES = ['new', 'assigned', 'in_progress', 'resolved', 'reopened']
@@ -48,8 +49,29 @@ function worseRag(a, b) {
   return order[a] >= order[b] ? a : b
 }
 
+/** The figures from the one-call answer (SQL v1683), in the shape buildSummary takes. */
+function figuresFromCounts(c) {
+  const sev = (x) => ({ critical: countOf(x?.critical), high: countOf(x?.high), total: countOf(x?.total) })
+  return {
+    bac: c.budget_amount ?? null,
+    latestSnapshot: c.evm_snapshot || null,
+    riskCounts: sev(c.risks),
+    issueCounts: sev(c.issues),
+    defectCounts: sev(c.defects),
+    changesOpen: countOf(c.changes_open),
+    changesPending: countOf(c.changes_pending_approval),
+    qualityOpen: countOf(c.quality_open),
+    teamSize: countOf(c.team_size),
+  }
+}
+
 export async function getProjectHealthSummary(projectId) {
   if (!projectId) return null
+
+  // v1360 F77: one request for every figure (shared with the stat cards widget). Without SQL v1683
+  // the separate reads below run as before.
+  const counts = await loadPmDashboardCounts(projectId)
+  if (counts) return buildSummary(figuresFromCounts(counts))
 
   const [
     projectRes,
@@ -113,7 +135,6 @@ export async function getProjectHealthSummary(projectId) {
   const evmSnapshots = rows(evmRes)
   const latestSnapshot = evmSnapshots[0] || null
   const bac = projectRes.status === 'fulfilled' ? projectRes.value.data?.budget_amount : null
-  const evm = latestSnapshot ? computeEvmMetrics(latestSnapshot, bac) : null
 
   // RAID — open risks/issues broken down by level/severity.
   const riskRows = rows(risksRes)
@@ -140,6 +161,23 @@ export async function getProjectHealthSummary(projectId) {
   // Resources — distinct project-scoped role holders.
   const teamUserIds = new Set(rows(teamRes).map((r) => r.user_id).filter(Boolean))
 
+  return buildSummary({
+    bac,
+    latestSnapshot,
+    riskCounts,
+    issueCounts,
+    defectCounts,
+    changesOpen: count(changesRes),
+    changesPending: count(changesPendingRes),
+    qualityOpen: count(qualityRes),
+    teamSize: teamUserIds.size,
+  })
+}
+
+/** The summary from its figures (same result whichever way the figures were read). */
+function buildSummary({ bac, latestSnapshot, riskCounts, issueCounts, defectCounts, changesOpen, changesPending, qualityOpen, teamSize }) {
+  const evm = latestSnapshot ? computeEvmMetrics(latestSnapshot, bac) : null
+
   const scheduleRag = ragFromIndex(evm?.spi)
   const costRag = ragFromIndex(evm?.cpi)
   const raidRag = worseRag(
@@ -157,12 +195,12 @@ export async function getProjectHealthSummary(projectId) {
     cost: { rag: costRag, cpi: evm?.cpi ?? null, bac },
     raid: { rag: raidRag, risks: riskCounts, issues: issueCounts },
     change: {
-      open: count(changesRes),
-      pendingApproval: count(changesPendingRes),
+      open: changesOpen,
+      pendingApproval: changesPending,
     },
-    quality: { open: count(qualityRes) },
+    quality: { open: qualityOpen },
     testing: { rag: testingRag, defects: defectCounts },
-    resources: { teamSize: teamUserIds.size },
+    resources: { teamSize },
   }
 }
 

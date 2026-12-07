@@ -12,6 +12,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DashboardStatCard } from '@nidus/ui'
 import { supabase } from '../../../services/supabaseClient'
+import { loadPmDashboardCounts, countOf } from '../../../services/pmDashboardCountsService'
 import { useCurrentProject } from '../../../lib/CurrentProjectContext'
 import { CheckSquare, BarChart3, Layers, GraduationCap } from 'lucide-react'
 
@@ -37,6 +38,20 @@ export default function PmStatsCardsWidget() {
     let cancelled = false
     ;(async () => {
       setLoading(true)
+      // v1360 F77: one request shared with the health summary widget (SQL v1683); the four
+      // separate counts below run only while that function is missing or fails.
+      const counts = await loadPmDashboardCounts(currentProjectId)
+      if (cancelled) return
+      if (counts) {
+        setStats({
+          activeWorkPackages: countOf(counts.work_packages_active),
+          qualityActivities: countOf(counts.quality_activities),
+          pendingReports: countOf(counts.pending_reports),
+          lessonsLogged: countOf(counts.lessons_logged),
+        })
+        setLoading(false)
+        return
+      }
       const [workPackagesRes, qualityRes, reportsRes, lessonsRes] = await Promise.allSettled([
         supabase.from('work_packages').select('id', { count: 'exact', head: true }).eq('project_id', currentProjectId).eq('is_deleted', false).in('status', ['authorized', 'accepted', 'in_progress']),
         supabase.from('quality_activities_view').select('activity_id', { count: 'exact', head: true }).eq('project_id', currentProjectId),
