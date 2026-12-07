@@ -1,0 +1,105 @@
+plan
+"Signed in as e2e.pm@company.example, auth.uid() = 8028307e-cd12-4c60-a23c-8cabc056c5eb, roles = '9bef7abf-ae55-4776-916c-2b78d580aa84'::uuid"
+=== 1 rule menu_items | planner_write_wall_del | DELETE | authenticated | USING: ( SELECT planner_session_can_write() AS planner_session_can_write)
+=== 1 rule menu_items | planner_write_wall_ins | INSERT | authenticated | USING: -
+"=== 1 rule menu_items | menu_items_admin_console_select | SELECT | authenticated | USING: (admin.can_view_content_menus() AND (COALESCE(is_deleted, false) = false))"
+=== 1 rule menu_items | policy_menu_items_select_authenticated | SELECT | authenticated | USING: ((is_active = true) AND (is_deleted = false))
+=== 1 rule menu_items | policy_menu_items_select_public | SELECT | anon | USING: ((is_active = true) AND (is_deleted = false))
+=== 1 rule menu_items | planner_write_wall_upd | UPDATE | authenticated | USING: ( SELECT planner_session_can_write() AS planner_session_can_write)
+=== 1 rule role_menu_items | planner_write_wall_del | DELETE | authenticated | USING: ( SELECT planner_session_can_write() AS planner_session_can_write)
+=== 1 rule role_menu_items | planner_write_wall_ins | INSERT | authenticated | USING: -
+=== 1 rule role_menu_items | policy_role_menu_items_insert_management | INSERT | authenticated | USING: -
+=== 1 rule role_menu_items | policy_role_menu_items_select_authenticated | SELECT | authenticated | USING: ((is_active = true) AND (is_deleted = false))
+=== 1 rule role_menu_items | policy_role_menu_items_select_management_full | SELECT | authenticated | USING: ((is_deleted = false) AND is_role_menu_management_user())
+"=== 1 rule role_menu_items | role_menu_items_admin_console_select | SELECT | authenticated | USING: (admin.can_view_content_menus() AND (COALESCE(is_deleted, false) = false))"
+=== 1 rule role_menu_items | planner_write_wall_upd | UPDATE | authenticated | USING: ( SELECT planner_session_can_write() AS planner_session_can_write)
+"=== 1 rule role_menu_items | policy_role_menu_items_update_management | UPDATE | authenticated | USING: ((COALESCE(is_deleted, false) = false) AND can_manage_role_menu_target(role_id) AND (NOT role_menu_item_targets_system_menu(menu_item_id)))"
+=== 2 index menu_items | CREATE UNIQUE INDEX idx_menu_items_code_unique ON public.menu_items USING btree (menu_code) WHERE (is_deleted = false)
+=== 2 index menu_items | CREATE INDEX idx_menu_items_is_visible ON public.menu_items USING btree (is_visible) WHERE (is_deleted = false)
+=== 2 index menu_items | CREATE INDEX idx_menu_items_methodology_id ON public.menu_items USING btree (methodology_id)
+=== 2 index menu_items | CREATE INDEX idx_menu_items_parent_id ON public.menu_items USING btree (parent_menu_id)
+=== 2 index menu_items | CREATE INDEX idx_menu_items_sort_order ON public.menu_items USING btree (sort_order)
+=== 2 index menu_items | CREATE UNIQUE INDEX menu_items_menu_code_key ON public.menu_items USING btree (menu_code)
+=== 2 index menu_items | CREATE UNIQUE INDEX menu_items_pkey ON public.menu_items USING btree (id)
+=== 2 index role_menu_items | CREATE INDEX idx_role_menu_items_is_active ON public.role_menu_items USING btree (is_active) WHERE (is_deleted = false)
+=== 2 index role_menu_items | CREATE INDEX idx_role_menu_items_menu_item_id ON public.role_menu_items USING btree (menu_item_id)
+=== 2 index role_menu_items | CREATE INDEX idx_role_menu_items_role_id ON public.role_menu_items USING btree (role_id)
+=== 2 index role_menu_items | CREATE UNIQUE INDEX role_menu_items_pkey ON public.role_menu_items USING btree (id)
+"=== 2 index role_menu_items | CREATE UNIQUE INDEX uq_role_menu_items_role_menu ON public.role_menu_items USING btree (role_id, menu_item_id)"
+"=== 3 sizes (estimated rows): menu_items 2301, role_menu_items 13717"
+
+=== 4 count of the person's visible grants (no row-level rules)
+Aggregate  (cost=290.98..290.99 rows=1 width=8) (actual time=132.719..132.721 rows=1 loops=1)
+"  Buffers: shared hit=122"
+"  ->  Bitmap Heap Scan on role_menu_items  (cost=14.42..287.97 rows=1204 width=0) (actual time=7.305..132.589 rows=1021 loops=1)"
+"        Recheck Cond: (role_id = '9bef7abf-ae55-4776-916c-2b78d580aa84'::uuid)"
+"        Filter: (can_view AND is_active AND (NOT is_deleted))"
+"        Rows Removed by Filter: 295"
+"        Heap Blocks: exact=119"
+"        Buffers: shared hit=122"
+"        ->  Bitmap Index Scan on idx_role_menu_items_role_id  (cost=0.00..14.12 rows=1404 width=0) (actual time=4.568..4.568 rows=1439 loops=1)"
+"              Index Cond: (role_id = '9bef7abf-ae55-4776-916c-2b78d580aa84'::uuid)"
+"              Buffers: shared hit=3"
+"Settings: effective_cache_size = '384MB', effective_io_concurrency = '200', jit = 'off', max_parallel_workers = '2', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', search_path = '""\$user"", public, extensions', work_mem = '2184kB'"
+Planning:
+"  Buffers: shared hit=65"
+Planning Time: 9.326 ms
+Execution Time: 132.782 ms
+--- wall time 152 ms
+
+=== 5 grants page 1 (as the app asks)
+Limit  (cost=1044.90..1046.15 rows=500 width=33) (actual time=251.428..251.511 rows=500 loops=1)
+"  Buffers: shared hit=8770"
+"  ->  Sort  (cost=1044.90..1047.66 rows=1103 width=33) (actual time=251.426..251.463 rows=500 loops=1)"
+"        Sort Key: id"
+"        Sort Method: top-N heapsort  Memory: 91kB"
+"        Buffers: shared hit=8770"
+"        ->  Bitmap Heap Scan on role_menu_items  (cost=14.39..989.94 rows=1103 width=33) (actual time=69.478..250.469 rows=1021 loops=1)"
+"              Recheck Cond: (role_id = '9bef7abf-ae55-4776-916c-2b78d580aa84'::uuid)"
+"              Filter: (can_view AND is_active AND (NOT is_deleted) AND ((admin.can_view_content_menus() AND (NOT COALESCE(is_deleted, false))) OR ((NOT is_deleted) AND is_role_menu_management_user()) OR (is_active AND (NOT is_deleted))))"
+"              Rows Removed by Filter: 295"
+"              Heap Blocks: exact=119"
+"              Buffers: shared hit=8767"
+"              ->  Bitmap Index Scan on idx_role_menu_items_role_id  (cost=0.00..14.12 rows=1404 width=0) (actual time=0.078..0.078 rows=1439 loops=1)"
+"                    Index Cond: (role_id = '9bef7abf-ae55-4776-916c-2b78d580aa84'::uuid)"
+"                    Buffers: shared hit=3"
+"Settings: effective_cache_size = '384MB', effective_io_concurrency = '200', jit = 'off', max_parallel_workers = '2', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', search_path = '""\$user"", public, extensions', work_mem = '2184kB'"
+Planning:
+"  Buffers: shared hit=19"
+Planning Time: 9.959 ms
+Execution Time: 251.625 ms
+--- wall time 266 ms
+
+=== 7 grants page 1 WITHOUT row-level rules (table owner)
+Limit  (cost=0.29..260.08 rows=500 width=33) (actual time=12.861..291.033 rows=500 loops=1)
+"  Buffers: shared hit=7819 read=23 dirtied=27"
+"  ->  Index Scan using role_menu_items_pkey on role_menu_items  (cost=0.29..625.87 rows=1204 width=33) (actual time=12.860..290.923 rows=500 loops=1)"
+"        Filter: (can_view AND is_active AND (NOT is_deleted) AND (role_id = '9bef7abf-ae55-4776-916c-2b78d580aa84'::uuid))"
+"        Rows Removed by Filter: 6918"
+"        Buffers: shared hit=7819 read=23 dirtied=27"
+"Settings: effective_cache_size = '384MB', effective_io_concurrency = '200', jit = 'off', max_parallel_workers = '2', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', search_path = '""\$user"", public, extensions', work_mem = '2184kB'"
+Planning Time: 0.093 ms
+Execution Time: 291.132 ms
+--- wall time 292 ms
+
+=== 8 rule helper: is_role_menu_management_user()
+Result  (cost=0.00..0.26 rows=1 width=1) (actual time=0.822..0.822 rows=1 loops=1)
+"  Buffers: shared hit=30"
+"Settings: effective_cache_size = '384MB', effective_io_concurrency = '200', jit = 'off', max_parallel_workers = '2', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', search_path = '""\$user"", public, extensions', work_mem = '2184kB'"
+Planning Time: 0.009 ms
+Execution Time: 0.831 ms
+--- wall time 1 ms
+
+=== 9 menu items page 1 (as the app asks)
+Limit  (cost=0.28..262.41 rows=500 width=310) (actual time=1.514..172.262 rows=500 loops=1)
+"  Buffers: shared hit=1381"
+"  ->  Index Scan using menu_items_pkey on menu_items  (cost=0.28..710.14 rows=1354 width=310) (actual time=1.513..172.139 rows=500 loops=1)"
+"        Filter: (is_active AND is_visible AND ((is_active AND (NOT is_deleted)) OR (admin.can_view_content_menus() AND (NOT COALESCE(is_deleted, false)))))"
+"        Rows Removed by Filter: 344"
+"        Buffers: shared hit=1381"
+"Settings: effective_cache_size = '384MB', effective_io_concurrency = '200', jit = 'off', max_parallel_workers = '2', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', search_path = '""\$user"", public, extensions', work_mem = '2184kB'"
+Planning:
+"  Buffers: shared hit=124"
+Planning Time: 14.511 ms
+Execution Time: 172.359 ms
+--- wall time 187 ms

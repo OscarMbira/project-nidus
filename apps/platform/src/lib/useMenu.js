@@ -800,9 +800,21 @@ async function fetchRoleMenuItemsPageForChunk(chunk) {
     .order('id', { ascending: true }), ROLE_MENU_ITEMS_PAGE_SIZE)
 }
 
-async function fetchRoleMenuRowsForRoles(roleIds = []) {
+export async function fetchRoleMenuRowsForRoles(roleIds = []) {
   const ids = [...new Set(roleIds.filter(Boolean))]
   if (ids.length === 0) return { data: [], error: null }
+
+  // v1360 F76 (SQL v1682): every grant of these roles in one request, whatever the API row cap
+  // (a Project Manager role has ~1,000 grants: 4 page requests of 2–2.5 s each at sign-in).
+  // Until v1682 is run (function missing) or if it fails, the paged reads below run as before.
+  try {
+    const { data: grants, error: grantsError } = await platformDb.rpc('role_menu_item_grants', { p_role_ids: ids })
+    if (!grantsError && Array.isArray(grants) && grants.every((g) => g && typeof g === 'object' && g.menu_item_id)) {
+      return { data: grants, error: null }
+    }
+  } catch {
+    // paged reads below
+  }
 
   const chunks = chunkArray(ids, 40)
   const results = await Promise.all(chunks.map((chunk) => fetchRoleMenuItemsPageForChunk(chunk)))
