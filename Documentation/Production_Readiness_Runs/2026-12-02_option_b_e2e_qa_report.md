@@ -240,3 +240,18 @@ Mid-run Vite HMR while applying F71–F73 polluted the Firefox owner crawl (modu
 7. Apply monorepo `SQL/v1679_e2e_reset_may_delete_qra_runs.sql` so `e2e_reset` can clear QRA runs (stops incomplete reset).
 8. Stabilize test Auth (pause / cool the project, or raise compute — same decision as §10.5 item 5). Confirm `POST /auth/v1/token?grant_type=password` returns **200 in under ~5 s** with the anon key before starting another full gate.
 9. Re-run `node e2e/run.mjs gate --skip-build` with `E2E_PERF_MODE=warn`, no crawl limits, and **no mid-run code edits**. Green exit 0 → move verdict to **Go** (or Conditional Go if only G5 warn debt remains).
+
+### 11.6 Re-gate after v1679 (2026-12-07)
+
+| | |
+|---|---|
+| Run | `2026-12-07T11-54-00-570Z` · ~3.0 h · exit 1 |
+| Reset | Soft-continued after wall budget; **0 rows deleted** (tables_left kept oscillating ~300–660) |
+| Auth setups | All **passed** (planner / approver / simulator / platform) |
+| Admin crawl | **Failed** — `ERR_CONNECTION_REFUSED` on Admin pages after sign-in (5175 dropped mid-crawl) |
+| Owner crawl | Started; **no `record.json`** — process ended before crawl evidence was written |
+| Verdict | Still **No-Go for G6**. Env: incomplete reset + Admin server flake, not a new product P0 from this partial run. |
+
+Owner item 7 (v1679) was applied; reset still did not clear data under load — raise compute / investigate `e2e_reset` thrash before the next full gate. Keep Admin (5175) and federated modules up for the whole run.
+
+**Two gate runs overlapped, both stopped by the owner (2026-12-07).** Two full gates ran at the same time against the same test database, accounts and `test-results/` folder: one started 11:17 UTC, the other 11:54 UTC (the run above). On the smallest compute size together they flooded the database: the SQL editor could not connect (v1681 diagnostic timed out) and sign-in measurements were distorted. At the owner’s request the 11:54 run was stopped at about 14:45 UTC (~2.9 h) and the 11:17 run at about 14:50 UTC (~3.5 h). Neither finished, so neither wrote a final readiness verdict; the 11:54 run’s missing owner-crawl evidence and its exit 1 come from that stop, and its Admin `ERR_CONNECTION_REFUSED` may be load from the overlap rather than a server flake. Results recorded while both ran are not reliable. **Run one gate at a time.**
