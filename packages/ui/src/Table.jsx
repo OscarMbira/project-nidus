@@ -91,19 +91,24 @@ const TableHeaderCell = forwardRef(({
   sortable = false,
   sortDirection = null, // 'asc', 'desc', null
   onSort,
+  // Call-site helpers — never forward to <th> (React DOM warnings fail the E2E crawl).
+  label,
+  sortKey: _sortKey,
   ...props 
 }, ref) => {
+  const isSortable = sortable || typeof onSort === 'function'
+  const content = children ?? label
   return (
     <th
       ref={ref}
       scope={scope}
       className={`px-6 py-3 min-h-[44px] text-left text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider ${className} ${
-        sortable ? 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 select-none' : ''
+        isSortable ? 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 select-none' : ''
       }`}
-      onClick={sortable && onSort ? () => onSort() : undefined}
-      role={sortable ? 'columnheader' : undefined}
+      onClick={isSortable && onSort ? () => onSort() : undefined}
+      role={isSortable ? 'columnheader' : undefined}
       aria-sort={
-        sortable
+        isSortable
           ? sortDirection === 'asc'
             ? 'ascending'
             : sortDirection === 'desc'
@@ -111,8 +116,8 @@ const TableHeaderCell = forwardRef(({
             : 'none'
           : undefined
       }
-      tabIndex={sortable ? 0 : undefined}
-      onKeyDown={sortable && onSort ? (e) => {
+      tabIndex={isSortable ? 0 : undefined}
+      onKeyDown={isSortable && onSort ? (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           onSort()
@@ -121,8 +126,8 @@ const TableHeaderCell = forwardRef(({
       {...props}
     >
       <div className="flex items-center gap-2">
-        {children}
-        {sortable && (
+        {content}
+        {isSortable && (
           <span className="text-xs" aria-hidden="true">
             {sortDirection === 'asc' && '↑'}
             {sortDirection === 'desc' && '↓'}
@@ -152,15 +157,24 @@ const TableRowNumberHeader = forwardRef(({ className = '', ...props }, ref) => {
 
 TableRowNumberHeader.displayName = 'TableRowNumberHeader'
 
-const TableRowNumberCell = forwardRef(({ number, className = '', ...props }, ref) => {
+const TableRowNumberCell = forwardRef(({
+  number,
+  // Legacy aliases used by ProcessTemplateListPage — strip from the <td>.
+  rowIndex,
+  totalRows: _totalRows,
+  children,
+  className = '',
+  ...props
+}, ref) => {
+  const display = number ?? (rowIndex != null ? rowIndex + 1 : children)
   return (
     <td
       ref={ref}
-      aria-label={number != null ? `Row ${number}` : undefined}
+      aria-label={display != null && display !== '' ? `Row ${display}` : undefined}
       className={`w-12 min-w-[3rem] px-3 py-4 text-sm tabular-nums text-gray-600 dark:text-gray-300 ${className}`}
       {...props}
     >
-      {number}
+      {display}
     </td>
   )
 })
@@ -170,6 +184,10 @@ TableRowNumberCell.displayName = 'TableRowNumberCell'
 const TableCell = forwardRef(({ 
   children, 
   className = '',
+  // Strip non-DOM helpers if callers pass them through.
+  rowIndex: _rowIndex,
+  totalRows: _totalRows,
+  sortKey: _sortKey,
   ...props 
 }, ref) => {
   return (

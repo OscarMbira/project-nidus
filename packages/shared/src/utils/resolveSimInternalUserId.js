@@ -7,6 +7,7 @@ export async function resolveSimInternalUserId() {
     error: aErr,
   } = await simDb.auth.getUser()
   if (aErr || !user) return null
-  const { data } = await simDb.from('users').select('id').eq('auth_user_id', user.id).maybeSingle()
-  return data?.id ?? null
+  // limit(1) avoids PostgREST object-shape 406/404 on an empty result (same as internalUserId.js).
+  const { data } = await simDb.from('users').select('id').eq('auth_user_id', user.id).limit(1)
+  return data?.[0]?.id ?? null
 }

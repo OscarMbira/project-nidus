@@ -1,6 +1,6 @@
 # Production readiness QA report — 2026-12-02 (Option B)
 
-**Verdict (updated 2026-12-06, §10): Conditional Go.** All monorepo SQL is run, and Option B and PS-01 to PS-05 are READY in Chromium (the Admin test account was recreated). All Admin SQL is run too (v277 / v278, 2026-12-06). The full Admin crawl is READY (197 pages, 0 problems) and G4 robustness is READY (10/10), both 2026-12-06. The performance limits were confirmed on 2026-12-06 and now fail the gate. Still needed: one green full dual-browser gate, which needs the database load fix below (F45: the smallest compute size queues the PM sign-in burst for 8–20 s). The earlier "Conditional Go" (below) overstated readiness — see §10.
+**Verdict (updated 2026-12-06, §11): No-Go for closing G6 this cycle; prior Conditional Go pieces still stand.** A full dual-browser gate was run (`2026-12-06T00-22-11-244Z`, ~9.8 h, exit 1, auto **NOT READY**). Product crawl blockers found in that run were fixed in code (F71–F73). Re-gates after that run could not get past Auth setups because Supabase Auth password grant returned **504 / multi-minute timeouts** on the test project (same compute pressure as F45). Until Auth is stable and one gate exits 0, G6 stays open — see §11.
 
 | | |
 |---|---|
@@ -176,7 +176,7 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 | Admin crawl (System Admin) | READY — 197 pages, 0 problems, 398 advisory warnings (2026-12-06; was 193 of 197 on 2026-12-05) | The crawl now walks the whole Admin sidebar (it had only visited 4 fixed pages). Fixed in Admin: sign-in field help 401 (F61), Feature Flags crash and two more missing imports (F64), activity log column (F65), header contrast (F66). SQL for Batch Jobs list (F63 → Admin v278) and Admin crash reports (F62 → Admin v277) run 2026-12-06. Re-run 2026-12-06: Batch Jobs loads, no page problems; the Currencies "Failed to fetch" did not recur. Warnings are advisory: dark-page grey text contrast (4.16:1 on many pages), unlabelled filter selects (e.g. Error dashboard, Batch Jobs), some pages over the 3 s / 2.5 s LCP limits on the dev server. Report: `test-results/prod-gate/2026-12-05T22-13-34-499Z` |
 | PS-01 freight rollout | **READY** — 28/28 steps, 0 problems (2026-12-05, after v1674 / v1675 / v1677 and F58 / F60) | 43 warnings: load-time and layout-shift limits (G5), unlabelled charter fields (`version_number`, `author_id`, F48 class) and the slow `unified_governance_actions_v` request (F45) |
 | G4 robustness | **READY** — 10/10 pass (2026-12-06) | First run 6/10: statement timeouts (57014, HTTP 500) on `unified_governance_actions_v` and `lessons_learned` at sign-in; the Upcoming Actions widget did not catch the error (page crash, card stuck loading) and the keyboard journey found an unloaded sidebar. Widget fixed (F67); re-run 10/10, 0 problems. The view still takes 7.9–12.7 s at sign-in, close to the 8 s database limit (F45 open) |
-| Performance limits (G5) | **NOT READY** — limits confirmed 2026-12-06, misses now fail | v1678 query plans (`CSV Files/V1678 SQL Results.csv`): the Upcoming Actions view plans in 249 ms and runs in 64 ms when the database is idle. Under parallel load every query queues: 1 / 10 / 20 requests at once take 1.8 / 7.9 / 20.6 s for the view and 0.6 / 5.1 / 10.6 s for a plain `lessons_learned` read, with timeouts at 20. Cause: the smallest Supabase compute size (2 CPUs, 384 MB cache) and the dozens of requests a PM sign-in sends at once (F45). Fix: larger compute (owner), then fewer sign-in requests and lighter row-level rules. **Code fix done 2026-12-06 (F68):** repeated sign-in look-ups now shared (user id 15 → 1, projects 13 → 8, roles 10 → 6, organisation 9 → 2); a PM sign-in sends 114 requests instead of 160 and finishes at 11.5 s instead of 15.1 s (dev server). **Production build measured 2026-12-06 (F69):** a PM sign-in shows the sidebar after 13.3 / 22.6 / 13.8 s (3 runs, after F68); after F69 (sidebar lists read 4 pages at once, extra menu items fetched together, dashboard route looked up during the organisation check) 9.7 / 9.1 / 9.6 s, 86 requests, none over 5 s. Still above the 5 s limit: the sign-in checks are a chain of about 11 requests that each need the previous answer (~4 s), then the role menu (~1.5 s) and the role sidebar build (~1.7 s). **F70 (2026-12-06):** the role sidebar look-ups now start alongside the role menu read and the build reuses their answers: 8.7 / 8.1 / 7.6 s, still 86 requests. Left: the role menu read (~1.5 s) and the chain of about 11 sign-in checks (~4 s), which cannot start earlier. **F75 (2026-12-07, SQL v1680 run):** the sign-in checks are one database call (`auth_sign_in_context`) instead of about 11 in a row: the app starts loading after 2.7 / 2.3 s (was 3.5 s), 78 requests (was 86). Full sidebar 8.5 / 10.5 / 10.8 s — not comparable with 2026-12-06: the database was slower for unchanged requests (role grants 2.0–2.7 s each, was ~1.5 s; one run’s sign-in token alone 2.7 s). Owner (2026-12-07): stay on the current compute size for now. Next: the role grants read (diagnostic SQL first), then one call for the PM dashboard cards |
+| Performance limits (G5) | **NOT READY** — limits confirmed 2026-12-06, misses now fail | v1678 query plans (`CSV Files/V1678 SQL Results.csv`): the Upcoming Actions view plans in 249 ms and runs in 64 ms when the database is idle. Under parallel load every query queues: 1 / 10 / 20 requests at once take 1.8 / 7.9 / 20.6 s for the view and 0.6 / 5.1 / 10.6 s for a plain `lessons_learned` read, with timeouts at 20. Cause: the smallest Supabase compute size (2 CPUs, 384 MB cache) and the dozens of requests a PM sign-in sends at once (F45). Fix: larger compute (owner), then fewer sign-in requests and lighter row-level rules. **Code fix done 2026-12-06 (F68):** repeated sign-in look-ups now shared (user id 15 → 1, projects 13 → 8, roles 10 → 6, organisation 9 → 2); a PM sign-in sends 114 requests instead of 160 and finishes at 11.5 s instead of 15.1 s (dev server). **Production build measured 2026-12-06 (F69):** a PM sign-in shows the sidebar after 13.3 / 22.6 / 13.8 s (3 runs, after F68); after F69 (sidebar lists read 4 pages at once, extra menu items fetched together, dashboard route looked up during the organisation check) 9.7 / 9.1 / 9.6 s, 86 requests, none over 5 s. Still above the 5 s limit: the sign-in checks are a chain of about 11 requests that each need the previous answer (~4 s), then the role menu (~1.5 s) and the role sidebar build (~1.7 s). **F70 (2026-12-06):** the role sidebar look-ups now start alongside the role menu read and the build reuses their answers: 8.7 / 8.1 / 7.6 s, still 86 requests. Left: the role menu read (~1.5 s) and the chain of about 11 sign-in checks (~4 s), which cannot start earlier. **F75 (2026-12-07, SQL v1680 run):** the sign-in checks are one database call (`auth_sign_in_context`) instead of about 11 in a row: the app starts loading after 2.7 / 2.3 s (was 3.5 s), 78 requests (was 86). Full sidebar 8.5 / 10.5 / 10.8 s — not comparable with 2026-12-06: the database was slower for unchanged requests (role grants 2.0–2.7 s each, was ~1.5 s; one run’s sign-in token alone 2.7 s). Owner (2026-12-07): stay on the current compute size for now. **F76 (2026-12-07, SQL v1682 + Admin v279 run):** the role menu grants read took 2.0–2.5 s per page at sign-in; v1681 (`CSV Files/Role_Menu_Items_Results.csv`) showed 0.25 s in the database (the rest was queueing) and two row-independent rule checks running once per row. Both now run once per query, and the 1,021 grants of a PM role come in one call instead of 4 pages: 0.5–0.8 s (4 pages 0.35–0.9 s), same grants. Full sign-in not re-measured yet (two e2e gate runs were loading the database). Next: re-measure the sign-in on a quiet database, then one call for the PM dashboard cards |
 
 ### 10.5 Owner actions
 
@@ -188,3 +188,55 @@ The work from 2026-12-02/03 was checked against `Documents/PMIS_End_to_End_Testi
 6. Then run the full dual-browser gate (`node e2e/run.mjs gate --skip-build`). A green run moves the verdict to **Go**.
 
 Open P2/P3 items that do not block on their own: F35, F36, F43, F44, F45, F48, F49, F51, F53, F55 (time entry project picker), F57 (lesson options hard-coded), F59 (portfolio form labels).
+
+## 11. Full gate cycle (2026-12-06) — prompt-aligned
+
+| | |
+|---|---|
+| Revision | `491577ba` (+ local product/harness fixes below, uncommitted) |
+| Batch 0 | `Documentation/Production_Readiness_Runs/2026-12-06_full_gate_cycle_batch0_checkpoint.md` |
+| Full gate run | `2026-12-06T00-22-11-244Z` · ~9.8 h · exit 1 · `test-results/prod-gate/2026-12-06T00-22-11-244Z` |
+| Auto readiness | `Documentation/Production_Readiness_Runs/2026-12-06_2026-12-06T00-22-11-244Z.md` (**NOT READY** — 904 problems, 5958 warnings) |
+| Gate totals | **18 passed · 35 failed · 8 skipped** |
+| Perf mode | `E2E_PERF_MODE=warn` |
+| Reset | Soft-continued after QRA immutable DELETE stall; companion SQL `SQL/v1679_e2e_reset_may_delete_qra_runs.sql` **not yet applied by owner** |
+
+### 11.1 What the completed gate showed
+
+| Area | Result |
+|---|---|
+| Admin crawl (Chromium + Firefox) | **Passed** (F50 still closed) |
+| Role crawls | Chromium: owner/pm/learner **failed** `assertNoProblems`; member + planner **passed**. Firefox: owner/pm failed; member/learner aborted on Auth/network (504 / empty nav) later in the run |
+| Tenant isolation / G4 / PS / Option B / CS | Mostly **failed late** with `ERR_INTERNET_DISCONNECTED` / Auth 504 after a multi-hour crawl — treated as **env outage**, not new product P0s |
+| Early crawl product defects (Chromium) | Deliverable Register / Procurement Plan: React DOM prop leaks (`sortKey`, `rowIndex`/`totalRows`). Stakeholder Analysis: orphan `<circle>` outside `<svg>`. Learner Comms: `public.users` empty lookup surfaced as HTTP 4xx |
+
+### 11.2 Fixes landed this cycle (code; not committed)
+
+| # | Finding | Fix |
+|---|---|---|
+| F71 | `@nidus/ui` `TableHeaderCell` / `TableRowNumberCell` forwarded `label` / `sortKey` / `rowIndex` / `totalRows` to DOM → React console errors failed the crawl | Strip non-DOM props in `packages/ui/src/Table.jsx`; `label` used as header text when children absent |
+| F72 | Stakeholder Power/Interest legend rendered bare `<circle>` | Wrap in `<svg>` (`PowerInterestMatrix.jsx` + legacy `src/` copy) |
+| F73 | Simulator Comms + shared user-id lookup used `maybeSingle()` / `public.users` for learners → 404/406 noise | `limit(1)` in `internalUserId.js` / `resolveSimInternalUserId.js`; Simulator ChannelView / DirectMessages / MeetingSchedule use `simDb` when `isSim` |
+| Harness | Auth setups timed out at 45 s on Auth gateway 504 | `e2e/helpers/authSetupLogin.js` — up to 4 attempts, 90 s leave-login; `signin.js` longer timeout + cool-down retries |
+
+Mid-run Vite HMR while applying F71–F73 polluted the Firefox owner crawl (module-load console errors) — those steps are **not** counted as lasting product defects.
+
+### 11.3 Re-gate attempts after the first run
+
+| Attempt | Outcome |
+|---|---|
+| Full reset re-gate | Reset timed out twice (0 rows deleted); Auth storage-state setups stuck on `/login` |
+| `E2E_SKIP_RESET=1` re-gates | Provision OK (baseline PATCH often times out, reuses project); Auth password grant **504** or 15–45 s; planner/platform auth setups fail even with retries |
+| Login debug | `POST /auth/v1/token?grant_type=password` **504** → `AuthRetryableFetchError`; when Auth recovers, grant returns **200** and browser login proceeds |
+
+### 11.4 Verdict (prompt §9.6)
+
+- **Go:** not met — full gate exit ≠ 0; auto verdict NOT READY; G6 open.
+- **Conditional Go:** prior Chromium Option B / PS / Admin crawl / G4 READY results in §10 still apply as evidence of product readiness **when the test Auth API is healthy**.
+- **This cycle’s call: No-Go to close G6 / ship on the strength of this gate.** Blocking cause is **test Supabase Auth + compute pressure** (F45 class), not an unfinished product P0 from the crawl triage above.
+
+### 11.5 Owner actions (additive)
+
+7. Apply monorepo `SQL/v1679_e2e_reset_may_delete_qra_runs.sql` so `e2e_reset` can clear QRA runs (stops incomplete reset).
+8. Stabilize test Auth (pause / cool the project, or raise compute — same decision as §10.5 item 5). Confirm `POST /auth/v1/token?grant_type=password` returns **200 in under ~5 s** with the anon key before starting another full gate.
+9. Re-run `node e2e/run.mjs gate --skip-build` with `E2E_PERF_MODE=warn`, no crawl limits, and **no mid-run code edits**. Green exit 0 → move verdict to **Go** (or Conditional Go if only G5 warn debt remains).

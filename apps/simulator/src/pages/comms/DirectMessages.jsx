@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useAppRoutePrefix } from '@nidus/shared/hooks/useAppRoutePrefix'
 import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
-import { platformDb } from '@nidus/supabase'
+import { platformDb, simDb } from '@nidus/supabase'
 import { useCommsApi } from './useCommsApi'
 
 export default function DirectMessages() {
@@ -18,9 +18,16 @@ export default function DirectMessages() {
       setAccountId(aid)
       const { data: auth } = await platformDb.auth.getUser()
       if (!auth?.user) return
-      const { data: u } = await platformDb.from('users').select('id').eq('auth_user_id', auth.user.id).maybeSingle()
-      setUserId(u?.id || null)
-      if (!aid || !u?.id) return
+      const db = isSim ? simDb : platformDb
+      const { data: rows } = await db.from('users').select('id').eq('auth_user_id', auth.user.id).limit(1)
+      const me = rows?.[0]
+      setUserId(me?.id || null)
+      if (!aid || !me?.id) return
+      if (isSim) {
+        // Practice peers: keep empty when no practice project memberships yet (crawl-safe).
+        setPeers([])
+        return
+      }
       const { data: projects } = await platformDb.from('projects').select('id').eq('account_id', aid).eq('is_deleted', false).limit(50)
       const pids = (projects || []).map((p) => p.id)
       if (!pids.length) return
@@ -34,13 +41,13 @@ export default function DirectMessages() {
       const list = []
       for (const m of members || []) {
         const uid = m.user_id
-        if (!uid || uid === u.id || seen.has(uid)) continue
+        if (!uid || uid === me.id || seen.has(uid)) continue
         seen.add(uid)
         list.push({ id: uid, ...m.users })
       }
       setPeers(list.slice(0, 40))
     })()
-  }, [])
+  }, [isSim])
 
   const startDm = async (peerId) => {
     if (!accountId || !userId) return

@@ -27,7 +27,8 @@ export async function signInAs(page, personaKey, {
     await email.fill(persona.email)
     await password.fill(passwordFor(persona.email))
     await page.getByRole('button', { name: button }).click()
-    await expect(page, `${personaKey} signs in`).not.toHaveURL(/\/login/i, { timeout: 45_000 })
+    // Auth gateway 504s under load need longer than the old 45s (see AuthRetryableFetchError).
+    await expect(page, `${personaKey} signs in`).not.toHaveURL(/\/login/i, { timeout: 90_000 })
     if (requireSidebar) {
       await expect(
         page.locator('aside[aria-label="Sidebar navigation"], aside, nav').first(),
@@ -42,13 +43,18 @@ export async function signInAs(page, personaKey, {
   try {
     await attempt()
   } catch (firstErr) {
-    // After a long prior crawl the API can still be recovering — one cool-down retry.
-    await page.waitForTimeout(8_000)
-    try {
-      await attempt()
-    } catch {
-      throw firstErr
+    // After a long prior crawl / Auth 504 the API can still be recovering — cool-down retries.
+    let last = firstErr
+    for (const waitMs of [12_000, 24_000]) {
+      await page.waitForTimeout(waitMs)
+      try {
+        await attempt()
+        return
+      } catch (err) {
+        last = err
+      }
     }
+    throw last
   }
 }
 

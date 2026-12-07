@@ -267,7 +267,9 @@ export default function PowerInterestMatrix({ projectId, stakeholders = [], refr
         {/* Legend */}
         <div className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-600 dark:text-gray-400">
           <div className="flex items-center gap-1">
-            <circle r="4" fill="#3b82f6" />
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className="shrink-0">
+              <circle cx="5" cy="5" r="4" fill="#3b82f6" />
+            </svg>
             <span>Stakeholder</span>
           </div>
         </div>

@@ -37,9 +37,13 @@ export async function getInternalUserIdForAuthUser(authUserId) {
   const pending = inFlight.get(authUserId)
   if (pending) return pending
   const lookup = (async () => {
-    const { data } = await platformDb.from('users').select('id').eq('auth_user_id', authUserId).maybeSingle()
-    if (data?.id) writeCachedInternalUserId(authUserId, data.id)
-    return data?.id || null
+    // Prefer limit(1) over maybeSingle(): an empty result must be HTTP 200 [], not a
+    // PostgREST object-shape 406/404 that the E2E crawl treats as a failed request
+    // (Simulator learners often have sim.users only, not public.users).
+    const { data } = await platformDb.from('users').select('id').eq('auth_user_id', authUserId).limit(1)
+    const id = data?.[0]?.id || null
+    if (id) writeCachedInternalUserId(authUserId, id)
+    return id
   })().finally(() => inFlight.delete(authUserId))
   inFlight.set(authUserId, lookup)
   return lookup

@@ -39,12 +39,14 @@ export default function ChannelView() {
   useEffect(() => {
     ;(async () => {
       const { data: auth } = await platformDb.auth.getUser()
-      if (auth?.user) {
-        const { data: u } = await platformDb.from('users').select('id').eq('auth_user_id', auth.user.id).maybeSingle()
-        setMyUserId(u?.id || null)
-      }
+      if (!auth?.user) return
+      // Simulator learners live in sim.users; querying public.users returns empty and used to
+      // surface a PostgREST 404 that failed the E2E learner crawl.
+      const db = isSim ? simDb : platformDb
+      const { data } = await db.from('users').select('id').eq('auth_user_id', auth.user.id).limit(1)
+      setMyUserId(data?.[0]?.id || null)
     })()
-  }, [])
+  }, [isSim])
 
   useEffect(() => {
     load()

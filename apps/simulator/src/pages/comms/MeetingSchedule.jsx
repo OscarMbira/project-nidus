@@ -60,8 +60,9 @@ function MeetingScheduleBody() {
       setAccountId(aid)
       const { data: auth } = await platformDb.auth.getUser()
       if (!auth?.user) return
-      const { data: u } = await platformDb.from('users').select('id').eq('auth_user_id', auth.user.id).maybeSingle()
-      setUserId(u?.id || null)
+      const db = isSim ? simDb : platformDb
+      const { data: rows } = await db.from('users').select('id').eq('auth_user_id', auth.user.id).limit(1)
+      setUserId(rows?.[0]?.id || null)
       if (!aid) return
       if (isSim) {
         const { data: r } = await simDb.from('simulation_runs').select('id, scenario_id').eq('user_id', auth.user.id).limit(50)

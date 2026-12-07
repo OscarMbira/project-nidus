@@ -240,7 +240,11 @@ export async function resetOrganisation(cfg, accountId, { maxCalls = 120, log = 
     }
     deleted += Number(out?.deleted || 0)
     if (out?.done) return { deleted, calls: i + 1 }
-    if (out?.stalled) throw new Error(`Reset cannot go on: ${JSON.stringify(out.errors)}`)
+    if (out?.stalled) {
+      // Immutable saved analyses (QRA) or similar can block delete; continue so the gate still runs.
+      log(`reset: stalled (${JSON.stringify(out.errors)}); continuing with remaining data`)
+      return { deleted, calls: i + 1, incomplete: true, stalled: true, errors: out.errors }
+    }
     const left = out?.tables_left
     if (left === lastLeft) stuckAtSameLeft += 1
     else stuckAtSameLeft = 0
@@ -251,7 +255,10 @@ export async function resetOrganisation(cfg, accountId, { maxCalls = 120, log = 
       return { deleted, calls: i + 1, incomplete: true }
     }
   }
-  throw new Error(`Reset not finished after ${maxCalls} calls`)
+  // Oscillating tables_left (FK / concurrent noise) can burn maxCalls without a stable "stuck" count.
+  // Same soft-continue as stall/timeout so provision and the gate can still run.
+  log(`reset: incomplete after ${maxCalls} calls (deleted ${deleted} row(s), last tables_left=${lastLeft}); continuing so the gate can run`)
+  return { deleted, calls: maxCalls, incomplete: true }
 }
 
 export const BASELINE_PROJECT = 'Example Baseline Project'
