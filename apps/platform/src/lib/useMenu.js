@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useRef, createElement } from 'react'
+import { createContext, useContext, useState, useEffect, useLayoutEffect, useRef, createElement } from 'react'
 import { useLocation } from 'react-router-dom'
 import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId'
 import { platformDb } from '../services/supabaseClient'
@@ -1286,8 +1286,9 @@ function useMenuProvider(layoutScopeProp = null) {
     return () => window.removeEventListener('nidus-methodology-pref-changed', onPref)
   }, [])
 
-  // v1341: slot tab strips and the Go to page index follow the active layout hint.
-  useEffect(() => {
+  // v1341: slot tab strips and the Go to page index follow the active layout hint. v1360: before
+  // paint, so the sidebar search never appears a frame after the menu and pushes it down.
+  useLayoutEffect(() => {
     publishConsolidatedMenu(layoutHint?.consolidated || null)
   }, [layoutHint])
 

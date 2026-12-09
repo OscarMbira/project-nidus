@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useMenu } from '../lib/useMenu'
 import { useSimMenu } from '../lib/useSimMenu'
@@ -612,7 +612,8 @@ export default function Sidebar({ isOpen, onClose, simulatorScope = null }) {
     setExpandedMenuId((prev) => (prev === id ? null : id))
   }
 
-  useEffect(() => {
+  // v1360: open the active group before paint, so the sections below do not jump down a frame later.
+  useLayoutEffect(() => {
     if (loading || prunedMenuItems.length === 0) return
     const pathKey = `${location.pathname}${location.search}`
     if (lastAutoExpandPathRef.current === pathKey) return
@@ -712,8 +713,9 @@ export default function Sidebar({ isOpen, onClose, simulatorScope = null }) {
                 </button>
               </div>
             )}
+            {/* v1360: separate keys so the loaded list is a new element, not the loading bars pushed down (layout shift) */}
             {loading ? (
-              <div className="space-y-2">
+              <div key="menu-loading" className="space-y-2">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="animate-pulse">
                     <div className="h-10 bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
@@ -721,7 +723,7 @@ export default function Sidebar({ isOpen, onClose, simulatorScope = null }) {
                 ))}
               </div>
             ) : prunedMenuItems.length > 0 ? (
-              <div className="space-y-1">
+              <div key="menu-list" className="space-y-1">
                 {prunedMenuItems
                   .map((menuItem) => (
                     <SidebarMenuItem

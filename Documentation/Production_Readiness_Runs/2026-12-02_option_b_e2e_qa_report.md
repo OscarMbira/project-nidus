@@ -281,4 +281,22 @@ Owner item 7 (v1679) was applied; reset still did not clear data under load — 
 
 **Verdict: still No-Go for G6.** G5 has moved: the sign-in burst no longer times out and CS-05 passes in Chromium. The remaining blockers are front-end measures rather than database load: the Chromium sign-in layout shift (one cause behind most scenario failures), Firefox LCP, the CS-01 create-page budget, the PWA service worker and the Admin accessibility items.
 
-**Next:** find what moves the layout after sign-in (reserve space for the late-loading sidebar / dashboard figures), then re-run the gate.
+**Next:** find what moves the layout after sign-in, then re-run the gate — done for the layout shift, see §11.8.
+
+### 11.8 Sign-in layout shift fixed (F79, 2026-12-09)
+
+Measured on the production build (`vite preview`) with the browser's layout-shift sources recorded from sign-in until 25 s after it, Chromium, 1280 × 800.
+
+| Where | What moved | Share of CLS | Fix |
+|---|---|---|---|
+| PM dashboard — Project Health widget | Loading box 76 px; loaded header + seven cards 404 px, so everything below dropped 328 px | 0.13 | Draws the same cards with "…" figures while loading; each card keeps its status line when empty |
+| Owner / PMO dashboard — Executive Summary | Spinner ~100 px; loaded five tall cards ~570 px, pushing Today's Insights off screen | 0.13 | Loading box keeps roughly the loaded height (36 rem, 30 rem from 1536 px) |
+| Sidebar link list | React reused the four loading bars as the list, so the tabs / search / Methodology Focus appearing above counted as the list moving 205 px | 0.03 | Separate keys for the loading bars and the list |
+| Sidebar "Go to page" box | Its index was published after paint, so it appeared a frame after the menu and pushed it 50 px | up to 0.08 | Published before paint (`useLayoutEffect` in `useMenu`) |
+| Sidebar active group | Opened a frame after the menu appeared | 0.03 | Opens before paint |
+
+**Result (production build, after the fixes):** sign-in CLS **0.010–0.012** for PM, PMO lead, owner, team member and sponsor (before 0.16–0.26); phone width 0.009 (owner) and 0.051 (PM). Limit 0.1.
+
+Files: `PmHealthSummaryWidget.jsx` (+ new test), `PmoAdminOverviewWidget.jsx` (Platform only — no Simulator copy), Platform and Simulator `Sidebar.jsx` and `lib/useMenu.js`. Tests: new health widget test 2/2, PMO overview widget 4/4; 10 failing tests in the same folders (menu methodology 2, risk heat map, quality criteria, viewer context) fail identically without the change. Lint: no new errors.
+
+Not yet confirmed by a gate run. Firefox does not report layout shift; its sign-in LCP (4.5–6.5 s) is a separate open item.

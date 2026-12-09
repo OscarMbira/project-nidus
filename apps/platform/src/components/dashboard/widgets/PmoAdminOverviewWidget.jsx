@@ -39,6 +39,15 @@ const ComponentLoader = memo(() => (
 ))
 ComponentLoader.displayName = 'ComponentLoader'
 
+// v1360: the Executive Summary's loading box keeps roughly the loaded height (about 570 px at
+// 1280 px wide, 490 px from 1536 px), so the panels below do not jump down when it arrives
+// (sign-in layout shift). Narrower screens are taller still, with the rest already below the fold.
+const ExecutiveSummaryLoader = () => (
+  <div className="flex items-center justify-center min-h-[36rem] 2xl:min-h-[30rem] bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700" aria-busy="true">
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
+  </div>
+)
+
 export default function PmoAdminOverviewWidget() {
   const navigate = useNavigate()
   const [accountId, setAccountId] = useState(null)
@@ -111,9 +120,9 @@ export default function PmoAdminOverviewWidget() {
         {/* Executive Summary — header + Portfolios / Programmes / Projects / Tasks / Teams cards */}
         <div className="mb-8">
           {status === 'loading' || status === 'idle' ? (
-            <ComponentLoader />
+            <ExecutiveSummaryLoader />
           ) : (
-            <Suspense fallback={<ComponentLoader />}>
+            <Suspense fallback={<ExecutiveSummaryLoader />}>
               <ExecutiveSummary organizationId={accountId} initialSummary={status === 'ok' ? bundle?.executive : null} />
             </Suspense>
           )}
