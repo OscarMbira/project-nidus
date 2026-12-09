@@ -165,7 +165,9 @@ for (const role of CRAWL_ROLES) {
         attach: false,
       })
       // Retries after CDN / 5xx / auth flap / empty sidebar (common right after a multi-hour prior role crawl).
-      for (let attempt = 1; attempt <= 3 && (signIn.blocking || signIn.status === 'fail' || !links.length); attempt += 1) {
+      // Retry only when no links were read. A step that read the sidebar but missed a limit (e.g. Firefox sign-in
+      // LCP) keeps that problem on record; retrying it threw away the links it had read (v1360 F80).
+      for (let attempt = 1; attempt <= 3 && !links.length; attempt += 1) {
         signIn.transientRetried = true
         if (signIn.status === 'fail') { signIn.status = 'pass'; signIn.error = null }
         await recoverSession().catch(() => {})

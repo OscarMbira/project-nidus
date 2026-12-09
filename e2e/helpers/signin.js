@@ -26,7 +26,13 @@ export async function signInAs(page, personaKey, {
     await email.waitFor({ state: 'visible', timeout: 30_000 })
     await email.fill(persona.email)
     await password.fill(passwordFor(persona.email))
-    await page.getByRole('button', { name: button }).click()
+    try {
+      await page.getByRole('button', { name: button }).click()
+    } catch (err) {
+      // Already signed in (a retry in the same page): the login page sends the person on to the app, so the
+      // button is gone. Carry on with the checks below; still on /login means a real failure (v1360 F80).
+      if (/\/login/i.test(new URL(page.url()).pathname)) throw err
+    }
     // Auth gateway 504s under load need longer than the old 45s (see AuthRetryableFetchError).
     await expect(page, `${personaKey} signs in`).not.toHaveURL(/\/login/i, { timeout: 90_000 })
     if (requireSidebar) {

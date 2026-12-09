@@ -325,7 +325,17 @@ Confirmed by the full gate of 2026-12-09 (§11.9): no sign-in step over the CLS 
 - **G4-01 double-click:** sign-in LCP 2.5 s, exactly at the limit.
 - **CS-05 (G5):** Platform risk list 9.6 s (Chromium) / 4.9 s (Firefox) vs 4 s. Chromium passed on 12-08; this run hit it while the database was overloaded.
 - **CS-01:** create-project page 5.4 s (Chromium) / 9.8 s (Firefox) vs 3 s.
-- **Firefox only:** PR smoke auth shell 5,002 ms vs 5,000 ms; PWA service worker did not take control; PM and Team Member crawls read no sidebar links (new; on 12-08 they failed on problem counts).
+- **Firefox only:** PR smoke auth shell 5,002 ms vs 5,000 ms; PWA service worker did not take control; PM and Team Member crawls read no sidebar links (new; on 12-08 they failed on problem counts) — a test-harness fault, fixed as F80 (§11.10).
 - **Crawls:** owner, PM, member, learner and Admin fail on accumulated problem steps (mostly load time and accessibility).
 
 **Verdict: still No-Go for G6.** The sign-in layout shift is closed. The remaining blockers are database response time under the gate's load (current compute size, owner decision), Firefox LCP, the CS-01 create-page budget, the Firefox PWA and sidebar-link reads, and the crawl problem counts.
+
+### 11.10 Firefox crawls that read no sidebar links (F80, 2026-12-09)
+
+**Cause (test harness, not the app):** in the 12-09 gate the Firefox PM and Team Member crawls read the sidebar on their first sign-in step, but that step missed the sign-in LCP limit (3.4 s PM, 2.9 s member, limit 2.5 s). The crawl treated any problem as a reason to retry sign-in. Each retry first emptied the link list, then tried to sign in on a page that was already signed in. The login page sends a signed-in person on to their dashboard, so the "Sign in to Platform" button was gone and the click timed out (20 s, three tries per retry). After three retries the list was still empty: "navigation links were read". Chromium stayed under the LCP limit, so it never retried.
+
+**Fix (e2e only):**
+- `e2e/crawler/crawl.spec.js`: retry sign-in only when no links were read. A step that read the sidebar but missed a limit keeps the problem on record and still fails the crawl.
+- `e2e/helpers/signin.js`: if the sign-in click fails because the page has already left `/login`, carry on with the normal checks. A click that fails while still on `/login` is still a failure.
+
+**Checked (Firefox, production build):** signing in twice in the same page works. A Firefox PM crawl limited to 3 pages read the sidebar despite a 5.5 s sign-in LCP, visited all 3 pages, and failed only on page problems, as the Chromium crawls do. Firefox sign-in LCP itself remains open (G5).
