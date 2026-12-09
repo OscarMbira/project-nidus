@@ -339,3 +339,22 @@ Confirmed by the full gate of 2026-12-09 (§11.9): no sign-in step over the CLS 
 - `e2e/helpers/signin.js`: if the sign-in click fails because the page has already left `/login`, carry on with the normal checks. A click that fails while still on `/login` is still a failure.
 
 **Checked (Firefox, production build):** signing in twice in the same page works. A Firefox PM crawl limited to 3 pages read the sidebar despite a 5.5 s sign-in LCP, visited all 3 pages, and failed only on page problems, as the Chromium crawls do. Firefox sign-in LCP itself remains open (G5).
+
+### 11.11 Firefox sign-in load time (F81, 2026-12-09)
+
+**Cause (test setup, not the app):** the gate's preview servers (`vite preview --host localhost`) listen on `::1` only on this machine. Firefox tries 127.0.0.1 first when it opens `localhost`; Windows takes ~2 s to refuse that before Firefox falls back to `::1`. Every Firefox page load in the gate started ~2 s late. Chromium tries both addresses at once and was not affected. This explains the steady 3.3 s Firefox sign-in LCP in the 12-09 scenarios.
+
+**Fix (e2e only):** new `e2e/loopback-preview.mjs` runs the same Vite preview plus a relay on 127.0.0.1 (same port) to `::1` — loopback only, nothing opened to the network. `previewCommand` in `e2e/serve-builds.mjs` (used by the Playwright `webServer`) now starts it.
+
+| Firefox, Platform login (production build) | Before | After |
+|---|---|---|
+| Connection starts | 2.0–2.1 s | < 0.1 s |
+| LCP, browser already running | 3.3–3.4 s | **1.2–1.9 s** (limit 2.5 s) |
+| Sign-in to sidebar shown | — | 3.7–3.8 s (limit 5 s) |
+
+Chromium unchanged (LCP 0.8–0.9 s; sign-in to sidebar 2.0–2.2 s). Checked through Playwright's own server start-up: servers start and stop cleanly. Not yet confirmed by a full gate run.
+
+**Still open:**
+- **First page in a newly started Firefox** is slow (login page 3.9–15.9 s; PR smoke auth shell 7–9 s locally). The gate starts a fresh Firefox per project, so the first test of each Firefox project may still miss. A warm-up page load per Firefox project would remove it but would also hide some real first-visit cost — owner decision.
+- **Admin login in Firefox** (2.2–3.2 s) connects quickly; the Admin shell runs as a development server in the local preview-only setup, not a production build.
+- **Firefox PWA reload test** is flaky (passed 1 of 3 local runs); separate item.

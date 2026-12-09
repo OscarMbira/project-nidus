@@ -28,11 +28,20 @@ export const APPS = {
 }
 for (const app of Object.values(APPS)) app.port = portOf(app.url, app.port)
 
-/** The command that serves one app's built files (also used by playwright.config.js webServer). */
-export function previewCommand(name) {
+/** The bare Vite preview command for one app (listens on [::1] on this machine). */
+export function vitePreviewCommand(name) {
   const app = APPS[name]
   if (!app) throw new Error(`Unknown app "${name}"`)
   return `pnpm --filter ${app.pkg} exec vite preview --port ${app.port} --strictPort --host localhost`
+}
+
+/**
+ * The command that serves one app's built files (also used by playwright.config.js webServer): Vite preview plus
+ * a 127.0.0.1 relay, so Firefox does not wait ~2 s per connection (v1360 F81, see loopback-preview.mjs).
+ */
+export function previewCommand(name) {
+  if (!APPS[name]) throw new Error(`Unknown app "${name}"`)
+  return `node "${path.join(__dirname, 'loopback-preview.mjs')}" ${name}`
 }
 
 export function selectedApps(argv = process.argv) {
