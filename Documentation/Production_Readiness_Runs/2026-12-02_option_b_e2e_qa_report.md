@@ -1,6 +1,6 @@
 # Production readiness QA report — 2026-12-02 (Option B)
 
-**Verdict (updated 2026-12-06, §11): No-Go for closing G6 this cycle; prior Conditional Go pieces still stand.** A full dual-browser gate was run (`2026-12-06T00-22-11-244Z`, ~9.8 h, exit 1, auto **NOT READY**). Product crawl blockers found in that run were fixed in code (F71–F73). Re-gates after that run could not get past Auth setups because Supabase Auth password grant returned **504 / multi-minute timeouts** on the test project (same compute pressure as F45). Until Auth is stable and one gate exits 0, G6 stays open — see §11.
+**Verdict (updated 2026-12-09, latest gate §11.12; history §11): No-Go for closing G6 this cycle; prior Conditional Go pieces still stand.** A full dual-browser gate was run (`2026-12-06T00-22-11-244Z`, ~9.8 h, exit 1, auto **NOT READY**). Product crawl blockers found in that run were fixed in code (F71–F73). Re-gates after that run could not get past Auth setups because Supabase Auth password grant returned **504 / multi-minute timeouts** on the test project (same compute pressure as F45). Until Auth is stable and one gate exits 0, G6 stays open — see §11.
 
 | | |
 |---|---|
@@ -352,9 +352,42 @@ Confirmed by the full gate of 2026-12-09 (§11.9): no sign-in step over the CLS 
 | LCP, browser already running | 3.3–3.4 s | **1.2–1.9 s** (limit 2.5 s) |
 | Sign-in to sidebar shown | — | 3.7–3.8 s (limit 5 s) |
 
-Chromium unchanged (LCP 0.8–0.9 s; sign-in to sidebar 2.0–2.2 s). Checked through Playwright's own server start-up: servers start and stop cleanly. Not yet confirmed by a full gate run.
+Chromium unchanged (LCP 0.8–0.9 s; sign-in to sidebar 2.0–2.2 s). Checked through Playwright's own server start-up: servers start and stop cleanly. Confirmed by the full gate of 2026-12-09 evening (§11.12).
 
 **Still open:**
 - **First page in a newly started Firefox** is slow (login page 3.9–15.9 s; PR smoke auth shell 7–9 s locally). The gate starts a fresh Firefox per project, so the first test of each Firefox project may still miss. A warm-up page load per Firefox project would remove it but would also hide some real first-visit cost — owner decision.
 - **Admin login in Firefox** (2.2–3.2 s) connects quickly; the Admin shell runs as a development server in the local preview-only setup, not a production build.
 - **Firefox PWA reload test** is flaky (passed 1 of 3 local runs); separate item.
+
+### 11.12 Full gate after F80 / F81 (2026-12-09 evening)
+
+`node e2e/run.mjs gate --skip-build` at commit `e789dac3`, Admin in the preview-only setup. Run `2026-12-09T18-40-01-218Z`, 4.9 h, auto **NOT READY**. Readiness report: `Documentation/Production_Readiness_Runs/2026-12-09_2026-12-09T18-40-01-218Z.md`.
+
+| | 2026-12-09 morning | 2026-12-09 evening |
+|---|---|---|
+| Tests passed / failed / not run | 23 / 30 / 8 | 21 / 32 / 8 |
+| Steps with problems | 871 | **764** |
+| Load time (LCP) problems | 574 | **373** |
+| Layout shift (CLS) problems | 57 | 59 |
+| Requests over 5 s | 390 | 374 |
+| Server errors (500) | 14 | 11 |
+
+**F80 confirmed:** the Firefox PM crawl read the sidebar and visited 165 pages; the Team Member crawl read it too.
+
+**F81 confirmed:**
+- Firefox crawl pages: median LCP ~1.0 s.
+- Firefox scenario sign-ins: 2.7–3.3 s, down from a steady 3.3 s; one (PS-03) was 5.4 s. They are the first page of a freshly started Firefox (§11.11 open item), so most still miss 2.5 s.
+- Firefox PR smoke passes.
+
+**New (test harness):** the Firefox owner crawl read only 69 sidebar links; Chromium read 220. The sidebar was read before it had finished loading. Before F80 a retry happened to cover this. Follow-up: wait until the sidebar has finished loading before reading the links.
+
+**Still failing:**
+- **Chromium scenarios (PS-01 to PS-05, exploratory):** sign-in now passes; they fail on later steps. PS-01 11 of 28 steps, PS-02 3 of 10, PS-03 2 of 9, PS-04 3 of 7, PS-05 2 of 11 (manage roles empty-name refusal; Planner sign-in), exploratory 2 of 6 (double-click save; bounded risk register load). The database was slow in this part of the run.
+- **CS-05 (G5):** Platform risk list 14.8 s (Chromium) / 6.6 s (Firefox) vs 4 s.
+- **CS-01:** create-project page 5.1 s (Chromium) / 7.0 s (Firefox) vs 3 s.
+- **G4 robustness (4 of 8 failed):** double-click LCP 2.8 s; G4-03 LCP 4.9 s (passed in the morning); G4-04 `pm_dashboard_counts` 500 and LCP 5.9 s; G4-05 requests 5.1–5.3 s. Concurrent edit, API errors, keyboard-only and phone-width pass.
+- **PWA reload:** failed in both browsers (passed in Chromium in the morning). Flaky.
+- **Firefox scenario and Admin sign-in LCP:** 2.7–5.4 s; Admin 3.9 s (Admin shell runs as a development server locally).
+- **Crawls:** owner, PM, member, learner and Admin fail on accumulated page problems. The Planner crawls pass in both browsers. Tenant isolation passes.
+
+**Verdict: still No-Go for G6.** The Firefox connection delay and the empty Firefox crawls are fixed. The remaining blockers are database response time under the gate's load (current compute size, owner decision), the cold first Firefox page (warm-up: owner decision), the Firefox owner crawl's partial sidebar read, CS-01 / CS-05 budgets, the flaky PWA test and the crawl problem counts.
