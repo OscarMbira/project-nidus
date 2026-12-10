@@ -408,4 +408,34 @@ Chromium unchanged (LCP 0.8–0.9 s; sign-in to sidebar 2.0–2.2 s). Checked th
 | Edge owner crawl | — | **220 links**, sign-in LCP 1.1 s, passed |
 | G4 phone-width test, Firefox | not run | passed |
 
-Not yet confirmed by a full gate run. WebKit (Safari engine) is not in the gate — owner decision.
+Confirmed by the full gate of 2026-12-10 (§11.14): Firefox owner crawl read 220 links; Firefox G4 phone-width test passes. WebKit (Safari engine) is not in the gate — owner decision.
+
+### 11.14 Full gate with Microsoft Edge (2026-12-10) — disturbed by a network outage
+
+`node e2e/run.mjs gate --skip-build` at commit `7acea0af`, first run with Edge in every browser project. Run `2026-12-10T09-32-23-365Z`, 9.8 h, auto **NOT READY**. Readiness report: `Documentation/Production_Readiness_Runs/2026-12-10_2026-12-10T09-32-23-365Z.md`.
+
+| | 2026-12-09 evening | 2026-12-10 |
+|---|---|---|
+| Browsers | Chromium, Firefox | Chromium, Firefox, **Edge** |
+| Tests | 61 | 102 |
+| Passed / failed / not run | 21 / 32 / 8 | 31 / 59 / 12 |
+| Steps / with problems | 2545 / 764 | 3078 / 1301 |
+
+**This run mostly measured the environment, not the app:**
+- **The test machine lost its internet connection for a time** (`ERR_INTERNET_DISCONNECTED`, `fetch failed`): Planner crawls (all three browsers), tenant isolation (`fetch failed`), the Edge and Admin crawl sign-ins. Planner sign-in then got 400s from `planner_create_account` for the rest of the crawl.
+- **The test database was overloaded:** sign-in 504s, `57014` statement timeouts, 500s on menu and role reads, 500 on `unified_governance_actions_v`.
+- **Scenario sign-ins in Firefox and Edge took 9–18 s (limit 5 s)**, so most scenarios stopped at their first step; their sign-in page LCP was 1.5–3.0 s. Chromium scenarios failed on later steps (PS-01 at 28 steps: `save_qra_run` 409; PS-05 Planner sign-in).
+
+**Confirmed:**
+- **F82:** the Firefox owner crawl read all 220 sidebar links (69 on 12-09). Firefox PM 165, member 34.
+- **Firefox G4 phone-width test** passes without `isMobile`.
+
+**Edge, where the database answered:** CS-02, CS-03, CS-04, PR smoke, **CS-05 (passed, Edge only)**, 4 of 8 G4 tests, Planner smoke.
+
+**Still failing (all browsers):**
+- **CS-05:** Chromium 4.2 s / Firefox 4.6 s risk list vs 4 s, so the four industry case studies were not run (not run in Edge either).
+- **CS-01** create project (all three); **PWA reload** (all three).
+- **G4:** double-click, ended session, server-error tests (all three); Firefox also access removed and keyboard-only (Tab did not reach a sidebar link).
+- **Crawls:** fail on accumulated page problems; Edge crawls could not sign in.
+
+**Verdict: still No-Go for G6.** Re-run the gate when the network is steady and nothing else uses the test database (e.g. overnight) to get real Edge and Firefox scenario results.
