@@ -34,14 +34,40 @@ export const pageKey = (href, origin) => {
 }
 
 /**
+ * Wait until the sidebar menu has finished loading: no loading bars, at least one page link, and the links and
+ * section buttons unchanged for `quietMs`. A zone tab opens a new page whose sidebar loads its menu again from the
+ * database; "a link exists" was already true for the old sidebar or the first rows of the new one, so a slow load
+ * (Firefox owner crawl, 2026-12-09: 69 of 220 links) was read half-built (v1360 F82).
+ */
+export async function waitForMenuSettled(page, { timeout = 30_000, quietMs = 1_000 } = {}) {
+  const nav = page.locator(NAV)
+  const deadline = Date.now() + timeout
+  let last = ''
+  let since = Date.now()
+  while (Date.now() < deadline) {
+    const sig = await nav.evaluate((el) => {
+      if (el.querySelector('div.animate-pulse')) return 'loading'
+      const links = el.querySelectorAll('a[href]:not([href="#"])').length
+      if (!links) return 'empty'
+      const expanders = el.querySelectorAll('button[aria-expanded], [aria-label="Expand submenu"], a[href="#"]').length
+      return `${links}/${expanders}`
+    }, null, { timeout: 2_000 }).catch(() => 'gone')
+    if (sig !== last) { last = sig; since = Date.now() }
+    else if (!['loading', 'empty', 'gone'].includes(sig) && Date.now() - since >= quietMs) return true
+    await page.waitForTimeout(200)
+  }
+  return false
+}
+
+/**
  * Expand every collapsed section (accordion: opening one may close another, so links are collected after each
  * click) and return [{ label, path, href }] in sidebar order.
  */
 export async function collectSidebarLinks(page, { maxClicks = 400 } = {}) {
   const nav = page.locator(NAV)
   await nav.waitFor({ state: 'visible', timeout: 30_000 })
-  // The menu loads from the database after the sidebar frame appears: wait for its first page link.
-  await nav.locator('a[href]:not([href="#"])').first().waitFor({ state: 'attached', timeout: 30_000 }).catch(() => {})
+  // The menu loads from the database after the sidebar frame appears: wait until it has finished loading.
+  await waitForMenuSettled(page)
   const origin = new URL(page.url()).origin
   const links = new Map()
   const clicked = new Set()
@@ -76,9 +102,11 @@ export async function collectSidebarLinks(page, { maxClicks = 400 } = {}) {
   // landing page: open every zone and read it too.
   const zoneNames = await nav.locator('[role="tab"]').evaluateAll((els) => els.map((el) => el.innerText.trim()).filter(Boolean))
   for (const zone of zoneNames) {
+    const before = page.url()
     await nav.locator('[role="tab"]').filter({ hasText: zone }).first().click({ timeout: 5_000 }).catch(() => {})
-    await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {})
-    await nav.locator('a[href]:not([href="#"])').first().waitFor({ state: 'attached', timeout: 15_000 }).catch(() => {})
+    // The zone's landing page mounts a new sidebar: wait for the page change, then for its menu to finish loading.
+    await page.waitForURL((u) => u.href !== before, { timeout: 10_000 }).catch(() => {})
+    await waitForMenuSettled(page)
     await expandAll(zone)
   }
   return [...links.values()]

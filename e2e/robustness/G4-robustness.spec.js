@@ -328,7 +328,8 @@ test.describe('G4 robustness', () => {
       baseURL: PLATFORM_URL,
       serviceWorkers: 'block',
       viewport: { width: 390, height: 844 },
-      isMobile: true,
+      // Firefox has no mobile mode (Playwright refuses isMobile there); the phone width and touch still apply.
+      ...(browser.browserType().name() === 'firefox' ? {} : { isMobile: true }),
       hasTouch: true,
     })
     const page = await ctx.newPage()

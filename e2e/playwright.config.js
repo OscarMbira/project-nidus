@@ -35,6 +35,9 @@ assertNonProductionUrl(plannerUrl)
 
 const authDir = path.join(__dirname, '.auth')
 
+// The installed Microsoft Edge (Chromium engine, own browser build).
+const EDGE = { ...devices['Desktop Edge'], channel: 'msedge' }
+
 export default defineConfig({
   testDir: __dirname,
   fullyParallel: false,
@@ -112,6 +115,19 @@ export default defineConfig({
         trace: 'off',
       },
     },
+    // Microsoft Edge (the installed Edge, channel msedge): every browser-twin project also runs in Edge (owner, 2026-12-10).
+    {
+      name: 'crawl-edge',
+      dependencies: ['setup-provision'],
+      testMatch: /crawler[\/\\](crawl|admin-crawl)\.spec\.js$/,
+      timeout: 4 * 60 * 60_000,
+      use: {
+        ...EDGE,
+        baseURL: platformUrl,
+        video: 'off',
+        trace: 'off',
+      },
+    },
     // v1362 stage 5: a user of another organisation must read none of the test organisation's rows (API only).
     {
       name: 'tenant-isolation',
@@ -164,6 +180,16 @@ export default defineConfig({
       },
     },
     {
+      name: 'platform-edge',
+      dependencies: ['setup-platform'],
+      testMatch: /case-studies[\/\\]CS-0[1-4].*|smoke[\/\\]pr-smoke/,
+      use: {
+        ...EDGE,
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
       name: 'platform-gate-chromium',
       dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
       testMatch: /CS-05-parity-performance-gate|case-studies[\/\\]industry[\/\\]/,
@@ -179,6 +205,16 @@ export default defineConfig({
       testMatch: /CS-05-parity-performance-gate|case-studies[\/\\]industry[\/\\]/,
       use: {
         ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'platform-gate-edge',
+      dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
+      testMatch: /CS-05-parity-performance-gate|case-studies[\/\\]industry[\/\\]/,
+      use: {
+        ...EDGE,
         baseURL: platformUrl,
         storageState: path.join(authDir, 'platform.json'),
       },
@@ -205,6 +241,17 @@ export default defineConfig({
         storageState: path.join(authDir, 'platform.json'),
       },
     },
+    {
+      name: 'scenarios-edge',
+      dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
+      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b).*/,
+      timeout: 30 * 60_000,
+      use: {
+        ...EDGE,
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
     // v1360 S10 G4: double-click, edit conflict, ended session, access removed mid-form, server errors, API error
     // structure, audit, keyboard-only and phone-width journeys.
     {
@@ -219,11 +266,53 @@ export default defineConfig({
       },
     },
     {
+      name: 'robustness-firefox',
+      dependencies: ['setup-platform'],
+      testMatch: /robustness[\/\\].*\.spec\.js$/,
+      timeout: 10 * 60_000,
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
+      name: 'robustness-edge',
+      dependencies: ['setup-platform'],
+      testMatch: /robustness[\/\\].*\.spec\.js$/,
+      timeout: 10 * 60_000,
+      use: {
+        ...EDGE,
+        baseURL: platformUrl,
+        storageState: path.join(authDir, 'platform.json'),
+      },
+    },
+    {
       name: 'planner-chromium',
       dependencies: ['setup-planner'],
       testMatch: /planner-smoke/,
       use: {
         ...devices['Desktop Chrome'],
+        baseURL: plannerUrl,
+        storageState: path.join(authDir, 'planner.json'),
+      },
+    },
+    {
+      name: 'planner-firefox',
+      dependencies: ['setup-planner'],
+      testMatch: /planner-smoke/,
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: plannerUrl,
+        storageState: path.join(authDir, 'planner.json'),
+      },
+    },
+    {
+      name: 'planner-edge',
+      dependencies: ['setup-planner'],
+      testMatch: /planner-smoke/,
+      use: {
+        ...EDGE,
         baseURL: plannerUrl,
         storageState: path.join(authDir, 'planner.json'),
       },

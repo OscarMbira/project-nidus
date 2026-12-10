@@ -391,3 +391,21 @@ Chromium unchanged (LCP 0.8–0.9 s; sign-in to sidebar 2.0–2.2 s). Checked th
 - **Crawls:** owner, PM, member, learner and Admin fail on accumulated page problems. The Planner crawls pass in both browsers. Tenant isolation passes.
 
 **Verdict: still No-Go for G6.** The Firefox connection delay and the empty Firefox crawls are fixed. The remaining blockers are database response time under the gate's load (current compute size, owner decision), the cold first Firefox page (warm-up: owner decision), the Firefox owner crawl's partial sidebar read, CS-01 / CS-05 budgets, the flaky PWA test and the crawl problem counts.
+
+### 11.13 Firefox owner crawl partial sidebar read (F82) and Microsoft Edge added (2026-12-10)
+
+**Cause (test harness, not the app):** the owner's sidebar has zone tabs (My Work, Delivery, Organisation). Each tab opens a new page whose sidebar loads its menu from the database again. The crawl only waited for "at least one link", which the old sidebar, or the first rows of the new one, already met. In the 12-09 evening gate Firefox was slower at that point (16 slow requests in the step): it read the My Work zone half-loaded and reached the Delivery zone while it still showed its loading bars, so it read 69 links against 220 in Chromium. Before F80 a retry had hidden this.
+
+**Fix (e2e only):** `e2e/crawler/sidebar.js` — new `waitForMenuSettled`: after a zone click the crawl waits for the page change, then until the menu shows no loading bars, has at least one link, and its links and section buttons stay unchanged for 1 s. The first read after sign-in uses the same wait.
+
+**Microsoft Edge added (owner, 2026-12-10: test every browser, extra hours accepted):** `e2e/playwright.config.js` runs the installed Edge (channel `msedge`, version 158) in every browser project: crawls, PR smoke and CS-01 to CS-04, CS-05 and industry case studies, PS-01 to PS-05 and exploratory, G4 robustness and Planner smoke. G4 robustness and Planner smoke were Chromium-only and now also run in Firefox. `e2e/robustness/G4-robustness.spec.js`: Firefox has no mobile mode, so the phone-width test leaves `isMobile` out there (390 px width and touch still apply). Expect the full gate to take about half as long again (~5 h before).
+
+**Checked (one at a time, owner crawl: sidebar read plus one page):**
+
+| | Before | After |
+|---|---|---|
+| Firefox owner crawl, sidebar links read | 69 | **220** (same as Chromium) |
+| Edge owner crawl | — | **220 links**, sign-in LCP 1.1 s, passed |
+| G4 phone-width test, Firefox | not run | passed |
+
+Not yet confirmed by a full gate run. WebKit (Safari engine) is not in the gate — owner decision.
