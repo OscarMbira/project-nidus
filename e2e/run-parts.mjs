@@ -104,6 +104,15 @@ function runPart(part, runId, build) {
   })
 }
 
+// Keep Windows awake for the whole run, rests included (run.mjs only covers its own part). No power setting changes.
+let keepAwake = null
+if (process.platform === 'win32') {
+  const ps = "Add-Type -Name P -Namespace W -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint f);'; while ($true) { [W.P]::SetThreadExecutionState(0x80000001) | Out-Null; Start-Sleep -Seconds 50 }"
+  keepAwake = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { stdio: 'ignore', windowsHide: true })
+  keepAwake.on('error', () => { keepAwake = null })
+  process.on('exit', () => keepAwake?.kill())
+}
+
 const base = new Date().toISOString().replace(/[:.]/g, '-')
 const results = []
 log(`parts: ${parts.map((p) => p.name).join(', ')}; rest ${restMin} min between parts; base run id ${base}`)
