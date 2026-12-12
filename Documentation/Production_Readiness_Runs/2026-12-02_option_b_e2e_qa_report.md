@@ -439,3 +439,45 @@ Confirmed by the full gate of 2026-12-10 (§11.14): Firefox owner crawl read 220
 - **Crawls:** fail on accumulated page problems; Edge crawls could not sign in.
 
 **Verdict: still No-Go for G6.** Re-run the gate when the network is steady and nothing else uses the test database (e.g. overnight) to get real Edge and Firefox scenario results.
+
+### 11.15 Second full gate with Edge (2026-12-10 evening) — test database saturated
+
+`node e2e/run.mjs gate --skip-build` at commit `f5a2bab5`. Run `2026-12-10T20-33-39-890Z`, **14.1 h**, auto **NOT READY**. Readiness report: `Documentation/Production_Readiness_Runs/2026-12-10_2026-12-10T20-33-39-890Z.md`.
+
+| | 12-09 evening | 12-10 (§11.14) | 12-10 evening |
+|---|---|---|---|
+| Browsers | 2 | 3 | 3 |
+| Passed / failed / not run | 21 / 32 / 8 | 31 / 59 / 12 | 24 / 66 / 12 |
+| Run time | 4.9 h | 9.8 h | 14.1 h |
+| Steps / with problems | 2545 / 764 | 3078 / 1301 | 4150 / 1500 |
+| Requests over 5 s | 374 | — | **2,078** |
+| Server errors 500 / 504; statement timeouts | 11 / — ; — | — | 158 / 28 ; 26 |
+
+**The network stayed up (1 disconnect recorded); the test database was saturated:**
+- Even the login page's small reads (`site_content`, `site_header_settings`, `field_help`) took 27–33 s and often returned 500.
+- Every scenario in every browser stopped at sign-in: the 5-minute sign-in retry ceiling (~310 s) was reached.
+- G4 tests that did sign in could not open the task form (page LCP 36–48 s). CS-01, CS-02 and CS-05 timed out in all three browsers, so the industry case studies did not run.
+
+**Useful results:**
+- **Edge works when the database answers:** Edge owner and PM crawls read the full sidebar (220 / 165 links, same as the other browsers) and visited every page; Edge owner sign-in LCP 0.9 s. Edge passed CS-03, CS-04, PR smoke, PWA reload, G4 API errors and Planner smoke.
+- **F82 holds:** Firefox owner crawl read 220 links.
+- **Planner crawls pass** again in Chromium and Firefox; **PWA reload** passes in Chromium and Edge (fails in Firefox).
+
+**Conclusion:** a three-browser gate is 10–14 h of continuous traffic; the test database at its current compute size falls behind and does not recover during the run, so the results measure the database rather than the app. **Owner decision (2026-12-12): run the gate in parts with a rest between them** (`e2e/run-parts.mjs`, §11.16).
+
+**Verdict: still No-Go for G6.**
+
+### 11.16 Gate in parts (2026-12-12)
+
+New `e2e/run-parts.mjs` runs the full gate as six parts, one after another:
+
+| Part | Projects |
+|---|---|
+| crawl-chromium | Chromium crawls, tenant isolation |
+| crawl-firefox | Firefox crawls |
+| crawl-edge | Edge crawls |
+| case-studies | PR smoke, CS-01 to CS-05, industry case studies, Planner smoke (all three browsers) |
+| scenarios | PS-01 to PS-05, exploratory (all three browsers) |
+| robustness | G4 (all three browsers) |
+
+Each part is a normal `run.mjs gate` run limited to those projects (setup runs each time), with run id `<start>-<part>` and its own readiness report. Between parts it rests 30 min (`--rest`), then waits until the database answers five small reads in a row within 1.5 s each (up to 60 min). `--from <part>` and `--only <part,…>` re-run a part. Results: §11.17 when the run ends.
