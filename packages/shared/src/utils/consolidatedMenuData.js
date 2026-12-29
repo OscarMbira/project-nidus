@@ -11,6 +11,7 @@
  */
 import { platformDb, simDb } from '@nidus/supabase'
 import { getInternalUserIdForAuthUser } from './internalUserId'
+import { filterMenuRowsByModuleAccess, loadModuleAccess } from '../services/moduleAccessService.js'
 import { buildConsolidatedMenu, resolvePlacementKey, COMPACT_PLACEMENT_KEYS } from '@nidus/config/consolidatedMenu'
 
 const BUNDLE_CACHE_PREFIX = 'nidus:menuPlacements:'
@@ -420,12 +421,13 @@ function collectIds(nodes, idToCode) {
  */
 export async function buildConsolidatedMenuForUser({ app, tree, accountId, authUserId, layout, projectId, packMap }) {
   if (!accountId || !Array.isArray(tree) || tree.length === 0) return { enabled: false }
-  const [version, projectCtx, platformRoles, practiceRoles, packMapResolved] = await Promise.all([
+  const [version, projectCtx, platformRoles, practiceRoles, packMapResolved, moduleAccess] = await Promise.all([
     loadPlacementVersion(),
     loadProjectMenuContext(app, projectId).catch(() => ({ industries: [], disabledItemIds: [] })),
     loadUserMenuRoles(authUserId).catch(() => []),
     app === 'simulator' ? loadPracticeProjectRoles(projectId, authUserId).catch(() => []) : [],
     Promise.resolve(packMap).catch(() => null),
+    loadModuleAccess(app), // v1363 Step 0: never rejects; on error nothing is hidden
   ])
   // v1343 (D12): a practice project's own membership role (e.g. Project Administrator) counts
   // as the role on the open project (D26), so practice members get the matching menu.
@@ -435,7 +437,8 @@ export async function buildConsolidatedMenuForUser({ app, tree, accountId, authU
   const bundle = await loadPlacementBundle(app, key, version)
 
   const idToCode = collectIds(tree, new Map())
-  const extraNodes = (bundle.extraItems || [])
+  // v1363 Step 0: consolidated-only rows skip useMenu's module filter, so drop switched-off modules here too.
+  const extraNodes = filterMenuRowsByModuleAccess(bundle.extraItems || [], moduleAccess)
     .filter((m) => m?.id && m?.menu_code && !idToCode.has(m.id))
     .map((m) => ({ id: m.id, menu_code: m.menu_code, menu_label: m.menu_label, menu_icon: m.menu_icon, route_path: m.route_path, children: [] }))
   for (const m of extraNodes) idToCode.set(m.id, m.menu_code)

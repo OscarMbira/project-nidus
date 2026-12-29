@@ -1,0 +1,91 @@
+# v1363 — Differentiator modules programme (plan)
+
+**PRD:** `projectprd/v1363_differentiator_modules_programme_PRD.md` · **Status:** Awaiting owner approval · **Date:** 2026-12-30
+
+Owner decisions D1–D8 are in the PRD §d. This plan is the programme checklist. Each module below starts with its own short PRD + plan (next free version at that time); the build of a module starts only after the owner approves that module's plan.
+
+---
+
+## Rules every module follows (checklist per module)
+
+- [ ] Module PRD + plan written and approved (decision interview, one question at a time)
+- [ ] Feature flag `module.<code>` seeded **off** (Admin SQL) and plan settings seeded "included in all paid plans" (D7)
+- [ ] Access check on every menu, page, button, dashboard card and server function (step 0 foundation)
+- [ ] Platform + Simulator in the same change (D4); Simulator practice version for outside connections; Planner only where D4 says
+- [ ] New tables: RLS with tenant helpers (rule 81), `database_tables` row, Admin ID generation rule + display-ID trigger where a reference column exists (16.2), Planner table wall re-run (`v1251`), companion seed SQL with blank references (18.2)
+- [ ] UI: theme-aware, routed pages not modals, audit tab, field help, regional dates, searchable long lists, table/list with sort, row numbers, Card/Table toggle (Table default), exports, back button, success modal, unsaved-changes guard (rules 16, 28.1, 38, 40–44, 52, 63.1, 65, 69, 73, 76, 79)
+- [ ] Menu catalogue + placement + taxonomy + placement doc in the same change (rules 70, 75)
+- [ ] Background work registered in the job catalogue (rule 80)
+- [ ] Tests first; unit + RLS tests pass; module e2e test added and run alone with the flag on (D5)
+- [ ] Owner runs the SQL; module guide in `Documentation/`; review section added to the module plan
+- [ ] Commit and push when the owner asks
+
+---
+
+## Step 0 — Module access foundation (`module_access`)
+
+Built first; every module depends on it.
+
+- [x] SQL (monorepo, next free version): `public.module_access_settings` — per plan × module: `included`, `monthly_allowance` (nullable); `public.module_access_overrides` — per organisation × module early-access switch (Admin-only writes); Simulator equivalents on the Simulator plan tables
+- [x] SQL: `public.module_available(p_module_code text) RETURNS boolean` and `sim.module_available(…)` — SECURITY DEFINER, read-only on `admin.feature_flags` (CLAUDE.md 34.5 read exception), combines flag + caller's organisation plan + override; fail-closed
+- [x] SQL: `public.module_access_for_me() RETURNS jsonb` — all module codes → true/false in one call (one round trip per page load, rule 66)
+- [x] Admin SQL (`E:\project-nidus-admin\SQL\`, next free version): seed the twelve `module.<code>` flags **off**; Admin RPCs to set plan settings and per-organisation overrides (reason required, audited); CLAUDE.md 34.5 narrow-exception entry for these writes
+- [x] Admin UI: Modules page (flag on/off, plan grid, organisation overrides) — Admin's own components
+- [x] `packages/shared`: `useModuleAccess(code)` hook + session cache (rule 66 pattern `nidus:*` sessionStorage), cleared on sign-out
+- [x] Menu filter: hide menu items whose `menu_items` row names a module code the caller cannot use (one new nullable column `module_code`)
+- [x] Tests: SQL tests (flag/plan/override/Simulator paths), hook unit tests, menu filter test
+- [x] Guide: `Documentation/Module_Access_Foundation_Guide.md`
+
+**Step 0 as built (2026-12-30):**
+- SQL `v1684_module_access_foundation.sql`. The plan table is named `module_access_plan_settings`; added `module_access_modules` (catalogue of twelve, apps per D4) and `module_access_plan_keys` (Platform / Planner / Simulator plans). Simulator plans are keys in the same table (`simulator:*`), not separate tables. `module_available(code, app)` takes the app. Seeded per D7: included in paid plans only.
+- Tests: `v1685_module_access_foundation_tests.sql` (M1–M8, rolls back). The first owner run found that lifetime subscriptions produced an unknown key (`platform:lifetime_enterprise`). Fixed in v1684: keys are limited to the catalogue. The setup check now guards this.
+- Admin `v280_module_access_admin.sql`, plus System › Modules (`/system/modules`, routed `/system/modules/:code` with Plans / Early access / Audit details tabs).
+- Cache: per app and signed-in user, 5-minute lifetime, instead of clearing on sign-out. Another user gets their own key; `clearModuleAccessCache()` is available.
+- Menu filter: `useMenu.js` (both apps), consolidated extra rows, Planner `getMenu`.
+- Unit tests: monorepo `moduleAccessService.test.js` (9), `useModuleAccess.test.jsx` (2); Admin `moduleAccessServices.test.js`. Existing menu tests pass, except 2 `useMenuMethodology` failures that also fail without this change (both apps).
+- Owner run order: v1684 (re-run after the fix) → v1251 planner wall → v1685 tests → Admin v280.
+- **SQL run (2026-12-30):** the owner ran v1684 (with the lifetime plan-key fix), v1251, v1685 (all M1–M8 checks passed) and Admin v280 successfully. Step 0 complete; module 1 (early warning) is next, starting with its own PRD and plan.
+
+## Modules (in build order, D3)
+
+| # | Module | Apps (D4) | Outside accounts / owner actions | Module PRD + plan | Built | SQL run | e2e | Committed |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Early-warning project health | Platform, Simulator, Planner (schedule only) | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 2 | Lessons that seed the next risk register | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3 | Benefits that survive closure | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 4 | Offline site and field capture | Platform, Simulator, Planner (tasks) | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5 | Approvals and updates on the move | Platform, Simulator (in-app phone preview for messages) | WhatsApp Business / SMS provider account, message templates approved | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 6 | Client and donor portal with evidence | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 7 | Donor and grant reporting pack | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 8 | Simulator for training buyers | Simulator (Platform: competence view of Simulator results for PMOs, if the module PRD keeps it) | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 9 | Accounting export | Platform, Simulator (file only) | Xero and Sage test organisations | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 10 | Government pack | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 11 | Tracker sync (Jira / Azure DevOps) | Platform, Simulator (simulated tracker), Planner (tasks) | Jira Cloud and Azure DevOps test projects | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 12 | Forensic delay and claims | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+### Questions each module PRD must settle (starting points, not decisions)
+
+1. **Early warning:** which signals (float erosion, critical-path slippage trend, overdue milestones, open high risks, cost variance trend) and the look-ahead window; rule-based score vs AI narrative on top; default thresholds (Admin) vs organisation overrides.
+2. **Lessons → risks:** how a lesson matches a new project (industry, project type, tags, meaning search); suggestions at project creation and on the risk register; a person confirms each candidate risk.
+3. **Benefits after closure:** benefit owner after the project closes; measurement cadence and reminders (background job); who sees post-closure benefits (PMO, portfolio).
+4. **Field capture:** which records (site diary, inspection, monitoring visit), photos and location, conflict handling when two people edit offline, storage limits on phones.
+5. **On the move:** which approvals (record lifecycle, stage gates, change requests); mandatory justification on phone and in messages (rule 53); message provider choice; opt-in and privacy notice for sending project data to a messaging provider; allowance handling when used up.
+6. **Portal evidence:** what external parties see (status, evidence files, invoices, donor reports); sign-off by the external party; guest access limits.
+7. **Donor reporting:** report formats (results framework, grant financial report); multi-currency grants; publish through the portal (module 6).
+8. **Training buyers:** instructor role and cohort model; what counts as competence; certificate rules; whether PMOs see Simulator results in Platform.
+9. **Accounting export:** export vs two-way; which records (invoices, credit notes, actuals); account / tax code mapping; local ledgers via file format.
+10. **Government pack:** which registers on top of the GOV catalogue; approval limits by value; procurement method rules; audit pack export.
+11. **Tracker sync:** direction (one-way first?), which fields, conflict rules, how often (webhook vs background job).
+12. **Delay and claims:** which analysis methods (as-planned vs as-built, time-impact analysis, windows); evidence links; claim document export.
+
+## After module 12 — fix phase (D6)
+
+- [ ] Fix `send-email` (caller and recipient checks)
+- [ ] Fix the gate blockers recorded in `Documentation/Production_Readiness_Runs/2026-12-02_option_b_e2e_qa_report.md` §11.14–§11.16 (create-project time, double-click save, session-end save, Firefox PWA reload, crawl page problems)
+- [ ] Decide production database size
+- [ ] Switch all module flags on in the test environment; full gate in parts (`e2e/run-parts.mjs`)
+- [ ] Owner decides which module flags go on at launch
+
+## Review
+
+_To be added when the programme completes._

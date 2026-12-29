@@ -5,6 +5,7 @@
  * read-only trials and the planner menu allow-list are enforced by the database.
  */
 import { platformDb } from '@nidus/supabase'
+import { filterMenuRowsByModuleAccess, loadModuleAccess } from '@nidus/shared/services/moduleAccessService.js'
 
 function fail(error, fallback) {
   const msg = error?.message || fallback
@@ -31,9 +32,11 @@ export async function isSignupOpen() {
 }
 
 export async function getMenu() {
+  // v1363 Step 0: module access is read beside the menu (cached); pages of switched-off add-on modules are dropped.
+  const moduleAccessPromise = loadModuleAccess('planner')
   const { data, error } = await platformDb.rpc('planner_menu')
   if (error) fail(error, 'Could not load the menu.')
-  return data || []
+  return filterMenuRowsByModuleAccess(data || [], await moduleAccessPromise)
 }
 
 export async function listProjects(accountId) {

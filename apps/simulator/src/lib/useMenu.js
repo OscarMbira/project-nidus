@@ -32,6 +32,7 @@ import { resolveBillingAccess } from '../services/billingAccessService.js'
 import { getMenuItemIndustryPackMap, getProjectIndustryCategoryIds } from '../services/organisationIndustryService.js'
 import { isPlatformBillingEnabled } from '@nidus/config/platformBillingFeatures.js'
 import { applyBillingMenuPolicy } from '@nidus/shared/utils/billingMenuUtils.js'
+import { filterMenuRowsByModuleAccess, loadModuleAccess } from '@nidus/shared/services/moduleAccessService.js'
 import {
   clearSidebarCache,
   isSidebarCacheFresh,
@@ -376,13 +377,17 @@ async function fetchAllActiveMenuItemRows() {
     .eq('is_visible', true)
     .order('id', { ascending: true }), ROLE_MENU_ITEMS_PAGE_SIZE)
 
+  // v1363 Step 0: module access is read beside the menu rows (one cached call); pages of switched-off
+  // add-on modules are dropped below. On error nothing is hidden (module pages only exist once they ship).
+  const moduleAccessPromise = loadModuleAccess('simulator')
   let { data, error } = await readAll(withMethodology)
   if (error && /methodology/i.test(String(error.message || ''))) {
     ;({ data, error } = await readAll(MENU_ITEM_SELECT_CORE))
   }
   if (error) return { data: null, error }
   // v1239 (D19): pln_ rows belong to the Project Planner only; never in this sidebar.
-  return { data: (data || []).filter((r) => !String(r?.menu_code || '').startsWith('pln_')), error: null }
+  const rows = (data || []).filter((r) => !String(r?.menu_code || '').startsWith('pln_'))
+  return { data: filterMenuRowsByModuleAccess(rows, await moduleAccessPromise), error: null }
 }
 
 
