@@ -1,6 +1,7 @@
 /**
  * Practice Closing a Project Page
- * End Project Report, Lessons Report, Benefits Review Plan handover
+ * End Project Report, Lessons Report, Benefits Review Plan handover, and (v1368) handing each practice benefit
+ * over to an owner so it keeps being measured after the practice project closes.
  */
 
 import { useState, useEffect } from 'react'
@@ -9,6 +10,7 @@ import { FileText, BookOpen, Target } from 'lucide-react'
 import { getPracticeEndProjectReports } from '../../services/sim/practiceEndProjectReportService'
 import { createPracticeLessonsReport } from '../../services/sim/practiceLessonsService'
 import { getPracticeBenefitsReviewPlan } from '../../services/sim/practiceBenefitsService'
+import BenefitsHandoverStep from '@nidus/ui/benefitsAfterClosure/BenefitsHandoverStep.jsx'
 
 export default function PracticeClosingProject() {
   const navigate = useNavigate()
@@ -89,6 +91,8 @@ export default function PracticeClosingProject() {
           )}
         </div>
       </div>
+
+      {projectId && <BenefitsHandoverStep projectRef={projectId} className="mt-6" />}
     </div>
   )
 }

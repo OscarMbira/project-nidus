@@ -7,6 +7,10 @@ const SimBillingRoutes = lazy(() => import('@nidus/planning/screens/billing/Bill
 const SimPortfolioScoringScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScoringScreen.jsx'))
 const SimPortfolioScenarioScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScenarioScreen.jsx'))
 const SimLessonReusePage = lazy(() => import('@nidus/ui/lessonsToRisks/LessonReusePage.jsx'))
+const SimMyBenefitsPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/MyBenefitsPage.jsx'))
+const SimBenefitAftercarePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitAftercarePage.jsx'))
+const SimRecordMeasurementPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/RecordMeasurementPage.jsx'))
+const SimBenefitsAfterClosurePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitsAfterClosurePage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -560,7 +564,6 @@ import {
   BenefitsRegisterPage,
   BenefitsRealizationPage,
   BenefitMeasurementsPage,
-  BenefitMeasurementFormPage,
   BenefitCreatePage,
   BenefitDetailPage,
   BenefitsReviewPlan,
@@ -777,7 +780,7 @@ import {
   PracticeBenefitsRegister,
   PracticeBenefitsMeasurements,
   PracticeBenefitsRealization,
-  PracticeBenefitsRedirectPage,
+  PracticeBenefitFormPage,
   PracticeProgrammeCreate,
   PracticeProgrammeDetail,
   PracticeDependencies,
@@ -3191,12 +3194,54 @@ export function SimulatorRouteElements() {
                 } />
       
                 {/* Simulator Benefits section: Create, All, Register, Measurements, Realization, view/edit by id */}
+                {/* v1368 Benefits after closure — My benefits, one benefit, record a measurement */}
+                <Route path="simulator/benefits/my-benefits" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimMyBenefitsPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/benefits/my-benefits/:benefitRef" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimBenefitAftercarePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/benefits/my-benefits/:benefitRef/record" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimRecordMeasurementPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
                 <Route path="simulator/benefits/create" element={
                   <Suspense fallback={<LoadingFallback />}>
                     <ThemeProvider>
                       <ToastProvider>
                         <ProtectedRoute requiredPlatform="simulator">
-                          <PracticeBenefitsRedirectPage />
+                          <Layout>
+                            <PracticeBenefitFormPage />
+                          </Layout>
                         </ProtectedRoute>
                       </ToastProvider>
                     </ThemeProvider>
@@ -3207,7 +3252,9 @@ export function SimulatorRouteElements() {
                     <ThemeProvider>
                       <ToastProvider>
                         <ProtectedRoute requiredPlatform="simulator">
-                          <PracticeBenefitsRedirectPage />
+                          <Layout>
+                            <PracticeBenefitFormPage />
+                          </Layout>
                         </ProtectedRoute>
                       </ToastProvider>
                     </ThemeProvider>
@@ -3218,7 +3265,9 @@ export function SimulatorRouteElements() {
                     <ThemeProvider>
                       <ToastProvider>
                         <ProtectedRoute requiredPlatform="simulator">
-                          <PracticeBenefitsRedirectPage />
+                          <Layout>
+                            <PracticeBenefitFormPage />
+                          </Layout>
                         </ProtectedRoute>
                       </ToastProvider>
                     </ThemeProvider>
@@ -3250,32 +3299,8 @@ export function SimulatorRouteElements() {
                     </ThemeProvider>
                   </Suspense>
                 } />
-                <Route path="simulator/benefits/measurements/create" element={
-                  <Suspense fallback={<LoadingFallback />}>
-                    <ThemeProvider>
-                      <ToastProvider>
-                        <ProtectedRoute requiredPlatform="simulator">
-                          <Layout>
-                            <BenefitMeasurementFormPage />
-                          </Layout>
-                        </ProtectedRoute>
-                      </ToastProvider>
-                    </ThemeProvider>
-                  </Suspense>
-                } />
-                <Route path="simulator/benefits/measurements/:id/edit" element={
-                  <Suspense fallback={<LoadingFallback />}>
-                    <ThemeProvider>
-                      <ToastProvider>
-                        <ProtectedRoute requiredPlatform="simulator">
-                          <Layout>
-                            <BenefitMeasurementFormPage />
-                          </Layout>
-                        </ProtectedRoute>
-                      </ToastProvider>
-                    </ThemeProvider>
-                  </Suspense>
-                } />
+                <Route path="simulator/benefits/measurements/create" element={<Navigate to="/simulator/benefits/my-benefits" replace />} />
+                <Route path="simulator/benefits/measurements/:id/edit" element={<Navigate to="/simulator/benefits/my-benefits" replace />} />
                 <Route path="simulator/benefits/realization" element={
                   <Suspense fallback={<LoadingFallback />}>
                     <ThemeProvider>
@@ -6802,6 +6827,19 @@ export function SimulatorRouteElements() {
                         <ProtectedRoute requiredPlatform="simulator">
                           <Layout scope="pmo">
                             <SimLessonReusePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pmo/oversight/benefits-after-closure" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pmo">
+                            <SimBenefitsAfterClosurePage />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>

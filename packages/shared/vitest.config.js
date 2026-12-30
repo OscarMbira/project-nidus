@@ -38,6 +38,7 @@ export default defineConfig({
       'src/services/__tests__/moduleAccessService.test.js',
       'src/services/__tests__/earlyWarningService.test.js',
       'src/services/__tests__/lessonsToRisksService.test.js',
+      'src/services/__tests__/benefitsAfterClosureService.test.js',
       'src/services/__tests__/pmTemplateCopyService.test.js',
       'src/services/__tests__/pmTemplateOverrideService.test.js',
       'src/services/__tests__/pmTemplateContentService.test.js',

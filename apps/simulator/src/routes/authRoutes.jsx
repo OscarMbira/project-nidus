@@ -715,7 +715,7 @@ import {
   PracticeBenefitsRegister,
   PracticeBenefitsMeasurements,
   PracticeBenefitsRealization,
-  PracticeBenefitsRedirectPage,
+  PracticeBenefitFormPage,
   PracticeProgrammeCreate,
   PracticeProgrammeDetail,
   PracticeDependencies,

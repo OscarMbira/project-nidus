@@ -34,6 +34,10 @@ export const DEFAULT_TABLES = [
   // v1367 lessons to risks: no client grants (lessons_to_risks_* functions only).
   'lesson_suggestion_decisions', 'lessons_to_risks_prompts', 'lessons_to_risks_settings',
   'sim.lesson_suggestion_decisions', 'sim.lessons_to_risks_prompts', 'sim.lesson_library',
+  // v1368 benefits after closure: aftercare and events read through benefits_after_closure_* functions; practice
+  // benefits and their measurements are scoped to the learner's practice projects.
+  'benefit_aftercare', 'benefit_aftercare_events', 'benefits_after_closure_settings',
+  'sim.practice_benefits', 'sim.practice_benefit_measurements', 'sim.benefit_aftercare', 'sim.benefit_aftercare_events',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

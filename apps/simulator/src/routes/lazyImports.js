@@ -250,7 +250,6 @@ export const ResourceEdit = lazy(() => import('../pages/ResourceEdit'))
 export const ResourceAssignmentEdit = lazy(() => import('../pages/ResourceAssignmentEdit'))
 export const ResourceConflicts = lazy(() => import('../pages/ResourceConflicts'))
 export const ReportBuilder = lazy(() => import('@nidus/ui/reports/CatalogueReportBuilder.jsx')) // v1272 D11
-export const BenefitMeasurementFormPage = lazy(() => import('../pages/benefits/BenefitMeasurementForm'))
 export const IntegrationSync = lazy(() => import('../pages/IntegrationSync'))
 // v963 Phase 21: Integrations/IntegrationConfig existed as files but, like IntegrationSync
 // above, were never actually placed in a <Route>. Their internal navigate() calls have been
@@ -503,7 +502,7 @@ export const PracticeBenefitsAll = lazy(() => import('../pages/simulator/Practic
 export const PracticeBenefitsRegister = lazy(() => import('../pages/simulator/PracticeBenefitsRegister'))
 export const PracticeBenefitsMeasurements = lazy(() => import('../pages/simulator/PracticeBenefitsMeasurements'))
 export const PracticeBenefitsRealization = lazy(() => import('../pages/simulator/PracticeBenefitsRealization'))
-export const PracticeBenefitsRedirectPage = lazy(() => import('../pages/simulator/PracticeBenefitsRedirectPage'))
+export const PracticeBenefitFormPage = lazy(() => import('../pages/simulator/PracticeBenefitFormPage'))
 export const PracticeProgrammeCreate = lazy(() => import('../pages/simulator/PracticeProgrammeCreate'))
 export const PracticeProgrammeDetail = lazy(() => import('../pages/simulator/PracticeProgrammeDetail'))
 export const PracticeDependencies = lazy(() => import('../pages/simulator/PracticeDependencies'))

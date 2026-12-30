@@ -7,6 +7,10 @@ const BillingRoutes = lazy(() => import('@nidus/planning/screens/billing/Billing
 const PortfolioScoringScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScoringScreen.jsx'))
 const PortfolioScenarioScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScenarioScreen.jsx'))
 const LessonReusePage = lazy(() => import('@nidus/ui/lessonsToRisks/LessonReusePage.jsx'))
+const MyBenefitsPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/MyBenefitsPage.jsx'))
+const BenefitAftercarePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitAftercarePage.jsx'))
+const RecordMeasurementPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/RecordMeasurementPage.jsx'))
+const BenefitsAfterClosurePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitsAfterClosurePage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements, PmisGapPlatformNestedRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements, RecordLifecyclePlatformNestedRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -5086,6 +5090,28 @@ export function PlatformRouteElements() {
                                   </ProtectedRoute>
                                 </Suspense>
                               } />
+                              {/* v1368 Benefits after closure: owner pages (module benefits_after_closure) */}
+                              <Route path="benefits/my-benefits" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <MyBenefitsPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="benefits/my-benefits/:benefitRef" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <BenefitAftercarePage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="benefits/my-benefits/:benefitRef/record" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <RecordMeasurementPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
                               <Route path="benefits/measurements" element={
                                 <Suspense fallback={<LoadingFallback />}>
                                   <ProtectedRoute>
@@ -5663,6 +5689,7 @@ export function PlatformRouteElements() {
                   <Route path="pmo/oversight/quality-register" element={<PMOOversightQualityRegister />} />
                   <Route path="pmo/oversight/lessons-log" element={<PMOOversightLessonsLog />} />
                   <Route path="pmo/oversight/lesson-reuse" element={<LessonReusePage />} />
+                  <Route path="pmo/oversight/benefits-after-closure" element={<BenefitsAfterClosurePage />} />
                   <Route path="pmo/oversight/scope" element={<PMOOversightScope />} />
                   <Route path="pmo/oversight/schedules" element={<PMOOversightSchedules />} />
                   <Route path="pmo/oversight/delays" element={<DelayRegister />} />

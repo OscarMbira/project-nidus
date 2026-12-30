@@ -28,7 +28,7 @@ concurrency:
 env:
   # Signed-in user required (Supabase checks the JWT before the function runs).
   USER_FUNCTIONS: >-
-    agent-run status-report-agent ai-insights ai-risk-wording meeting-ai-extract meeting-register-agent import-mapper
+    agent-run status-report-agent ai-insights ai-risk-wording ai-benefits-summary meeting-ai-extract meeting-register-agent import-mapper
     ai-simulator-hint ai-simulator-debrief plan-ai-generate whisper-transcribe sim-ai-npc sim-ai-assess
     send-email
   # Called by pg_cron with the AI_CRON_SECRET header instead of a user JWT.

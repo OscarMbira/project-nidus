@@ -157,6 +157,8 @@ export default function Notifications() {
         'project': `/projects/${notification.related_entity_id}`,
         'issue': `/projects/${notification.project_id}/issues/${notification.related_entity_id}`,
         'comment': `/projects/${notification.project_id}`,
+        // v1368 reminders: a benefit after closure (owner records; PMO sees the overdue one)
+        'benefit_aftercare_due': `/simulator/benefits/my-benefits/${notification.related_entity_id}`,
       }
       const url = entityMap[notification.related_entity_type]
       if (url) navigate(url)

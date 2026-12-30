@@ -20,6 +20,8 @@ import { SmartAmountInput } from '@nidus/ui/SmartAmountInput'
 import ExportRecordMenu from '@nidus/ui/ExportRecordMenu'
 import { RowActionButton } from '@nidus/ui'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
+import BenefitsHandoverStep from '@nidus/ui/benefitsAfterClosure/BenefitsHandoverStep.jsx'
+import { useModuleAccess } from '@nidus/shared/hooks/useModuleAccess'
 
 function approverLines(closure) {
   const list = String(closure?.approved_by_list || '').trim()
@@ -191,6 +193,9 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
   const [auditUserLabels, setAuditUserLabels] = useState({});
   const [archiving, setArchiving] = useState(false);
   const [archivedAt, setArchivedAt] = useState(closure?.archived_at || null);
+  // v1368 B10: while Benefits after closure is on, the transition status follows the handover (read-only here).
+  const { available: benefitsAftercareOn } = useModuleAccess('benefits_after_closure');
+  const [derivedTransition, setDerivedTransition] = useState(null);
 
   const handleArchive = async () => {
     if (!closure?.id || archivedAt) return;
@@ -574,7 +579,8 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
               </FieldLabelWithHelp>
               <select
                   id="project-closure-form-benefits-transition-status"
-                value={formData.benefits_transition_status}
+                value={benefitsAftercareOn ? (derivedTransition || formData.benefits_transition_status) : formData.benefits_transition_status}
+                disabled={benefitsAftercareOn}
                 onChange={(e) => setFormData({ ...formData, benefits_transition_status: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
               >
@@ -583,9 +589,15 @@ function ProjectClosureFormBody({ projectId, closure, onClose, onSuccess, initia
                 <option value="complete">Complete</option>
               </select>
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                Tracks handover of benefits realization ownership from the project to BAU/operations.
+                {benefitsAftercareOn
+                  ? 'Set automatically: complete when every open benefit below has an owner after closure.'
+                  : 'Tracks handover of benefits realization ownership from the project to BAU/operations.'}
               </p>
             </div>
+
+            {benefitsAftercareOn && projectId && (
+              <BenefitsHandoverStep projectRef={projectId} onStatusChange={setDerivedTransition} />
+            )}
 
             <FieldLabelWithHelp helpKey="public.project_closures.benefits_realized" className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
               <input

@@ -15,6 +15,7 @@ import EarlyWarningBadge from '@nidus/ui/EarlyWarningBadge'
 import { useEarlyWarningLevels } from '@nidus/shared/hooks/useEarlyWarningLevels'
 import { useNavigate } from 'react-router-dom'
 import LessonsPromptNotice from '@nidus/ui/lessonsToRisks/LessonsPromptNotice'
+import BenefitsDueCard from '@nidus/ui/benefitsAfterClosure/BenefitsDueCard'
 
 export default function ProjectManagerHome() {
   const { currentProjectId, currentProject, loading: projectLoading } = useCurrentProject()
@@ -49,6 +50,8 @@ export default function ProjectManagerHome() {
             You're not a member of any project yet — stats and quick actions will appear here once you are.
           </p>
         </div>
+        {/* v1368 — benefit owners keep measuring after their project closed, even with no project now */}
+        <BenefitsDueCard className="max-w-xs" />
       </div>
     )
   }
@@ -63,6 +66,8 @@ export default function ProjectManagerHome() {
         onOpen={() => navigate(`/pm/controls/risk-register?projectId=${encodeURIComponent(projectRef)}&view=lessons`)}
       />
     )}
+    {/* v1368 — benefits after closure that need a measurement now (hidden when none / module off) */}
+    <BenefitsDueCard className="max-w-xs" />
     <DashboardFramework
       widgets={PROJECT_MANAGER_HOME_WIDGETS}
       viewerContext={context}

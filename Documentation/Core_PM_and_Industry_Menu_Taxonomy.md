@@ -2002,3 +2002,26 @@ Simulator
 Admin
 └── System › Lessons to Risks Defaults (Admin v284) — /system/lessons-to-risks
 ```
+
+# 31. Benefits that survive closure (v1368)
+
+Additive entries (PRD `projectprd/v1368_benefits_after_closure_PRD.md`). Add-on module `benefits_after_closure` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). The Benefits handover step in the closure form, the "Benefits due" card on the PM home page and the reminders are not menu items.
+
+```text
+Platform
+├── Readiness, Benefits & Close
+│   ├── Benefits › My benefits (v1368) → §8 Readiness, Benefits & Close, beside Benefits Register (also team, team_member) — /platform/benefits/my-benefits
+│   │   └── one benefit (tabs: Details · Measurements · History · Audit details) — /platform/benefits/my-benefits/:benefitRef, Record a measurement — …/:benefitRef/record
+│   └── Project Closure › Benefits handover (v1368, step inside the closure form, not a menu item)
+└── PMO
+    └── Benefits After Closure (v1368) → § Oversight zone, 6 Risks, Changes & Governance, beside Lesson Reuse (also portfolio) — /pmo/oversight/benefits-after-closure (tabs: Benefits · Incomplete closures · Settings)
+
+Simulator
+├── Benefits › Benefits Register (v1368: now lists practice benefits; create / view / edit pages) — /simulator/benefits/register, /simulator/benefits/create, /simulator/benefits/:id, /simulator/benefits/:id/edit
+├── Benefits › My benefits (v1368), beside Benefits Register — /simulator/benefits/my-benefits (+ /:benefitRef, /:benefitRef/record)
+├── Closing a project › Benefits handover (v1368, step on the page, with Advance one period; not a menu item)
+└── PMO › Benefits After Closure (v1368), beside Lesson Reuse — /simulator/pmo/oversight/benefits-after-closure (tab: Benefits)
+
+Admin
+└── System › Benefits After Closure Defaults (Admin v285) — /system/benefits-after-closure
+```
