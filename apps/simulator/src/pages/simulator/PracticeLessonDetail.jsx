@@ -9,6 +9,7 @@ import { updatePracticeLessonEntry } from '../../services/sim/practiceLessonsSer
 import ExportRecordButtons from '@nidus/ui/ExportRecordButtons'
 import { exportRecordToExcel, exportRecordToWord, exportRecordToPPT, exportRecordToCSV, exportRecordToXML, exportRecordToJSON, exportRecordToPrint } from '@nidus/shared/utils/exportUtils'
 import DetailAuditTabList from '@nidus/ui/DetailAuditTabList'
+import LessonUsageLine from '@nidus/ui/lessonsToRisks/LessonUsageLine'
 import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 
 const PRACTICE_LESSON_VIEW_SECTIONS = [
@@ -58,7 +59,10 @@ export default function PracticeLessonDetail() {
         <ArrowLeft className="h-4 w-4 mr-2" /> Back
       </button>
       <div className="flex justify-between items-start mb-6 flex-wrap gap-3">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Lesson Entry</h1>
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Lesson Entry</h1>
+          {entryId && <LessonUsageLine lessonRef={entryId} />}
+        </div>
         <ExportRecordButtons
           onExportPPT={() => exportRecordToPPT(PRACTICE_LESSON_VIEW_SECTIONS, formData, `PracticeLesson_${entryId || 'new'}`)}
           onExportWord={() => exportRecordToWord(PRACTICE_LESSON_VIEW_SECTIONS, formData, `PracticeLesson_${entryId || 'new'}`)}

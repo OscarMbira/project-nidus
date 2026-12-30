@@ -31,6 +31,9 @@ export const DEFAULT_TABLES = [
   // should get 0 rows / a permission error here.
   'early_warning_thresholds', 'early_warning_measurements', 'early_warning_warnings', 'early_warning_project_status',
   'sim.early_warning_thresholds', 'sim.early_warning_measurements', 'sim.early_warning_warnings', 'sim.early_warning_project_status',
+  // v1367 lessons to risks: no client grants (lessons_to_risks_* functions only).
+  'lesson_suggestion_decisions', 'lessons_to_risks_prompts', 'lessons_to_risks_settings',
+  'sim.lesson_suggestion_decisions', 'sim.lessons_to_risks_prompts', 'sim.lesson_library',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

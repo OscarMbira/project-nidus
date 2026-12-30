@@ -22,6 +22,7 @@ import RiskTypeBadge from '../components/risks/RiskTypeBadge'
 import RiskStatusBadge from '../components/risks/RiskStatusBadge'
 import ProximityBadge from '../components/risks/ProximityBadge'
 import ExportRecordButtons from '@nidus/ui/ExportRecordButtons'
+import RiskSourceLessonLine from '@nidus/ui/lessonsToRisks/RiskSourceLessonLine'
 import { exportRecordToExcel, exportRecordToWord, exportRecordToPPT, exportRecordToCSV, exportRecordToXML, exportRecordToJSON, exportRecordToPrint } from '@nidus/shared/utils/exportUtils'
 import CustomFieldRenderer from '../features/local-data-extensions/components/CustomFieldRenderer'
 import InheritedRiskRegisterFields from '../features/local-data-extensions/components/InheritedRiskRegisterFields'
@@ -287,6 +288,8 @@ export default function RiskDetail() {
               {risk.risk_category ? risk.risk_category.replace('_', ' ').toUpperCase() : 'Uncategorized'}
               {risk.response_category && ` • Response: ${risk.response_category.replace('_', ' ')}`}
             </p>
+            {/* v1367: the lesson this risk came from */}
+            <RiskSourceLessonLine riskId={risk.id} hasSource={Boolean(risk.source_lesson_id)} className="mt-3" />
           </div>
           <div className="flex flex-wrap gap-2 items-center">
             <ExportRecordButtons

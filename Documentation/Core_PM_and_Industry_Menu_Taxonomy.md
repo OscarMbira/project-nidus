@@ -1983,3 +1983,22 @@ Project Planner
 └── Planning Hub › Early Warning (v1365) — /app/planning/early-warning (schedule and activity signals only)
 ```
 
+
+# 30. Lessons to Risks (v1367)
+
+Additive entries (PRD `projectprd/v1367_lessons_to_risks_PRD.md`). Add-on module `lessons_to_risks` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). The "From lessons" view inside the risk register, the after-create notice, the "From lesson" line on a risk and the "Used on N projects" line on a lesson are not menu items.
+
+```text
+Platform
+├── Risks, Changes & Governance
+│   └── Risk Register › From lessons (v1367, view inside the register, not a menu item) — /pm/controls/risk-register?view=lessons
+└── PMO
+    └── Risk, Issues & Quality › Lesson Reuse (v1367) → § Oversight zone, 6 Risks, Changes & Governance, beside Lessons Log (also portfolio) — /pmo/oversight/lesson-reuse (tabs: Lesson reuse · Settings)
+
+Simulator
+├── Practice Risk Register › From lessons (v1367, view inside the register, not a menu item) — /simulator/practice-risk-register?view=lessons
+└── PMO › Lesson Reuse (v1367), beside Lessons Log — /simulator/pmo/oversight/lesson-reuse (tabs: Lesson reuse · Settings)
+
+Admin
+└── System › Lessons to Risks Defaults (Admin v284) — /system/lessons-to-risks
+```

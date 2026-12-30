@@ -19,6 +19,7 @@ import AuditCard from '@nidus/ui/AuditCard'
 import AuditField from '@nidus/ui/AuditField'
 import AuditTimestampPair from '@nidus/ui/AuditTimestampPair'
 import { humanizeAuditToken, resolveAuditUserLabels } from '@nidus/shared/utils/auditDisplayUtils'
+import RiskSourceLessonLine from '@nidus/ui/lessonsToRisks/RiskSourceLessonLine'
 
 const PRACTICE_RISK_VIEW_SECTIONS = [
   { title: 'Risk', fields: [
@@ -103,6 +104,8 @@ export default function PracticeRiskDetail() {
       <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700">
         <ArrowLeft className="h-4 w-4 mr-2" /> Back
       </button>
+      {/* v1367: the lesson this practice risk came from */}
+      <RiskSourceLessonLine riskId={risk.id} hasSource={Boolean(risk.source_lesson_id || risk.source_library_lesson_id)} className="mb-4" />
       <div className="flex justify-between items-start mb-6 flex-wrap gap-3">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{risk.risk_title}</h1>
         <div className="flex gap-2">

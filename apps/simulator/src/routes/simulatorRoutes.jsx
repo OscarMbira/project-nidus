@@ -6,6 +6,7 @@ const SimResourceLevellingPage = lazy(() => import('../pages/resources/ResourceL
 const SimBillingRoutes = lazy(() => import('@nidus/planning/screens/billing/BillingScreens.jsx').then((m) => ({ default: m.BillingRoutes })))
 const SimPortfolioScoringScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScoringScreen.jsx'))
 const SimPortfolioScenarioScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScenarioScreen.jsx'))
+const SimLessonReusePage = lazy(() => import('@nidus/ui/lessonsToRisks/LessonReusePage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -6788,6 +6789,19 @@ export function SimulatorRouteElements() {
                         <ProtectedRoute requiredPlatform="simulator">
                           <Layout scope="pmo">
                             <EarlyWarningOverviewPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pmo/oversight/lesson-reuse" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pmo">
+                            <SimLessonReusePage />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>

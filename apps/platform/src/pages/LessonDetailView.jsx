@@ -21,6 +21,7 @@ import LessonActionsPanel from '../components/lessonsLog/LessonActionsPanel';
 import LinkToRiskWidget from '../components/lessonsLog/LinkToRiskWidget';
 import CreateRiskFromLessonWidget from '../components/lessonsLog/CreateRiskFromLessonWidget';
 import LessonCompletenessIndicator from '../components/lessonsLog/LessonCompletenessIndicator';
+import LessonUsageLine from '@nidus/ui/lessonsToRisks/LessonUsageLine';
 import ExportRecordButtons from '@nidus/ui/ExportRecordButtons';
 import { exportRecordToExcel, exportRecordToWord, exportRecordToPPT, exportRecordToCSV, exportRecordToXML, exportRecordToJSON, exportRecordToPrint } from '@nidus/shared/utils/exportUtils';
 import DetailAuditTabList from '@nidus/ui/DetailAuditTabList';
@@ -163,6 +164,7 @@ export default function LessonDetailView() {
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
               {lesson.lesson_title}
             </h1>
+            <LessonUsageLine lessonRef={lesson.lesson_reference || lesson.id} />
           </div>
         </div>
         <div className="flex items-center gap-2">

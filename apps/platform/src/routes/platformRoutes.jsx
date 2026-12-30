@@ -6,6 +6,7 @@ const ResourceLevellingPage = lazy(() => import('../pages/resources/ResourceLeve
 const BillingRoutes = lazy(() => import('@nidus/planning/screens/billing/BillingScreens.jsx').then((m) => ({ default: m.BillingRoutes })))
 const PortfolioScoringScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScoringScreen.jsx'))
 const PortfolioScenarioScreen = lazy(() => import('@nidus/planning/screens/portfolio/PortfolioScenarioScreen.jsx'))
+const LessonReusePage = lazy(() => import('@nidus/ui/lessonsToRisks/LessonReusePage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements, PmisGapPlatformNestedRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements, RecordLifecyclePlatformNestedRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -5661,6 +5662,7 @@ export function PlatformRouteElements() {
                   <Route path="pmo/registers/changes" element={<PMOOversightChangeRegister />} />
                   <Route path="pmo/oversight/quality-register" element={<PMOOversightQualityRegister />} />
                   <Route path="pmo/oversight/lessons-log" element={<PMOOversightLessonsLog />} />
+                  <Route path="pmo/oversight/lesson-reuse" element={<LessonReusePage />} />
                   <Route path="pmo/oversight/scope" element={<PMOOversightScope />} />
                   <Route path="pmo/oversight/schedules" element={<PMOOversightSchedules />} />
                   <Route path="pmo/oversight/delays" element={<DelayRegister />} />

@@ -16,6 +16,8 @@ import QuantifiedRiskFields from '@nidus/planning/screens/qra/QuantifiedRiskFiel
 import { quantifiedProblem } from '@nidus/planning/engine/qra/riskExposure.js'
 import { simDb } from '../../services/supabase/supabaseClient'
 import { createPracticeRisk, getPracticeRiskById, updatePracticeRisk } from '../../services/sim/practiceRiskService'
+import ImproveWordingButton from '@nidus/ui/lessonsToRisks/ImproveWordingButton'
+import { acceptLesson, applyAiWording, getLessonPrefill, mapLessonToRisk } from '@nidus/shared/services/lessonsToRisksService'
 
 const HELP_KEYS = [
   'risk_title', 'risk_description', 'probability', 'impact',
@@ -56,6 +58,9 @@ export default function PracticeRiskForm() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const projectId = params.get('projectId')
+  const fromLesson = id ? null : params.get('fromLesson') // v1367: create page filled from a lesson
+  const [lessonPrefill, setLessonPrefill] = useState(null)
+  const [aiError, setAiError] = useState('')
   const { showSuccess, modal } = useSuccessModal()
   const [form, setForm] = useState(EMPTY)
   const [loaded, setLoaded] = useState(null)
@@ -106,6 +111,19 @@ export default function PracticeRiskForm() {
     })
     return () => { cancelled = true }
   }, [id])
+
+  useEffect(() => {
+    if (!fromLesson || !projectId) return undefined
+    let cancelled = false
+    getLessonPrefill(simDb, projectId, fromLesson)
+      .then((prefill) => {
+        if (cancelled) return
+        setLessonPrefill(prefill)
+        setForm((current) => ({ ...current, ...mapLessonToRisk(prefill, 'simulator') }))
+      })
+      .catch((e) => { if (!cancelled) setError(e.message) })
+    return () => { cancelled = true }
+  }, [fromLesson, projectId])
 
   function set(field, value) {
     setForm((current) => ({ ...current, [field]: value, ...(field === 'pre_probability' ? { probability: value } : {}) }))
@@ -158,6 +176,13 @@ export default function PracticeRiskForm() {
     }
     setSnapshot(JSON.stringify(form))
     const saved = result.data
+    if (!id && lessonPrefill && saved?.id) {
+      try {
+        await acceptLesson(simDb, projectId, lessonPrefill.lesson_ref, saved.id)
+      } catch (linkError) {
+        console.error('Risk saved; linking it to the lesson failed:', linkError)
+      }
+    }
     showSuccess({
       recordId: saved?.risk_reference || saved?.risk_code || saved?.id,
       operation: id ? 'updated' : 'created',
@@ -177,6 +202,20 @@ export default function PracticeRiskForm() {
         </button>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{id ? 'Edit practice risk' : 'New practice risk'}</h1>
         {error && <p className="text-sm text-red-700 dark:text-red-300 mb-3" role="alert">{error}</p>}
+        {lessonPrefill && !id && (
+          <div className="mb-4 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 p-3 text-sm text-gray-900 dark:text-gray-100 space-y-2">
+            <p>
+              Filled from the lesson <strong>{lessonPrefill.title}</strong>
+              {lessonPrefill.source_project_name ? <> on <em>{lessonPrefill.source_project_name}</em></> : null}. Check it before saving.
+            </p>
+            {aiError && <p role="alert" className="text-red-700 dark:text-red-300">{aiError}</p>}
+            <ImproveWordingButton
+              values={form}
+              onResult={(wording) => { setAiError(''); setForm((current) => applyAiWording(current, wording, 'simulator')) }}
+              onError={setAiError}
+            />
+          </div>
+        )}
         <DetailAuditTabList activeTab={tab} onChange={setTab} />
         {tab === 'audit' ? (
           loaded ? (

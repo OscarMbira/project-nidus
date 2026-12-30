@@ -4,7 +4,7 @@
 
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Plus, Search } from 'lucide-react'
+import { BookOpen, Plus, Search } from 'lucide-react'
 import { getPracticeRisks } from '../../services/sim/practiceRiskService'
 import ExportListMenu from '@nidus/ui/ExportListMenu'
 import { useViewMode } from '@nidus/shared/hooks/useViewMode'
@@ -14,6 +14,9 @@ import RowNumberBadge from '@nidus/ui/RowNumberBadge'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 import { riskEmv } from '@nidus/planning/engine/qra/riskExposure.js'
 import PageHelpLink from '@nidus/ui/PageHelpLink'
+import LessonSuggestionsPanel from '@nidus/ui/lessonsToRisks/LessonSuggestionsPanel'
+import { useModuleAccess } from '@nidus/shared/hooks/useModuleAccess'
+import { acceptPath } from '@nidus/shared/services/lessonsToRisksService'
 
 const PRACTICE_RISK_COLUMNS = [
   { key: 'risk_title', label: 'Title' },
@@ -31,6 +34,9 @@ export default function PracticeRiskRegister() {
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [filters, setFilters] = useState({ status: '', risk_level: '' })
   const [riskViewMode, setRiskViewMode] = useViewMode('simulator-practice-risk-register', 'list')
+  // v1367 Lessons to Risks: suggestions from the learner's other practice projects and the example library
+  const { available: lessonsToRisksOn } = useModuleAccess('lessons_to_risks')
+  const [showLessons, setShowLessons] = useState(searchParams.get('view') === 'lessons')
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(searchInput), 300)
@@ -66,12 +72,30 @@ export default function PracticeRiskRegister() {
       <div className="mb-6 flex justify-between items-center flex-wrap gap-3">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Practice Risk Register</h1>
         <div className="flex gap-2">
+          {lessonsToRisksOn && projectId && (
+            <button
+              type="button"
+              onClick={() => setShowLessons((v) => !v)}
+              aria-pressed={showLessons}
+              className={`inline-flex items-center px-4 py-2 rounded-lg border text-sm ${showLessons ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+            >
+              <BookOpen className="h-4 w-4 mr-2" /> From lessons
+            </button>
+          )}
           <ExportListMenu columns={PRACTICE_RISK_COLUMNS} data={risks} baseFilename="PracticeRisks" disabled={!risks.length} />
           <button onClick={() => navigate(`/simulator/practice-risk-register/create?projectId=${projectId}`)} className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
             <Plus className="h-5 w-5 mr-2" /> Add Risk
           </button>
         </div>
       </div>
+
+      {showLessons && projectId && (
+        <LessonSuggestionsPanel
+          projectRef={projectId}
+          className="mb-6"
+          onAccept={(lessonRef) => navigate(acceptPath({ app: 'simulator', projectRef: projectId, lessonRef }))}
+        />
+      )}
 
       <div className="mb-4 flex flex-wrap gap-3 items-center">
         <div className="flex-1 min-w-[200px] relative">

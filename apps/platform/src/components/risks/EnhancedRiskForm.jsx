@@ -21,13 +21,17 @@ import AuditField from '@nidus/ui/AuditField'
 import AuditTimestampPair from '@nidus/ui/AuditTimestampPair'
 import { humanizeAuditToken, resolveAuditUserLabels } from '@nidus/shared/utils/auditDisplayUtils'
 import SimilarRiskPanel from './SimilarRiskPanel'
+import ImproveWordingButton from '@nidus/ui/lessonsToRisks/ImproveWordingButton'
+import { acceptLesson, applyAiWording, mapLessonToRisk } from '@nidus/shared/services/lessonsToRisksService'
 import { addRiskCategory, addRiskSubcategory, findSimilarRisks, getRiskCatalogueAccess, listRiskCatalogue } from '../../services/riskCategoryCatalogService'
 import { similarCatalogueNames } from '@nidus/shared/utils/riskCategoryMatch'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
 import QuantifiedRiskFields from '@nidus/planning/screens/qra/QuantifiedRiskFields.jsx'
 import { quantifiedProblem } from '@nidus/planning/engine/qra/riskExposure.js'
 
-function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCancel, variant: variantProp, accountId: accountIdProp = null }) {
+// v1367: lessonPrefill (from lessons_to_risks_lesson_prefill) fills a new risk from a lesson; after the
+// save the risk is linked to the lesson (lessons_to_risks_accept). projectRef is the project code or id.
+function EnhancedRiskFormBody({ risk, projectId, projectRef = null, riskRegisterId, onSave, onCancel, variant: variantProp, accountId: accountIdProp = null, lessonPrefill = null }) {
   const location = useLocation()
   const navigate = useNavigate()
   // PM/PMO register routes always use the in-page surface; default elsewhere is page too.
@@ -112,6 +116,7 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
   const [draftSimilarNames, setDraftSimilarNames] = useState([])
   const [draftSimilarRisks, setDraftSimilarRisks] = useState([])
   const [formTab, setFormTab] = useState('wizard')
+  const [aiError, setAiError] = useState('')
   const [auditUserLabels, setAuditUserLabels] = useState({})
 
   useEffect(() => {
@@ -186,13 +191,14 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
         escalated_from_issue_id: risk.escalated_from_issue_id || '',
       })
     } else {
-      // Set current user as author
+      // Set current user as author; v1367: fill from the lesson when the page was opened from a suggestion.
       setFormData(prev => ({
         ...prev,
+        ...(lessonPrefill ? mapLessonToRisk(lessonPrefill, 'platform') : {}),
         date_registered: new Date().toISOString().split('T')[0]
       }))
     }
-  }, [risk, projectId])
+  }, [risk, projectId, lessonPrefill])
 
   useEffect(() => {
     if (accountIdProp) {
@@ -501,7 +507,14 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
       }
 
       if (result.success) {
-        onSave()
+        if (!risk && lessonPrefill && result.data?.id) {
+          try {
+            await acceptLesson(platformDb, projectRef || projectId, lessonPrefill.lesson_ref, result.data.id)
+          } catch (linkError) {
+            console.error('Risk saved; linking it to the lesson failed:', linkError)
+          }
+        }
+        onSave(result.data)
       } else {
         alert('Error: ' + (result.error || 'Failed to save risk'))
       }
@@ -1204,6 +1217,21 @@ function EnhancedRiskFormBody({ risk, projectId, riskRegisterId, onSave, onCance
               </AuditCard>
             </AuditDetailsPanel>
           )}
+        </div>
+      )}
+
+      {formTab === 'wizard' && !risk && lessonPrefill && (
+        <div className="mx-6 mt-4 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 p-3 text-sm text-gray-900 dark:text-gray-100 space-y-2">
+          <p>
+            Filled from the lesson <strong>{lessonPrefill.title}</strong>
+            {lessonPrefill.source_project_name ? <> on <em>{lessonPrefill.source_project_name}</em></> : null}. Check each field before saving.
+          </p>
+          {aiError && <p role="alert" className="text-red-700 dark:text-red-300">{aiError}</p>}
+          <ImproveWordingButton
+            values={formData}
+            onResult={(wording) => { setAiError(''); setFormData((prev) => applyAiWording(prev, wording, 'platform')) }}
+            onError={setAiError}
+          />
         </div>
       )}
 

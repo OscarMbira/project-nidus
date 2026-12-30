@@ -13,9 +13,12 @@ import { useDashboardViewerContext } from '../../components/dashboard/useDashboa
 import { PROJECT_MANAGER_HOME_WIDGETS } from '../../components/dashboard/widgetRegistry'
 import EarlyWarningBadge from '@nidus/ui/EarlyWarningBadge'
 import { useEarlyWarningLevels } from '@nidus/shared/hooks/useEarlyWarningLevels'
+import { useNavigate } from 'react-router-dom'
+import LessonsPromptNotice from '@nidus/ui/lessonsToRisks/LessonsPromptNotice'
 
 export default function ProjectManagerHome() {
   const { currentProjectId, currentProject, loading: projectLoading } = useCurrentProject()
+  const navigate = useNavigate()
   const { context } = useDashboardViewerContext({ projectId: currentProjectId })
   // v1365 — early-warning level for the current project (nothing when the module is off).
   const { levels: earlyWarningLevels } = useEarlyWarningLevels(currentProjectId ? [currentProjectId] : [])
@@ -50,7 +53,16 @@ export default function ProjectManagerHome() {
     )
   }
 
+  const projectRef = currentProject?.projectCode || currentProjectId
   return (
+    <div className="space-y-4">
+    {/* v1367 — one-time notice: lessons from similar projects could become risks */}
+    {projectRef && (
+      <LessonsPromptNotice
+        projectRef={projectRef}
+        onOpen={() => navigate(`/pm/controls/risk-register?projectId=${encodeURIComponent(projectRef)}&view=lessons`)}
+      />
+    )}
     <DashboardFramework
       widgets={PROJECT_MANAGER_HOME_WIDGETS}
       viewerContext={context}
@@ -64,5 +76,6 @@ export default function ProjectManagerHome() {
         />
       ) : null}
     />
+    </div>
   )
 }

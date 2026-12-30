@@ -19,6 +19,7 @@ import AuditCard from '@nidus/ui/AuditCard'
 import AuditField from '@nidus/ui/AuditField'
 import AuditTimestampPair from '@nidus/ui/AuditTimestampPair'
 import { humanizeAuditToken, resolveAuditUserLabels } from '@nidus/shared/utils/auditDisplayUtils'
+import LessonsPromptNotice from '@nidus/ui/lessonsToRisks/LessonsPromptNotice'
 
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 const PRACTICE_PROJECT_VIEW_SECTIONS = [
@@ -131,6 +132,12 @@ export default function PracticeProjectDetail() {
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Projects
         </button>
+        {/* v1367 — one-time notice: lessons from your other practice projects could become risks */}
+        <LessonsPromptNotice
+          projectRef={project.id}
+          className="mb-4"
+          onOpen={() => navigate(`/simulator/practice-risk-register?projectId=${encodeURIComponent(project.id)}&view=lessons`)}
+        />
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{project.project_name}</h1>

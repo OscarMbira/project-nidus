@@ -9,7 +9,7 @@ import toast from 'react-hot-toast';
 
 import { useOfflineQueue } from '@nidus/shared/hooks/useOfflineQueue';
 import { usePlatformProjectId } from '@nidus/shared/hooks/usePlatformProjectId.js'
-import { AlertTriangle, Plus, BarChart3, Settings, Grid3x3, Calendar, LayoutDashboard, List } from 'lucide-react';
+import { AlertTriangle, Plus, BarChart3, Settings, Grid3x3, Calendar, LayoutDashboard, List, BookOpen } from 'lucide-react';
 import RiskMatrixChart from '../components/risks/RiskMatrixChart';
 import TopRisksWidget from '../components/risks/TopRisksWidget';
 import RisksByCategoryChart from '../components/risks/RisksByCategoryChart';
@@ -42,6 +42,9 @@ import { platformDb } from '@nidus/supabase';
 import { fetchBatchExportForEntities } from '../features/local-data-extensions/api/customFieldValuesApi';
 import { platformRiskPath } from '@nidus/shared/utils/projectRouteParam';
 import AskNidusAboutButton from '@nidus/ui/ai/AskNidusAboutButton.jsx' // v1272 S1.3
+import { useModuleAccess } from '@nidus/shared/hooks/useModuleAccess';
+import LessonSuggestionsPanel from '@nidus/ui/lessonsToRisks/LessonSuggestionsPanel';
+import { acceptPath, getLessonPrefill } from '@nidus/shared/services/lessonsToRisksService';
 
 const RISK_COLUMNS = [
   { key: 'risk_identifier', label: 'ID' },
@@ -71,13 +74,18 @@ export default function RiskRegisterView() {
   const [showEnhancedForm, setShowEnhancedForm] = useState(false);
   const [selectedRisk, setSelectedRisk] = useState(null);
   // 'dashboard' = summary/alerts/top risks; 'register' = filters + list/table
-  const [viewMode, setViewMode] = useState('dashboard'); // 'dashboard' | 'register' | 'matrix' | 'analytics' | 'reviews' | 'settings'
+  // v1367: ?view=lessons opens the "From lessons" tab (link from the one-time notice).
+  const [viewMode, setViewMode] = useState(() => (new URLSearchParams(location.search).get('view') === 'lessons' ? 'lessons' : 'dashboard')); // 'dashboard' | 'register' | 'matrix' | 'analytics' | 'reviews' | 'settings'
   const [riskListLayout, setRiskListLayout] = useViewMode('pm-risk-register', 'list')
   const [showPrintView, setShowPrintView] = useState(false)
   const [riskOrgAccountId, setRiskOrgAccountId] = useState(null);
   const [projectName, setProjectName] = useState(null);
   const [riskCfCols, setRiskCfCols] = useState([]);
   const [riskCfMatrix, setRiskCfMatrix] = useState({});
+  // v1367 Lessons to Risks: suggestions tab + create page filled from a lesson (?create=1&fromLesson=)
+  const { available: lessonsToRisksOn } = useModuleAccess('lessons_to_risks');
+  const [lessonPrefill, setLessonPrefill] = useState(null);
+  const projectRef = routeKey || projectId;
   const [filters, setFilters] = useState({
     search: '',
     risk_category: '',
@@ -92,6 +100,33 @@ export default function RiskRegisterView() {
       fetchData();
     }
   }, [projectId]);
+
+  // v1367: open the create page filled from a lesson when the URL asks for it (shareable, survives a reload).
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const lessonRef = params.get('fromLesson');
+    if (!projectId || params.get('create') !== '1' || !lessonRef) return undefined;
+    let cancelled = false;
+    getLessonPrefill(platformDb, projectRef, lessonRef)
+      .then((prefill) => {
+        if (cancelled) return;
+        setLessonPrefill(prefill);
+        setSelectedRisk(null);
+        setShowEnhancedForm(true);
+      })
+      .catch((e) => { if (!cancelled) toast.error(e.message); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [projectId, location.search]);
+
+  const clearLessonQuery = () => {
+    const params = new URLSearchParams(location.search);
+    if (!params.has('fromLesson') && !params.has('create')) return;
+    params.delete('fromLesson');
+    params.delete('create');
+    const qs = params.toString();
+    navigate(`${location.pathname}${qs ? `?${qs}` : ''}`, { replace: true });
+  };
 
   const initialQueryFilter = useInitialFilterFromQuery(['filter']);
   useEffect(() => {
@@ -225,6 +260,11 @@ export default function RiskRegisterView() {
     setShowForm(false);
     setShowEnhancedForm(false);
     setSelectedRisk(null);
+    if (lessonPrefill) {
+      setLessonPrefill(null);
+      setViewMode('lessons');
+      clearLessonQuery();
+    }
   };
 
   const handleSaveRiskOld = async (riskData) => {
@@ -306,6 +346,11 @@ export default function RiskRegisterView() {
   const handleCancelEnhancedForm = () => {
     setShowEnhancedForm(false);
     setSelectedRisk(null);
+    if (lessonPrefill) {
+      setLessonPrefill(null);
+      setViewMode('lessons');
+      clearLessonQuery();
+    }
   };
 
   // Full-page create/edit — replaces the register list (never a modal overlay).
@@ -328,9 +373,11 @@ export default function RiskRegisterView() {
           variant="page"
           risk={selectedRisk}
           projectId={projectId}
+          projectRef={projectRef}
           riskRegisterId={register?.id}
           onSave={handleSaveRisk}
           onCancel={handleCancelEnhancedForm}
+          lessonPrefill={selectedRisk ? null : lessonPrefill}
         />
       </div>
     );
@@ -405,6 +452,20 @@ export default function RiskRegisterView() {
               <BarChart3 className="h-4 w-4 inline mr-1" />
               Analytics
             </button>
+            {lessonsToRisksOn && (
+              <button
+                type="button"
+                onClick={() => setViewMode('lessons')}
+                className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+                  viewMode === 'lessons'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                }`}
+              >
+                <BookOpen className="h-4 w-4 inline mr-1" />
+                From lessons
+              </button>
+            )}
             {register && (
               <button
                 type="button"
@@ -455,6 +516,13 @@ export default function RiskRegisterView() {
           </button>
         </div>
       </div>
+
+      {viewMode === 'lessons' && projectRef && (
+        <LessonSuggestionsPanel
+          projectRef={projectRef}
+          onAccept={(lessonRef) => navigate(acceptPath({ app: 'platform', basePathname: location.pathname, search: location.search, projectRef, lessonRef }))}
+        />
+      )}
 
       {/* Risk Dashboard — summary, alerts, top risks */}
       {viewMode === 'dashboard' && (
