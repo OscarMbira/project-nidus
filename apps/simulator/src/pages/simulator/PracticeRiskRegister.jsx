@@ -13,6 +13,7 @@ import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
 import RowNumberBadge from '@nidus/ui/RowNumberBadge'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 import { riskEmv } from '@nidus/planning/engine/qra/riskExposure.js'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 const PRACTICE_RISK_COLUMNS = [
   { key: 'risk_title', label: 'Title' },
@@ -61,6 +62,7 @@ export default function PracticeRiskRegister() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <PageHelpLink screenKey="simulator.risks" />
       <div className="mb-6 flex justify-between items-center flex-wrap gap-3">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Practice Risk Register</h1>
         <div className="flex gap-2">

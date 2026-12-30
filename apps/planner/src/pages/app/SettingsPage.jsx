@@ -13,6 +13,7 @@ import DetailAuditTabList from '@nidus/ui/DetailAuditTabList'
 import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import { useUnsavedChangesGuard } from '@nidus/shared/context/UnsavedChangesContext'
 import { useWorkspace } from '../../lib/workspace.jsx'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 const input = 'mt-1 w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white'
 const card = 'rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5'
@@ -48,6 +49,7 @@ function SettingsPageBody() {
 
   return (
     <div className="max-w-3xl px-3 sm:px-4 lg:px-6 py-6 space-y-4">
+      <PageHelpLink screenKey="planner.settings" />
       <h1 className="text-2xl font-bold">Settings</h1>
       <DetailAuditTabList activeTab={tab} onChange={setTab} />
       {tab === 'audit' ? (

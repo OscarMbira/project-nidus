@@ -50,7 +50,7 @@ Built first; every module depends on it.
 
 | # | Module | Apps (D4) | Outside accounts / owner actions | Module PRD + plan | Built | SQL run | e2e | Committed |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Early-warning project health | Platform, Simulator, Planner (schedule only) | — | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 1 | Early-warning project health | Platform, Simulator, Planner (schedule only) | — | PRD v1365 agreed 2026-12-30; plan approved and all 10 slices built 2026-12-30 (SQL v1689–v1694, Admin v282–v283); all SQL run successfully 2026-12-30 (v1693 checks passed); tenant probe passed; gate EW-01 found an invited-member access fault (fixed by SQL v1695, run); **EW-01 passed in Chromium, Firefox and Edge**; to commit | [x] | [ ] | [ ] | [ ] |
 | 2 | Lessons that seed the next risk register | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3 | Benefits that survive closure | Platform, Simulator | — | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 4 | Offline site and field capture | Platform, Simulator, Planner (tasks) | — | [ ] | [ ] | [ ] | [ ] | [ ] |

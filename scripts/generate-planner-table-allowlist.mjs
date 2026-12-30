@@ -29,9 +29,10 @@ const EXTS = ['', '.js', '.jsx', '.mjs', '/index.js', '/index.jsx']
 // v1272 D16: Ask Nidus answers Planner questions about schedule, resources and dependencies through
 // security-invoker views (public.ai_v_*) called via RPC, so their base tables are listed here too.
 export const ALWAYS = [
-  'site_products', 'site_content', 'site_nav_links', 'site_pages', // shared public header/footer (REST)
+  'site_products', 'site_content', 'site_nav_links', 'site_pages', 'site_sections', // shared public header/footer + Planner homepage (REST)
   'project_statuses', 'resource_assignments', 'task_assignments', // Ask Nidus planner catalogue (v1272)
   'ai_docs_index', // Ask Nidus help-docs search tool, run with the user's session (v1272)
+  'help_articles', 'help_categories', 'help_feedback', 'help_search_synonyms', 'help_search_misses', 'help_page_guides', // v1366 Help centre
 ]
 
 function resolveFile(base) {

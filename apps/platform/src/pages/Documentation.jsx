@@ -196,7 +196,7 @@ const Documentation = () => {
 
   // Determine header styling based on platform
   // Handle both old 'pm' and new 'platform' identifiers for backward compatibility
-  const isPMPlatform = platform === 'platform' || platform === 'pm' || platform === 'pm-platform';
+  const isPMPlatform = platform === 'platform' || platform === 'pm' || platform === 'pm-platform' || platform === 'planner';
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -582,7 +582,7 @@ const Documentation = () => {
         </div>
       </div>
       {/* Context-specific Footer */}
-      {platform === 'platform' ? <PlatformFooter /> : <SimulatorFooter />}
+      {platform === 'simulator' ? <SimulatorFooter /> : <PlatformFooter />}
     </div>
   );
 };

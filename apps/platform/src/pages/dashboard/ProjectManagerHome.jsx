@@ -11,10 +11,15 @@ import PMBoardMemberDashboard from '../pm/PMBoardMemberDashboard'
 import DashboardFramework from '../../components/dashboard/DashboardFramework'
 import { useDashboardViewerContext } from '../../components/dashboard/useDashboardViewerContext'
 import { PROJECT_MANAGER_HOME_WIDGETS } from '../../components/dashboard/widgetRegistry'
+import EarlyWarningBadge from '@nidus/ui/EarlyWarningBadge'
+import { useEarlyWarningLevels } from '@nidus/shared/hooks/useEarlyWarningLevels'
 
 export default function ProjectManagerHome() {
   const { currentProjectId, currentProject, loading: projectLoading } = useCurrentProject()
   const { context } = useDashboardViewerContext({ projectId: currentProjectId })
+  // v1365 — early-warning level for the current project (nothing when the module is off).
+  const { levels: earlyWarningLevels } = useEarlyWarningLevels(currentProjectId ? [currentProjectId] : [])
+  const earlyWarningLevel = currentProjectId ? earlyWarningLevels[currentProjectId] : null
 
   const isBoardMemberOnly = !!currentProject?.isGovernanceOnly
   if (isBoardMemberOnly) {
@@ -51,6 +56,13 @@ export default function ProjectManagerHome() {
       viewerContext={context}
       title={dashboardTitle}
       subtitle={subtitle}
+      headerExtra={earlyWarningLevel ? (
+        <EarlyWarningBadge
+          level={earlyWarningLevel}
+          size="md"
+          to={`/pm/planning/early-warning?projectId=${encodeURIComponent(currentProject?.projectCode || currentProjectId)}`}
+        />
+      ) : null}
     />
   )
 }

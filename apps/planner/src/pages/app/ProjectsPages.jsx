@@ -17,12 +17,14 @@ import DetailAuditTabList from '@nidus/ui/DetailAuditTabList'
 import { useWorkspace } from '../../lib/workspace.jsx'
 import { createProject } from '../../lib/plannerApi.js'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 export function ProjectsListPage() {
   const navigate = useNavigate()
   const { projects, canManage, readOnly } = useWorkspace()
   return (
     <div className="px-3 sm:px-4 lg:px-6 py-6 space-y-4">
+      <PageHelpLink screenKey="planner.projects" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Projects</h1>
         {canManage && !readOnly && (
@@ -42,7 +44,7 @@ export function ProjectsListPage() {
         rows={projects}
         exportName="Projects"
         searchPlaceholder="Search projects…"
-        emptyText="No projects yet."
+        emptyText="No projects yet. Open Help and search for create a project."
         actions={(p) => (
           <RowActionButton variant="view" label="Open schedule" onClick={() => navigate(`/app/schedule/activities?projectId=${encodeURIComponent(p.project_code || p.id)}`)} />
         )}

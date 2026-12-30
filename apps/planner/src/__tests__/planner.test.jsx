@@ -40,6 +40,8 @@ describe('route guard', () => {
     expect(isRouteAllowed('/app/schedule/tasks/TSK-1/edit', granted)).toBe(true)
     expect(isRouteAllowed('/app/invite/abc123', granted)).toBe(true)
     expect(isRouteAllowed('/app/upgrade', granted)).toBe(true)
+    expect(isRouteAllowed('/app/help', granted)).toBe(true)
+    expect(isRouteAllowed('/app/help/articles/getting-started-planner', granted)).toBe(true)
   })
   it('redirects sections the role does not have', () => {
     expect(isRouteAllowed('/app/planning/health', granted)).toBe(false)

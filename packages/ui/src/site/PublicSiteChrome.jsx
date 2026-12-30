@@ -10,9 +10,9 @@ import { useSiteChrome } from '@nidus/shared/hooks/useSiteChrome.js'
 import NidusSiteHeader from './NidusSiteHeader.jsx'
 import NidusSiteFooter from './NidusSiteFooter.jsx'
 
-export function PublicSiteHeader({ currentProduct, themeToggle = null, LinkComponent = null }) {
+export function PublicSiteHeader({ currentProduct, themeToggle = null, LinkComponent = null, hideCta = false }) {
   const chrome = useSiteChrome()
-  return <NidusSiteHeader chrome={chrome} currentProduct={currentProduct} themeToggle={themeToggle} LinkComponent={LinkComponent} />
+  return <NidusSiteHeader chrome={chrome} currentProduct={currentProduct} themeToggle={themeToggle} LinkComponent={LinkComponent} hideCta={hideCta} />
 }
 
 export function PublicSiteFooter({ currentProduct }) {

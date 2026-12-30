@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom'
 import { simDb } from '@nidus/supabase'
 import { Play, Trophy, Target, TrendingUp, BookOpen, Award } from 'lucide-react'
 import DashboardStatCard from '@nidus/ui/DashboardStatCard'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 export default function SimulatorDashboard() {
   const [stats, setStats] = useState({
@@ -70,6 +71,7 @@ export default function SimulatorDashboard() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <PageHelpLink screenKey="simulator.home" />
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">

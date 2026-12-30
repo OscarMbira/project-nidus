@@ -135,6 +135,11 @@ describe('NidusSiteHeader — product layout (v1264)', () => {
     expect(cta.getAttribute('target')).toBeNull()
   })
 
+  it('hides the product CTA when hideCta is set', () => {
+    render(<NidusSiteHeader chrome={productChrome} currentProduct="planner" hideCta />)
+    expect(screen.queryByRole('link', { name: 'Start free trial' })).toBeNull()
+  })
+
   it('applies the header colours as CSS variables; light backgrounds drop the dark class', () => {
     const { container, unmount } = render(<NidusSiteHeader chrome={productChrome} currentProduct="platform" />)
     let header = container.querySelector('header')

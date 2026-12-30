@@ -15,6 +15,7 @@ import PlanningTable from '@nidus/planning/components/PlanningTable.jsx'
 import PlannerProjectBar from '../../components/PlannerProjectBar.jsx'
 import { useWorkspace } from '../../lib/workspace.jsx'
 import { ROLE_LABELS, sendInviteEmail } from '../../lib/inviteEmail.js'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 const input = 'px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white'
 
@@ -94,6 +95,7 @@ function MembersPageBody() {
 
   return (
     <div className="px-3 sm:px-4 lg:px-6 py-6 space-y-4">
+      <PageHelpLink screenKey="planner.members" />
       <h1 className="text-2xl font-bold">Members</h1>
       <PlannerProjectBar />
       {!project ? null : loading ? <p className="text-sm text-gray-600 dark:text-gray-300">Loading members…</p> : (

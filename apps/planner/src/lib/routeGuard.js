@@ -5,7 +5,7 @@
  * page are always reachable (a read-only trial must still be able to upgrade).
  * Pure; exported for tests.
  */
-const ALWAYS = new Set(['', 'invite', 'upgrade'])
+const ALWAYS = new Set(['', 'invite', 'upgrade', 'help'])
 
 export const sectionOf = (path) => String(path || '').split('?')[0].replace(/^\/app\/?/, '').split('/')[0] || ''
 

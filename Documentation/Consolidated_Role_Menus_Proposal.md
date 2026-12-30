@@ -103,6 +103,7 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Documents | Footer → Documents | |
 | Reminder Lead Times (v1352, organisation level) | PMO Organisation zone (sub-menu of the PMO Admin category, `pmo_oversight`) | Not in the PM menu; Simulator: PMO Admin › Reminder Lead Times |
 | Data export (v1358, organisation level, Account Owner only) | PMO Organisation zone → Account (`plat_sec_account`, default section `organisation`) | Not in the PM menu; Planner: Settings › Data export; Simulator: none (learners use the Privacy Center, v1108) |
+| Early Warning (v1365, add-on module `early_warning`) | 6 Risks, Changes & Governance, beside Risks | Project page with Warnings · Signals & trends · Thresholds tabs. PMO: Early Warning Overview in the Oversight zone (also `programme`, `portfolio`); Early Warning Thresholds in the Organisation zone. Planner: Planning Hub › Early Warning. Menus show only when the organisation has the module |
 
 ---
 
@@ -243,6 +244,7 @@ PROJECT MANAGER
 ├── 6. Risks, Changes & Governance
 │   ├── RAID Log                (single view of all RAID items)
 │   ├── Risks
+│   ├── Early Warning           (v1365 add-on) tabs: Warnings · Signals & trends · Thresholds
 │   ├── Issues
 │   ├── Assumptions & Constraints
 │   ├── Change Requests         tabs: Requests · Assessment · Decisions · Implementation
@@ -857,6 +859,7 @@ PMO ADMIN / ACCOUNT OWNER
 │   │   └── Projects             (all projects; open one to get the PM menu for that project)
 │   ├── 6. Risks, Changes & Governance
 │   │   ├── Escalated Risks & Issues
+│   │   ├── Early Warning Overview (v1365 add-on: every active project by level)
 │   │   ├── Change Oversight
 │   │   ├── Governance Oversight (stage gates, boards, meetings across projects)
 │   │   ├── Compliance           (policies + evidence across projects)

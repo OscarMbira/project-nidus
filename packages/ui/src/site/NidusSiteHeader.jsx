@@ -176,7 +176,7 @@ function NidusSwitcherContent({ otherProducts, signIns, currentProduct, pricingT
  * props: chrome, currentProduct ('platform'|'simulator'|'planner'|null on the brand site),
  *        onBrandSite, themeToggle (node), LinkComponent (router Link for in-app paths)
  */
-export default function NidusSiteHeader({ chrome, currentProduct = null, onBrandSite = false, themeToggle = null, LinkComponent = null }) {
+export default function NidusSiteHeader({ chrome, currentProduct = null, onBrandSite = false, themeToggle = null, LinkComponent = null, hideCta = false }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [chooserOpen, setChooserOpen] = useState(false)
   const products = chrome?.products || []
@@ -191,7 +191,7 @@ export default function NidusSiteHeader({ chrome, currentProduct = null, onBrand
   ]
   const product = currentProduct ? products.find((p) => p.slug === currentProduct) || null : null
   const settings = chrome?.headers?.[currentProduct || 'brand'] || null
-  const cta = chrome ? resolveHeaderCta(chrome, currentProduct) : null
+  const cta = hideCta ? null : (chrome ? resolveHeaderCta(chrome, currentProduct) : null)
   const style = headerCssVars(settings)
   const productLinks = product ? productHeaderLinks(chrome, currentProduct, cta) : []
 

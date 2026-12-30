@@ -702,6 +702,7 @@ export const PracticePIDCreate = lazy(() => import('../pages/simulator/PracticeP
 export const PracticePIDView = lazy(() => import('../pages/simulator/PracticePIDView'))
 export const PracticePIDEdit = lazy(() => import('../pages/simulator/PracticePIDEdit')) // v1344 follow-up
 export const HelpArticlePage = lazy(() => import('@nidus/ui/HelpArticlePage')) // v1345 field help Learn more (PD4)
+export const HelpCentrePage = lazy(() => import('@nidus/ui/HelpCentrePage')) // v1366 Help centre
 export const PracticeBenefitsReviewPlan = lazy(() => import('../pages/simulator/PracticeBenefitsReviewPlan'))
 export const PracticeBenefitsReviewPlanList = lazy(() => import('../pages/simulator/PracticeBenefitsReviewPlanList'))
 export const PracticeBenefitsReviewPlanViewPage = lazy(() => import('../pages/simulator/PracticeBenefitsReviewPlanViewPage'))

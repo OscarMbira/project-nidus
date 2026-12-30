@@ -18,6 +18,7 @@ import { useSortableTable } from '@nidus/shared/hooks/useSortableTable'
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
 import { resolveInviteeNamesForInvitation } from '@nidus/shared/utils/invitationInviteeFormat'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 import RowNumberBadge from '@nidus/ui/RowNumberBadge'
 
 const STATUS_TABS = [
@@ -297,6 +298,7 @@ export default function InvitationTrackerView({
 
   return (
     <div className="p-4 sm:p-6 max-w-7xl mx-auto">
+      <PageHelpLink screenKey="platform.members" />
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">

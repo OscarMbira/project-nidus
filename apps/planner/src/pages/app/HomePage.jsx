@@ -5,6 +5,7 @@
 import { Link } from 'react-router-dom'
 import { FolderPlus, FileUp, CalendarRange, BarChart3 } from 'lucide-react'
 import { useWorkspace } from '../../lib/workspace.jsx'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 const card = 'rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5'
 
@@ -15,6 +16,7 @@ export default function HomePage() {
   if (!projects.length) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 text-center">
+        <PageHelpLink screenKey="planner.home" />
         <h1 className="text-2xl font-bold">Welcome{first ? `, ${first}` : ''}</h1>
         <p className="mt-2 text-gray-600 dark:text-gray-300">Start by creating a project, or bring in a schedule you already have.</p>
         {canManage && !readOnly ? (
@@ -34,6 +36,9 @@ export default function HomePage() {
           <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">
             {readOnly ? 'Your trial has ended, so the workspace is read-only.' : 'You have not been added to a project yet. Ask your project manager to invite you.'}
           </p>
+          <Link to={readOnly ? '/app/help/articles/trial-ended' : '/app/help/articles/permission-denied'} className="inline-block mt-3 text-sm text-blue-600 dark:text-blue-400 hover:underline">
+            {readOnly ? 'What a finished trial means' : 'Why you cannot see a project'}
+          </Link>
         )}
       </div>
     )
@@ -41,6 +46,7 @@ export default function HomePage() {
 
   return (
     <div className="px-3 sm:px-4 lg:px-6 py-6 space-y-4">
+      <PageHelpLink screenKey="planner.home" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Your projects</h1>
         {canManage && !readOnly && <Link to="/app/projects/new" className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm">New project</Link>}

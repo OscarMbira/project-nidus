@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PublicLayout from './PublicLayout.jsx'
-import { getPricing } from '../../lib/plannerApi.js'
+import { getPricing, isSignupOpen } from '../../lib/plannerApi.js'
 import { useAuth } from '../../lib/auth.jsx'
 import { planCtaPath } from '../../lib/pendingPlan.js'
 
@@ -16,7 +16,11 @@ export default function PricingPage() {
   const { user } = useAuth()
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
-  useEffect(() => { getPricing().then(setData).catch((e) => setError(e.message)) }, [])
+  const [signupOpen, setSignupOpen] = useState(null)
+  useEffect(() => {
+    getPricing().then(setData).catch((e) => setError(e.message))
+    isSignupOpen().then(setSignupOpen)
+  }, [])
   const trial = data?.limits?.trial
   const paid = data?.limits?.paid
 
@@ -38,7 +42,11 @@ export default function PricingPage() {
                   <li>{limitText(trial.max_tasks_per_project, 'tasks per project')}</li>
                   <li>No card needed</li>
                 </ul>
-                <Link to="/signup" className="mt-6 block text-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm">Start free trial</Link>
+                {signupOpen === false ? (
+                  <p className="mt-6 text-center text-sm text-gray-700 dark:text-gray-200">Sign-up opens soon.</p>
+                ) : (
+                  <Link to="/signup" className="mt-6 block text-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm">Start free trial</Link>
+                )}
               </div>
             )}
             {data.plans.map((p) => (

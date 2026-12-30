@@ -6,6 +6,9 @@ const getPublishedHelpArticle = vi.fn()
 vi.mock('@nidus/shared/services/helpArticleReaderService', () => ({
   getPublishedHelpArticle: (...a) => getPublishedHelpArticle(...a),
 }))
+vi.mock('@nidus/shared/services/helpCentreService', () => ({
+  submitHelpArticleVote: vi.fn().mockResolvedValue({ success: true }),
+}))
 
 const { default: HelpArticlePage } = await import('../HelpArticlePage')
 

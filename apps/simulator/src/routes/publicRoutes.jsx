@@ -16,6 +16,7 @@ import {
   Home,
   PlatformHomepage,
   SimulatorHomepage,
+  SimulatorTutorialPage,
   Documentation,
   FeaturesPage,
   BlogPage,
@@ -845,6 +846,13 @@ export function PublicRouteElements() {
                 {/* Legacy /simulator path redirects to root */}
                 <Route path="/simulator" element={<SimulatorRootRedirect />} />
                 <Route path="/simulator-home" element={<Navigate to="/" replace />} />
+                <Route path="/simulator/tutorial" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <SimulatorTutorialPage />
+                    </ThemeProvider>
+                  </Suspense>
+                } />
                 
                 {/* Documentation routes */}
                 <Route path="/documentation/:platform/:guideId" element={

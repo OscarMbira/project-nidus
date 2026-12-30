@@ -6,9 +6,11 @@
  * v1265: every view can go full screen (Esc to leave) or open in a new window, which starts in
  * full screen (?view=full).
  */
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { RefreshCw, Maximize2, Minimize2, ExternalLink } from 'lucide-react'
+import AppConfigContext from '@nidus/shared/context/AppConfigContext'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 import { usePlanning } from '@nidus/planning/context/PlanningContext.jsx'
 import { useScheduleLinks } from '../hooks/useSchedule.js'
 import BackButton from './BackButton.jsx'
@@ -81,6 +83,8 @@ export function ConflictBanner({ message, onReload }) {
 
 export default function ScheduleLayout({ title, description, schedule = null, actions = null, children, showTabs = true }) {
   const { isSim, ProjectBar, headerProjectPicker } = usePlanning()
+  const appConfig = useContext(AppConfigContext)
+  const scheduleHelpKey = appConfig?.app === 'planner' ? 'planner.schedule' : appConfig?.app === 'simulator' || isSim ? 'simulator.schedule' : 'platform.schedule'
   const params = useParams()
   const link = useScheduleLinks()
   const { pathname } = useLocation()
@@ -126,6 +130,7 @@ export default function ScheduleLayout({ title, description, schedule = null, ac
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
         <div>
           {!full && <BackButton />}
+          {!full && <PageHelpLink screenKey={scheduleHelpKey} />}
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h1>
           {description && <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{description}</p>}
         </div>

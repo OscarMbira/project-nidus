@@ -19,12 +19,15 @@ import { CurrentProjectProvider, useCurrentProject } from '../../lib/CurrentProj
 import DashboardFramework from '../../components/dashboard/DashboardFramework'
 import { useDashboardViewerContext } from '../../components/dashboard/useDashboardViewerContext'
 import { FREELANCER_HOME_WIDGETS } from '../../components/dashboard/widgetRegistry'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 function FreelancerHomeContent() {
   const { currentProjectId, currentProject } = useCurrentProject()
   const { context } = useDashboardViewerContext({ projectId: currentProjectId })
 
   return (
+    <>
+    <PageHelpLink screenKey="platform.dashboard" />
     <DashboardFramework
       widgets={FREELANCER_HOME_WIDGETS}
       viewerContext={context}
@@ -39,9 +42,11 @@ function FreelancerHomeContent() {
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Create your first project to see your stats, quick actions, and milestones here.
           </p>
+          <a href="/platform/help/articles/create-a-project" className="inline-block mt-3 text-sm text-blue-600 dark:text-blue-400 hover:underline">How to create a project</a>
         </div>
       }
     />
+    </>
   )
 }
 

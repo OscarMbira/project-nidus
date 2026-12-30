@@ -2,6 +2,7 @@ import { readableBackground } from '@nidus/shared/utils/colorContrast'
 import { memo } from 'react';
 import { TableRowNumberCell } from '@nidus/ui/Table';
 import RowNumberBadge from '@nidus/ui/RowNumberBadge';
+import EarlyWarningBadge from '@nidus/ui/EarlyWarningBadge';
 import { RowActionButton } from '@nidus/ui';
 
 function formatShortDate(iso) {
@@ -47,6 +48,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({
   onDelete,
   deletingId,
   rowNumber,
+  earlyWarningLevel = null,
 }) {
   const start = formatShortDate(project.planned_start_date);
   const end = formatShortDate(project.planned_end_date);
@@ -89,6 +91,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({
               {project.project_statuses.status_name}
             </span>
           )}
+          <EarlyWarningBadge level={earlyWarningLevel} />
           {getProjectMethodologyLabel(project) && (
             <span className="px-2 py-1 text-xs rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
               {getProjectMethodologyLabel(project)}
@@ -140,6 +143,7 @@ export const ProjectListRow = memo(function ProjectListRow({
   onDelete,
   deletingId,
   rowNumber,
+  earlyWarningLevel = null,
 }) {
   const start = formatShortDate(project.planned_start_date);
   const end = formatShortDate(project.planned_end_date);
@@ -169,14 +173,17 @@ export const ProjectListRow = memo(function ProjectListRow({
         )}
       </td>
       <td className="px-6 py-4">
-        {project.project_statuses && (
-          <span
-            className="px-2 py-1 text-xs rounded text-white"
-            style={{ backgroundColor: readableBackground(project.project_statuses.status_color || '#6B7280') }}
-          >
-            {project.project_statuses.status_name}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {project.project_statuses && (
+            <span
+              className="px-2 py-1 text-xs rounded text-white"
+              style={{ backgroundColor: readableBackground(project.project_statuses.status_color || '#6B7280') }}
+            >
+              {project.project_statuses.status_name}
+            </span>
+          )}
+          <EarlyWarningBadge level={earlyWarningLevel} />
+        </div>
       </td>
       <td className="px-6 py-4 text-sm text-gray-700 dark:text-gray-300 whitespace-nowrap">
         {getProjectMethodologyLabel(project) || <span className="text-gray-500 dark:text-gray-400">—</span>}

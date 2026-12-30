@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '@nidus/shared/context/ThemeContext'
 import { PublicSiteHeader, PublicSiteFooter } from '@nidus/ui/site/PublicSiteChrome.jsx'
+import { isSignupOpen } from '../../lib/plannerApi.js'
 
 /**
  * Frame for the Planner's public pages: the shared Nidus header (company menus + Planner product
@@ -22,9 +24,12 @@ function ThemeButton() {
 }
 
 export default function PublicLayout({ children }) {
+  const [signupOpen, setSignupOpen] = useState(null)
+  useEffect(() => { isSignupOpen().then(setSignupOpen) }, [])
+
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
-      <PublicSiteHeader currentProduct="planner" themeToggle={<ThemeButton />} LinkComponent={Link} />
+    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+      <PublicSiteHeader currentProduct="planner" themeToggle={<ThemeButton />} LinkComponent={Link} hideCta={signupOpen === false} />
       <main className="flex-1">{children}</main>
       <PublicSiteFooter currentProduct="planner" />
     </div>
@@ -38,7 +43,7 @@ export function AuthCard({ title, children, footer }) {
         <h1 className="text-xl font-semibold mb-4">{title}</h1>
         {children}
       </div>
-      {footer && <div className="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">{footer}</div>}
+      {footer && <div className="mt-4 text-center text-sm text-gray-600 dark:text-gray-200">{footer}</div>}
     </div>
   )
 }

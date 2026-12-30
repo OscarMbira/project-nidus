@@ -24,6 +24,10 @@ const MicroPlanDetail = lazy(() => import('../screens/hub/microplans/MicroPlanDe
 const MicroPlanDraftQueue = lazy(() => import('../screens/hub/microplans/MicroPlanDraftQueue.jsx'))
 const IntelligenceRulesPage = lazy(() => import('../screens/hub/IntelligenceRulesPage.jsx'))
 const GovernanceRulesConfigPage = lazy(() => import('../screens/hub/GovernanceRulesConfigPage.jsx'))
+const EarlyWarningPage = lazy(() => import('../screens/hub/earlyWarning/EarlyWarningPage.jsx'))
+const EarlyWarningOverviewPage = lazy(() => import('../screens/hub/earlyWarning/EarlyWarningOverviewPage.jsx'))
+const EarlyWarningSettingsPage = lazy(() => import('../screens/hub/earlyWarning/EarlyWarningSettingsPage.jsx'))
+const EarlyWarningDetailPage = lazy(() => import('../screens/hub/earlyWarning/EarlyWarningDetailPage.jsx'))
 
 export default function PlanningHubRoutes({ fallback = null }) {
   return (
@@ -46,6 +50,10 @@ export default function PlanningHubRoutes({ fallback = null }) {
         <Route path="microplans" element={<MicroPlanList />} />
         <Route path="microplans/drafts" element={<MicroPlanDraftQueue />} />
         <Route path="microplans/:microPlanId" element={<MicroPlanDetail />} />
+        <Route path="early-warning" element={<EarlyWarningPage />} />
+        <Route path="early-warning/overview" element={<EarlyWarningOverviewPage />} />
+        <Route path="early-warning/settings" element={<EarlyWarningSettingsPage />} />
+        <Route path="early-warning/:warningId" element={<EarlyWarningDetailPage />} />
       </Routes>
     </Suspense>
   )

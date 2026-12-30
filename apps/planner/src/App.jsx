@@ -24,6 +24,9 @@ import { inviteTokenFromPath, readPendingInvite, rememberPendingInvite } from '.
 import { readPendingPlan } from './lib/pendingPlan.js'
 import LandingPage from './pages/public/LandingPage.jsx'
 import { LoginPage, SignupPage, VerifyPage, ResetPasswordPage } from './pages/public/AuthPages.jsx'
+import HelpButton from '@nidus/ui/HelpButton'
+import HelpCentrePage from '@nidus/ui/HelpCentrePage'
+import HelpArticlePage from '@nidus/ui/HelpArticlePage'
 
 const PricingPage = lazy(() => import('./pages/public/PricingPage.jsx'))
 const HomePage = lazy(() => import('./pages/app/HomePage.jsx'))
@@ -113,6 +116,7 @@ function AppLayout() {
           <AskNidusWidget workspacePath="/app/ask" settingsPath="/app/settings/ai" />
         </Suspense>
       )}
+      <HelpButton />
     </PlannerShell>
   )
 }
@@ -153,6 +157,10 @@ export function PlannerRoutes() {
           <Route path="billing" element={<BillingPage />} />
           <Route path="upgrade" element={<UpgradePage />} />
           <Route path="invite/:token" element={<InviteAcceptPage />} />
+          <Route path="help" element={<HelpCentrePage />} />
+          <Route path="help/faq" element={<HelpCentrePage view="faq" />} />
+          <Route path="help/contact" element={<HelpCentrePage view="contact" />} />
+          <Route path="help/articles/:slug" element={<HelpArticlePage />} />
           <Route path="*" element={<Navigate to="/app" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

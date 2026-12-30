@@ -764,6 +764,7 @@ import {
   PracticePIDView,
   PracticePIDEdit,
   HelpArticlePage,
+  HelpCentrePage,
   PracticeBenefitsReviewPlan,
   PracticeBenefitsReviewPlanList,
   PracticeBenefitsReviewPlanViewPage,
@@ -2050,7 +2051,28 @@ export function PlatformRouteElements() {
                                   </ProtectedRoute>
                                 </Suspense>
                               } />
-                              {/* v1345 PD4: help article page — Learn more target, no menu item */}
+                              {/* v1366 Help centre; v1345 article page remains the Learn more target */}
+                              <Route path="help" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <HelpCentrePage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="help/faq" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <HelpCentrePage view="faq" />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="help/contact" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <HelpCentrePage view="contact" />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
                               <Route path="help/articles/:slug" element={
                                 <Suspense fallback={<LoadingFallback />}>
                                   <ProtectedRoute>

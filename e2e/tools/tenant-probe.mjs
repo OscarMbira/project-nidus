@@ -27,6 +27,10 @@ export const DEFAULT_TABLES = [
   'user_roles', 'portfolio_projects', 'programme_projects', 'stage_gate_reviews', 'risks_history',
   'issues_history', 'tasks_history', 'stakeholder_relationships', 'strategic_reports', 'workstream_plans',
   'org_menu_bundles', 'budget_categories', 'funding_sources', 'skill_catalog',
+  // v1365 early warning: no client grants (read through early_warning_* functions only), so every persona
+  // should get 0 rows / a permission error here.
+  'early_warning_thresholds', 'early_warning_measurements', 'early_warning_warnings', 'early_warning_project_status',
+  'sim.early_warning_thresholds', 'sim.early_warning_measurements', 'sim.early_warning_warnings', 'sim.early_warning_project_status',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

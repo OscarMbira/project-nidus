@@ -19,6 +19,7 @@ import RecordLifecycleListHeader from '@nidus/ui/RecordLifecycleListHeader'
 import DashboardStatCard from '@nidus/ui/DashboardStatCard'
 import useRecordLifecycleFilter from '../lib/useRecordLifecycleFilter'
 import { applyRecordStatusFilter } from '@nidus/shared/utils/lifecycleListUtils'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 export default function Risks() {
   const { projectId, routeKey } = usePlatformProjectId()
@@ -243,6 +244,7 @@ export default function Risks() {
       >
         ← Back to Project
       </button>
+      <PageHelpLink screenKey="platform.risks" />
 
       <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>

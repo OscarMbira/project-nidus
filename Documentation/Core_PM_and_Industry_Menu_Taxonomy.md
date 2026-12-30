@@ -1961,3 +1961,25 @@ Project Planner
 └── Settings
     └── Data export (v1358)
 ```
+
+# 29. Early Warning (v1365)
+
+Additive entries (PRD `projectprd/v1365_early_warning_project_health_PRD.md`). Add-on module `early_warning` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). The level badge on the projects list and PM dashboard is not a menu item.
+
+```text
+Platform
+├── Risks, Changes & Governance
+│   └── Early Warning (v1365) → §6 Risks, Changes & Governance, beside Risks — /pm/planning/early-warning (warning detail: …/early-warning/:warningId)
+└── PMO
+    ├── Risk, Issues & Quality › Early Warning Overview (v1365) → § Oversight zone, 6 Risks, Changes & Governance (also programme / portfolio) — /pmo/planning/early-warning/overview
+    └── PMO Admin › Early Warning Thresholds (v1365) → § Organisation zone — /pmo/planning/early-warning/settings
+
+Simulator
+├── Early Warning (v1365) → §6 Risks, Changes & Governance — /simulator/pm/planning/early-warning
+├── PMO › Governance › Early Warning Overview (v1365) — /simulator/pmo/planning/early-warning/overview
+└── PMO Admin › Early Warning Thresholds (v1365) — /simulator/pmo/planning/early-warning/settings
+
+Project Planner
+└── Planning Hub › Early Warning (v1365) — /app/planning/early-warning (schedule and activity signals only)
+```
+

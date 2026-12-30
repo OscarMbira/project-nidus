@@ -102,6 +102,18 @@ const DOCUMENTATION_MAP = {
       }
     ]
   },
+  planner: {
+    platform: 'planner',
+    name: 'Planner',
+    guides: [
+      {
+        id: 'getting-started',
+        title: 'Getting Started',
+        file: 'Planner_Getting_Started.md',
+        category: 'Getting Started'
+      }
+    ]
+  },
   // Simulator Documentation
   'simulator': {
     platform: 'simulator',
@@ -122,7 +134,7 @@ const DOCUMENTATION_MAP = {
       {
         id: 'scenario-guide',
         title: 'Scenario Guide',
-        file: 'PRD_Project_Management_Simulator.md',
+        file: 'Simulator_Scenario_Guide.md',
         category: 'Guides'
       }
     ]
@@ -186,7 +198,7 @@ export async function loadDocumentationFile(filename, system = null, module = nu
 export function getDocumentationGuides(platform) {
   // Handle both old 'pm' and new 'platform' identifiers for backward compatibility
   const normalizedPlatform = platform === 'pm' || platform === 'pm-platform' ? 'platform' : platform;
-  const platformKey = normalizedPlatform === 'platform' ? 'platform' : 'simulator';
+  const platformKey = normalizedPlatform === 'platform' ? 'platform' : normalizedPlatform === 'planner' ? 'planner' : 'simulator';
   return DOCUMENTATION_MAP[platformKey] || null;
 }
 

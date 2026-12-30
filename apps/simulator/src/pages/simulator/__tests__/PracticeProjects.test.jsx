@@ -25,6 +25,11 @@ vi.mock('../../../services/supabase/supabaseClient', () => ({
   }
 }))
 
+// v1365 — the early-warning badge reads the app config and module access; off in this render test.
+vi.mock('@nidus/shared/hooks/useEarlyWarningLevels', () => ({
+  useEarlyWarningLevels: () => ({ available: false, levels: {} }),
+}))
+
 // Mock the service
 vi.mock('../../../services/sim/practiceProjectService', () => ({
   getMyPracticeProjects: vi.fn().mockResolvedValue({

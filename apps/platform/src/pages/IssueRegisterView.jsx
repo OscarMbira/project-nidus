@@ -23,6 +23,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { getOrCreateIssueRegister } from '../services/issueRegisterService'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 import { getIssues, getRFCs, getOffSpecifications, getProblemsAndConcerns } from '../services/issueService'
 import { getIssueSummary as getAnalyticsSummary } from '../services/issueAnalyticsService'
 import { getOverdueActions } from '../services/issueActionService'
@@ -378,6 +379,7 @@ export default function IssueRegisterView() {
           ← Back to Project
         </button>
       )}
+      <PageHelpLink screenKey="platform.issues" />
 
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">

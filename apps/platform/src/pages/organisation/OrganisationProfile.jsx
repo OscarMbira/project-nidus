@@ -11,6 +11,7 @@ import { Save, Building2 } from 'lucide-react';
 import { platformDb } from '@nidus/supabase';
 import { useNavigate } from 'react-router-dom';
 import SelectField from '@nidus/ui/SelectField';
+import PageHelpLink from '@nidus/ui/PageHelpLink';
 
 const input = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
 const label = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1';
@@ -78,6 +79,7 @@ function OrganisationProfileBody() {
 
   return (
     <div className="w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 text-gray-900 dark:text-gray-100 max-w-2xl">
+      <PageHelpLink screenKey="platform.organisation-settings" />
       <div className="flex items-center gap-3 mb-6">
         <Building2 size={24} className="text-blue-600 dark:text-blue-400" />
         <div>

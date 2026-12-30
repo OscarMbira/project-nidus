@@ -130,9 +130,7 @@ export function buildLearnMoreHref({ kind, key, app = 'platform' } = {}) {
   const k = String(key || '').trim()
   if (!k || /[\s<>"']/.test(k) || /^[a-z]+:/i.test(k) || k.startsWith('//')) return null
   if (kind === 'article') {
-    // The article page exists in Platform and Simulator only (PD4); the Planner shows no link.
-    if (app === 'planner') return null
-    const prefix = app === 'simulator' ? '/simulator' : '/platform'
+    const prefix = app === 'simulator' ? '/simulator' : app === 'planner' ? '/app' : '/platform'
     return `${prefix}/help/articles/${encodeURIComponent(k)}`
   }
   if (kind === 'documentation') {

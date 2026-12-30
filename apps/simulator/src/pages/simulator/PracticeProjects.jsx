@@ -15,6 +15,9 @@ import ViewToggle from '@nidus/ui/ViewToggle'
 import { TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 import RowNumberBadge from '@nidus/ui/RowNumberBadge'
+import EarlyWarningBadge from '@nidus/ui/EarlyWarningBadge'
+import { useEarlyWarningLevels } from '@nidus/shared/hooks/useEarlyWarningLevels'
+import PageHelpLink from '@nidus/ui/PageHelpLink'
 
 const PRACTICE_PROJECT_COLUMNS = [
   { key: 'project_name', label: 'Name' },
@@ -32,7 +35,7 @@ function formatShortDate(iso) {
   }
 }
 
-function PracticeProjectGridCard({ project, onSelect, rowNumber }) {
+function PracticeProjectGridCard({ project, onSelect, rowNumber, earlyWarningLevel = null }) {
   const status = project.project_status
   return (
     <div
@@ -81,12 +84,13 @@ function PracticeProjectGridCard({ project, onSelect, rowNumber }) {
         >
           {project.health_status || 'N/A'}
         </span>
+        <EarlyWarningBadge level={earlyWarningLevel} />
       </div>
     </div>
   )
 }
 
-function PracticeProjectTableRow({ project, onSelect }) {
+function PracticeProjectTableRow({ project, onSelect, earlyWarningLevel = null }) {
   const status = project.project_status
   const created = formatShortDate(project.created_at)
   return (
@@ -139,6 +143,7 @@ function PracticeProjectTableRow({ project, onSelect }) {
         >
           {project.health_status || 'N/A'}
         </span>
+        <EarlyWarningBadge level={earlyWarningLevel} className="ml-2" />
       </td>
       <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">{created || '—'}</td>
     </tr>
@@ -219,6 +224,10 @@ export default function PracticeProjects() {
     })
   }, [projects, debouncedSearch])
 
+  /** v1365 — early-warning level per visible practice project, one call (nothing when the module is off). */
+  const visibleProjectIds = useMemo(() => filteredProjects.map((p) => p.id), [filteredProjects])
+  const { levels: earlyWarningLevels } = useEarlyWarningLevels(visibleProjectIds)
+
   const exportRows = useMemo(
     () =>
       filteredProjects.map((p) => ({
@@ -248,6 +257,7 @@ export default function PracticeProjects() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen bg-gray-50 dark:bg-gray-900">
+      <PageHelpLink screenKey="simulator.scenarios" />
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-start">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Practice Projects</h1>
@@ -334,6 +344,7 @@ export default function PracticeProjects() {
               project={project}
               onSelect={goToProject}
               rowNumber={getDisplayRowNumber(index)}
+              earlyWarningLevel={earlyWarningLevels[project.id]}
             />
           ))}
         </div>
@@ -367,7 +378,7 @@ export default function PracticeProjects() {
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {filteredProjects.map((project, index) => (
-                  <PracticeProjectTableRow key={project.id} project={project} onSelect={goToProject} />
+                  <PracticeProjectTableRow key={project.id} project={project} onSelect={goToProject} earlyWarningLevel={earlyWarningLevels[project.id]} />
                 ))}
               </tbody>
             </table>

@@ -17,6 +17,9 @@ export { default as RowActionButton } from './RowActionButton.jsx'
 export { default as ConfirmDialog, useConfirmDialog } from './ConfirmDialog.jsx'
 export { default as MultiLineListInput, parseMultiLineValue, joinMultiLineValue } from './MultiLineListInput.jsx'
 export { default as FieldLabelWithHelp } from './FieldLabelWithHelp.jsx' // v1345 field-level help
+export { default as HelpCentrePage } from './HelpCentrePage.jsx' // v1366
+export { default as HelpButton } from './HelpButton.jsx' // v1366
+export { default as PageHelpLink } from './PageHelpLink.jsx' // v1366
 export { default as MultiSelectDropdown } from './MultiSelectDropdown.jsx'
 export { default as RegisterFieldInput } from './RegisterFieldInput.jsx'
 export { default as RegisterCustomFieldsHeader } from './RegisterCustomFieldsHeader.jsx'

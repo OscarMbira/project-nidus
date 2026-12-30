@@ -352,6 +352,10 @@ import {
   PBSBuilder,
   PBSNodeForm,
   PlanHealthDashboard,
+  EarlyWarningPage,
+  EarlyWarningDetailPage,
+  EarlyWarningOverviewPage,
+  EarlyWarningSettingsPage,
   AIPlanGenerator,
   ExecutivePlanView,
   PortfolioCollisionDashboard,
@@ -676,6 +680,7 @@ import {
   PracticePIDView,
   PracticePIDEdit,
   HelpArticlePage,
+  HelpCentrePage,
   PracticeBenefitsReviewPlan,
   PracticeBenefitsReviewPlanList,
   PracticeBenefitsReviewPlanViewPage,
@@ -3117,7 +3122,46 @@ export function SimulatorRouteElements() {
                     </ThemeProvider>
                   </Suspense>
                 } />
-                {/* v1345 PD4: help article page — Learn more target, no menu item */}
+                {/* v1366 Help centre; v1345 article page remains the Learn more target */}
+                <Route path="simulator/help" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <HelpCentrePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/help/faq" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <HelpCentrePage view="faq" />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/help/contact" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <HelpCentrePage view="contact" />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
                 <Route path="simulator/help/articles/:slug" element={
                   <Suspense fallback={<LoadingFallback />}>
                     <ThemeProvider>
@@ -6705,6 +6749,58 @@ export function SimulatorRouteElements() {
                         <ProtectedRoute requiredPlatform="simulator">
                           <Layout scope="pm">
                             <PBSNodeForm />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pm/planning/early-warning" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pm">
+                            <EarlyWarningPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pm/planning/early-warning/:warningId" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pm">
+                            <EarlyWarningDetailPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pmo/planning/early-warning/overview" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pmo">
+                            <EarlyWarningOverviewPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pmo/planning/early-warning/settings" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pmo">
+                            <EarlyWarningSettingsPage />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>

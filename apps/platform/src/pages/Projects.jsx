@@ -13,6 +13,7 @@ import { userHasAnyRole } from '@nidus/shared/utils/menuLayoutUtils';
 import { getMyProjects, getAllProjects, deleteProject } from '../services/projectService';
 import { platformProjectPath } from '@nidus/shared/utils/projectRouteParam';
 import { PMO_SUITE_ADMIN_ROLE_NAMES } from '../services/pmoSuiteRoleAccess';
+import PageHelpLink from '@nidus/ui/PageHelpLink';
 
 /** Roles that should see organisation-wide projects by default (not PM-assigned only). */
 const ORG_WIDE_PROJECT_VIEWER_ROLES = [
@@ -28,6 +29,7 @@ import { ProjectGridCard, ProjectListRow, getProjectMethodologyLabel } from '../
 import { useSortableTable } from '@nidus/shared/hooks/useSortableTable';
 import { useViewMode } from '@nidus/shared/hooks/useViewMode';
 import ViewToggle from '@nidus/ui/ViewToggle';
+import { useEarlyWarningLevels } from '@nidus/shared/hooks/useEarlyWarningLevels';
 import RecordLifecycleListHeader from '@nidus/ui/RecordLifecycleListHeader';
 import useRecordLifecycleFilter from '../lib/useRecordLifecycleFilter';
 
@@ -290,6 +292,10 @@ export default function Projects() {
     return sortedData(filteredProjects, projectSortAccessors);
   }, [activeView, filteredProjects, sortedData, projectSortAccessors]);
 
+  /** v1365 — early-warning level per visible project, one call (nothing when the module is off). */
+  const displayProjectIds = useMemo(() => displayProjects.map((p) => p.id), [displayProjects]);
+  const { levels: earlyWarningLevels } = useEarlyWarningLevels(displayProjectIds);
+
   useEffect(() => {
     if (!organizationId || !displayProjects.length) {
       setCfExportCols([]);
@@ -396,6 +402,7 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <PageHelpLink screenKey="platform.projects" />
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
@@ -511,6 +518,7 @@ export default function Projects() {
               <ProjectGridCard
                 key={project.id}
                 project={project}
+                earlyWarningLevel={earlyWarningLevels[project.id]}
                 rowNumber={getDisplayRowNumber(index)}
                 onSelect={goToProject}
                 onEdit={goToEditProject}
@@ -596,6 +604,7 @@ export default function Projects() {
                     <ProjectListRow
                       key={project.id}
                       project={project}
+                      earlyWarningLevel={earlyWarningLevels[project.id]}
                       rowNumber={getDisplayRowNumber(index)}
                       onSelect={goToProject}
                       onEdit={goToEditProject}

@@ -15,6 +15,7 @@ export { AppLayout as Layout } from '../components/AppLayout'
 export const ProtectedRoute = lazy(() => import('../components/ProtectedRoute'))
 export const Home = lazy(() => import('../pages/Home'))
 export const SimulatorHomepage = lazy(() => import('../pages/SimulatorHomepage'))
+export const SimulatorTutorialPage = lazy(() => import('../pages/SimulatorTutorialPage'))
 export const Documentation = lazy(() => import('../pages/Documentation'))
 export const FeaturesPage = lazy(() => import('../pages/FeaturesPage'))
 export const BlogPage = lazy(() => import('../pages/BlogPage'))
@@ -176,6 +177,10 @@ export const ScenarioList = lazy(() => import('@nidus/planning/screens/hub/scena
 export const PBSBuilder = lazy(() => import('@nidus/planning/screens/hub/pbs/PBSBuilder.jsx'))
 export const PBSNodeForm = lazy(() => import('@nidus/planning/screens/hub/pbs/PBSNodeForm.jsx'))
 export const PlanHealthDashboard = lazy(() => import('@nidus/planning/screens/hub/health/PlanHealthDashboard.jsx'))
+export const EarlyWarningPage = lazy(() => import('@nidus/planning/screens/hub/earlyWarning/EarlyWarningPage.jsx'))
+export const EarlyWarningDetailPage = lazy(() => import('@nidus/planning/screens/hub/earlyWarning/EarlyWarningDetailPage.jsx'))
+export const EarlyWarningOverviewPage = lazy(() => import('@nidus/planning/screens/hub/earlyWarning/EarlyWarningOverviewPage.jsx'))
+export const EarlyWarningSettingsPage = lazy(() => import('@nidus/planning/screens/hub/earlyWarning/EarlyWarningSettingsPage.jsx'))
 export const AIPlanGenerator = lazy(() => import('@nidus/planning/screens/hub/ai/AIPlanGenerator.jsx'))
 export const ExecutivePlanView = lazy(() => import('@nidus/planning/screens/hub/executive/ExecutivePlanView.jsx'))
 export const RecoveryPlanningView = lazy(() => import('@nidus/planning/screens/hub/recovery/RecoveryPlanningView.jsx'))
@@ -379,6 +384,7 @@ export const PracticePIDCreate = lazy(() => import('../pages/simulator/PracticeP
 export const PracticePIDView = lazy(() => import('../pages/simulator/PracticePIDView'))
 export const PracticePIDEdit = lazy(() => import('../pages/simulator/PracticePIDEdit')) // v1344 follow-up
 export const HelpArticlePage = lazy(() => import('@nidus/ui/HelpArticlePage')) // v1345 field help Learn more (PD4)
+export const HelpCentrePage = lazy(() => import('@nidus/ui/HelpCentrePage')) // v1366 Help centre
 // Practice Benefits Review Plan
 export const PracticeBenefitsReviewPlan = lazy(() => import('../pages/simulator/PracticeBenefitsReviewPlan'))
 export const PracticeBenefitsReviewPlanList = lazy(() => import('../pages/simulator/PracticeBenefitsReviewPlanList'))
