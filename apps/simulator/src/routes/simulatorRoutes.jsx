@@ -18,6 +18,13 @@ const SimOfflineRecordPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineRe
 const SimOfflineTaskPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineTaskPage.jsx'))
 const SimClashPage = lazy(() => import('@nidus/ui/fieldCapture/ClashPage.jsx'))
 const SimFieldCapturePmoPage = lazy(() => import('@nidus/ui/fieldCapture/FieldCapturePmoPage.jsx'))
+// v1370 Approvals and updates on the move
+const SimPhoneApprovalsPage = lazy(() => import('@nidus/ui/mobileApprovals/PhoneApprovalsPage.jsx'))
+const SimApprovalItemPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalItemPage.jsx'))
+const SimQuickUpdatePage = lazy(() => import('@nidus/ui/mobileApprovals/QuickUpdatePage.jsx'))
+const SimApprovalAlertsPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalAlertsPage.jsx'))
+const SimStatusUpdatesPage = lazy(() => import('@nidus/ui/mobileApprovals/StatusUpdatesPage.jsx'))
+const SimPhonePreviewPage = lazy(() => import('@nidus/ui/mobileApprovals/PhonePreviewPage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -6847,6 +6854,85 @@ export function SimulatorRouteElements() {
                         <ProtectedRoute requiredPlatform="simulator">
                           <Layout scope="pmo">
                             <SimBenefitsAfterClosurePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                {/* v1370 Approvals and updates on the move — practise approving from the phone */}
+                <Route path="simulator/phone-approvals" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimPhoneApprovalsPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/phone-approvals/update" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimQuickUpdatePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/phone-approvals/:type/:ref" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimApprovalItemPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/approval-alerts" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimApprovalAlertsPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/practice-status-updates" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimStatusUpdatesPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/phone-preview" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimPhonePreviewPage />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>

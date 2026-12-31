@@ -2,7 +2,7 @@
  * Practice Highlight Report Create Page
  */
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { createPracticeHighlightReport } from '../../services/sim/practiceHighlightReportService'
@@ -10,6 +10,9 @@ import DetailAuditTabList from '@nidus/ui/DetailAuditTabList'
 import DraftWithAiButton from '@nidus/ui/ai/DraftWithAiButton.jsx'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
 import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
+import { simDb } from '@nidus/supabase'
+import { getLatestStatusUpdate } from '@nidus/shared/mobileApprovals/mobileApprovalsService.js'
+import { highlightPrefill } from '@nidus/shared/mobileApprovals/approvalLinks.js'
 
 export default function PracticeHighlightReportCreate() {
   const navigate = useNavigate()
@@ -22,6 +25,26 @@ export default function PracticeHighlightReportCreate() {
     executive_summary: ''
   })
   const [formTab, setFormTab] = useState('details')
+  const [startedFrom, setStartedFrom] = useState('')
+
+  // v1370 M9: start from the practice project's latest quick status update.
+  useEffect(() => {
+    if (!projectId) return undefined
+    let cancelled = false
+    getLatestStatusUpdate(simDb, projectId).then((update) => {
+      if (cancelled) return
+      const opts = { textField: 'executive_summary', statusField: null }
+      // The form is still empty when the update arrives, unless the learner has already typed a summary.
+      const probe = highlightPrefill(update, {}, opts)
+      if (!probe) return
+      setFormData((prev) => {
+        const prefill = highlightPrefill(update, prev, opts)
+        return prefill ? { ...prev, ...prefill.fields } : prev
+      })
+      setStartedFrom(probe.reference || 'the latest status update')
+    })
+    return () => { cancelled = true }
+  }, [projectId])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -50,6 +73,9 @@ export default function PracticeHighlightReportCreate() {
       {/* v1272 D12: AI drafts the practice report from your practice project data */}
       <DraftWithAiButton projectId={projectId} className="mb-4" />
       <DetailAuditTabList activeTab={formTab} onChange={setFormTab} />
+      {startedFrom && (
+        <p role="status" className="mb-3 text-xs text-gray-500 dark:text-gray-400">Started from status update {startedFrom}. Change anything you need.</p>
+      )}
       {formTab === 'audit' ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
           <p className="text-sm text-gray-500 dark:text-gray-400">Audit details appear after this report is saved.</p>

@@ -20,6 +20,9 @@ import * as organisationDeletionExecute from './organisation.deletion_execute.js
 import * as webhooksDeliver from './webhooks.deliver.js'
 import * as ssoDomainVerify from './sso.domain_verify.js'
 import * as importsProcess from './imports.process.js'
+import * as mobileApprovalsMessage from './mobile_approvals.message.js'
+import * as mobileApprovalsPush from './mobile_approvals.push.js'
+import * as mobileApprovalsEmail from './mobile_approvals.email.js'
 
 export const handlers = {
   'ai.embed': aiEmbed,
@@ -40,4 +43,7 @@ export const handlers = {
   'webhooks.deliver': webhooksDeliver,
   'sso.domain_verify': ssoDomainVerify,
   'imports.process': importsProcess,
+  'mobile_approvals.message': mobileApprovalsMessage,
+  'mobile_approvals.push': mobileApprovalsPush,
+  'mobile_approvals.email': mobileApprovalsEmail,
 }

@@ -38,6 +38,8 @@ import HighlightReportDistributionSection from './HighlightReportDistributionSec
 import HighlightReportCompletenessIndicator from './HighlightReportCompletenessIndicator'
 import HighlightReportAutoPopulateButton from './HighlightReportAutoPopulateButton'
 import { platformDb } from '@nidus/supabase'
+import { getLatestStatusUpdate } from '@nidus/shared/mobileApprovals/mobileApprovalsService.js'
+import { highlightPrefill } from '@nidus/shared/mobileApprovals/approvalLinks.js'
 import DetailAuditTabList from '@nidus/ui/DetailAuditTabList'
 import AuditDetailsPanel from '@nidus/ui/AuditDetailsPanel'
 import AuditCard from '@nidus/ui/AuditCard'
@@ -131,6 +133,21 @@ function HighlightReportFormBody({
   const [auditUserLabels, setAuditUserLabels] = useState({})
   const formDataRef = useRef(formData)
   formDataRef.current = formData
+  const [startedFrom, setStartedFrom] = useState('')
+
+  // v1370 M9: a new report starts from the project's latest quick status update (when Approvals on the move is on).
+  useEffect(() => {
+    if (mode !== 'create' || reportId || !projectId) return undefined
+    let cancelled = false
+    getLatestStatusUpdate(platformDb, projectId).then((update) => {
+      if (cancelled) return
+      const prefill = highlightPrefill(update, formDataRef.current)
+      if (!prefill) return
+      setFormData((prev) => ({ ...prev, ...prefill.fields }))
+      setStartedFrom(prefill.reference || 'the latest status update')
+    })
+    return () => { cancelled = true }
+  }, [mode, reportId, projectId])
 
   useEffect(() => {
     if (reportId && mode !== 'create') loadReport()
@@ -268,6 +285,9 @@ function HighlightReportFormBody({
             {isCreate ? 'Create Highlight Report' : 'Edit Highlight Report'}
           </h2>
           <DetailAuditTabList activeTab={formTab} onChange={setFormTab} detailsLabel="Edit" auditLabel="Audit details" />
+          {startedFrom && (
+            <p role="status" className="text-xs text-gray-500 dark:text-gray-400">Started from status update {startedFrom}. Change anything you need.</p>
+          )}
           {formTab === 'wizard' && (
           <nav className="flex flex-wrap gap-1">
             {FORM_STEPS.map((s, i) => (

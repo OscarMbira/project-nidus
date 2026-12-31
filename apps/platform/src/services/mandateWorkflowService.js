@@ -249,7 +249,7 @@ export async function approveMandate(approvalId, approverId, comments, ipAddress
     .from('project_mandates')
     .update({
       document_status: 'approved',
-      updated_by: userId,
+      updated_by: user.id,
     })
     .eq('id', approval.mandate_id)
     .select()
@@ -299,7 +299,7 @@ export async function rejectMandate(approvalId, approverId, comments, ipAddress)
     .from('project_mandates')
     .update({
       document_status: 'rejected',
-      updated_by: userId,
+      updated_by: user.id,
     })
     .eq('id', approval.mandate_id)
     .select()

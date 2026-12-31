@@ -109,6 +109,11 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Benefits After Closure (v1368, add-on module `benefits_after_closure`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Lesson Reuse (also `portfolio`) | Tabs: Benefits · Incomplete closures · Settings. Not in the PM menu: the PM hands benefits over in the closure form. Simulator: PMO › Benefits After Closure |
 | Offline & sync (v1369, add-on module `field_capture`) | 1 Home, after Ask Nidus (also `team`, `team_member`, `programme`, `portfolio`, `pmo_oversight`) | Projects kept on this device, changes waiting to sync, Sync now, clashes. Opens offline record, task and clash pages. Simulator: Home › Offline & sync with Practise offline. Planner: Settings › Offline & sync. Menus show only when the organisation has the module |
 | Field capture (v1369, add-on module `field_capture`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Benefits After Closure (also `portfolio`) | Tabs: Settings · Registers · Offline devices. Not in the PM menu. Simulator: PMO › Field capture (Offline devices only) |
+| Phone approvals (v1370, add-on module `mobile_approvals`) | 1 Home, beside Notification Preferences (every placement key) | Everything waiting for the person's decision, oldest first; a summary page per item with Open full record, justification and Approve / Reject; Quick update (status, issue / risk). Separate from My Approvals (v1343), which is unchanged. Simulator: Home › Phone approvals |
+| Approval alerts (v1370, add-on module `mobile_approvals`) | 1 Home, beside Notification Preferences (every placement key) | Channels (phone notification, WhatsApp, SMS, email), mobile number with a one-time code, consent. Simulator: code shown on screen |
+| Phone preview (v1370, Simulator only) | Simulator Home, beside Notification Preferences | Every message the real system would send; nothing leaves Nidus |
+| Status updates (v1370, add-on module `mobile_approvals`) | Footer Reports, after Highlight Reports (same placement keys as Highlight Reports) | Quick RAG + note history, newest first; the latest starts the next highlight report. Simulator: after Highlight Reports |
+| Approvals on the move (v1370, add-on module `mobile_approvals`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Field capture | WhatsApp / SMS switch with notice, reminder days, monthly allowance gauge. Not in the PM menu |
 
 ---
 
@@ -198,7 +203,9 @@ PROJECT MANAGER
 │   ├── My Approvals            tabs: Pending · History
 │   ├── Messages                tabs: Comms Hub · Channels · Direct · Meeting Summaries · Pending AI Reviews
 │   ├── Ask Nidus
-│   └── Offline & sync          (v1369 add-on: work without a signal, sync later; also team, programme, portfolio, PMO menus)
+│   ├── Offline & sync          (v1369 add-on: work without a signal, sync later; also team, programme, portfolio, PMO menus)
+│   ├── Phone approvals         (v1370 add-on: decide approvals from the phone, quick status / issue / risk)
+│   └── Approval alerts         (v1370 add-on: phone notification, WhatsApp, SMS, email; number and consent)
 │
 ├── 2. Project Setup
 │   ├── Project Details
@@ -873,7 +880,8 @@ PMO ADMIN / ACCOUNT OWNER
 │   │   ├── Lessons Library
 │   │   ├── Lesson Reuse         (v1367 add-on: how lessons were reused, promote, settings)
 │   │   ├── Benefits After Closure (v1368 add-on: benefits still measured after closure, confirm ends, settings)
-│   │   └── Field capture        (v1369 add-on: offline limits, offline registers, devices waiting to sync)
+│   │   ├── Field capture        (v1369 add-on: offline limits, offline registers, devices waiting to sync)
+│   │   └── Approvals on the move (v1370 add-on: WhatsApp / SMS switch, reminder days, allowance)
 │   ├── 8. Readiness, Benefits & Close
 │   │   └── Benefits Oversight
 │   ├── 9. Money & Resources

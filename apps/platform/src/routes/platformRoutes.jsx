@@ -18,6 +18,14 @@ const OfflineRecordPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineRecor
 const OfflineTaskPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineTaskPage.jsx'))
 const ClashPage = lazy(() => import('@nidus/ui/fieldCapture/ClashPage.jsx'))
 const FieldCapturePmoPage = lazy(() => import('@nidus/ui/fieldCapture/FieldCapturePmoPage.jsx'))
+// v1370 Approvals and updates on the move
+const PhoneApprovalsPage = lazy(() => import('@nidus/ui/mobileApprovals/PhoneApprovalsPage.jsx'))
+const ApprovalItemPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalItemPage.jsx'))
+const QuickUpdatePage = lazy(() => import('@nidus/ui/mobileApprovals/QuickUpdatePage.jsx'))
+const ApprovalAlertsPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalAlertsPage.jsx'))
+const StatusUpdatesPage = lazy(() => import('@nidus/ui/mobileApprovals/StatusUpdatesPage.jsx'))
+const ApprovalsOnTheMovePmoPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalsOnTheMovePmoPage.jsx'))
+const PushNotificationToggle = lazy(() => import('../components/pwa/PushNotificationToggle'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements, PmisGapPlatformNestedRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements, RecordLifecyclePlatformNestedRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -5119,6 +5127,35 @@ export function PlatformRouteElements() {
                                   </ProtectedRoute>
                                 </Suspense>
                               } />
+                              {/* v1370 Approvals and updates on the move (module mobile_approvals) */}
+                              <Route path="phone-approvals" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <PhoneApprovalsPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="phone-approvals/update" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <QuickUpdatePage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="phone-approvals/:type/:ref" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <ApprovalItemPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="approval-alerts" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <ApprovalAlertsPage pushControl={<Suspense fallback={null}><PushNotificationToggle /></Suspense>} />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
                               {/* v1369 Offline site & field capture (module field_capture): works without a signal */}
                               <Route path="offline-sync" element={
                                 <Suspense fallback={<LoadingFallback />}>
@@ -5741,6 +5778,7 @@ export function PlatformRouteElements() {
                   <Route path="pmo/oversight/lesson-reuse" element={<LessonReusePage />} />
                   <Route path="pmo/oversight/benefits-after-closure" element={<BenefitsAfterClosurePage />} />
                   <Route path="pmo/oversight/field-capture" element={<FieldCapturePmoPage />} />
+                  <Route path="pmo/oversight/approvals-on-the-move" element={<ApprovalsOnTheMovePmoPage />} />
                   <Route path="pmo/oversight/scope" element={<PMOOversightScope />} />
                   <Route path="pmo/oversight/schedules" element={<PMOOversightSchedules />} />
                   <Route path="pmo/oversight/delays" element={<DelayRegister />} />
@@ -5851,6 +5889,7 @@ export function PlatformRouteElements() {
                   <Route path="pm/controls/lessons-log" element={<PMControlsLessonsLog />} />
                   <Route path="pm/reporting/checkpoint-reports" element={<PMReportingCheckpoint />} />
                   <Route path="pm/reporting/highlight-reports" element={<PMReportingHighlight />} />
+                  <Route path="pm/reporting/status-updates" element={<StatusUpdatesPage />} />
                   <Route path="pm/reporting/issue-reports" element={<PMReportingIssueReports />} />
                   <Route path="pm/reporting/exception-reports" element={<PMReportingException />} />
                   <Route path="pm/reporting/end-stage-reports" element={<PMReportingEndStage />} />

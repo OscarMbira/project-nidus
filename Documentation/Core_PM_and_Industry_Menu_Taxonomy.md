@@ -2052,3 +2052,28 @@ Admin
 └── System › Field Capture Defaults (Admin v287) — /system/field-capture
 ```
 
+# 33. Approvals and updates on the move (v1370)
+
+Additive entries (PRD `projectprd/v1370_approvals_on_the_move_PRD.md`). Add-on module `mobile_approvals` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). The approval item page, the quick update page and the highlight report "started from" line are not menu items.
+
+```text
+Platform
+├── Home
+│   ├── Phone approvals (v1370) → §1 Home, beside Notification Preferences (all placement keys) — /platform/phone-approvals
+│   │   ├── one approval (summary, Open full record, justification, Approve / Reject) — /platform/phone-approvals/:type/:ref
+│   │   └── Quick update (tabs: Status · Issue / risk) — /platform/phone-approvals/update
+│   └── Approval alerts (v1370) → §1 Home, beside Notification Preferences — /platform/approval-alerts
+├── Monitor & Report
+│   └── Status updates (v1370) → footer Reports, after Highlight Reports — /pm/reporting/status-updates
+└── PMO
+    └── Approvals on the move (v1370) → § Oversight zone, 6 Risks, Changes & Governance, beside Field capture — /pmo/oversight/approvals-on-the-move
+
+Simulator
+├── Home › Phone approvals (v1370) — /simulator/phone-approvals (+ item and quick update pages as Platform)
+├── Home › Approval alerts (v1370, code shown on screen) — /simulator/approval-alerts
+├── Home › Phone preview (v1370, every message the real system would send) — /simulator/phone-preview
+└── Status updates (v1370), after Highlight Reports — /simulator/practice-status-updates
+
+Admin
+└── System › Messaging & Approvals (Admin v288) — /system/messaging-approvals (tabs: Defaults · Provider · Usage & top-ups · Audit details)
+```

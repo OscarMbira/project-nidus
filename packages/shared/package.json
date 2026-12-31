@@ -19,7 +19,8 @@
     "./components/*": "./src/components/*",
     "./federation/*": "./src/federation/*",
     "./site/*": "./src/site/*",
-    "./fieldCapture/*": "./src/fieldCapture/*"
+    "./fieldCapture/*": "./src/fieldCapture/*",
+    "./mobileApprovals/*": "./src/mobileApprovals/*"
   },
   "scripts": {
     "build": "node -e \"console.log('@nidus/shared: no build step')\"",

@@ -43,6 +43,11 @@ export const DEFAULT_TABLES = [
   'field_capture_settings', 'field_capture_register_settings', 'field_capture_meta', 'field_capture_changes', 'field_capture_offline_projects',
   'field_capture_device_status', 'task_progress_notes',
   'sim.field_capture_meta', 'sim.field_capture_changes', 'sim.field_capture_offline_projects', 'sim.task_progress_notes',
+  // v1370 approvals on the move: settings, provider, contacts, codes, messages and ledger go through
+  // mobile_approvals_* functions only (no client access); status updates are read by project members only.
+  'mobile_approvals_settings', 'mobile_approvals_provider', 'mobile_approvals_contacts', 'mobile_approvals_codes',
+  'mobile_approvals_messages', 'mobile_approvals_ledger', 'project_status_updates',
+  'sim.practice_project_status_updates', 'sim.mobile_approvals_contacts', 'sim.mobile_approvals_preview',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.
