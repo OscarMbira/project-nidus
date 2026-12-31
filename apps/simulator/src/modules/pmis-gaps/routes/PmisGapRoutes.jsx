@@ -146,6 +146,8 @@ const ClientPortalListPage = lazy(() => import('../pages/ClientPortalListPage'))
 const ClientPortalForm = lazy(() => import('../pages/ClientPortalForm'))
 const ClientPortalDetailPage = lazy(() => import('../pages/ClientPortalDetailPage'))
 const ClientPortalGuestsPage = lazy(() => import('../pages/ClientPortalGuestsPage'))
+const PortalEvidenceItemPage = lazy(() => import('@nidus/ui/portalEvidence/EvidenceItemPage.jsx'))
+const PortalPreviewPage = lazy(() => import('@nidus/ui/portalEvidence/GuestPortalPage.jsx'))
 
 // v963 Phase 14 (GAP-20): real CRUD replacing the read-only Training Tracker stub. Always sim
 // schema via apps/simulator/src/modules/pmis-gaps/services/trainingService.js.
@@ -259,6 +261,10 @@ export function PmisGapRouteElements() {
       <Route path="pm/settings/client-portal/:id" element={wrapPm(<ClientPortalDetailPage />)} />
       <Route path="pm/settings/client-portal/:id/edit" element={wrapPm(<ClientPortalForm />)} />
       <Route path="pm/settings/client-portal/:id/guests" element={wrapPm(<ClientPortalGuestsPage />)} />
+      <Route path="pm/settings/client-portal/:id/evidence/new" element={wrapPm(<PortalEvidenceItemPage mode="create" />)} />
+      <Route path="pm/settings/client-portal/:id/evidence/:ref" element={wrapPm(<PortalEvidenceItemPage mode="view" />)} />
+      <Route path="pm/settings/client-portal/:id/evidence/:ref/edit" element={wrapPm(<PortalEvidenceItemPage mode="edit" />)} />
+      <Route path="pm/settings/client-portal/:id/preview" element={wrapPm(<PortalPreviewPage preview />)} />
       <Route path="pm/settings/recurring-tasks" element={wrapPm(<RecurringTaskListPage />)} />
       <Route path="pm/settings/recurring-tasks/create" element={wrapPm(<RecurringTaskForm />)} />
       <Route path="pm/settings/recurring-tasks/:id" element={wrapPm(<RecurringTaskDetailPage />)} />
@@ -336,6 +342,10 @@ export function PmisGapRouteElements() {
       <Route path="pmo/admin/client-portals/:id" element={wrapPmo(<ClientPortalDetailPage />)} />
       <Route path="pmo/admin/client-portals/:id/edit" element={wrapPmo(<ClientPortalForm />)} />
       <Route path="pmo/admin/client-portals/:id/guests" element={wrapPmo(<ClientPortalGuestsPage />)} />
+      <Route path="pmo/admin/client-portals/:id/evidence/new" element={wrapPmo(<PortalEvidenceItemPage mode="create" />)} />
+      <Route path="pmo/admin/client-portals/:id/evidence/:ref" element={wrapPmo(<PortalEvidenceItemPage mode="view" />)} />
+      <Route path="pmo/admin/client-portals/:id/evidence/:ref/edit" element={wrapPmo(<PortalEvidenceItemPage mode="edit" />)} />
+      <Route path="pmo/admin/client-portals/:id/preview" element={wrapPmo(<PortalPreviewPage preview />)} />
       <Route path="pmo/resources/raci" element={wrapPmo(<RaciListPage />)} />
       <Route path="pmo/resources/raci/create" element={wrapPmo(<RaciMatrixEditor />)} />
       <Route path="pmo/resources/raci/:id" element={wrapPmo(<RaciMatrixEditor />)} />

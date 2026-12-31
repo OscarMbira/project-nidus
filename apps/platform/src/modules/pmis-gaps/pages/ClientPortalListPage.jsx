@@ -4,7 +4,7 @@
  * tied to exactly one project (client_portal_configs.project_id is NOT NULL).
  */
 import { useState, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Plus, Search, Globe } from 'lucide-react'
 import { TableHeaderCell, TableRowNumberHeader, TableRowNumberCell } from '@nidus/ui/Table'
 import RowActionButton from '@nidus/ui/RowActionButton'
@@ -19,6 +19,8 @@ const PAGE_SIZE = 20
 
 export default function ClientPortalListPage({ sim = false }) {
   const navigate = useNavigate()
+  // v1371: the PMO list links to the organisation's portal settings.
+  const isPmo = useLocation().pathname.includes('/pmo/admin/client-portals')
   const [loading, setLoading] = useState(true)
   const [rows, setRows] = useState([])
   const [projectMap, setProjectMap] = useState({})
@@ -80,6 +82,11 @@ export default function ClientPortalListPage({ sim = false }) {
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Client Portal</h1>
         </div>
         <div className="flex items-center gap-2">
+          {isPmo && (
+            <button type="button" onClick={() => navigate('settings')} className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg text-sm font-medium">
+              Portal settings
+            </button>
+          )}
           <ExportListMenu columns={exportColumns} data={exportRows} baseFilename="client-portals" disabled={exportRows.length === 0} />
           <button type="button" onClick={() => navigate('create')} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium">
             <Plus className="h-4 w-4" />
@@ -130,8 +137,8 @@ export default function ClientPortalListPage({ sim = false }) {
                   </td>
                   <td className="px-4 py-3 text-right sticky right-0 bg-white dark:bg-gray-800">
                     <div className="inline-flex items-center gap-3 justify-end">
-                      <RowActionButton variant="view" label="View portal" onClick={() => navigate(`${row.id}`)} />
-                      <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${row.id}/edit`)} />
+                      <RowActionButton variant="view" label="View portal" onClick={() => navigate(encodeURIComponent(row.portal_slug || row.id))} />
+                      <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${encodeURIComponent(row.portal_slug || row.id)}/edit`)} />
                     </div>
                   </td>
                 </tr>
@@ -152,8 +159,8 @@ export default function ClientPortalListPage({ sim = false }) {
               <h3 className="font-medium text-gray-900 dark:text-white">{row.portal_name}</h3>
               <p className="text-xs text-gray-500 dark:text-gray-400">{projectLabel(row)}</p>
               <div className="flex items-center gap-3 pt-2">
-                <RowActionButton variant="view" label="View portal" onClick={() => navigate(`${row.id}`)} />
-                <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${row.id}/edit`)} />
+                <RowActionButton variant="view" label="View portal" onClick={() => navigate(encodeURIComponent(row.portal_slug || row.id))} />
+                <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${encodeURIComponent(row.portal_slug || row.id)}/edit`)} />
               </div>
             </div>
           ))}

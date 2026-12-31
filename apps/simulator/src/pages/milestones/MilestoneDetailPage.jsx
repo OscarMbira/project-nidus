@@ -10,6 +10,7 @@ import AuditDetailsPanel from '@nidus/ui/AuditDetailsPanel'
 import AuditCard from '@nidus/ui/AuditCard'
 import AuditField from '@nidus/ui/AuditField'
 import AuditTimestampPair from '@nidus/ui/AuditTimestampPair'
+import MilestonePortalBadge from '@nidus/ui/portalEvidence/MilestonePortalBadge.jsx'
 import { getMilestone } from '../../services/milestoneService'
 
 const STATUS_LABELS = {
@@ -74,6 +75,8 @@ export default function MilestoneDetailPage() {
           <span className={`inline-flex mt-1 px-2 py-1 rounded-full text-xs font-medium ${STATUS_BADGE[milestone.status] || STATUS_BADGE.planned}`}>
             {STATUS_LABELS[milestone.status] || milestone.status}
           </span>
+          {/* v1371 (P5): the latest client / donor sign-off from a portal, when there is one. */}
+          <div className="mt-2"><MilestonePortalBadge milestoneId={milestone.id} /></div>
         </div>
         <button
           type="button"

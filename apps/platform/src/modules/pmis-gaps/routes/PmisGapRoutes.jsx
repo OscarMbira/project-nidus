@@ -148,6 +148,9 @@ const ClientPortalListPage = lazy(() => import('../pages/ClientPortalListPage'))
 const ClientPortalForm = lazy(() => import('../pages/ClientPortalForm'))
 const ClientPortalDetailPage = lazy(() => import('../pages/ClientPortalDetailPage'))
 const ClientPortalGuestsPage = lazy(() => import('../pages/ClientPortalGuestsPage'))
+// v1371: evidence pages and the organisation's portal settings (shared, @nidus/ui).
+const PortalEvidenceItemPage = lazy(() => import('@nidus/ui/portalEvidence/EvidenceItemPage.jsx'))
+const PortalSettingsPage = lazy(() => import('@nidus/ui/portalEvidence/PortalSettingsPage.jsx'))
 
 // v963 Phases 11/12/13/14: real CRUD replacing the read-only gap-list stubs for Recurring
 // Tasks (GAP-08), RACI Matrix (GAP-10), Guest Access (GAP-19), and Training Tracker (GAP-20).
@@ -239,6 +242,9 @@ export function PmisGapRouteElements() {
         <Route path="pm/settings/client-portal/:id" element={<ClientPortalDetailPage />} />
         <Route path="pm/settings/client-portal/:id/edit" element={<ClientPortalForm />} />
         <Route path="pm/settings/client-portal/:id/guests" element={<ClientPortalGuestsPage />} />
+        <Route path="pm/settings/client-portal/:id/evidence/new" element={<PortalEvidenceItemPage mode="create" />} />
+        <Route path="pm/settings/client-portal/:id/evidence/:ref" element={<PortalEvidenceItemPage mode="view" />} />
+        <Route path="pm/settings/client-portal/:id/evidence/:ref/edit" element={<PortalEvidenceItemPage mode="edit" />} />
         <Route path="pm/settings/recurring-tasks" element={<RecurringTaskListPage />} />
         <Route path="pm/settings/recurring-tasks/create" element={<RecurringTaskForm />} />
         <Route path="pm/settings/recurring-tasks/:id" element={<RecurringTaskDetailPage />} />
@@ -312,6 +318,10 @@ export function PmisGapRouteElements() {
         <Route path="pmo/admin/client-portals/:id" element={<ClientPortalDetailPage />} />
         <Route path="pmo/admin/client-portals/:id/edit" element={<ClientPortalForm />} />
         <Route path="pmo/admin/client-portals/:id/guests" element={<ClientPortalGuestsPage />} />
+        <Route path="pmo/admin/client-portals/:id/evidence/new" element={<PortalEvidenceItemPage mode="create" />} />
+        <Route path="pmo/admin/client-portals/:id/evidence/:ref" element={<PortalEvidenceItemPage mode="view" />} />
+        <Route path="pmo/admin/client-portals/:id/evidence/:ref/edit" element={<PortalEvidenceItemPage mode="edit" />} />
+        <Route path="pmo/admin/client-portals/settings" element={<PortalSettingsPage />} />
         <Route path="pmo/resources/raci" element={<RaciListPage />} />
         <Route path="pmo/resources/raci/create" element={<RaciMatrixEditor />} />
         <Route path="pmo/resources/raci/:id" element={<RaciMatrixEditor />} />
@@ -367,6 +377,13 @@ export function PmisGapRouteElements() {
         <Route path="admin/custom-fields" element={<Navigate to="/app/local-data-extensions/field-definitions" replace />} />
         <Route path="intake-forms" element={<IntakeFormListPage />} />
         <Route path="client-portal" element={<ClientPortalListPage />} />
+        <Route path="client-portal/create" element={<ClientPortalForm />} />
+        <Route path="client-portal/:id" element={<ClientPortalDetailPage />} />
+        <Route path="client-portal/:id/edit" element={<ClientPortalForm />} />
+        <Route path="client-portal/:id/guests" element={<ClientPortalGuestsPage />} />
+        <Route path="client-portal/:id/evidence/new" element={<PortalEvidenceItemPage mode="create" />} />
+        <Route path="client-portal/:id/evidence/:ref" element={<PortalEvidenceItemPage mode="view" />} />
+        <Route path="client-portal/:id/evidence/:ref/edit" element={<PortalEvidenceItemPage mode="edit" />} />
         <Route path="recurring-tasks" element={<RecurringTaskListPage />} />
         <Route path="planning/raci" element={<RaciListPage />} />
         <Route path="resources/skills" element={<SkillCatalogListPage basePath="/platform/resources/skills" />} />

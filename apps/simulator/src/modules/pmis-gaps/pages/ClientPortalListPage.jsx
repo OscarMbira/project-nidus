@@ -132,8 +132,8 @@ export default function ClientPortalListPage() {
                   </td>
                   <td className="px-4 py-3 text-right sticky right-0 bg-white dark:bg-gray-800">
                     <div className="inline-flex items-center gap-3 justify-end">
-                      <RowActionButton variant="view" label="View portal" onClick={() => navigate(`${row.id}`)} />
-                      <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${row.id}/edit`)} />
+                      <RowActionButton variant="view" label="View portal" onClick={() => navigate(encodeURIComponent(row.portal_slug || row.id))} />
+                      <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${encodeURIComponent(row.portal_slug || row.id)}/edit`)} />
                     </div>
                   </td>
                 </tr>
@@ -154,8 +154,8 @@ export default function ClientPortalListPage() {
               <h3 className="font-medium text-gray-900 dark:text-white">{row.portal_name}</h3>
               <p className="text-xs text-gray-500 dark:text-gray-400">{projectLabel(row)}</p>
               <div className="flex items-center gap-3 pt-2">
-                <RowActionButton variant="view" label="View portal" onClick={() => navigate(`${row.id}`)} />
-                <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${row.id}/edit`)} />
+                <RowActionButton variant="view" label="View portal" onClick={() => navigate(encodeURIComponent(row.portal_slug || row.id))} />
+                <RowActionButton variant="edit" label="Edit portal" onClick={() => navigate(`${encodeURIComponent(row.portal_slug || row.id)}/edit`)} />
               </div>
             </div>
           ))}

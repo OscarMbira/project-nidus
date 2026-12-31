@@ -114,6 +114,7 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Phone preview (v1370, Simulator only) | Simulator Home, beside Notification Preferences | Every message the real system would send; nothing leaves Nidus |
 | Status updates (v1370, add-on module `mobile_approvals`) | Footer Reports, after Highlight Reports (same placement keys as Highlight Reports) | Quick RAG + note history, newest first; the latest starts the next highlight report. Simulator: after Highlight Reports |
 | Approvals on the move (v1370, add-on module `mobile_approvals`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Field capture | WhatsApp / SMS switch with notice, reminder days, monthly allowance gauge. Not in the PM menu |
+| Client Portal (v1371, add-on module `portal_evidence`; existing item, now placed) | 2 Project Setup → Project Settings (same placement keys as Regional & Format) | Portal page tabs: Evidence · Sign-off · Reports · Risks & issues · Activity · Audit details. PMO: Client Portals in the Organisation zone, with a Portal settings button. Guests use the public page /portal/<name> (no menu). Simulator: Client Portal in 2 Project Setup (new item), with View as client. Menus show only when the organisation has the module |
 
 ---
 
@@ -220,7 +221,8 @@ PROJECT MANAGER
 │   ├── Governance Setup        tabs: Structure · Project Board · Steering Committee · PMO Oversight ·
 │   │                                 Escalation Path · Framework
 │   └── Project Settings        tabs: Regional & Format · Working Days & Holidays · Timesheet Settings ·
-│                                     Document Signatory · Environments (◆ FIN / ICT) · Custom Fields
+│       │                             Document Signatory · Environments (◆ FIN / ICT) · Custom Fields
+│       └── Client Portal       (v1371 add-on: share evidence, sign-off, reports with a client or donor)
 │
 ├── 3. Scope & Requirements
 │   ├── Scope Statement

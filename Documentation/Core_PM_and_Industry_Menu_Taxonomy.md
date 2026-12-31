@@ -2077,3 +2077,31 @@ Simulator
 Admin
 └── System › Messaging & Approvals (Admin v288) — /system/messaging-approvals (tabs: Defaults · Provider · Usage & top-ups · Audit details)
 ```
+
+# 34. Client and donor portal with evidence (v1371)
+
+Additive entries (PRD `projectprd/v1371_client_donor_portal_evidence_PRD.md`). Add-on module `portal_evidence` (v1363): the existing Client Portal menus now show only when the organisation has the module (`menu_items.module_code`). Evidence, Sign-off, Reports, Risks & issues and Activity are tabs on the portal page, not menu items. The guest page is public and has no menu.
+
+```text
+Platform
+├── Project Setup › Project Settings
+│   └── Client Portal (existing, now module-gated, v1371) → §2 Project Setup, under Project Settings (same keys as Regional & Format) — /pm/settings/client-portal
+│       ├── portal page (tabs: Evidence · Sign-off · Reports · Risks & issues · Activity · Audit details) — /pm/settings/client-portal/:portal
+│       ├── guests (invite, renew, revoke) — …/:portal/guests
+│       └── evidence item — …/:portal/evidence/new, …/:portal/evidence/:ref, …/:portal/evidence/:ref/edit
+└── PMO Administration
+    └── Client Portals (existing, now module-gated, v1371) → § Organisation zone — /pmo/admin/client-portals (same portal, guests and evidence pages)
+        └── Portal settings (v1371, button on the list, not a menu item) — /pmo/admin/client-portals/settings
+
+Public (no sign-in, no menu)
+└── Guest portal (v1371: emailed code, branding, overview, milestones, evidence, invoices, risks & issues, reports, sign-off) — /portal/:slug
+
+Simulator
+└── Client Portal (v1371, new menu item) → §2 Project Setup — /simulator/pm/settings/client-portal
+    ├── portal page (tabs as Platform, no Activity; "View as client") — …/:portal, …/:portal/preview
+    ├── guests (no emails) — …/:portal/guests
+    └── evidence item — …/:portal/evidence/new, …/:portal/evidence/:ref, …/:portal/evidence/:ref/edit
+
+Admin
+└── System › Portal Defaults (Admin v289) — /system/portal-defaults
+```

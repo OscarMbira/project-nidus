@@ -26,7 +26,8 @@ function ClientPortalFormBody() {
   const [loading, setLoading] = useState(isEdit)
   const [saving, setSaving] = useState(false)
   const [projects, setProjects] = useState([])
-  const [form, setForm] = useState({ portal_name: '', practice_project_id: '', is_active: true })
+  const [form, setForm] = useState({ portal_name: '', practice_project_id: '', is_active: true, audience: 'client' })
+  const [portalId, setPortalId] = useState(null)
   const [initialSnapshot, setInitialSnapshot] = useState(null)
 
   useEffect(() => {
@@ -46,7 +47,8 @@ function ClientPortalFormBody() {
       const p = await getPortal(id)
       if (cancelled) return
       if (p) {
-        const next = { portal_name: p.portal_name || '', practice_project_id: p.practice_project_id || '', is_active: p.is_active !== false }
+        const next = { portal_name: p.portal_name || '', practice_project_id: p.practice_project_id || '', is_active: p.is_active !== false, audience: p.audience || 'client' }
+        setPortalId(p.id)
         setForm(next)
         setInitialSnapshot(JSON.stringify(next))
       }
@@ -66,8 +68,8 @@ function ClientPortalFormBody() {
     setSaving(true)
     try {
       const record = isEdit
-        ? await updatePortal(id, { portal_name: form.portal_name.trim(), is_active: form.is_active })
-        : await createPortal({ portal_name: form.portal_name.trim(), practice_project_id: form.practice_project_id, is_active: true })
+        ? await updatePortal(portalId || id, { portal_name: form.portal_name.trim(), is_active: form.is_active, audience: form.audience })
+        : await createPortal({ portal_name: form.portal_name.trim(), practice_project_id: form.practice_project_id, is_active: true, audience: form.audience })
       setSaving(false)
       showSuccess({
         recordId: record?.portal_name || form.portal_name,
@@ -109,6 +111,14 @@ function ClientPortalFormBody() {
             {projects.map((p) => <option key={p.id} value={p.id}>{p.project_name}</option>)}
           </select>
         </div>
+        <div>
+          {/* v1371 (P7): Client or Donor changes only the wording guests see. */}
+          <FieldLabelWithHelp helpKey="sim.client_portals.audience" htmlFor="client-portal-audience" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Audience</FieldLabelWithHelp>
+          <select id="client-portal-audience" value={form.audience} onChange={(e) => handleChange('audience', e.target.value)} className={inputClass}>
+            <option value="client">Client</option>
+            <option value="donor">Donor</option>
+          </select>
+        </div>
         {isEdit && (
           <FieldLabelWithHelp helpKey="sim.client_portals.is_active" className="inline-flex items-center gap-2">
             <input type="checkbox" checked={form.is_active} onChange={(e) => handleChange('is_active', e.target.checked)} />
@@ -135,6 +145,7 @@ const HELP_KEYS = [
   'sim.client_portals.portal_name',
   'sim.client_portals.project_id',
   'sim.client_portals.is_active',
+  'sim.client_portals.audience',
 ]
 
 export default function ClientPortalForm(props) {

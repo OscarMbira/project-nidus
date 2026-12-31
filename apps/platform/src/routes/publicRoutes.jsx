@@ -1,6 +1,6 @@
 /** Public routes — extracted from App.jsx (v729 Option B) */
 import { Route, Navigate, useLocation } from 'react-router-dom'
-import { Suspense } from 'react'
+import { Suspense, lazy } from 'react'
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -830,6 +830,9 @@ function PlatformRootRedirect() {
   return <Navigate to={{ pathname: '/', search, hash }} replace />
 }
 
+// v1371: the client and donor portal guests open (no Nidus account, no menus; P2, P12).
+const GuestPortalPage = lazy(() => import('@nidus/ui/portalEvidence/GuestPortalPage.jsx'))
+
 export function PublicRouteElements() {
   return (
     <>
@@ -967,6 +970,13 @@ export function PublicRouteElements() {
                   <Suspense fallback={<LoadingFallback />}>
                     <ThemeProvider>
                       <SimulatorPricing />
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="/portal/:slug" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <GuestPortalPage />
                     </ThemeProvider>
                   </Suspense>
                 } />

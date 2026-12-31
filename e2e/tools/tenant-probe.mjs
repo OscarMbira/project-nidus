@@ -48,6 +48,13 @@ export const DEFAULT_TABLES = [
   'mobile_approvals_settings', 'mobile_approvals_provider', 'mobile_approvals_contacts', 'mobile_approvals_codes',
   'mobile_approvals_messages', 'mobile_approvals_ledger', 'project_status_updates',
   'sim.practice_project_status_updates', 'sim.mobile_approvals_contacts', 'sim.mobile_approvals_preview',
+  // v1371 client and donor portal: everything goes through portal_* functions (no client access); portal set-up
+  // and sections are read by project members only. portal_text_catalogue is shared wording (not listed).
+  'client_portal_configs', 'client_portal_sections', 'client_portal_guests', 'client_portal_sessions', 'portal_settings',
+  'portal_guest_codes', 'portal_evidence_items', 'portal_evidence_files', 'portal_signoffs', 'portal_shared_items',
+  'portal_reports', 'portal_activity',
+  'sim.client_portal_guests', 'sim.client_portal_sessions', 'sim.portal_evidence_items', 'sim.portal_evidence_files',
+  'sim.portal_signoffs', 'sim.portal_shared_items', 'sim.portal_reports',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

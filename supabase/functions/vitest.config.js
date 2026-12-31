@@ -17,6 +17,7 @@ export default defineConfig({
       '_shared/api/__tests__/**/*.test.js',
       '_shared/email/__tests__/**/*.test.js',
       '_shared/messaging/__tests__/**/*.test.js',
+      '_shared/portal/__tests__/**/*.test.js',
       'background-job-worker/__tests__/**/*.test.js',
     ],
   },

@@ -23,6 +23,7 @@ import * as importsProcess from './imports.process.js'
 import * as mobileApprovalsMessage from './mobile_approvals.message.js'
 import * as mobileApprovalsPush from './mobile_approvals.push.js'
 import * as mobileApprovalsEmail from './mobile_approvals.email.js'
+import * as portalEmail from './portal.email.js'
 
 export const handlers = {
   'ai.embed': aiEmbed,
@@ -46,4 +47,5 @@ export const handlers = {
   'mobile_approvals.message': mobileApprovalsMessage,
   'mobile_approvals.push': mobileApprovalsPush,
   'mobile_approvals.email': mobileApprovalsEmail,
+  'portal.email': portalEmail,
 }
