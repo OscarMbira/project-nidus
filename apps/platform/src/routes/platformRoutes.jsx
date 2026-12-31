@@ -11,6 +11,13 @@ const MyBenefitsPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/MyBenef
 const BenefitAftercarePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitAftercarePage.jsx'))
 const RecordMeasurementPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/RecordMeasurementPage.jsx'))
 const BenefitsAfterClosurePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitsAfterClosurePage.jsx'))
+// v1369 Offline site & field capture
+const OfflineSyncPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineSyncPage.jsx'))
+const OfflineProjectPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineProjectPage.jsx'))
+const OfflineRecordPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineRecordPage.jsx'))
+const OfflineTaskPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineTaskPage.jsx'))
+const ClashPage = lazy(() => import('@nidus/ui/fieldCapture/ClashPage.jsx'))
+const FieldCapturePmoPage = lazy(() => import('@nidus/ui/fieldCapture/FieldCapturePmoPage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements, PmisGapPlatformNestedRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements, RecordLifecyclePlatformNestedRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -5112,6 +5119,49 @@ export function PlatformRouteElements() {
                                   </ProtectedRoute>
                                 </Suspense>
                               } />
+                              {/* v1369 Offline site & field capture (module field_capture): works without a signal */}
+                              <Route path="offline-sync" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <OfflineSyncPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="offline-sync/project/:projectRef" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <OfflineProjectPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="offline-sync/record/new" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <OfflineRecordPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="offline-sync/record/:recordId" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <OfflineRecordPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="offline-sync/task/:taskId" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <OfflineTaskPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
+                              <Route path="offline-sync/clash/:clientId" element={
+                                <Suspense fallback={<LoadingFallback />}>
+                                  <ProtectedRoute>
+                                    <ClashPage />
+                                  </ProtectedRoute>
+                                </Suspense>
+                              } />
                               <Route path="benefits/measurements" element={
                                 <Suspense fallback={<LoadingFallback />}>
                                   <ProtectedRoute>
@@ -5690,6 +5740,7 @@ export function PlatformRouteElements() {
                   <Route path="pmo/oversight/lessons-log" element={<PMOOversightLessonsLog />} />
                   <Route path="pmo/oversight/lesson-reuse" element={<LessonReusePage />} />
                   <Route path="pmo/oversight/benefits-after-closure" element={<BenefitsAfterClosurePage />} />
+                  <Route path="pmo/oversight/field-capture" element={<FieldCapturePmoPage />} />
                   <Route path="pmo/oversight/scope" element={<PMOOversightScope />} />
                   <Route path="pmo/oversight/schedules" element={<PMOOversightSchedules />} />
                   <Route path="pmo/oversight/delays" element={<DelayRegister />} />

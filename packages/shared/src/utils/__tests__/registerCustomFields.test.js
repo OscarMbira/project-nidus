@@ -89,6 +89,11 @@ describe('customFieldErrorMessage', () => {
 })
 
 describe('registerFieldExportValue', () => {
+  it('v1369: a Photos field exports one line per photo with caption and map link', () => {
+    const photos = { field_key: 'photos', field_type: 'photos' }
+    const text = registerFieldExportValue([{ photo_id: 'a', caption: 'North gate', lat: 51.5, lng: -0.12 }, { photo_id: 'b' }], photos)
+    expect(text.split('\n')).toEqual(['Photo 1: North gate (https://www.openstreetmap.org/?mlat=51.5&mlon=-0.12#map=18/51.5/-0.12)', 'Photo 2'])
+  })
   const dropdown = { field_type: 'dropdown', dropdown_options: [{ value: 'high', label: 'High' }, { value: 'low', label: 'Low' }] }
 
   it('uses option labels, Yes/No and one item per line', () => {

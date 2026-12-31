@@ -38,6 +38,11 @@ export const DEFAULT_TABLES = [
   // benefits and their measurements are scoped to the learner's practice projects.
   'benefit_aftercare', 'benefit_aftercare_events', 'benefits_after_closure_settings',
   'sim.practice_benefits', 'sim.practice_benefit_measurements', 'sim.benefit_aftercare', 'sim.benefit_aftercare_events',
+  // v1369 offline field capture: everything goes through field_capture_* functions; progress notes are read by
+  // project members only. The settings tables have no client access at all.
+  'field_capture_settings', 'field_capture_register_settings', 'field_capture_meta', 'field_capture_changes', 'field_capture_offline_projects',
+  'field_capture_device_status', 'task_progress_notes',
+  'sim.field_capture_meta', 'sim.field_capture_changes', 'sim.field_capture_offline_projects', 'sim.task_progress_notes',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

@@ -5,7 +5,8 @@
  * page are always reachable (a read-only trial must still be able to upgrade).
  * Pure; exported for tests.
  */
-const ALWAYS = new Set(['', 'invite', 'upgrade', 'help'])
+// v1369: offline-sync is reachable without a menu row (it must open with no signal, before menus load).
+const ALWAYS = new Set(['', 'invite', 'upgrade', 'help', 'offline-sync'])
 
 export const sectionOf = (path) => String(path || '').split('?')[0].replace(/^\/app\/?/, '').split('/')[0] || ''
 

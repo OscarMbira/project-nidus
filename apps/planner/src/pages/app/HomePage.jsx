@@ -33,12 +33,14 @@ export default function HomePage() {
             </Link>
           </div>
         ) : (
+          <>
           <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">
             {readOnly ? 'Your trial has ended, so the workspace is read-only.' : 'You have not been added to a project yet. Ask your project manager to invite you.'}
           </p>
           <Link to={readOnly ? '/app/help/articles/trial-ended' : '/app/help/articles/permission-denied'} className="inline-block mt-3 text-sm text-blue-600 dark:text-blue-400 hover:underline">
             {readOnly ? 'What a finished trial means' : 'Why you cannot see a project'}
           </Link>
+          </>
         )}
       </div>
     )

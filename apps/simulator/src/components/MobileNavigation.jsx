@@ -6,6 +6,7 @@ import { supabase } from '../services/supabaseClient'
 import { resolveMenuRoutePath, menuPathIsActive } from '@nidus/shared/utils/sidebarRouteUtils'
 import { SidebarNavTier, SidebarNavNestedRow } from '@nidus/ui'
 import { getSidebarNestedItemPadding } from '@nidus/shared/utils/sidebarNavUtils'
+import { confirmSignOut } from '@nidus/shared/fieldCapture/signOutGuard.js'
 
 export default function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false)
@@ -66,6 +67,8 @@ export default function MobileNavigation() {
   }, [isOpen])
 
   const handleLogout = async () => {
+    // v1369: unsynced offline changes are cleared on sign-out — ask first.
+    if (!(await confirmSignOut())) return
     try {
       await supabase.auth.signOut()
       navigate('/platform/login', { replace: true })

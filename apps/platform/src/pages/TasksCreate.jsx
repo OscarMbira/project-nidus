@@ -18,7 +18,7 @@ import SelectField from '@nidus/ui/SelectField'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
 
 function TasksCreateBody() {
-  useOfflineQueue()
+  const { offlineMessage } = useOfflineQueue()
   const navigate = useNavigate()
   const location = useLocation()
   const { showSuccess, modal } = useSuccessModal()
@@ -302,6 +302,7 @@ function TasksCreateBody() {
   return (
     <div className="w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 text-gray-900 dark:text-gray-100">
       <div className="max-w-4xl mx-auto space-y-6">
+        {offlineMessage && <p role="status" className="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/30 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">{offlineMessage}</p>}
         <div>
           <button
             type="button"
@@ -577,7 +578,8 @@ function TasksCreateBody() {
             </button>
             <button
               type="submit"
-              disabled={loading || !hasCurrentProject}
+              title={offlineMessage || undefined}
+              disabled={loading || !hasCurrentProject || Boolean(offlineMessage)}
               className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg disabled:opacity-50"
             >
               {loading ? 'Creating…' : 'Create Task'}

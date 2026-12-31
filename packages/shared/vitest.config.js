@@ -39,6 +39,7 @@ export default defineConfig({
       'src/services/__tests__/earlyWarningService.test.js',
       'src/services/__tests__/lessonsToRisksService.test.js',
       'src/services/__tests__/benefitsAfterClosureService.test.js',
+      'src/fieldCapture/__tests__/**/*.test.{js,jsx}',
       'src/services/__tests__/pmTemplateCopyService.test.js',
       'src/services/__tests__/pmTemplateOverrideService.test.js',
       'src/services/__tests__/pmTemplateContentService.test.js',

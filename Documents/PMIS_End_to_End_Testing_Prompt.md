@@ -2,7 +2,7 @@
 
 ## How to use this file
 
-Open the PMIS repository in Cursor or Claude Code. Attach this file or paste everything below “Start of prompt” into an agent session with repository and terminal access. Supply the local or approved staging environment, test identities, and any release criteria you already have. Start with synthetic data and an isolated test database. For a repository with multiple apps, open the workspace that contains the shared packages and app entry points.
+## Open the PMIS repository in Cursor or Claude Code. Attach this file or paste everything below “Start of prompt” into an agent session with repository and terminal access. Supply the local or approved staging environment, test identities, and any release criteria you already ## have. Start with synthetic data and an isolated test database. For a repository with multiple apps, open the workspace that contains the shared packages and app entry points.
 
 ## Start of prompt
 

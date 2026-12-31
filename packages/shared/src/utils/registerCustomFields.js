@@ -9,6 +9,7 @@ import { formatRegionalCurrency, formatRegionalNumber } from './formatRegionalSe
 import { formatRegionalDateTime } from './registerDateTime.js'
 import { formatCalculatedValue } from './registerCalculations.js'
 import { refValueText } from './registerRecordRef.js'
+import { mapLink } from '../fieldCapture/captureLocation.js'
 
 export const CUSTOM_FIELD_KEY_PREFIX = 'cf__'
 
@@ -307,6 +308,13 @@ export function registerFieldExportValue(value, field, settings) {
   // calculated durations / percentages in their display form.
   if (field?.field_type === 'datetime') return formatRegionalDateTime(value, settings)
   if (field?.field_type === 'record_ref') return refValueText(value)
+  // v1369: Photos fields — one line per photo with its caption and, when recorded, a map link.
+  if (field?.field_type === 'photos') {
+    return (Array.isArray(value) ? value : []).map((p, i) => {
+      const where = mapLink(p?.lat, p?.lng)
+      return `Photo ${i + 1}${p?.caption ? `: ${p.caption}` : ''}${where ? ` (${where})` : ''}`
+    }).join('\n')
+  }
   const calculated = formatCalculatedValue(field, value)
   if (calculated) return calculated
   const amount = formatRegisterAmount(value, field, settings)

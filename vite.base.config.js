@@ -7,36 +7,16 @@ import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-/** Workbox runtime caching: static assets precached; APIs network-only; offline page for failed navigations. */
+/**
+ * Workbox runtime caching: static assets precached; APIs network-only; offline page for failed navigations.
+ * v1369 F10: no background-sync replay of API saves. The old rules for tasks / issues / risks / defects set no
+ * method (Workbox matches GET by default), so they never queued a save, and replaying a stale save blindly could
+ * overwrite someone else's change. Offline saving exists only through the field capture engine
+ * (packages/shared/src/fieldCapture), which keeps changes in IndexedDB and checks for clashes on sync.
+ */
 function pwaRuntimeCaching() {
-  const bg = (name) => ({
-    backgroundSync: {
-      name,
-      options: { maxRetentionTime: 24 * 60 },
-    },
-  })
   const sb = '[a-z0-9]+\\.supabase\\.co'
   return [
-    {
-      urlPattern: new RegExp(`^https://${sb}/rest/v1/tasks`, 'i'),
-      handler: 'NetworkOnly',
-      options: bg('sync-tasks'),
-    },
-    {
-      urlPattern: new RegExp(`^https://${sb}/rest/v1/issues`, 'i'),
-      handler: 'NetworkOnly',
-      options: bg('sync-issues'),
-    },
-    {
-      urlPattern: new RegExp(`^https://${sb}/rest/v1/risks`, 'i'),
-      handler: 'NetworkOnly',
-      options: bg('sync-risks'),
-    },
-    {
-      urlPattern: new RegExp(`^https://${sb}/rest/v1/defects`, 'i'),
-      handler: 'NetworkOnly',
-      options: bg('sync-defects'),
-    },
     {
       urlPattern: new RegExp(`^https://${sb}/`, 'i'),
       handler: 'NetworkOnly',

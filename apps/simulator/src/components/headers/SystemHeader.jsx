@@ -26,6 +26,7 @@ import { getCurrentUserInternalUserId } from '@nidus/shared/utils/accountResolut
 import GlobalSearchModal, { useGlobalSearchShortcut } from '../../modules/pmis-gaps/components/GlobalSearchModal'
 import { PROFILE_UPDATED_EVENT } from '../../services/userProfileService'
 import WorkspaceSwitcher from './WorkspaceSwitcher'
+import { confirmSignOut } from '@nidus/shared/fieldCapture/signOutGuard.js'
 
 function initialsFromFullName(name, email) {
   const trimmed = String(name || '').trim()
@@ -224,6 +225,8 @@ export default function SystemHeader({
   }
 
   const handleLogout = async () => {
+    // v1369: unsynced offline changes are cleared on sign-out — ask first.
+    if (!(await confirmSignOut())) return
     try {
       const simulator = (location.pathname || '').startsWith('/simulator')
       await performLogout({ simulator })

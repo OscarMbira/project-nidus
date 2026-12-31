@@ -13,6 +13,7 @@ import SelectField, { SEARCHABLE_SELECT_MIN_OPTIONS } from './SelectField'
 import DateTimeInput from './DateTimeInput'
 import RegionalDateInput from './RegionalDateInput'
 import RecordRefInput from './RecordRefInput'
+import PhotosFieldInput from './fieldCapture/PhotosFieldInput.jsx'
 import { isCalculatedField } from '@nidus/shared/utils/registerCalculations'
 import { registerFieldExportValue } from '@nidus/shared/utils/registerCustomFields'
 
@@ -22,11 +23,23 @@ const INPUT_CLASS =
 /**
  * @param {object} props.settings resolved Regional & Format settings (rule 68) — currency code and
  *   decimal places for amount fields; optional (regional defaults apply until loaded).
+ * @param {string} [props.photoProjectId] project the record belongs to — needed by a "Photos" field (v1369).
+ * @param {boolean} [props.recordLocation] save the device's location with each photo (v1369, register setting).
+ * @param {(added: object[]) => void} [props.onPhotosAdded] photos newly kept on the device, for the form to queue on save.
  * @param {(registerKey: string) => Promise<object[]>} [props.loadRecordOptions] records a
  *   "Record reference" field can point at (v1337); the app passes its own database-bound loader.
  */
-export default function RegisterFieldInput({ field, value, onChange, settings = null, loadRecordOptions = null }) {
+export default function RegisterFieldInput({
+  field, value, onChange, settings = null, loadRecordOptions = null, photoProjectId = null, recordLocation = false, onPhotosAdded = null,
+}) {
   const type = field.field_type
+
+  // v1369: photos taken on the device or picked from the gallery (offline field capture).
+  if (type === 'photos') {
+    return (
+      <PhotosFieldInput value={value} onChange={onChange} projectId={photoProjectId} recordLocation={recordLocation} label={field.field_label} onPhotosAdded={onPhotosAdded} />
+    )
+  }
 
   // Calculated fields (v1337) are worked out on save — shown, not typed.
   if (isCalculatedField(field)) {

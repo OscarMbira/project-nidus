@@ -24,6 +24,8 @@ import AuditField from '@nidus/ui/AuditField'
 import AuditTimestampPair from '@nidus/ui/AuditTimestampPair'
 import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import { useUnsavedChangesGuard } from '@nidus/shared/context/UnsavedChangesContext'
+import { useOnlineSave } from '@nidus/shared/hooks/useOnlineSave'
+import { useFieldCapture } from '@nidus/shared/fieldCapture/FieldCaptureContext.jsx'
 import BackButton from '../../components/BackButton.jsx'
 import { ConflictBanner, ChooseProject, Loading } from '../../components/ScheduleLayout.jsx'
 import { useScheduleData, useScheduleLinks, useScheduleProjectId } from '../../hooks/useSchedule.js'
@@ -191,6 +193,9 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
   const [baselines, setBaselines] = useState([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  // v1369 F10: this form needs a connection to save (status and % can be updated offline from Offline & sync).
+  const { practiseOffline } = useFieldCapture()
+  const { canSave, offlineMessage } = useOnlineSave({ practiseOffline })
   const [error, setError] = useState(null)
   const [conflict, setConflict] = useState(null)
   const [draft, setDraft] = useState(null)
@@ -346,6 +351,11 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
   return (
     <div className="w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 space-y-4 max-w-5xl">
       <BackButton label="Back to schedule" />
+      {isEdit && offlineMessage && (
+        <p role="status" className="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/30 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">
+          {offlineMessage} You can still update a task's status and % complete from Offline &amp; sync.
+        </p>
+      )}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h1>
@@ -359,7 +369,7 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
             <>
               <button type="button" onClick={requestClose} className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-800">Cancel</button>
               {isNew && <button type="button" onClick={keepForLater} className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-800">Keep for later</button>}
-              <button type="button" onClick={save} disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm disabled:opacity-50">
+              <button type="button" onClick={save} disabled={saving || !canSave} title={offlineMessage || undefined} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm disabled:opacity-50">
                 <Save className="h-4 w-4" /> {saving ? 'Saving…' : 'Save'}
               </button>
             </>

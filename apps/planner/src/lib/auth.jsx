@@ -5,6 +5,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { platformDb } from '@nidus/supabase'
+import { confirmSignOut } from '@nidus/shared/fieldCapture/signOutGuard.js'
 
 const AuthContext = createContext(null)
 
@@ -47,6 +48,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   const signOut = useCallback(async () => {
+    // v1369: unsynced offline changes are cleared on sign-out — ask first.
+    if (!(await confirmSignOut())) return
     await platformDb.auth.signOut()
   }, [])
 

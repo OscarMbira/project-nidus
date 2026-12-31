@@ -25,6 +25,9 @@ import {
 import { useRegisterProjectIndustries } from '@nidus/shared/hooks/useRegisterProjectIndustries'
 import LocalRegisterAuditPanel from './LocalRegisterAuditPanel'
 import RegisterFieldInput from '@nidus/ui/RegisterFieldInput'
+import { useFieldCapture } from '@nidus/shared/fieldCapture/FieldCaptureContext.jsx'
+import { useOnlineSave } from '@nidus/shared/hooks/useOnlineSave'
+import { OfflineBanner, offlineBase } from '@nidus/ui/fieldCapture/common.jsx'
 import RegisterCustomFieldsHeader from '@nidus/ui/RegisterCustomFieldsHeader'
 import AddRegisterCustomFieldPanel from '@nidus/ui/AddRegisterCustomFieldPanel'
 import { useRegisterCustomFields } from '../../lib/useRegisterCustomFields'
@@ -57,6 +60,10 @@ export default function LocalRegisterForm() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { showSuccess, modal } = useSuccessModal()
+  // v1369: Save needs a connection here (offline capture uses the Offline & sync pages); photos upload after save.
+  const fieldCapture = useFieldCapture()
+  const { canSave: onlineCanSave, offlineMessage } = useOnlineSave({ practiseOffline: fieldCapture.practiseOffline })
+  const [newPhotos, setNewPhotos] = useState([])
   const isEdit = !!recordId
 
   // Only meaningful when creating a record for a system-defined register (it carries no scope
@@ -410,6 +417,11 @@ export default function LocalRegisterForm() {
       setSaveError(result.error || result.message || 'The record could not be saved.')
       return
     }
+    // v1369: photos taken in this form are kept on the device; queue their upload now that the record is saved.
+    const savedPhotoIds = new Set(Object.values(savedValues).flatMap((v) => (Array.isArray(v) ? v.map((p) => p?.photo_id).filter(Boolean) : [])))
+    const toUpload = newPhotos.filter((p) => savedPhotoIds.has(p.photo_id))
+    if (toUpload.length) await fieldCapture.queuePhotos(toUpload, refProjectId, title.trim())
+    setNewPhotos([])
 
     showSuccess({
       recordId: isEdit ? recordId : result.data?.display_id || result.data?.id,
@@ -640,6 +652,9 @@ export default function LocalRegisterForm() {
               value={calculatedValues[field.field_key]}
               onChange={(value) => handleFieldChange(field.field_key, value)}
               loadRecordOptions={loadRecordOptions}
+              photoProjectId={refProjectId}
+              recordLocation={Boolean(register?.behaviour?.field_capture?.record_location)}
+              onPhotosAdded={(added) => setNewPhotos((prev) => [...prev, ...added])}
             />
             {field.is_custom && customFieldHint(field) && (
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{customFieldHint(field)}</p>
@@ -652,11 +667,21 @@ export default function LocalRegisterForm() {
       </div>
       )}
 
+      {offlineMessage && (
+        <div className="space-y-1">
+          <OfflineBanner practise={fieldCapture.practiseOffline && fieldCapture.online} />
+          <p role="status" className="text-sm text-gray-600 dark:text-gray-400">
+            {offlineMessage}{' '}
+            {fieldCapture.moduleOn && <a className="text-blue-700 dark:text-blue-300 hover:underline" href={offlineBase(fieldCapture.app)}>Capture offline instead</a>}
+          </p>
+        </div>
+      )}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => handleSave()}
-          disabled={saving || locked || !title.trim() || hasMissingRequired || hasInvalidCustom || (isTemplate && (!templateName.trim() || template?.template_scope === 'system'))}
+          title={offlineMessage || undefined}
+          disabled={saving || !onlineCanSave || locked || !title.trim() || hasMissingRequired || hasInvalidCustom || (isTemplate && (!templateName.trim() || template?.template_scope === 'system'))}
           className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium"
         >
           {saving ? 'Saving…' : 'Save'}

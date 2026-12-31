@@ -79,10 +79,30 @@ export default function ProtectedRoute({
     try {
       const authPromise = (async () => {
         // Step 1: Auth check (must be first)
+        // v1369: with no signal, trust the session kept on this device so offline pages still open (F1).
+        const offlineSession = async () => {
+          let sessionUser = null
+          try {
+            const { data } = await supabase.auth.getSession()
+            sessionUser = data?.session?.user || null
+          } catch {
+            return false
+          }
+          if (!sessionUser) return false
+          setCurrentUser(sessionUser)
+          setAuthenticated(true)
+          setLoading(false)
+          return true
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false && await offlineSession()) return
+
         const { data: { user }, error: authError } = await supabase.auth.getUser()
 
-        // A network failure is not a sign-out: show Retry (or keep the page, when checking in the background).
-        if (isNetworkAuthError(authError)) throw new Error('Auth check timeout')
+        // A network failure is not a sign-out: use the device's session, else show Retry (or keep the page, when checking in the background).
+        if (isNetworkAuthError(authError)) {
+          if (await offlineSession()) return
+          throw new Error('Auth check timeout')
+        }
         if (authError || !user) {
           setAuthenticated(false)
           setLoading(false)

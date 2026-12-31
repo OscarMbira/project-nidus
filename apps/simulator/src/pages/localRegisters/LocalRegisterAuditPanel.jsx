@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react'
 import AuditDetailsPanel from '@nidus/ui/AuditDetailsPanel'
 import AuditCard from '@nidus/ui/AuditCard'
+import FieldCaptureAuditCard from '@nidus/ui/fieldCapture/FieldCaptureAuditCard.jsx'
 import AuditField from '@nidus/ui/AuditField'
 import AuditTimestampPair from '@nidus/ui/AuditTimestampPair'
 import { supabase } from '../../services/supabaseClient'
@@ -56,6 +57,8 @@ export default function LocalRegisterAuditPanel({ register, record }) {
         <AuditField label="Updated by" value={userLabels[record.updated_by] || '—'} />
         <AuditTimestampPair dateLabel="Updated at" value={record.updated_at} />
       </AuditCard>
+      {/* v1369: captured offline — when, where, which device, and values not chosen in a clash. */}
+      <FieldCaptureAuditCard kind="register" recordId={record.id} fields={register?.fields || []} />
     </AuditDetailsPanel>
     {/* Template provenance + content version history (v1336 / v1339). */}
     <div className="mt-4">

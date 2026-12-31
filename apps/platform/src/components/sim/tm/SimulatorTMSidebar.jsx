@@ -5,6 +5,7 @@ import { ChevronRight, ChevronDown, LogOut, X, UserCheck } from 'lucide-react'
 import { SidebarNavTier, SidebarNavNestedRow } from '@nidus/ui'
 import { getSidebarNestedRowPadding } from '@nidus/shared/utils/sidebarNavUtils'
 import simulatorTMMenuConfig from '../../../config/simulatorTMMenuConfig'
+import { confirmSignOut } from '@nidus/shared/fieldCapture/signOutGuard.js'
 
 function TMSidebarMenuItem({ menuItem, level = 0, expandedMenuId = null, onToggleExpand = null }) {
   const location = useLocation()
@@ -75,6 +76,8 @@ export default function SimulatorTMSidebar({ isOpen, onClose }) {
   }
 
   const handleLogout = async () => {
+    // v1369: unsynced offline changes are cleared on sign-out — ask first.
+    if (!(await confirmSignOut())) return
     const redirectPath = await getLogoutRedirectPath()
     await performLogout()
     window.location.href = redirectPath

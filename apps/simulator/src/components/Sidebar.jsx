@@ -95,6 +95,7 @@ import { SidebarNavTier, SidebarNavNestedRow } from '@nidus/ui'
 import MenuPageSearch from '@nidus/ui/MenuPageSearch'
 import { useSidebarScrollMemory, readSidebarExpanded, saveSidebarExpanded } from '@nidus/shared/hooks/useSidebarScrollMemory'
 import MethodologySwitcher from '@nidus/ui/MethodologySwitcher'
+import { confirmSignOut } from '@nidus/shared/fieldCapture/signOutGuard.js'
 
 // Icon mapping for menu items
 const iconMap = {
@@ -594,6 +595,8 @@ export default function Sidebar({ isOpen, onClose, simulatorScope = null }) {
   }, [location.pathname, location.search, prunedMenuItems, loading, preferredActiveKey])
 
   const handleLogout = async () => {
+    // v1369: unsynced offline changes are cleared on sign-out — ask first.
+    if (!(await confirmSignOut())) return
     if (loggingOut) return
     setLoggingOut(true)
     const path = location.pathname || ''

@@ -7,9 +7,10 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 
 const { auth, state } = vi.hoisted(() => {
-  const state = { authCallback: null, getUser: null }
+  const state = { authCallback: null, getUser: null, session: null }
   const auth = {
     getUser: vi.fn(() => state.getUser()),
+    getSession: vi.fn(() => Promise.resolve({ data: { session: state.session } })),
     onAuthStateChange: vi.fn((cb) => { state.authCallback = cb; return { data: { subscription: { unsubscribe() {} } } } }),
   }
   return { auth, state }
@@ -56,6 +57,16 @@ describe('ProtectedRoute (v1360)', () => {
     renderAt()
     expect(await screen.findByText(/Connection timed out/)).toBeTruthy()
     expect(screen.queryByText('Sign-in page')).toBeNull()
+  })
+
+  it('v1369: with no signal, opens the page on the session kept on this device', async () => {
+    const err = Object.assign(new Error('Failed to fetch'), { name: 'AuthRetryableFetchError', status: 0 })
+    state.getUser = () => Promise.resolve({ data: { user: null }, error: err })
+    state.session = { user: { id: 'auth-offline-1' } }
+    renderAt()
+    expect(await screen.findByText('Protected page')).toBeTruthy()
+    expect(screen.queryByText(/Connection timed out/)).toBeNull()
+    state.session = null
   })
 
   it('sends a signed-out user to the sign-in page', async () => {

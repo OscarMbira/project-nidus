@@ -11,6 +11,13 @@ const SimMyBenefitsPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/MyBe
 const SimBenefitAftercarePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitAftercarePage.jsx'))
 const SimRecordMeasurementPage = lazy(() => import('@nidus/ui/benefitsAfterClosure/RecordMeasurementPage.jsx'))
 const SimBenefitsAfterClosurePage = lazy(() => import('@nidus/ui/benefitsAfterClosure/BenefitsAfterClosurePage.jsx'))
+// v1369 Offline site & field capture
+const SimOfflineSyncPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineSyncPage.jsx'))
+const SimOfflineProjectPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineProjectPage.jsx'))
+const SimOfflineRecordPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineRecordPage.jsx'))
+const SimOfflineTaskPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineTaskPage.jsx'))
+const SimClashPage = lazy(() => import('@nidus/ui/fieldCapture/ClashPage.jsx'))
+const SimFieldCapturePmoPage = lazy(() => import('@nidus/ui/fieldCapture/FieldCapturePmoPage.jsx'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
 import { RecordLifecycleRouteElements } from '../modules/record-lifecycle/routes/RecordLifecycleRoutes.jsx'
@@ -6840,6 +6847,98 @@ export function SimulatorRouteElements() {
                         <ProtectedRoute requiredPlatform="simulator">
                           <Layout scope="pmo">
                             <SimBenefitsAfterClosurePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                {/* v1369 Offline site & field capture — practise offline capture */}
+                <Route path="simulator/offline-sync" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimOfflineSyncPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/offline-sync/project/:projectRef" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimOfflineProjectPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/offline-sync/record/new" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimOfflineRecordPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/offline-sync/record/:recordId" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimOfflineRecordPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/offline-sync/task/:taskId" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimOfflineTaskPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/offline-sync/clash/:clientId" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout>
+                            <SimClashPage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="simulator/pmo/oversight/field-capture" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute requiredPlatform="simulator">
+                          <Layout scope="pmo">
+                            <SimFieldCapturePmoPage />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>

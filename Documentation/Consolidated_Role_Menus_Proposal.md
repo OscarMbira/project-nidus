@@ -107,6 +107,8 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Lesson Reuse (v1367, add-on module `lessons_to_risks`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Lessons Library (also `portfolio`) | Tabs: Lesson reuse · Settings. Not in the PM menu: the PM gets a "From lessons" view inside the Risk Register. Simulator: PMO › Lesson Reuse beside Lessons Log. Menus show only when the organisation has the module |
 | My benefits (v1368, add-on module `benefits_after_closure`) | 8 Readiness, Benefits & Close, beside Benefits Register (also `team`, `team_member`) | The benefits the person owns after closure: due, overdue, awaiting confirmation; record a measurement. Simulator: Benefits › My benefits. Menus show only when the organisation has the module |
 | Benefits After Closure (v1368, add-on module `benefits_after_closure`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Lesson Reuse (also `portfolio`) | Tabs: Benefits · Incomplete closures · Settings. Not in the PM menu: the PM hands benefits over in the closure form. Simulator: PMO › Benefits After Closure |
+| Offline & sync (v1369, add-on module `field_capture`) | 1 Home, after Ask Nidus (also `team`, `team_member`, `programme`, `portfolio`, `pmo_oversight`) | Projects kept on this device, changes waiting to sync, Sync now, clashes. Opens offline record, task and clash pages. Simulator: Home › Offline & sync with Practise offline. Planner: Settings › Offline & sync. Menus show only when the organisation has the module |
+| Field capture (v1369, add-on module `field_capture`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Benefits After Closure (also `portfolio`) | Tabs: Settings · Registers · Offline devices. Not in the PM menu. Simulator: PMO › Field capture (Offline devices only) |
 
 ---
 
@@ -195,7 +197,8 @@ PROJECT MANAGER
 │   ├── My Work                 tabs: Tasks · Actions · Reviews assigned to me
 │   ├── My Approvals            tabs: Pending · History
 │   ├── Messages                tabs: Comms Hub · Channels · Direct · Meeting Summaries · Pending AI Reviews
-│   └── Ask Nidus
+│   ├── Ask Nidus
+│   └── Offline & sync          (v1369 add-on: work without a signal, sync later; also team, programme, portfolio, PMO menus)
 │
 ├── 2. Project Setup
 │   ├── Project Details
@@ -869,7 +872,8 @@ PMO ADMIN / ACCOUNT OWNER
 │   │   ├── Compliance           (policies + evidence across projects)
 │   │   ├── Lessons Library
 │   │   ├── Lesson Reuse         (v1367 add-on: how lessons were reused, promote, settings)
-│   │   └── Benefits After Closure (v1368 add-on: benefits still measured after closure, confirm ends, settings)
+│   │   ├── Benefits After Closure (v1368 add-on: benefits still measured after closure, confirm ends, settings)
+│   │   └── Field capture        (v1369 add-on: offline limits, offline registers, devices waiting to sync)
 │   ├── 8. Readiness, Benefits & Close
 │   │   └── Benefits Oversight
 │   ├── 9. Money & Resources

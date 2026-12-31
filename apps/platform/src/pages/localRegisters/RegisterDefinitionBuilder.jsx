@@ -11,6 +11,7 @@ import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import { getCurrentUserAccountId } from '@nidus/shared/utils/accountResolution'
 import { createRegisterDefinition } from '../../services/localRegisterService'
 import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
+import { useFieldCapture } from '@nidus/shared/fieldCapture/FieldCaptureContext.jsx'
 
 const FIELD_TYPES = [
   { value: 'text', label: 'Text' },
@@ -24,6 +25,8 @@ const FIELD_TYPES = [
   { value: 'boolean', label: 'Yes/No' },
   { value: 'user_picker', label: 'Person' },
 ]
+// v1369: offered only while offline field capture is switched on for the organisation.
+const PHOTOS_TYPE = { value: 'photos', label: 'Photos' }
 
 export function slugify(text) {
   return String(text || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
@@ -33,6 +36,7 @@ export default function RegisterDefinitionBuilder() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { showSuccess, modal } = useSuccessModal()
+  const fieldCapture = useFieldCapture()
 
   const scopeLevel = searchParams.get('scopeLevel') || 'project'
   const scopeEntityId = searchParams.get('scopeEntityId') || null
@@ -202,7 +206,7 @@ export default function RegisterDefinitionBuilder() {
               onChange={(e) => updateField(index, { fieldType: e.target.value })}
               className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm"
             >
-              {FIELD_TYPES.map((t) => (
+              {(fieldCapture.moduleOn ? [...FIELD_TYPES, PHOTOS_TYPE] : FIELD_TYPES).map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
             </select>

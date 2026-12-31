@@ -10,6 +10,8 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'rea
 import { Toaster } from 'react-hot-toast'
 import { platformDb } from '@nidus/supabase'
 import { AppConfigProvider } from '@nidus/shared/context/AppConfigContext'
+import { FieldCaptureProvider } from '@nidus/shared/fieldCapture/FieldCaptureContext.jsx'
+import FieldCaptureStatusBadge from '@nidus/ui/fieldCapture/FieldCaptureStatusBadge.jsx'
 import { FieldHelpScope } from '@nidus/shared/context/FieldHelpContext'
 import { ThemeProvider, useTheme } from '@nidus/shared/context/ThemeContext'
 import { UnsavedChangesProvider } from '@nidus/shared/context/UnsavedChangesContext'
@@ -18,7 +20,7 @@ import PlannerShell from '@nidus/ui/PlannerShell'
 import OrganisationLockGate from '@nidus/ui/organisationData/OrganisationLockGate.jsx' // v1358
 import { AuthProvider, useAuth } from './lib/auth.jsx'
 import { WorkspaceProvider, useWorkspace } from './lib/workspace.jsx'
-import { isRouteAllowed, flattenMenu } from './lib/routeGuard.js'
+import { isRouteAllowed, flattenMenu, sectionOf } from './lib/routeGuard.js'
 import PlannerProjectBar from './components/PlannerProjectBar.jsx'
 import { inviteTokenFromPath, readPendingInvite, rememberPendingInvite } from './lib/pendingInvite.js'
 import { readPendingPlan } from './lib/pendingPlan.js'
@@ -33,6 +35,12 @@ const HomePage = lazy(() => import('./pages/app/HomePage.jsx'))
 const ProjectsListPage = lazy(() => import('./pages/app/ProjectsPages.jsx').then((m) => ({ default: m.ProjectsListPage })))
 const ProjectCreatePage = lazy(() => import('./pages/app/ProjectsPages.jsx').then((m) => ({ default: m.ProjectCreatePage })))
 const SettingsPage = lazy(() => import('./pages/app/SettingsPage.jsx'))
+// v1369 Offline site & field capture
+const OfflineSyncPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineSyncPage.jsx'))
+const OfflineProjectPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineProjectPage.jsx'))
+const OfflineRecordPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineRecordPage.jsx'))
+const OfflineTaskPage = lazy(() => import('@nidus/ui/fieldCapture/OfflineTaskPage.jsx'))
+const ClashPage = lazy(() => import('@nidus/ui/fieldCapture/ClashPage.jsx'))
 const IntegrationsLayout = lazy(() => import('./pages/app/IntegrationsPages.jsx'))
 const IntegrationsOverview = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.IntegrationsOverview })))
 const ApiKeysPanel = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.ApiKeysPanel })))
@@ -80,6 +88,15 @@ function AppLayout() {
   const { pathname } = useLocation()
   const rows = useMemo(() => flattenMenu(ws.menu), [ws.menu])
 
+  // v1369: the offline pages work from this device's copy, so they open even when the workspace cannot load (no signal).
+  const offlinePage = sectionOf(pathname) === 'offline-sync'
+  if (offlinePage && (ws.loading || ws.error)) {
+    return (
+      <Suspense fallback={<Spinner />}>
+        <Outlet />
+      </Suspense>
+    )
+  }
   if (ws.loading) return <Spinner text="Opening your workspace…" />
   if (ws.error) {
     return (
@@ -155,6 +172,13 @@ export function PlannerRoutes() {
           </Route>
           <Route path="ask" element={<AskNidusWorkspace settingsPath="/app/settings/ai" />} />
           <Route path="billing" element={<BillingPage />} />
+          {/* v1369 Offline site & field capture (module field_capture) */}
+          <Route path="offline-sync" element={<OfflineSyncPage />} />
+          <Route path="offline-sync/project/:projectRef" element={<OfflineProjectPage />} />
+          <Route path="offline-sync/record/new" element={<OfflineRecordPage />} />
+          <Route path="offline-sync/record/:recordId" element={<OfflineRecordPage />} />
+          <Route path="offline-sync/task/:taskId" element={<OfflineTaskPage />} />
+          <Route path="offline-sync/clash/:clientId" element={<ClashPage />} />
           <Route path="upgrade" element={<UpgradePage />} />
           <Route path="invite/:token" element={<InviteAcceptPage />} />
           <Route path="help" element={<HelpCentrePage />} />
@@ -179,8 +203,11 @@ export default function App() {
             <FieldHelpScope helpKeys={[]}>
             <PlanningProvider mode="planner" basePath="/app/planning" ProjectBar={PlannerProjectBar}>
               <AuthProvider>
+                <FieldCaptureProvider>
+                <FieldCaptureStatusBadge />
                 <PlannerRoutes />
                 <Toaster position="top-right" />
+                </FieldCaptureProvider>
               </AuthProvider>
             </PlanningProvider>
             </FieldHelpScope>

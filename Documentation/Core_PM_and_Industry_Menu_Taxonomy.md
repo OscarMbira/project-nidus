@@ -2025,3 +2025,30 @@ Simulator
 Admin
 └── System › Benefits After Closure Defaults (Admin v285) — /system/benefits-after-closure
 ```
+
+# 32. Offline site and field capture (v1369)
+
+Additive entries (PRD `projectprd/v1369_offline_field_capture_PRD.md`). Add-on module `field_capture` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). The "Waiting to sync" badge, the sign-out warning, the Photos field type and the capture details card on the Audit tab are not menu items.
+
+```text
+Platform
+├── Home
+│   └── Offline & sync (v1369) → §1 Home, after Ask Nidus (also team, team_member, programme, portfolio, pmo_oversight) — /platform/offline-sync
+│       ├── one offline project (register records, my open tasks) — /platform/offline-sync/project/:projectRef
+│       ├── new or changed record — /platform/offline-sync/record/new?project=&register=, /platform/offline-sync/record/:recordId
+│       ├── task progress update — /platform/offline-sync/task/:taskId
+│       └── Resolve a clash — /platform/offline-sync/clash/:clientId
+└── PMO
+    └── Field capture (v1369) → § Oversight zone, 6 Risks, Changes & Governance, beside Benefits After Closure (also portfolio) — /pmo/oversight/field-capture (tabs: Settings · Registers · Offline devices)
+
+Simulator
+├── Home › Offline & sync (v1369, with Practise offline and Try a clash) — /simulator/offline-sync (+ project, record, task, clash pages as Platform)
+└── PMO › Field capture (v1369), beside Benefits After Closure — /simulator/pmo/oversight/field-capture (tab: Offline devices)
+
+Project Planner
+└── Settings › Offline & sync (v1369) — /app/offline-sync (+ project, record, task, clash pages)
+
+Admin
+└── System › Field Capture Defaults (Admin v287) — /system/field-capture
+```
+

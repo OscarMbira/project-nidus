@@ -10,6 +10,8 @@ import { platformDb } from '@nidus/supabase'
 import ErrorBoundary from './components/ErrorBoundary'
 
 import OfflineIndicator from './components/pwa/OfflineIndicator'
+import { FieldCaptureProvider } from '@nidus/shared/fieldCapture/FieldCaptureContext.jsx'
+import FieldCaptureStatusBadge from '@nidus/ui/fieldCapture/FieldCaptureStatusBadge.jsx'
 import PWAUpdatePrompt from './components/pwa/PWAUpdatePrompt'
 import { PublicRouteElements } from './routes/publicRoutes'
 import { AuthRouteElements } from './routes/authRoutes'
@@ -41,7 +43,9 @@ export default function App() {
         <PlanningProvider mode="platform" basePath="/pm/planning" ProjectBar={PlanningProjectBar} headerProjectPicker>
         <LanguageProvider>
           <UnsavedChangesProvider>
+          <FieldCaptureProvider>
             <OfflineIndicator />
+            <FieldCaptureStatusBadge />
             <PWAUpdatePrompt />
             <Routes>
               {PublicRouteElements()}
@@ -52,6 +56,7 @@ export default function App() {
             <Suspense fallback={null}>
               <PWAInstallPrompt />
             </Suspense>
+          </FieldCaptureProvider>
           </UnsavedChangesProvider>
         </LanguageProvider>
         </PlanningProvider>

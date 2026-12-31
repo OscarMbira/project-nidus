@@ -18,7 +18,8 @@
     "./components/subscription/*": "./src/components/subscription/*.jsx",
     "./components/*": "./src/components/*",
     "./federation/*": "./src/federation/*",
-    "./site/*": "./src/site/*"
+    "./site/*": "./src/site/*",
+    "./fieldCapture/*": "./src/fieldCapture/*"
   },
   "scripts": {
     "build": "node -e \"console.log('@nidus/shared: no build step')\"",
