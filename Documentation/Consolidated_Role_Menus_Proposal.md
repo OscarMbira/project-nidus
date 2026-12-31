@@ -115,6 +115,9 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Status updates (v1370, add-on module `mobile_approvals`) | Footer Reports, after Highlight Reports (same placement keys as Highlight Reports) | Quick RAG + note history, newest first; the latest starts the next highlight report. Simulator: after Highlight Reports |
 | Approvals on the move (v1370, add-on module `mobile_approvals`) | PMO Oversight zone, 6 Risks, Changes & Governance, beside Field capture | WhatsApp / SMS switch with notice, reminder days, monthly allowance gauge. Not in the PM menu |
 | Client Portal (v1371, add-on module `portal_evidence`; existing item, now placed) | 2 Project Setup → Project Settings (same placement keys as Regional & Format) | Portal page tabs: Evidence · Sign-off · Reports · Risks & issues · Activity · Audit details. PMO: Client Portals in the Organisation zone, with a Portal settings button. Guests use the public page /portal/<name> (no menu). Simulator: Client Portal in 2 Project Setup (new item), with View as client. Menus show only when the organisation has the module |
+| Donor Reports (v1372, add-on module `donor_reporting`) | Footer Reports, after Status updates (same placement keys as Status updates) | Tabs: Reports · Grant set-up · Calendar; a report page per period with two sign-offs (results, figures), correction versions, publish to the client / donor portal and a donor workbook. Simulator: after Status updates, with a practice donor |
+| Donor Report Templates (v1372, add-on module `donor_reporting`) | PMO Organisation zone, beside Client Portals | Copy the system Standard donor report; sections, frequency, days to submit. Simulator: link on Donor Reports |
+| Donor Reporting Overview (v1372, add-on module `donor_reporting`) | 9 Money & Resources (PMO oversight, programme, portfolio) | Due soon · Overdue · Waiting for sign-off · Approved this quarter; organisation settings for PMO admins. Not in the PM menu |
 
 ---
 
@@ -888,7 +891,8 @@ PMO ADMIN / ACCOUNT OWNER
 │   │   └── Benefits Oversight
 │   ├── 9. Money & Resources
 │   │   ├── Financial Oversight
-│   │   └── Resource Capacity    (organisation-wide)
+│   │   ├── Resource Capacity    (organisation-wide)
+│   │   └── Donor Reporting Overview (v1372 add-on: grants and donor reports due, overdue, waiting, approved)
 │   └── Footer: Reports · Documents
 │
 └── ORGANISATION ZONE  (landing page: PMO Configuration)

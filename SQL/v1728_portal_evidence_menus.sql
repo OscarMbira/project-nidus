@@ -48,7 +48,7 @@ SELECT gen_random_uuid(), r.id, mi.id, TRUE, TRUE, TRUE, NOW(), NOW()
   FROM public.roles r
   JOIN public.menu_items mi ON mi.menu_code = 'sim_client_portal' AND COALESCE(mi.is_deleted, FALSE) = FALSE
  WHERE r.account_id IS NULL AND COALESCE(r.is_deleted, FALSE) = FALSE
-   AND r.role_name IN ('sim_project_manager', 'sim_pmo_admin', 'simulator_user')
+   AND r.role_name IN ('sim_project_manager', 'sim_pmo_admin', 'simulator_user', 'simulator_admin', 'sim_team_member')
 ON CONFLICT (role_id, menu_item_id) DO UPDATE SET can_view = TRUE, can_use = TRUE, is_active = TRUE, updated_at = NOW();
 
 -- ── 4. Placements (rule 75) ───────────────────────────────────────────────────

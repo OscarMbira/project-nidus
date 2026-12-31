@@ -148,6 +148,12 @@ const ClientPortalDetailPage = lazy(() => import('../pages/ClientPortalDetailPag
 const ClientPortalGuestsPage = lazy(() => import('../pages/ClientPortalGuestsPage'))
 const PortalEvidenceItemPage = lazy(() => import('@nidus/ui/portalEvidence/EvidenceItemPage.jsx'))
 const PortalPreviewPage = lazy(() => import('@nidus/ui/portalEvidence/GuestPortalPage.jsx'))
+// v1372 Donor and grant reporting pack (practice; unscoped /simulator/practice-… paths)
+const DonorReportsPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportsPage.jsx'))
+const DonorGrantSetupPage = lazy(() => import('@nidus/ui/donorReporting/GrantSetupPage.jsx'))
+const DonorReportPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportPage.jsx'))
+const DonorTemplatesPage = lazy(() => import('@nidus/ui/donorReporting/TemplatesPage.jsx'))
+const DonorTemplatePage = lazy(() => import('@nidus/ui/donorReporting/TemplatePage.jsx'))
 
 // v963 Phase 14 (GAP-20): real CRUD replacing the read-only Training Tracker stub. Always sim
 // schema via apps/simulator/src/modules/pmis-gaps/services/trainingService.js.
@@ -442,7 +448,28 @@ export function PmisGapRouteElements() {
       <Route path="simulator/pm/resources/workload" element={wrapSimPm(<WorkloadHeatmapPage sim />)} />
       <Route path="simulator/pm/settings/custom-fields" element={wrapSimPm(<Navigate to="/simulator/local-data-extensions/field-definitions" replace />)} />
       <Route path="simulator/pm/settings/intake-forms" element={wrapSimPm(<IntakeFormListPage />)} />
-      <Route path="simulator/pm/settings/client-portal" element={wrapSimPm(<ClientPortalListPage />)} />
+      <Route path="simulator/pm/settings/client-portal" element={<Navigate to="/simulator/practice-client-portal" replace />} />
+      {/* v1371 gate fix: the practice Client Portal sits outside the /simulator/pm scope gate (like practice status
+          updates), so every learner can open it, and its create / detail / evidence pages have routes. */}
+      <Route path="simulator/practice-client-portal" element={wrapSimulator(<ClientPortalListPage />)} />
+      <Route path="simulator/practice-client-portal/create" element={wrapSimulator(<ClientPortalForm />)} />
+      <Route path="simulator/practice-client-portal/:id" element={wrapSimulator(<ClientPortalDetailPage />)} />
+      <Route path="simulator/practice-client-portal/:id/edit" element={wrapSimulator(<ClientPortalForm />)} />
+      <Route path="simulator/practice-client-portal/:id/guests" element={wrapSimulator(<ClientPortalGuestsPage />)} />
+      <Route path="simulator/practice-client-portal/:id/evidence/new" element={wrapSimulator(<PortalEvidenceItemPage mode="create" />)} />
+      <Route path="simulator/practice-client-portal/:id/evidence/:ref" element={wrapSimulator(<PortalEvidenceItemPage mode="view" />)} />
+      <Route path="simulator/practice-client-portal/:id/evidence/:ref/edit" element={wrapSimulator(<PortalEvidenceItemPage mode="edit" />)} />
+      <Route path="simulator/practice-client-portal/:id/preview" element={wrapSimulator(<PortalPreviewPage preview />)} />
+      <Route path="simulator/practice-donor-reports" element={wrapSimulator(<DonorReportsPage />)} />
+      <Route path="simulator/practice-donor-reports/grants/new" element={wrapSimulator(<DonorGrantSetupPage mode="create" />)} />
+      <Route path="simulator/practice-donor-reports/grants/:grantKey" element={wrapSimulator(<DonorGrantSetupPage mode="view" />)} />
+      <Route path="simulator/practice-donor-reports/grants/:grantKey/edit" element={wrapSimulator(<DonorGrantSetupPage mode="edit" />)} />
+      <Route path="simulator/practice-donor-reports/:ref" element={wrapSimulator(<DonorReportPage mode="view" />)} />
+      <Route path="simulator/practice-donor-reports/:ref/edit" element={wrapSimulator(<DonorReportPage mode="edit" />)} />
+      <Route path="simulator/practice-donor-report-templates" element={wrapSimulator(<DonorTemplatesPage />)} />
+      <Route path="simulator/practice-donor-report-templates/create" element={wrapSimulator(<DonorTemplatePage mode="create" />)} />
+      <Route path="simulator/practice-donor-report-templates/:id" element={wrapSimulator(<DonorTemplatePage mode="view" />)} />
+      <Route path="simulator/practice-donor-report-templates/:id/edit" element={wrapSimulator(<DonorTemplatePage mode="edit" />)} />
       <Route path="simulator/pm/settings/recurring-tasks" element={wrapSimPm(<RecurringTaskListPage />)} />
       <Route path="simulator/pm/resources/raci" element={wrapSimPm(<RaciListPage />)} />
       <Route path="simulator/pm/resources/skills" element={wrapSimPm(<SkillCatalogListPage basePath="/simulator/pm/resources/skills" />)} />

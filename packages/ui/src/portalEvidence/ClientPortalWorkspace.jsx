@@ -4,7 +4,7 @@
  * Route :id is the portal's name in the address (portal_slug, rule 16.3) or its id.
  * Without the portal_evidence module only Details and Audit details show (the v963 set-up keeps working).
  * Platform: pm/settings/client-portal/:id · pmo/admin/client-portals/:id
- * Simulator: simulator/pm/settings/client-portal/:id (+ the pm/ and pmo/ mirrors)
+ * Simulator: simulator/practice-client-portal/:id (v1734; + the pm/ and pmo/ mirrors)
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'

@@ -25,7 +25,8 @@ export function pickProject(projects, key, fallbackId = null) {
   return list.length === 1 ? list[0] : null
 }
 
-export function useMyProjects(enabled, preferredId = null) {
+/** `loader(db)` lists the projects (default: mobile_approvals_my_projects); other modules pass their own (v1372). */
+export function useMyProjects(enabled, preferredId = null, loader = api.getMyProjects) {
   const { db } = useAppConfig()
   const [params, setParams] = useSearchParams()
   const { currentProjectId } = useCurrentProject()
@@ -35,9 +36,9 @@ export function useMyProjects(enabled, preferredId = null) {
   useEffect(() => {
     if (!enabled || !db) return undefined
     let cancelled = false
-    api.getMyProjects(db).then((rows) => { if (!cancelled) setProjects(rows) }).catch((e) => { if (!cancelled) setError(e.message) })
+    loader(db).then((rows) => { if (!cancelled) setProjects(rows) }).catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
-  }, [enabled, db])
+  }, [enabled, db, loader])
 
   const key = params.get('projectId')
   const chosen = useMemo(() => pickProject(projects, key || preferredId, currentProjectId), [projects, key, preferredId, currentProjectId])

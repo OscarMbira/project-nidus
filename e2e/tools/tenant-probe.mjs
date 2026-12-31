@@ -55,6 +55,9 @@ export const DEFAULT_TABLES = [
   'portal_reports', 'portal_activity',
   'sim.client_portal_guests', 'sim.client_portal_sessions', 'sim.portal_evidence_items', 'sim.portal_evidence_files',
   'sim.portal_signoffs', 'sim.portal_shared_items', 'sim.portal_reports',
+  // v1372 donor reporting: no client grants at all (donor_* functions only); system template rows are not readable either.
+  'donor_reporting_settings', 'donor_report_templates', 'donor_report_template_sections', 'donor_grant_setups', 'donor_grant_indicators', 'donor_report_periods', 'donor_reports', 'donor_report_indicator_values', 'donor_report_spend_lines', 'donor_report_annexes', 'donor_report_approvals',
+  'sim.donor_report_templates', 'sim.donor_report_template_sections', 'sim.donor_grant_setups', 'sim.donor_grant_indicators', 'sim.donor_report_periods', 'sim.donor_reports', 'sim.donor_report_indicator_values', 'sim.donor_report_spend_lines', 'sim.donor_report_annexes', 'sim.donor_report_approvals',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

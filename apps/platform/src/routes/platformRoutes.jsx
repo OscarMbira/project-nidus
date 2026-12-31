@@ -25,6 +25,13 @@ const QuickUpdatePage = lazy(() => import('@nidus/ui/mobileApprovals/QuickUpdate
 const ApprovalAlertsPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalAlertsPage.jsx'))
 const StatusUpdatesPage = lazy(() => import('@nidus/ui/mobileApprovals/StatusUpdatesPage.jsx'))
 const ApprovalsOnTheMovePmoPage = lazy(() => import('@nidus/ui/mobileApprovals/ApprovalsOnTheMovePmoPage.jsx'))
+// v1372 Donor and grant reporting pack
+const DonorReportsPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportsPage.jsx'))
+const DonorGrantSetupPage = lazy(() => import('@nidus/ui/donorReporting/GrantSetupPage.jsx'))
+const DonorReportPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportPage.jsx'))
+const DonorTemplatesPage = lazy(() => import('@nidus/ui/donorReporting/TemplatesPage.jsx'))
+const DonorTemplatePage = lazy(() => import('@nidus/ui/donorReporting/TemplatePage.jsx'))
+const DonorReportingOverviewPage = lazy(() => import('@nidus/ui/donorReporting/OverviewPage.jsx'))
 const PushNotificationToggle = lazy(() => import('../components/pwa/PushNotificationToggle'))
 import AppToPlatformRedirect from '../components/AppToPlatformRedirect'
 import { PmisGapRouteElements, PmisGapPlatformNestedRouteElements } from '../modules/pmis-gaps/routes/PmisGapRoutes.jsx'
@@ -1024,6 +1031,34 @@ export function PlatformRouteElements() {
                         <ProtectedRoute>
                           <Layout>
                             <IntegrationsHomePage />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                {/* v1372 (v1740): one donor report at /donor-reports/<ref>, outside /pm/* so a PMO admin finance
+                    approver can open it; the report's own permissions decide what each person can do. */}
+                <Route path="donor-reports/:ref" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute>
+                          <Layout>
+                            <DonorReportPage mode="view" />
+                          </Layout>
+                        </ProtectedRoute>
+                      </ToastProvider>
+                    </ThemeProvider>
+                  </Suspense>
+                } />
+                <Route path="donor-reports/:ref/edit" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <ThemeProvider>
+                      <ToastProvider>
+                        <ProtectedRoute>
+                          <Layout>
+                            <DonorReportPage mode="edit" />
                           </Layout>
                         </ProtectedRoute>
                       </ToastProvider>
@@ -5779,6 +5814,11 @@ export function PlatformRouteElements() {
                   <Route path="pmo/oversight/benefits-after-closure" element={<BenefitsAfterClosurePage />} />
                   <Route path="pmo/oversight/field-capture" element={<FieldCapturePmoPage />} />
                   <Route path="pmo/oversight/approvals-on-the-move" element={<ApprovalsOnTheMovePmoPage />} />
+                  <Route path="pmo/oversight/donor-reporting" element={<DonorReportingOverviewPage />} />
+                  <Route path="pmo/admin/donor-report-templates" element={<DonorTemplatesPage />} />
+                  <Route path="pmo/admin/donor-report-templates/create" element={<DonorTemplatePage mode="create" />} />
+                  <Route path="pmo/admin/donor-report-templates/:id" element={<DonorTemplatePage mode="view" />} />
+                  <Route path="pmo/admin/donor-report-templates/:id/edit" element={<DonorTemplatePage mode="edit" />} />
                   <Route path="pmo/oversight/scope" element={<PMOOversightScope />} />
                   <Route path="pmo/oversight/schedules" element={<PMOOversightSchedules />} />
                   <Route path="pmo/oversight/delays" element={<DelayRegister />} />
@@ -5890,6 +5930,12 @@ export function PlatformRouteElements() {
                   <Route path="pm/reporting/checkpoint-reports" element={<PMReportingCheckpoint />} />
                   <Route path="pm/reporting/highlight-reports" element={<PMReportingHighlight />} />
                   <Route path="pm/reporting/status-updates" element={<StatusUpdatesPage />} />
+                  <Route path="pm/reporting/donor-reports" element={<DonorReportsPage />} />
+                  <Route path="pm/reporting/donor-reports/grants/new" element={<DonorGrantSetupPage mode="create" />} />
+                  <Route path="pm/reporting/donor-reports/grants/:grantKey" element={<DonorGrantSetupPage mode="view" />} />
+                  <Route path="pm/reporting/donor-reports/grants/:grantKey/edit" element={<DonorGrantSetupPage mode="edit" />} />
+                  <Route path="pm/reporting/donor-reports/:ref" element={<DonorReportPage mode="view" />} />
+                  <Route path="pm/reporting/donor-reports/:ref/edit" element={<DonorReportPage mode="edit" />} />
                   <Route path="pm/reporting/issue-reports" element={<PMReportingIssueReports />} />
                   <Route path="pm/reporting/exception-reports" element={<PMReportingException />} />
                   <Route path="pm/reporting/end-stage-reports" element={<PMReportingEndStage />} />

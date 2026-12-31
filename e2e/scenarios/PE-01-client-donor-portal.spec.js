@@ -33,7 +33,8 @@ const REASON = 'v1371 gate PE-01'
 const TOKEN = createHash('sha256').update(`pe01-${RUN}-${randomUUID()}`).digest('hex')
 const CODE = '123456'
 const NO_PAGE = { a11y: false, screenshot: false }
-const NAV_ABORT = [/^Error$/]
+// A fetch cut off when the page changes (Firefox logs the workspace lookup during sign-in; also allowed in FC-01).
+const NAV_ABORT = [/^Error$/, /\[accountResolution\] getAccessibleWorkspaces/]
 const sha = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
 
 async function servedOrNoted(url, app) {
@@ -99,7 +100,7 @@ test.describe('PE-01 Client and donor portal', () => {
         await page.locator('#pe-ev-title').fill(EVIDENCE)
         await page.locator('#pe-ev-upload').setInputFiles({ name: 'site-photo.png', mimeType: 'image/png', buffer: Buffer.from('89504e470d0a1a0a', 'hex') })
         await mustClick(page.getByRole('button', { name: 'Save', exact: true }), 'Save')
-        await mustClick(page.getByRole('button', { name: 'OK', exact: true }), 'OK', 60_000)
+        await mustSee(page.getByRole('button', { name: 'OK', exact: true }), 'the success confirmation', 60_000)
         const saved = await expectSaved('portal_evidence_items', `portal_id=eq.${portalId}&title=eq.${encodeURIComponent(EVIDENCE)}&status=eq.draft&select=id`, 'the evidence draft', 30_000)
         itemId = saved?.[0]?.id || (await call(cfg, `/rest/v1/portal_evidence_items?portal_id=eq.${portalId}&select=id`))?.[0]?.id
         expect(itemId, 'the evidence item').toBeTruthy()
@@ -107,8 +108,9 @@ test.describe('PE-01 Client and donor portal', () => {
         expect(files?.[0]?.storage_path || '', 'the file is stored under the project').toContain(`platform/${baselineProjectId}/${itemId}/`)
         // The milestone list on a long-lived project can be long; the link to the milestone is set directly.
         await call(cfg, `/rest/v1/portal_evidence_items?id=eq.${itemId}`, { method: 'PATCH', prefer: 'return=minimal', body: { milestone_id: milestoneId } })
-        await page.reload()
-        await mustClick(page.getByRole('button', { name: 'Publish', exact: true }), 'Publish')
+        // OK opens the evidence page fresh, so it shows the milestone link set above (no reload).
+        await mustClick(page.getByRole('button', { name: 'OK', exact: true }), 'OK', 60_000)
+        await mustClick(page.getByRole('button', { name: 'Publish', exact: true }), 'Publish', 60_000)
         await mustClick(page.getByRole('button', { name: 'OK', exact: true }), 'OK', 60_000)
         await expectSaved('portal_evidence_items', `id=eq.${itemId}&status=eq.published&select=id`, 'the published evidence', 30_000)
       }, { a11y: 'advisory', limitMs: LIMITS.navMs, allowConsole: NAV_ABORT })
@@ -191,7 +193,7 @@ test.describe('PE-01 Client and donor portal', () => {
         try {
           await signInAs(sp, 'learner', { path: '/simulator/login', button: /Sign in to Simulator/i, requireSidebar: false })
           await dismissOverlays(sp)
-          await sp.goto('/simulator/pm/settings/client-portal')
+          await sp.goto('/simulator/practice-client-portal')
           await mustLoadPage(sp, /Client Portal/, 'Client Portal')
         } finally {
           await ctx.close()

@@ -14,6 +14,7 @@ import * as guest from '@nidus/shared/portalEvidence/guestPortalService.js'
 import { getPreview, groupByMilestone, reasonText, resolvePortal } from '@nidus/shared/portalEvidence/portalService.js'
 import FieldLabelWithHelp from '../FieldLabelWithHelp.jsx'
 import ExportRecordMenu from '../ExportRecordMenu.jsx'
+import DonorReportView from '../donorReporting/DonorReportView.jsx'
 import { useConfirmDialog } from '../ConfirmDialog.jsx'
 import {
   BackButton, Chip, ErrorLine, MilestoneStatus, SignoffBadge, datesFor, fileSize, inputClass, muted, panel, primaryBtn, secondaryBtn,
@@ -335,7 +336,8 @@ export function PortalView({ view, preview = false, onDecide, onOpenFile, onOpen
                   ? <button type="button" className={smallBtn} disabled={preview} onClick={() => onOpenFile('report', r)}><ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /> Open PDF</button>
                   : <button type="button" className={smallBtn} onClick={() => { setOpenReport(openReport === r.id ? null : r.id); if (openReport !== r.id) onOpenReport?.(r) }}>{openReport === r.id ? 'Hide' : 'Read'}</button>}
               </div>
-              {openReport === r.id && (
+              {openReport === r.id && r.kind === 'donor' && <DonorReportView model={r.snapshot} date={dates.date} title={r.title} />}
+              {openReport === r.id && r.kind !== 'donor' && (
                 <div className="space-y-2">
                   <dl className="space-y-2 text-sm">
                     {rows.map((row) => (

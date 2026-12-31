@@ -110,7 +110,7 @@ describe('ClientPortalWorkspace', () => {
   it('tells the Simulator learner what the practice client decided', async () => {
     CONFIG.app = 'simulator'
     API.sendForSignoff = vi.fn(async () => ({ ok: true, status: 'rejected', decided_by: 'Practice Client', comment: 'No evidence was published.' }))
-    at('/simulator/pm/settings/client-portal/example-freight', <ClientPortalWorkspace />, '/simulator/pm/settings/client-portal/:id')
+    at('/simulator/practice-client-portal/example-freight', <ClientPortalWorkspace />, '/simulator/practice-client-portal/:id')
     expect(await screen.findByRole('button', { name: /View as client/ })).toBeTruthy()
     expect(screen.queryByRole('tab', { name: 'Activity' })).toBeNull()
     fireEvent.click(screen.getByRole('tab', { name: 'Sign-off' }))

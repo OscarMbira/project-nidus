@@ -1,7 +1,7 @@
 # v1371 — Client and donor portal with evidence (module 6, `portal_evidence`) — Implementation plan
 
 **PRD:** `projectprd/v1371_client_donor_portal_evidence_PRD.md` (decisions P1–P15) · **Programme:** v1363, module 6
-Status: **Approved 2026-12-31 (incl. §4 placement and §5 exemptions). Build complete 2026-12-31; SQL, deploy, tenant probe and PE-01 pending (owner runs the SQL).**
+Status: **Approved 2026-12-31 (incl. §4 placement and §5 exemptions). Build complete 2026-12-31; SQL run, deployed, tenant probe clean, PE-01 passed in three browsers 2026-12-31 (v1734 menu path to run).**
 
 ---
 
@@ -207,3 +207,8 @@ Build completed 2026-12-31. All nine slices are code-complete. Nothing has been 
 - G2 — the evidence page showed its form before the team state loaded, then cleared chosen files when it arrived. The form now waits for the load, and loading no longer clears files.
 - G3 — a guest with a waiting sign-off landed on Overview, which does not show it. The guest page now opens on Milestones when a sign-off is waiting (unit test added).
 - Spec fixes: exact "OK" (it also matched "Revoke"), 60 s for success messages after slow saves.
+- G4 — the Simulator Client Portal menu was granted to too few learner roles; SQL v1731 grants it to the same five Simulator roles as other practice pages (owner ran it).
+- G5 — the Simulator pages lived under `/simulator/pm/…`, which the role-scope gate closes to a learner who also holds a PMO role, and the detail / create pages had no routes there. They moved to `/simulator/practice-client-portal` (create, view, edit, guests, evidence, preview); the old address redirects. SQL v1734 points the menu at the new address (**owner to run**).
+- Firefox logs an `[accountResolution] getAccessibleWorkspaces` console error during sign-in; it is allowed in the spec, as in FC-01.
+
+**Gate result (2026-12-31): PE-01 passed in Chromium (5/5, 4.6 min), Firefox (5/5, 8.8 min) and Edge (5/5, 5.8 min) on production builds.** Remaining: owner runs `SQL/v1734_portal_evidence_sim_practice_route.sql`.

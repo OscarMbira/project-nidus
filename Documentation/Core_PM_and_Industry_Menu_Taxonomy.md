@@ -2098,10 +2098,33 @@ Public (no sign-in, no menu)
 
 Simulator
 └── Client Portal (v1371, new menu item) → §2 Project Setup — /simulator/pm/settings/client-portal
+    ├── address moved (v1734, gate PE-01 fix) — /simulator/practice-client-portal; the old address redirects there
     ├── portal page (tabs as Platform, no Activity; "View as client") — …/:portal, …/:portal/preview
     ├── guests (no emails) — …/:portal/guests
     └── evidence item — …/:portal/evidence/new, …/:portal/evidence/:ref, …/:portal/evidence/:ref/edit
 
 Admin
 └── System › Portal Defaults (Admin v289) — /system/portal-defaults
+```
+
+# 35. Donor and grant reporting pack (v1372)
+
+Additive entries (PRD `projectprd/v1372_donor_grant_reporting_pack_PRD.md`). Add-on module `donor_reporting` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). Grant set-up, the reporting calendar and each report are pages under Donor Reports, not menu items. Published reports appear on the client / donor portal's Reports section (v1371).
+
+```text
+Platform
+├── Donor Reports (v1372) → footer Reports, after Status updates (same placement keys as Status updates) — /pm/reporting/donor-reports
+│   ├── tabs: Reports · Grant set-up · Calendar (?tab=)
+│   ├── grant set-up — …/grants/new?grant=<grant>, …/grants/:grant, …/grants/:grant/edit
+│   └── report (sign-offs, correction, publish to portal, donor workbook, Audit details) — …/:report, …/:report/edit
+└── PMO Administration
+    ├── Donor Report Templates (v1372) → § Organisation zone, beside Client Portals — /pmo/admin/donor-report-templates (…/create, …/:id, …/:id/edit)
+    └── Donor Reporting Overview (v1372) → §9 Money & Resources (pmo_oversight, programme, portfolio) — /pmo/oversight/donor-reporting (organisation settings card for PMO admins)
+
+Simulator
+├── Donor Reports (v1372, practice donor returns or accepts each report), after Status updates — /simulator/practice-donor-reports (same pages as Platform)
+└── Report templates (v1372, link on Donor Reports) — /simulator/practice-donor-report-templates
+
+Admin
+└── System › Donor Reporting Defaults (Admin v290) — /system/donor-reporting-defaults
 ```
