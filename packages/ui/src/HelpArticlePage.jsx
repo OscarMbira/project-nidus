@@ -10,6 +10,7 @@ import { getPublishedHelpArticle } from '@nidus/shared/services/helpArticleReade
 import { submitHelpArticleVote } from '@nidus/shared/services/helpCentreService'
 import { parseFieldHelpText } from '@nidus/shared/utils/fieldHelp'
 import { helpCentreBase, helpContactPath, helpHomePath } from '@nidus/shared/constants/helpCentrePaths'
+import { HELP_ARTICLE_UNAVAILABLE } from '@nidus/shared/utils/documentationMessages'
 
 export default function HelpArticlePage() {
   const { slug } = useParams()
@@ -57,8 +58,14 @@ export default function HelpArticlePage() {
         <p className="py-12 text-center text-gray-500 dark:text-gray-400">Loading…</p>
       ) : !state.article ? (
         <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Article not found</h1>
-          <p className="mt-2 text-gray-700 dark:text-gray-200">This help article does not exist or is no longer published.</p>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+            {state.error === 'Article not found' ? 'Article not found' : 'Help article unavailable'}
+          </h1>
+          <p className="mt-2 text-gray-700 dark:text-gray-200">
+            {state.error === 'Article not found'
+              ? 'This help article does not exist or is no longer published.'
+              : HELP_ARTICLE_UNAVAILABLE}
+          </p>
           <Link to={helpCentreBase(app)} className="inline-block mt-4 text-blue-600 dark:text-blue-400 hover:underline">Back to Help</Link>
         </div>
       ) : (

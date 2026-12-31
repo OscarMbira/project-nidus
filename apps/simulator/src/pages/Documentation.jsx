@@ -15,6 +15,11 @@ import {
   getCategories,
   loadDocumentationFile
 } from '../services/documentationService';
+import {
+  DOCUMENTATION_GUIDE_MISSING,
+  DOCUMENTATION_SET_MISSING,
+  documentationGuideUnavailable,
+} from '@nidus/shared/utils/documentationMessages';
 
 const DOCS_SIDEBAR_KEY = 'nidus:docs-sidebar-visible';
 
@@ -158,7 +163,7 @@ const Documentation = () => {
 
   const loadGuide = async () => {
     if (!currentGuide) {
-      setError('Guide not found');
+      setError(DOCUMENTATION_GUIDE_MISSING);
       setLoading(false);
       return;
     }
@@ -172,7 +177,7 @@ const Documentation = () => {
       setContent(processedMarkdown);
     } catch (err) {
       console.error('Error loading guide:', err);
-      setError(`Failed to load documentation: ${currentGuide.file}`);
+      setError(documentationGuideUnavailable(currentGuide.title).title);
     } finally {
       setLoading(false);
     }
@@ -187,8 +192,8 @@ const Documentation = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Platform not found</h1>
-          <Link to="/" className="text-blue-600 hover:underline">Return to home</Link>
+          <h1 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{DOCUMENTATION_SET_MISSING}</h1>
+          <Link to="/" className="text-blue-600 dark:text-blue-400 hover:underline">Return to home</Link>
         </div>
       </div>
     );
@@ -420,11 +425,28 @@ const Documentation = () => {
             )}
 
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6 mb-6">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6 mb-6" role="alert">
                 <p className="text-red-800 dark:text-red-200">{error}</p>
-                <p className="text-sm text-red-600 dark:text-red-400 mt-2">
-                  Please ensure the Documentation folder is accessible and contains the required markdown files.
+                <p className="text-sm text-red-700 dark:text-red-300 mt-2">
+                  {error === DOCUMENTATION_GUIDE_MISSING
+                    ? 'Use the guide list to open another topic.'
+                    : documentationGuideUnavailable(currentGuide?.title).detail}
                 </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => loadGuide()}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm"
+                  >
+                    Try again
+                  </button>
+                  <Link
+                    to={`/documentation/${platform}/getting-started`}
+                    className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-sm text-gray-800 dark:text-gray-200"
+                  >
+                    Open Getting started
+                  </Link>
+                </div>
               </div>
             )}
 

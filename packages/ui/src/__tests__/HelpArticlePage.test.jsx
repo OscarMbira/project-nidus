@@ -39,4 +39,12 @@ describe('HelpArticlePage (v1345 PD4)', () => {
     renderAt('missing')
     expect(await screen.findByText('Article not found')).toBeInTheDocument()
   })
+
+  it('shows a customer message when the article cannot be loaded', async () => {
+    getPublishedHelpArticle.mockResolvedValue({ success: false, error: 'Could not load the article' })
+    renderAt('invite-a-member')
+    expect(await screen.findByRole('heading', { name: 'Help article unavailable' })).toBeInTheDocument()
+    expect(screen.getByText(/This help article is not available right now/)).toBeInTheDocument()
+    expect(screen.queryByText('Could not load the article')).not.toBeInTheDocument()
+  })
 })

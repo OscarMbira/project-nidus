@@ -189,7 +189,7 @@ export async function loadDocumentationFile(filename, system = null, module = nu
   }
 
   // If all paths fail, throw error
-  throw new Error(`Failed to load documentation file: ${filename}. Please ensure the Documentation folder is in the public directory.`);
+  throw new Error(`Documentation file unavailable: ${filename}`);
 }
 
 /**

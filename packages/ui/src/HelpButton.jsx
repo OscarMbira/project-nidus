@@ -7,6 +7,7 @@ import { HelpCircle, X, Search } from 'lucide-react'
 import AppConfigContext from '@nidus/shared/context/AppConfigContext'
 import { searchPublishedHelpArticles } from '@nidus/shared/services/helpCentreService'
 import { helpArticlePath, helpCentreBase, helpContactPath, helpFaqPath } from '@nidus/shared/constants/helpCentrePaths'
+import { HELP_SEARCH_UNAVAILABLE } from '@nidus/shared/utils/documentationMessages'
 
 const openHelpInNewTab = (path) => {
   window.open(path, '_blank', 'noopener,noreferrer')
@@ -19,15 +20,18 @@ export default function HelpButton() {
   const [searchQuery, setSearchQuery] = useState('')
   const [articles, setArticles] = useState([])
   const [loading, setLoading] = useState(false)
+  const [searchFailed, setSearchFailed] = useState(false)
 
   const closePanel = () => {
     setIsOpen(false)
     setSearchQuery('')
     setArticles([])
+    setSearchFailed(false)
   }
 
   const handleSearch = async (query) => {
     setSearchQuery(query)
+    setSearchFailed(false)
     if (!query) {
       setArticles([])
       return
@@ -35,7 +39,15 @@ export default function HelpButton() {
     setLoading(true)
     try {
       const result = await searchPublishedHelpArticles(query, { app, limit: 5 })
-      setArticles(result.success ? result.data : [])
+      if (!result.success) {
+        setArticles([])
+        setSearchFailed(true)
+      } else {
+        setArticles(result.data)
+      }
+    } catch {
+      setArticles([])
+      setSearchFailed(true)
     } finally {
       setLoading(false)
     }
@@ -104,9 +116,11 @@ export default function HelpButton() {
                 </div>
               ) : searchQuery ? (
                 <div className="text-center py-4 space-y-2">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">No results found.</p>
-                  <button type="button" onClick={() => handleHelpLink(helpContactPath(app, searchQuery))} className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-                    Contact Support with this search
+                  <p className="text-sm text-gray-700 dark:text-gray-200">
+                    {searchFailed ? HELP_SEARCH_UNAVAILABLE : 'No results found.'}
+                  </p>
+                  <button type="button" onClick={() => handleHelpLink(searchFailed ? helpCentreBase(app) : helpContactPath(app, searchQuery))} className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+                    {searchFailed ? 'Open the Help centre' : 'Contact Support with this search'}
                   </button>
                 </div>
               ) : (

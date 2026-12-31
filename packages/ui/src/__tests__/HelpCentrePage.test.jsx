@@ -63,4 +63,12 @@ describe('HelpCentrePage (v1366)', () => {
     )
     await waitFor(() => expect(recordHelpSearchMiss).toHaveBeenCalled())
   })
+
+  it('shows a customer message when Help cannot load', async () => {
+    listPublishedHelpArticles.mockResolvedValue({ success: false, error: 'JWT expired', data: [] })
+    renderHome()
+    expect(await screen.findByText(/Help is not available right now/)).toBeInTheDocument()
+    expect(screen.queryByText('JWT expired')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+  })
 })

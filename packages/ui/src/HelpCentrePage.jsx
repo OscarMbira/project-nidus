@@ -20,6 +20,7 @@ import {
   helpFaqPath,
   helpHomePath,
 } from '@nidus/shared/constants/helpCentrePaths'
+import { HELP_CENTRE_UNAVAILABLE } from '@nidus/shared/utils/documentationMessages'
 
 const card = 'rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4'
 
@@ -36,6 +37,7 @@ export default function HelpCentrePage({ view = 'home' }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [searched, setSearched] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
 
   const base = helpCentreBase(app)
   const faqOnly = view === 'faq' || location.pathname.endsWith('/faq')
@@ -44,16 +46,17 @@ export default function HelpCentrePage({ view = 'home' }) {
   useEffect(() => {
     let cancelled = false
     setLoading(true)
+    setError(null)
     Promise.all([listPublishedHelpArticles(), listHelpCategories()]).then(([articleResult, categoryResult]) => {
       if (cancelled) return
-      if (!articleResult.success) setError(articleResult.error)
+      if (!articleResult.success) setError(HELP_CENTRE_UNAVAILABLE)
       const visible = (articleResult.data || []).filter((row) => articleMatchesApp(row, app))
       setArticles(visible)
       setCategories(categoryResult.data || [])
       setLoading(false)
     })
     return () => { cancelled = true }
-  }, [app])
+  }, [app, reloadKey])
 
   useEffect(() => {
     const q = query.trim()
@@ -161,7 +164,17 @@ export default function HelpCentrePage({ view = 'home' }) {
       {loading ? (
         <p className="text-gray-600 dark:text-gray-300">Loading Help…</p>
       ) : error ? (
-        <p className="text-red-600 dark:text-red-400" role="alert">{error}</p>
+        <div className={card} role="alert">
+          <p className="text-red-700 dark:text-red-300">{error}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button type="button" onClick={() => setReloadKey((n) => n + 1)} className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm">
+              Try again
+            </button>
+            <Link to={helpContactPath(app)} className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-sm text-gray-800 dark:text-gray-200">
+              Contact Support
+            </Link>
+          </div>
+        </div>
       ) : query.trim() ? (
         <div className="space-y-3">
           {hits.length === 0 && searched ? (
