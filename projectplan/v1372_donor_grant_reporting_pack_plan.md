@@ -154,7 +154,7 @@ All new items carry `module_code = 'donor_reporting'`.
 - PGlite (real Postgres in WebAssembly) with stubs for the live helpers: v1732, v1733, v1735, v1737, v1738 apply; the Platform smoke run, the Simulator practice donor, the reminder job and all 13 tests in v1739 pass (T12 / T13 with realistic membership stubs). v1738 applied twice: the second run is a no-op.
 - Unit tests: donorService 8/8, donor UI 6/6, portal UI 12/12, Admin 4/4.
 - Lint: 0 errors on the new files. JSX-name check clean. `check-field-help`: 0 keys without help (monorepo and Admin). `check-native-date-inputs`, `check-background-jobs`, `check-shared-drift --enforce` pass. `check-tenant-rls` and the unreachable check only flag another session's files (v1696, `helpService.js`).
-- After the owner ran the SQL: v1739 all PASS (after the T7 test fix), tenant probe clean, DR-01 passed in three browsers (see Gate run).
+- After the owner ran the SQL: v1739 all PASS (after the T7 test fix), tenant probe clean, v1452 menu audit clean (owner, 2027-01-01), DR-01 passed in three browsers (see Gate run).
 
 **Deviations from the plan**
 1. **Numbering:** v1734 was taken by a module 6 fix, so jobs are v1735, menus v1736, field help v1737, seed v1738, tests v1739.
