@@ -163,4 +163,4 @@ Built 2027-01-01, all slices. The owner runs the SQL (§6). Numbers: monorepo v1
 - Shared `SelectField` did not pass `id` to the searchable picker, so a `<label htmlFor>` named nothing (screen readers too) whenever the list is searchable. `SelectField` now passes `id` to `SearchableSelect`, which puts it on the trigger button. Select tests 17/17.
 - TB-01 picked `getByRole('option').first()`, which matched a hidden native `<option>`; it now looks inside the open listbox.
 
-**Remaining:** commit and push both repos (ask first).
+**Committed and pushed 2027-01-01:** monorepo d7af7e69, Admin 09ff728. Module 8 complete.
