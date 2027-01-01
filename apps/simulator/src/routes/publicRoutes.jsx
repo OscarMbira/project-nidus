@@ -240,7 +240,6 @@ import {
   WorkstreamPlanList,
   WorkstreamPlanForm,
   LeaderboardAdmin,
-  CertificateAdmin,
   ScenarioAdmin,
   SimUserManagement,
   ProjectCostManagement,

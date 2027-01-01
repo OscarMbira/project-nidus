@@ -16,7 +16,7 @@ vi.mock('../simAuth', () => ({
   getSimAuthUserId: (...a) => mockGetSimAuthUserId(...a),
 }))
 
-import { inviteTeamSeat, claimTeamSeat, revokeTeamSeat, hasActiveTeamSeat, getMyTeamSubscriptions } from '../simTeamSeatService'
+import { claimTeamSeat, hasActiveTeamSeat } from '../simTeamSeatService'
 
 function selectChain(data, error = null) {
   const chain = {
@@ -38,28 +38,6 @@ describe('simTeamSeatService', () => {
     mockGetSimAuthUserId.mockResolvedValue('user-1')
   })
 
-  describe('inviteTeamSeat', () => {
-    it('returns success with the invitation token on a successful invite', async () => {
-      mockRpc.mockResolvedValueOnce({
-        data: { success: true, seatId: 'seat-1', invitationToken: 'tok-1', expiresAt: '2026-08-01' },
-        error: null,
-      })
-      const res = await inviteTeamSeat('team-1', 'colleague@example.com')
-      expect(mockRpc).toHaveBeenCalledWith('invite_team_seat', {
-        p_team_subscription_id: 'team-1',
-        p_email: 'colleague@example.com',
-        p_invited_by: 'user-1',
-      })
-      expect(res).toEqual({ success: true, seatId: 'seat-1', invitationToken: 'tok-1' })
-    })
-
-    it('surfaces the RPC error message when the invite fails', async () => {
-      mockRpc.mockResolvedValueOnce({ data: null, error: { message: 'No available seats' } })
-      const res = await inviteTeamSeat('team-1', 'colleague@example.com')
-      expect(res).toEqual({ success: false, error: 'No available seats' })
-    })
-  })
-
   describe('claimTeamSeat', () => {
     it('returns success on a valid token', async () => {
       mockRpc.mockResolvedValueOnce({ data: { success: true, seatId: 'seat-1', teamSubscriptionId: 'team-1' }, error: null })
@@ -72,14 +50,6 @@ describe('simTeamSeatService', () => {
       mockRpc.mockResolvedValueOnce({ data: { success: false, error: 'This invitation has expired' }, error: null })
       const res = await claimTeamSeat('tok-expired')
       expect(res).toEqual({ success: false, error: 'This invitation has expired' })
-    })
-  })
-
-  describe('revokeTeamSeat', () => {
-    it('returns success true when the RPC confirms revocation', async () => {
-      mockRpc.mockResolvedValueOnce({ data: { success: true }, error: null })
-      const res = await revokeTeamSeat('seat-1')
-      expect(res).toEqual({ success: true })
     })
   })
 
@@ -103,15 +73,4 @@ describe('simTeamSeatService', () => {
     })
   })
 
-  describe('getMyTeamSubscriptions', () => {
-    it('returns the owned subscriptions list', async () => {
-      const chain = {
-        select: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: [{ id: 'team-1', seat_limit: 25 }], error: null }),
-      }
-      mockFrom.mockReturnValueOnce(chain)
-      const res = await getMyTeamSubscriptions()
-      expect(res).toEqual({ success: true, data: [{ id: 'team-1', seat_limit: 25 }] })
-    })
-  })
 })

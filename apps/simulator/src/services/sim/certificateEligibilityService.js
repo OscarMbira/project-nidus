@@ -127,65 +127,6 @@ export async function checkCollaborativeCertificateEligibility(userId, sessionId
   return { eligible: true, template, coordinationScore: scoreRow.coordination_score };
 }
 
-export async function issueCollaborativeCertificateIfEligible(userId, sessionId) {
-  const check = await checkCollaborativeCertificateEligibility(userId, sessionId);
-  if (!check.eligible) return check;
-
-  const { data: existing } = await simDb
-    .from('certificates')
-    .select('id')
-    .eq('user_id', userId)
-    .contains('metadata', { template_code: 'pmo_collaborative_practice', session_id: sessionId })
-    .maybeSingle();
-  if (existing) return { eligible: true, alreadyIssued: true, certificateId: existing.id };
-
-  const certNumber = `SIM-PMOCOLLAB-${Date.now()}`;
-  const verificationCode = crypto.randomUUID().replace(/-/g, '');
-
-  const { data, error } = await simDb
-    .from('certificates')
-    .insert({
-      user_id: userId,
-      certificate_type: 'collaborative_session',
-      certificate_name: check.template.certificate_name,
-      certificate_number: certNumber,
-      verification_code: verificationCode,
-      metadata: { template_code: 'pmo_collaborative_practice', session_id: sessionId, coordination_score: check.coordinationScore },
-    })
-    .select()
-    .single();
-  if (error) throw error;
-  return { eligible: true, certificate: data };
-}
-
-export async function issueCertificateIfEligible(userId, templateCode) {
-  const check = await checkCertificateEligibility(userId, templateCode);
-  if (!check.eligible) return check;
-
-  const { data: existing } = await simDb
-    .from('certificates')
-    .select('id')
-    .eq('user_id', userId)
-    .contains('metadata', { template_code: templateCode })
-    .maybeSingle();
-
-  if (existing) return { eligible: true, alreadyIssued: true, certificateId: existing.id };
-
-  const certNumber = `SIM-${templateCode.toUpperCase()}-${Date.now()}`;
-  const verificationCode = crypto.randomUUID().replace(/-/g, '');
-
-  const { data, error } = await simDb
-    .from('certificates')
-    .insert({
-      user_id: userId,
-      certificate_type: 'role_mastery',
-      certificate_name: check.template.certificate_name,
-      certificate_number: certNumber,
-      verification_code: verificationCode,
-      metadata: { template_code: templateCode, role_id: check.template.role_id },
-    })
-    .select()
-    .single();
-  if (error) throw error;
-  return { eligible: true, certificate: data };
-}
+// v1373: certificates are awarded by the server only (sim.tb_certificate_check, run by the background job
+// sim_training.certificate_check after a finished run, assessment, learning path or collaborative session). The old
+// client-side issue functions were removed; clients can no longer insert into sim.certificates (SQL v1741).

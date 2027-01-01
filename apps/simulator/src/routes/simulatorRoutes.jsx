@@ -86,7 +86,6 @@ import {
   SimulatorDashboard,
   SimulationSetup,
   SimulationRunDashboard,
-  TeamSeatsDashboard,
   TeamSeatClaimPage,
   SimEventInbox,
   SimStageGateReview,
@@ -289,7 +288,6 @@ import {
   WorkstreamPlanList,
   WorkstreamPlanForm,
   LeaderboardAdmin,
-  CertificateAdmin,
   ScenarioAdmin,
   SimUserManagement,
   SimDataManagementAdmin,
@@ -1013,19 +1011,8 @@ export function SimulatorRouteElements() {
                     </ThemeProvider>
                   </Suspense>
                 } />
-                <Route path="simulator/team/dashboard" element={
-                  <Suspense fallback={<LoadingFallback />}>
-                    <ThemeProvider>
-                      <ToastProvider>
-                        <ProtectedRoute requiredPlatform="simulator">
-                          <Layout>
-                            <TeamSeatsDashboard />
-                          </Layout>
-                        </ProtectedRoute>
-                      </ToastProvider>
-                    </ThemeProvider>
-                  </Suspense>
-                } />
+                {/* v1373: the old team seats page is replaced by the Training team page. */}
+                <Route path="simulator/team/dashboard" element={<Navigate to="/simulator/practice-training-team" replace />} />
                 <Route path="simulator/team/claim" element={
                   <Suspense fallback={<LoadingFallback />}>
                     <ThemeProvider>
@@ -2034,7 +2021,8 @@ export function SimulatorRouteElements() {
       
                 {/* v675: Simulator admin routes */}
                 <Route path="simulator/admin/leaderboard" element={<Suspense fallback={<LoadingFallback />}><ThemeProvider><ToastProvider><ProtectedRoute requiredPlatform="simulator"><Layout><LeaderboardAdmin /></Layout></ProtectedRoute></ToastProvider></ThemeProvider></Suspense>} />
-                <Route path="simulator/admin/certificates" element={<Suspense fallback={<LoadingFallback />}><ThemeProvider><ToastProvider><ProtectedRoute requiredPlatform="simulator"><Layout><CertificateAdmin /></Layout></ProtectedRoute></ToastProvider></ThemeProvider></Suspense>} />
+                {/* v1373: the old Certificate Administration page wrote columns that do not exist and direct writes are now blocked (SQL v1741); certificates are revoked from a learner's page on the Training team, support uses the Admin app. */}
+                <Route path="simulator/admin/certificates" element={<Navigate to="/simulator/practice-training-team" replace />} />
                 <Route path="simulator/admin/scenarios" element={<Suspense fallback={<LoadingFallback />}><ThemeProvider><ToastProvider><ProtectedRoute requiredPlatform="simulator"><Layout><ScenarioAdmin /></Layout></ProtectedRoute></ToastProvider></ThemeProvider></Suspense>} />
                 <Route path="simulator/admin/users" element={<Suspense fallback={<LoadingFallback />}><ThemeProvider><ToastProvider><ProtectedRoute requiredPlatform="simulator"><Layout><SimUserManagement /></Layout></ProtectedRoute></ToastProvider></ThemeProvider></Suspense>} />
                 <Route path="simulator/admin/data-management" element={<Suspense fallback={<LoadingFallback />}><ThemeProvider><ToastProvider><ProtectedRoute requiredPlatform="simulator"><Layout><SimDataManagementAdmin /></Layout></ProtectedRoute></ToastProvider></ThemeProvider></Suspense>} />

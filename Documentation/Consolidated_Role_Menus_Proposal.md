@@ -118,6 +118,7 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Donor Reports (v1372, add-on module `donor_reporting`) | Footer Reports, after Status updates (same placement keys as Status updates) | Tabs: Reports · Grant set-up · Calendar; a report page per period with two sign-offs (results, figures), correction versions, publish to the client / donor portal and a donor workbook. Simulator: after Status updates, with a practice donor |
 | Donor Report Templates (v1372, add-on module `donor_reporting`) | PMO Organisation zone, beside Client Portals | Copy the system Standard donor report; sections, frequency, days to submit. Simulator: link on Donor Reports |
 | Donor Reporting Overview (v1372, add-on module `donor_reporting`) | 9 Money & Resources (PMO oversight, programme, portfolio) | Due soon · Overdue · Waiting for sign-off · Approved this quarter; organisation settings for PMO admins. Not in the PM menu |
+| Training team (v1373, Simulator only, add-on module `sim_training_buyers`) | Simulator 1 Home, after Certificates (pm, team and the Donor Reports placement keys) | Tabs: Cohorts · Learners · Assignments · Seats and instructors · Certificates to confirm; My training for learners; buy / renew / add seats through Paynow; public certificate check /verify. Replaces the old Team Seats dashboard and Certificate Administration (hidden). Not on Platform |
 
 ---
 

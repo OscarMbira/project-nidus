@@ -16,13 +16,20 @@ vi.mock('../../services/supabase/supabaseClient', () => ({
   get simDb() { return fake.simDb },
 }))
 
-import { inviteTeamSeat, claimTeamSeat } from '../../services/sim/simTeamSeatService'
+import { claimTeamSeat } from '../../services/sim/simTeamSeatService'
 import { startSimulationRun } from '../../services/sim/simRunBootstrapService'
 
 const SCENARIO_ID = 'scenario-1'
 const OWNER_ID = 'user-owner'
 const INVITEE_ID = 'user-invitee'
 const FREE_USER_ID = 'user-free'
+
+// v1373: seats are invited through sim.tb_invite (owner UI); this flow seeds the invited seat via the fake's
+// invite RPC directly so it keeps testing claim -> solo runs -> revoke.
+async function inviteSeat(teamId, email) {
+  const { data } = await fake.simDb.rpc('invite_team_seat', { p_team_subscription_id: teamId, p_email: email, p_invited_by: fake.auth.currentUserId })
+  return { success: data.success, seatId: data.seatId, invitationToken: data.invitationToken }
+}
 
 function seedFixtures(fakeDb) {
   fakeDb.table('scenarios').push({ id: SCENARIO_ID, name: 'Budget Crisis', description: 'A test scenario', project_duration_days: 90 })
@@ -57,7 +64,7 @@ describe('Team seat -> solo run integration flow (v736 Phase J.3)', () => {
   it('invite -> claim -> unlimited solo runs under the seat, with runs correctly untagged as collaborative', async () => {
     // 1. Owner invites a seat.
     fake.auth.currentUserId = OWNER_ID
-    const inviteRes = await inviteTeamSeat('team-1', 'invitee@example.com', { inviterName: 'Team Owner' })
+    const inviteRes = await inviteSeat('team-1', 'invitee@example.com')
     expect(inviteRes.success).toBe(true)
     expect(inviteRes.invitationToken).toBeTruthy()
 
@@ -101,7 +108,7 @@ describe('Team seat -> solo run integration flow (v736 Phase J.3)', () => {
 
   it('a revoked seat stops unlocking further solo runs (entitlement is actually cancelled, not just the seat record)', async () => {
     fake.auth.currentUserId = OWNER_ID
-    const inviteRes = await inviteTeamSeat('team-1', 'invitee2@example.com')
+    const inviteRes = await inviteSeat('team-1', 'invitee2@example.com')
 
     fake.auth.currentUserId = INVITEE_ID
     await claimTeamSeat(inviteRes.invitationToken)

@@ -173,6 +173,20 @@ serve(async (req) => {
       return new Response(JSON.stringify({ status: 'ok' }), { headers: { 'Content-Type': 'application/json' } });
     }
 
+    // v1373 — Simulator training team (buy / renew / add seats). The hash was verified above; the SQL function
+    // re-checks the catalogue price, that the payer owns the team, and applies each Paynow reference once.
+    if (status === 'Paid' && transaction?.metadata?.product === 'sim_team') {
+      const { data: applied, error: applyError } = await supabase.rpc('sim_team_apply_payment', {
+        p_reference: reference,
+        p_amount: Number(amount),
+        p_paynow_reference: paynowReference,
+      })
+      if (applyError || applied?.ok === false) {
+        console.error('Simulator training team payment not applied:', applyError?.message || applied?.reason)
+      }
+      return new Response(JSON.stringify({ status: 'ok' }), { headers: { 'Content-Type': 'application/json' } })
+    }
+
     // If payment is successful and it's a subscription, create/update subscription
     if (status === 'Paid' && transaction && transaction.metadata?.type === 'subscription') {
       const metadata = transaction.metadata;

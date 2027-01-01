@@ -72,6 +72,26 @@ function wrapPlatform(el) {
   )
 }
 
+// v1373: signed in, no app layout (a printable certificate).
+function wrapSimulatorBare(el) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ThemeProvider>
+        <ProtectedRoute requiredPlatform="simulator">{el}</ProtectedRoute>
+      </ThemeProvider>
+    </Suspense>
+  )
+}
+
+// v1373: public page, no sign-in (certificate check).
+function wrapPublic(el) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ThemeProvider>{el}</ThemeProvider>
+    </Suspense>
+  )
+}
+
 function wrapSimulator(el) {
   return (
     <Suspense fallback={<Loading />}>
@@ -154,6 +174,17 @@ const DonorGrantSetupPage = lazy(() => import('@nidus/ui/donorReporting/GrantSet
 const DonorReportPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportPage.jsx'))
 const DonorTemplatesPage = lazy(() => import('@nidus/ui/donorReporting/TemplatesPage.jsx'))
 const DonorTemplatePage = lazy(() => import('@nidus/ui/donorReporting/TemplatePage.jsx'))
+// v1373 Simulator for training buyers (training teams; unscoped /simulator/practice-training-team paths + public /verify)
+const TrainingTeamPage = lazy(() => import('@nidus/ui/simTraining/TrainingTeamPage.jsx'))
+const TrainingCohortPage = lazy(() => import('@nidus/ui/simTraining/CohortPage.jsx'))
+const TrainingAssignmentPage = lazy(() => import('@nidus/ui/simTraining/AssignmentPage.jsx'))
+const TrainingLearnerPage = lazy(() => import('@nidus/ui/simTraining/LearnerPage.jsx'))
+const TrainingBuyPage = lazy(() => import('@nidus/ui/simTraining/BuyTeamSeatsPage.jsx'))
+const TrainingBulkInvitePage = lazy(() => import('@nidus/ui/simTraining/BulkInvitePage.jsx'))
+const TrainingInstructorAcceptPage = lazy(() => import('@nidus/ui/simTraining/InstructorAcceptPage.jsx'))
+const MyTrainingPage = lazy(() => import('@nidus/ui/simTraining/MyTrainingPage.jsx'))
+const TrainingCertificatePage = lazy(() => import('@nidus/ui/simTraining/CertificatePage.jsx'))
+const VerifyCertificatePage = lazy(() => import('@nidus/ui/simTraining/VerifyCertificatePage.jsx'))
 
 // v963 Phase 14 (GAP-20): real CRUD replacing the read-only Training Tracker stub. Always sim
 // schema via apps/simulator/src/modules/pmis-gaps/services/trainingService.js.
@@ -470,6 +501,21 @@ export function PmisGapRouteElements() {
       <Route path="simulator/practice-donor-report-templates/create" element={wrapSimulator(<DonorTemplatePage mode="create" />)} />
       <Route path="simulator/practice-donor-report-templates/:id" element={wrapSimulator(<DonorTemplatePage mode="view" />)} />
       <Route path="simulator/practice-donor-report-templates/:id/edit" element={wrapSimulator(<DonorTemplatePage mode="edit" />)} />
+      <Route path="simulator/practice-training-team" element={wrapSimulator(<TrainingTeamPage />)} />
+      <Route path="simulator/practice-training-team/cohorts/new" element={wrapSimulator(<TrainingCohortPage mode="create" />)} />
+      <Route path="simulator/practice-training-team/cohorts/:ref" element={wrapSimulator(<TrainingCohortPage mode="view" />)} />
+      <Route path="simulator/practice-training-team/cohorts/:ref/edit" element={wrapSimulator(<TrainingCohortPage mode="edit" />)} />
+      <Route path="simulator/practice-training-team/assignments/new" element={wrapSimulator(<TrainingAssignmentPage mode="create" />)} />
+      <Route path="simulator/practice-training-team/assignments/:ref" element={wrapSimulator(<TrainingAssignmentPage mode="view" />)} />
+      <Route path="simulator/practice-training-team/assignments/:ref/edit" element={wrapSimulator(<TrainingAssignmentPage mode="edit" />)} />
+      <Route path="simulator/practice-training-team/learners/:seatId" element={wrapSimulator(<TrainingLearnerPage />)} />
+      <Route path="simulator/practice-training-team/buy" element={wrapSimulator(<TrainingBuyPage />)} />
+      <Route path="simulator/practice-training-team/invite" element={wrapSimulator(<TrainingBulkInvitePage />)} />
+      <Route path="simulator/practice-training-team/instructor" element={wrapSimulator(<TrainingInstructorAcceptPage />)} />
+      <Route path="simulator/practice-training-team/my" element={wrapSimulator(<MyTrainingPage />)} />
+      <Route path="simulator/practice-training-team/my/certificates/:number" element={wrapSimulatorBare(<TrainingCertificatePage />)} />
+      <Route path="verify" element={wrapPublic(<VerifyCertificatePage />)} />
+      <Route path="verify/:number" element={wrapPublic(<VerifyCertificatePage />)} />
       <Route path="simulator/pm/settings/recurring-tasks" element={wrapSimPm(<RecurringTaskListPage />)} />
       <Route path="simulator/pm/resources/raci" element={wrapSimPm(<RaciListPage />)} />
       <Route path="simulator/pm/resources/skills" element={wrapSimPm(<SkillCatalogListPage basePath="/simulator/pm/resources/skills" />)} />

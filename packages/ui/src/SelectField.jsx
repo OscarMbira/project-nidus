@@ -74,6 +74,7 @@ export default function SelectField({
   if (useSearchable) {
     return (
       <SearchableSelect
+        id={id}
         options={list}
         value={value ?? ''}
         onChange={onChange}

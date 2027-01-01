@@ -10,6 +10,7 @@ import { simDb } from '@nidus/supabase'
 import { Play, Trophy, Target, TrendingUp, BookOpen, Award } from 'lucide-react'
 import DashboardStatCard from '@nidus/ui/DashboardStatCard'
 import PageHelpLink from '@nidus/ui/PageHelpLink'
+import MyTrainingCard from '@nidus/ui/simTraining/MyTrainingCard.jsx'
 
 export default function SimulatorDashboard() {
   const [stats, setStats] = useState({
@@ -81,6 +82,7 @@ export default function SimulatorDashboard() {
           Practice project management with realistic scenarios
         </p>
       </div>
+      <MyTrainingCard />
 
       {/* Quick Actions */}
       <div className="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">

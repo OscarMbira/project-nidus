@@ -55,6 +55,8 @@ const SearchableSelect = ({
   descriptionColumnLabel = '',
   /** Place the description column beside the name instead of at the far edge of a wide list. */
   descriptionColumnBeside = false,
+  /** Put on the trigger button, so a <label htmlFor> names it. */
+  id,
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
@@ -419,6 +421,7 @@ const SearchableSelect = ({
         </div>
       ) : (
         <button
+          id={id}
           type="button"
           onClick={() => {
             if (disabled) return

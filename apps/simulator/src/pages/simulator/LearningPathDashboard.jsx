@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { simDb } from '../../services/supabase/supabaseClient';
+import MyTrainingCard from '@nidus/ui/simTraining/MyTrainingCard.jsx';
 import { SIMULATOR_ROLE_LIST } from '@nidus/shared/constants/simulatorRoles';
 import {
   getLearningPathsForRole,
@@ -47,6 +48,7 @@ export default function LearningPathDashboard() {
 
   return (
     <div className="space-y-6">
+      <MyTrainingCard />
       <div className="flex flex-wrap gap-2">
         {SIMULATOR_ROLE_LIST.map((r) => (
           <Link

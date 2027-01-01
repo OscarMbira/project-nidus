@@ -38,7 +38,6 @@ export const SimulatorLocalDataExtensionsRoutes = lazy(() => import('../features
 export const SimulatorDashboard = lazy(() => import('../pages/simulator-app/Dashboard'))
 export const SimulationSetup = lazy(() => import('../pages/simulator/SimulationSetup'))
 export const SimulationRunDashboard = lazy(() => import('../pages/simulator/SimulationRunDashboard'))
-export const TeamSeatsDashboard = lazy(() => import('../pages/simulator/TeamSeatsDashboard'))
 export const TeamSeatClaimPage = lazy(() => import('../pages/simulator/TeamSeatClaimPage'))
 export const CollaborativeSessionLobby = lazy(() => import('../components/sim/turn/CollaborativeSessionLobby'))
 export const CollaborativeSessionRoom = lazy(() => import('../components/sim/turn/CollaborativeSessionRoom'))
@@ -120,7 +119,6 @@ export const SimMyTeamAppointments = lazy(() => import('../pages/sim/app/SimMyTe
 // v675: new admin + CRUD pages
 // v675: simulator admin pages
 export const LeaderboardAdmin          = lazy(() => import('../pages/simulator/admin/LeaderboardAdmin'))
-export const CertificateAdmin          = lazy(() => import('../pages/simulator/admin/CertificateAdmin'))
 export const ScenarioAdmin             = lazy(() => import('../pages/simulator/admin/ScenarioAdmin'))
 export const SimUserManagement         = lazy(() => import('../pages/simulator/admin/SimUserManagement'))
 export const SimDataManagementAdmin    = lazy(() => import('../pages/simulator/admin/DataManagementAdmin'))

@@ -2128,3 +2128,25 @@ Simulator
 Admin
 └── System › Donor Reporting Defaults (Admin v290) — /system/donor-reporting-defaults
 ```
+
+# 36. Simulator for training buyers (v1373)
+
+Additive entries (PRD `projectprd/v1373_simulator_training_buyers_PRD.md`). Simulator only; add-on module `sim_training_buyers` (v1363), switched on by Admin's module flag. Cohorts, assignments, learner pages, buying seats, inviting and My training are pages under Training team, not menu items. The old Team Seats dashboard and Certificate Administration routes redirect to Training team; the Certificate Administration menu row is hidden (v1744).
+
+```text
+Simulator
+└── Training team (v1373) → 1 Home, after Certificates (pm, team and every placement key Donor Reports uses) — /simulator/practice-training-team
+    ├── tabs: Cohorts · Learners · Assignments · Seats and instructors (owner) · Certificates to confirm (?tab=, ?team=)
+    ├── cohort (Audit details) — …/cohorts/new?team=, …/cohorts/:ref, …/cohorts/:ref/edit
+    ├── assignment (learning path or scenario, due date, Audit details) — …/assignments/new?cohort=, …/assignments/:ref, …/assignments/:ref/edit
+    ├── learner (competencies, runs, certificates, revoke) — …/learners/:seatId
+    ├── buy / renew / add seats (Paynow) — …/buy (?action=renew|add_seats&team=)
+    ├── invite many (xlsx / csv / json template with legend) — …/invite
+    ├── instructor invitation — …/instructor?token=
+    └── My training (assignments, competence, certificate requests, certificates) — …/my, printable certificate …/my/certificates/:number
+Public (no sign-in)
+└── Certificate check (v1373) — /verify, /verify/:number
+
+Admin
+└── System › Training Teams (Admin v291) — /system/training-teams (Teams · Defaults · Audit); AI › Assessor scenario: competency per criterion
+```
