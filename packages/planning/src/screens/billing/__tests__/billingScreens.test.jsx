@@ -15,7 +15,6 @@ const { api } = vi.hoisted(() => ({
     addManualLine: vi.fn(async () => {}),
     updateLine: vi.fn(async () => {}),
     removeLine: vi.fn(async () => {}),
-    accountingBundle: vi.fn(async () => []),
     sendDueReminders: vi.fn(async () => 0),
     canIssue: vi.fn(async () => true),
     draftInvoice: vi.fn(async () => ({ invoice_reference: 'INV-9' })),
@@ -25,9 +24,7 @@ const { api } = vi.hoisted(() => ({
 
 vi.mock('../../../services/billingData.js', () => ({
   createBillingData: () => api,
-  accountingCsv: () => '',
   CLIENT_TEMPLATE: '',
-  ACCOUNTING_DICTIONARY: [],
 }))
 vi.mock('@nidus/supabase', () => ({
   platformDb: { from() { return this }, select() { return this }, eq() { return this }, then(resolve) { resolve({ data: [] }) } },
@@ -36,6 +33,18 @@ vi.mock('@nidus/supabase', () => ({
 vi.mock('@nidus/shared/hooks/useBranding', () => ({ useBranding: () => ({ branding: { app_display_name: 'Example Freight Ltd', primary_logo_url: null } }) }))
 // v1360 F38: the screen resolves ?projectId= (a project code, rule 16.1) to the project's id through this hook.
 vi.mock('../../../hooks/useSchedule.js', () => ({ useScheduleProjectId: () => ({ projectId: 'p1' }) }))
+// v1374: the ledger pieces have their own tests; here they only report whether payments come from the ledger.
+const { ledger } = vi.hoisted(() => ({ ledger: { info: null } }))
+vi.mock('@nidus/ui/accounting/LedgerSections.jsx', async () => {
+  const { useEffect } = await import('react')
+  return {
+    InvoiceLedgerStatus: ({ onInfo }) => { useEffect(() => { onInfo?.(ledger.info) }, [onInfo]); return ledger.info ? <p>Ledger status</p> : null },
+    ProjectLedgerSection: () => null,
+    ClientLedgerContacts: () => null,
+  }
+})
+vi.mock('@nidus/ui/accounting/AccountingPage.jsx', () => ({ default: () => null }))
+vi.mock('@nidus/ui/accounting/ConnectedPage.jsx', () => ({ default: () => null }))
 vi.mock('@nidus/shared/hooks/useSuccessModal', () => ({ useSuccessModal: () => ({ showSuccess: vi.fn(), modal: null }) }))
 
 import { InvoicesScreen, InvoiceDetailScreen, RevenueScreen } from '../BillingScreens.jsx'
@@ -64,7 +73,29 @@ function renderAt(path, element) {
 }
 
 describe('billing screens', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => { vi.clearAllMocks(); ledger.info = null })
+
+  it('hides manual payment entry when the ledger owns the payments (v1374)', async () => {
+    const open = { ...issued, due_date: '2099-01-01', client_invoice_lines: [] }
+    api.listInvoices.mockResolvedValue([open])
+    api.loadInvoice.mockResolvedValue(open)
+    ledger.info = { payments_from_ledger: true, record: { status: 'sent' } }
+    renderAt('/invoices/INV-1', <InvoiceDetailScreen />)
+    expect(await screen.findByText('Ledger status')).toBeTruthy()
+    await waitFor(() => expect(screen.queryByLabelText('Amount received')).toBeNull())
+    expect(screen.queryByRole('button', { name: 'Record payment' })).toBeNull()
+  })
+
+  it('shows the ledger guard sentence when a payment is refused (v1374)', async () => {
+    const open = { ...issued, due_date: '2099-01-01', client_invoice_lines: [] }
+    api.listInvoices.mockResolvedValue([open])
+    api.loadInvoice.mockResolvedValue(open)
+    api.recordPayment.mockRejectedValueOnce(new Error('BILLING_LEDGER: This invoice was sent to the ledger, so its payments come from the ledger. Record the payment there.'))
+    renderAt('/invoices/INV-1', <InvoiceDetailScreen />)
+    fireEvent.change(await screen.findByLabelText('Amount received'), { target: { value: '10' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Record payment' }))
+    expect(await screen.findByText(/Record the payment there\./)).toBeTruthy()
+  })
 
   it('opens the overdue list from the dashboard card', async () => {
     api.listInvoices.mockResolvedValue([issued, { ...issued, id: 'i4', invoice_reference: 'INV-4', status: 'issued', due_date: '2099-01-01', amount_paid: 100 }])

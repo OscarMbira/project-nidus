@@ -25,6 +25,10 @@ import * as mobileApprovalsPush from './mobile_approvals.push.js'
 import * as mobileApprovalsEmail from './mobile_approvals.email.js'
 import * as portalEmail from './portal.email.js'
 import * as simTrainingEmail from './sim_training.email.js'
+import * as accountingSend from './accounting.send.js'
+import * as accountingReadPayments from './accounting.read_payments.js'
+import * as accountingReadSpend from './accounting.read_spend.js'
+import * as accountingRefresh from './accounting.refresh.js'
 
 export const handlers = {
   'ai.embed': aiEmbed,
@@ -50,4 +54,8 @@ export const handlers = {
   'mobile_approvals.email': mobileApprovalsEmail,
   'portal.email': portalEmail,
   'sim_training.email': simTrainingEmail,
+  'accounting.send': accountingSend,
+  'accounting.read_payments': accountingReadPayments,
+  'accounting.read_spend': accountingReadSpend,
+  'accounting.refresh': accountingRefresh,
 }

@@ -63,14 +63,18 @@ export default function CostActualDetailPage() {
             {TYPE_LABELS[entry.transaction_type] || entry.transaction_type}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => navigate(`/simulator/practice-projects/${projectId}/cost-actuals/${costActualId}/edit`)}
-          className="inline-flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg text-sm font-medium"
-        >
-          <Pencil className="h-4 w-4" />
-          Edit
-        </button>
+        {entry.source === 'ledger' ? (
+          <p className="text-sm text-gray-600 dark:text-gray-300 max-w-xs">From the ledger: change it in the ledger; the next read updates it here.</p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => navigate(`/simulator/practice-projects/${projectId}/cost-actuals/${costActualId}/edit`)}
+            className="inline-flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg text-sm font-medium"
+          >
+            <Pencil className="h-4 w-4" />
+            Edit
+          </button>
+        )}
       </div>
 
       <DetailAuditTabList activeTab={activeTab} onChange={setActiveTab} ariaLabel="Cost actual sections" />
@@ -90,13 +94,13 @@ export default function CostActualDetailPage() {
               <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Description</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{entry.description}</p>
             </div>
-          )}
+        )}
           {entry.notes && (
             <div>
               <p className="text-xs uppercase text-gray-500 dark:text-gray-400 mb-1">Notes</p>
               <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{entry.notes}</p>
             </div>
-          )}
+        )}
         </div>
       ) : (
         <AuditDetailsPanel description="Who created or changed this record.">

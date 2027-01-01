@@ -8,20 +8,14 @@
 import { simDb } from '../supabase/supabaseClient'
 
 /**
- * Get current user's internal ID from auth user ID
+ * The signed-in learner's id. Practice projects are owned by the auth user id
+ * (sim.practice_projects.user_id = auth.uid(), see sim.auth_owns_practice_project).
+ * There is no sim.users table, so the earlier lookup always failed with "User not found".
  */
 async function getCurrentUserId() {
   const { data: { user: authUser } } = await simDb.auth.getUser()
   if (!authUser) throw new Error('User not authenticated')
-  
-  const { data: userData, error } = await simDb
-    .from('users')
-    .select('id')
-    .eq('auth_user_id', authUser.id)
-    .single()
-  
-  if (error || !userData) throw new Error('User not found')
-  return userData.id
+  return authUser.id
 }
 
 /**
@@ -102,6 +96,11 @@ export async function getPracticeProjectById(projectId) {
  * @param {Object} projectData - Project data
  * @returns {Promise<Object>} Created project
  */
+/** Blank form boxes ('' for a number, date or id) are saved as empty (null); the database refuses ''. */
+function blanksToNull(values = {}) {
+  return Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v === '' ? null : v]))
+}
+
 export async function createPracticeProject(projectData) {
   try {
     const userId = await getCurrentUserId()
@@ -109,10 +108,9 @@ export async function createPracticeProject(projectData) {
     const { data, error } = await simDb
       .from('practice_projects')
       .insert({
-        ...projectData,
+        ...blanksToNull(projectData),
         user_id: userId,
         is_practice_mode: true,
-        created_by: userId,
         updated_by: userId
       })
       .select()
@@ -139,7 +137,7 @@ export async function updatePracticeProject(projectId, updates) {
     const { data, error } = await simDb
       .from('practice_projects')
       .update({
-        ...updates,
+        ...blanksToNull(updates),
         updated_by: userId,
         updated_at: new Date().toISOString()
       })

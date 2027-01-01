@@ -2150,3 +2150,20 @@ Public (no sign-in)
 Admin
 └── System › Training Teams (Admin v291) — /system/training-teams (Teams · Defaults · Audit); AI › Assessor scenario: competency per criterion
 ```
+
+# 37. Accounting export (v1374)
+
+Additive entries (PRD `projectprd/v1374_accounting_export_PRD.md`). Add-on module `accounting_export` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). Records, files, connections, mapping, settings and the practice ledger are tabs of one Accounting page, not menu items. The project ledger (Project billing), the invoice's ledger status, the client's ledger contact and the From ledger note on Actual costs are sections of existing pages.
+
+```text
+Platform
+└── Accounting (v1374) → §9 Money & Resources (pm, pmo_oversight, programme, portfolio; granted to Finance / Billing, Finance, PMO admin, account owner) — /platform/billing/accounting
+    ├── tabs: Records · Files · Connections · Mapping · Settings (?tab=, ?status=, ?connection=)
+    └── ledger sign-in return page — /platform/billing/accounting/connected
+Simulator
+└── Accounting (v1374) → §9 Money & Resources (same placement keys; all Simulator roles) — /simulator/billing/accounting
+    └── tabs: Records · Practice ledger · Mapping · Files
+
+Admin
+└── System › Accounting Export (Admin v292) — /system/accounting-export (Health · Defaults · Audit)
+```

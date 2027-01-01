@@ -13,6 +13,7 @@ import ExportListMenu from '@nidus/ui/ExportListMenu'
 import { getDisplayRowNumber } from '@nidus/shared/utils/tableRowNumberUtils'
 import { useSortableTable } from '@nidus/shared/hooks/useSortableTable'
 import { useViewMode } from '@nidus/shared/hooks/useViewMode'
+import { ActualsLedgerNote, FromLedgerBadge } from '@nidus/ui/accounting/LedgerSections.jsx'
 import { listCostActuals } from '../../services/costActualsService'
 
 const PAGE_SIZE = 20
@@ -136,6 +137,8 @@ export default function CostActualsListPage() {
         </div>
       </div>
 
+      <ActualsLedgerNote projectId={projectId} />
+
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
@@ -202,14 +205,14 @@ export default function CostActualsListPage() {
                 <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
                   <TableRowNumberCell number={getDisplayRowNumber(index, { page, pageSize: PAGE_SIZE })} />
                   <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{r.transaction_date ? new Date(r.transaction_date).toLocaleDateString() : '—'}</td>
-                  <td className="px-4 py-3 text-sm"><TypeBadge type={r.transaction_type} /></td>
+                  <td className="px-4 py-3 text-sm"><TypeBadge type={r.transaction_type} />{r.source === 'ledger' && <> <FromLedgerBadge /></>}</td>
                   <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{r.category || '—'}</td>
                   <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 font-medium">{formatCurrency(r.amount)}</td>
                   <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300 max-w-md truncate">{r.description || '—'}</td>
                   <td className="px-4 py-3 text-right sticky right-0 bg-white dark:bg-gray-800">
                     <div className="inline-flex items-center gap-3 justify-end">
                       <RowActionButton variant="view" label="View cost actual" onClick={() => navigate(`/platform/cost-actuals/${r.id}${projectSuffix}`)} />
-                      <RowActionButton variant="edit" label="Edit cost actual" onClick={() => navigate(`/platform/cost-actuals/${r.id}/edit${projectSuffix}`)} />
+                      {r.source !== 'ledger' && <RowActionButton variant="edit" label="Edit cost actual" onClick={() => navigate(`/platform/cost-actuals/${r.id}/edit${projectSuffix}`)} />}
                     </div>
                   </td>
                 </tr>
@@ -223,14 +226,14 @@ export default function CostActualsListPage() {
             <div key={r.id} className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 space-y-2">
               <div className="flex items-start justify-between">
                 <span className="text-xs text-gray-500 dark:text-gray-400">#{getDisplayRowNumber(index, { page, pageSize: PAGE_SIZE })}</span>
-                <TypeBadge type={r.transaction_type} />
+                <TypeBadge type={r.transaction_type} />{r.source === 'ledger' && <> <FromLedgerBadge /></>}
               </div>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">{formatCurrency(r.amount)}</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">{r.category || 'Uncategorised'} · {r.transaction_date ? new Date(r.transaction_date).toLocaleDateString() : '—'}</p>
               {r.description && <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">{r.description}</p>}
               <div className="flex items-center gap-3 pt-2">
                 <RowActionButton variant="view" label="View cost actual" onClick={() => navigate(`/platform/cost-actuals/${r.id}${projectSuffix}`)} />
-                <RowActionButton variant="edit" label="Edit cost actual" onClick={() => navigate(`/platform/cost-actuals/${r.id}/edit${projectSuffix}`)} />
+                {r.source !== 'ledger' && <RowActionButton variant="edit" label="Edit cost actual" onClick={() => navigate(`/platform/cost-actuals/${r.id}/edit${projectSuffix}`)} />}
               </div>
             </div>
           ))}

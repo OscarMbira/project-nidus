@@ -60,6 +60,9 @@ export const DEFAULT_TABLES = [
   'sim.donor_report_templates', 'sim.donor_report_template_sections', 'sim.donor_grant_setups', 'sim.donor_grant_indicators', 'sim.donor_report_periods', 'sim.donor_reports', 'sim.donor_report_indicator_values', 'sim.donor_report_spend_lines', 'sim.donor_report_annexes', 'sim.donor_report_approvals',
   // v1373 Simulator training teams: no client grants (sim.tb_* functions only); team tables read only through them too.
   'sim.training_settings', 'sim.training_instructors', 'sim.training_cohorts', 'sim.training_cohort_members', 'sim.training_cohort_instructors', 'sim.training_assignments', 'sim.training_assignment_reminders', 'sim.training_team_notices', 'sim.certificate_requests', 'sim.team_payments', 'sim.training_certificate_pending',
+  // v1374 accounting export: no client grants (ae_* functions only); ledger tokens and sign-in states are service-role only.
+  'accounting_settings', 'ledger_connections', 'ledger_connection_tokens', 'ledger_connect_states', 'ledger_lists', 'ledger_mappings', 'project_ledger_settings', 'client_ledger_links', 'accounting_records', 'accounting_export_batches', 'accounting_export_batch_items',
+  'sim.ledger_connections', 'sim.ledger_lists', 'sim.ledger_mappings', 'sim.project_ledger_settings', 'sim.client_ledger_links', 'sim.accounting_records', 'sim.accounting_export_batches', 'sim.accounting_export_batch_items', 'sim.ae_practice_contacts', 'sim.ae_practice_documents', 'sim.ae_practice_payments', 'sim.ae_practice_spend',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.

@@ -341,29 +341,6 @@ export function createBillingData(isSim) {
     if (error) raise(error)
   }
 
-  async function accountingBundle(projectId) {
-    const invoices = await listInvoices(projectId)
-    const ids = invoices.map((i) => i.id)
-    let credits = []
-    let payments = []
-    if (ids.length) {
-      const [creditRes, paymentRes] = await Promise.all([
-        db.from('client_credit_notes').select('*').in('invoice_id', ids),
-        db.from('client_payments').select('*').in('invoice_id', ids),
-      ])
-      if (creditRes.error) throw new Error(creditRes.error.message)
-      if (paymentRes.error) throw new Error(paymentRes.error.message)
-      credits = creditRes.data || []
-      payments = paymentRes.data || []
-    }
-    return accountingRows({
-      invoices,
-      credits,
-      payments,
-      clients: invoices.map((r) => ({ id: r.client_id, kind: r.clients?.kind })),
-    })
-  }
-
   async function sendDueReminders() {
     const invoices = await listInvoices()
     const today = new Date().toISOString().slice(0, 10)
@@ -534,57 +511,11 @@ export function createBillingData(isSim) {
 
   return {
     listClients, saveClient, listContacts, saveContact, listTax, saveTax, listCards, saveCard,
-    loadSettings, saveSettings, draftInvoice, listInvoices, loadInvoice, addManualLine, updateLine, removeLine, submitInvoice, accountingBundle, sendDueReminders,
+    loadSettings, saveSettings, draftInvoice, listInvoices, loadInvoice, addManualLine, updateLine, removeLine, submitInvoice, sendDueReminders,
     issueInvoice, recordPayment, creditInvoice, logSend, listSchedule, saveScheduleLine, runDueJobs, canIssue,
     figuresFor, loadDocumentSettings, saveDocumentSettings, listRates, saveRate, rateFor, billableDefaultFor, updateDraft, listProjects,
     orgCurrency, listRoles, listPeople, projectRoles,
   }
-}
-
-/** Rows for the accounting file. Internal clients are journal lines; others are invoices, credits and payments. */
-export function accountingRows({ invoices, credits, payments, clients }) {
-  const kindOf = new Map((clients || []).map((c) => [c.id, c.kind]))
-  const rows = []
-  for (const invoice of invoices) {
-    const internal = kindOf.get(invoice.client_id) === 'internal'
-    rows.push({
-      type: internal ? 'journal' : 'invoice',
-      reference: invoice.invoice_reference,
-      date: invoice.invoice_date,
-      client: invoice.clients?.name || '',
-      currency: invoice.currency,
-      net: invoice.net_amount,
-      tax: internal ? 0 : invoice.tax_amount,
-      gross: invoice.gross_amount,
-      exchange_rate: invoice.exchange_rate,
-    })
-  }
-  for (const credit of credits || []) {
-    rows.push({ type: 'credit_note', reference: credit.credit_note_reference, date: credit.created_at?.slice?.(0, 10), net: credit.net_amount, tax: credit.tax_amount })
-  }
-  for (const payment of payments || []) {
-    rows.push({ type: 'payment', reference: payment.reference, date: payment.paid_on, net: payment.amount, method: payment.method })
-  }
-  return rows
-}
-
-export const ACCOUNTING_DICTIONARY = [
-  { field: 'type', required: 'Yes', type: 'text', max: '20', allowed: 'invoice, credit_note, payment, journal', notes: 'journal is an internal client' },
-  { field: 'reference', required: 'No', type: 'text', max: '40', allowed: '', notes: 'Display id or the payment reference' },
-  { field: 'date', required: 'No', type: 'date', max: '10', allowed: 'YYYY-MM-DD', notes: '' },
-  { field: 'client', required: 'No', type: 'text', max: '200', allowed: '', notes: '' },
-  { field: 'currency', required: 'No', type: 'text', max: '3', allowed: 'ISO code', notes: '' },
-  { field: 'net', required: 'Yes', type: 'number', max: '18,2', allowed: '', notes: 'In the invoice currency' },
-  { field: 'tax', required: 'No', type: 'number', max: '18,2', allowed: '', notes: 'Zero for internal clients' },
-  { field: 'gross', required: 'No', type: 'number', max: '18,2', allowed: '', notes: '' },
-  { field: 'exchange_rate', required: 'No', type: 'number', max: '18,6', allowed: '', notes: 'Invoice currency to organisation currency' },
-]
-
-export function accountingCsv(rows) {
-  const legend = ['# DATA DICTIONARY', ...ACCOUNTING_DICTIONARY.map((d) => `# ${d.field} | required ${d.required} | ${d.type} | max ${d.max} | ${d.allowed} | ${d.notes}`), '#']
-  const header = 'type,reference,date,client,currency,net,tax,gross,exchange_rate'
-  const body = rows.map((r) => [r.type, r.reference, r.date, r.client, r.currency, r.net, r.tax, r.gross, r.exchange_rate].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
-  return [...legend, header, ...body].join('\n')
 }
 
 export const CLIENT_TEMPLATE = [

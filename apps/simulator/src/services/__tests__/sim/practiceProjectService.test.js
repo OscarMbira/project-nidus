@@ -74,17 +74,25 @@ describe('practiceProjectService', () => {
 
       const query = {
         insert: vi.fn().mockReturnThis(),
-        select: vi.fn().mockResolvedValue({ data: [mockProject], error: null })
+        select: vi.fn().mockReturnThis(),
+        single: vi.fn().mockResolvedValue({ data: mockProject, error: null })
       }
 
       simDb.from.mockReturnValue(query)
-      simDb.auth.getUser.mockResolvedValue({ data: { user: { id: 'user-id' } } })
+      simDb.auth.getUser.mockResolvedValue({ data: { user: { id: 'auth-user-id' } } })
 
-      const result = await practiceProjectService.createPracticeProject(projectData)
+      const result = await practiceProjectService.createPracticeProject({ ...projectData, budget_amount: '', planned_start_date: '' })
 
       expect(result.success).toBe(true)
       expect(result.data).toEqual(mockProject)
-      expect(query.insert).toHaveBeenCalled()
+      expect(simDb.from).toHaveBeenCalledWith('practice_projects')
+      const row = query.insert.mock.calls[0][0]
+      // Owned by the sign-in id (sim.practice_projects.user_id → auth.users; v1758 row rule).
+      expect(row.user_id).toBe('auth-user-id')
+      // Blank boxes are saved as empty values; the table has no created_by column.
+      expect(row.budget_amount).toBeNull()
+      expect(row.planned_start_date).toBeNull()
+      expect(row).not.toHaveProperty('created_by')
     })
   })
 

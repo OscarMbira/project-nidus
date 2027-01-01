@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { usePlanning } from '@nidus/planning/context/PlanningContext.jsx'
-import { createBillingData, accountingCsv, CLIENT_TEMPLATE, ACCOUNTING_DICTIONARY } from '../../services/billingData.js'
+import { createBillingData, CLIENT_TEMPLATE } from '../../services/billingData.js'
 import { paymentStatus, buildInvoiceDocument, applyInvoiceFilters, parseRateCardCsv, taxForLine, roundMoney, validateClientRows } from '../../engine/billing.js'
 import { parseCsvText } from '@nidus/shared/utils/importMapping'
 import { generateRecordPdfBlob } from '@nidus/shared/utils/exportUtils'
@@ -33,6 +33,10 @@ import { formatRegionalCurrency, formatRegionalNumber } from '@nidus/shared/util
 import PlanningTable from '../../components/PlanningTable.jsx'
 import { platformDb, simDb } from '@nidus/supabase'
 import { useScheduleProjectId } from '../../hooks/useSchedule.js'
+import { ledgerGuardText } from '@nidus/shared/accounting/accountingService.js'
+import { ProjectLedgerSection, InvoiceLedgerStatus, ClientLedgerContacts } from '@nidus/ui/accounting/LedgerSections.jsx'
+import AccountingPage from '@nidus/ui/accounting/AccountingPage.jsx'
+import ConnectedPage from '@nidus/ui/accounting/ConnectedPage.jsx'
 
 const inputClass = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100'
 const shell = 'w-full px-3 sm:px-4 lg:px-5 xl:px-6 py-6 text-gray-900 dark:text-gray-100'
@@ -255,6 +259,7 @@ export function ClientForm() {
             <textarea id="client-notes" className={inputClass} value={form.notes || ''} onChange={(e) => set('notes', e.target.value)} />
             </fieldset>
             {editing && <button type="button" onClick={save} className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm">Save</button>}
+            {saved && <ClientLedgerContacts clientId={saved.id} />}
             {saved && (
               <div className="pt-4 space-y-2">
                 <h2 className="font-semibold">Billing contacts</h2>
@@ -518,6 +523,7 @@ export function ProjectBillingScreen({ projectId }) {
           <SmartAmountInput id="bill-value" value={form.contract_value} onChange={(n) => { setForm({ ...form, contract_value: n ?? '' }); setDirty(true) }} className={inputClass} />
           <button type="button" onClick={save} className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm">Save</button>
         </div>
+        <ProjectLedgerSection projectId={projectId} />
         {modal}
       </div>
     </FieldHelpScope>
@@ -554,33 +560,9 @@ export function InvoicesScreen({ projectId: projectIdProp }) {
     setRows(await api.listInvoices(projectId))
     showSuccess({ recordId: row.invoice_reference || 'Draft', operation: 'created', message: 'The draft invoice has been created.' })
   }
-  async function accountingPack() {
-    return api.accountingBundle(projectId)
-  }
-  async function accountingExcel() {
-    const XLSX = await import('xlsx')
-    const data = await accountingPack()
-    const wb = XLSX.utils.book_new()
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ACCOUNTING_DICTIONARY), 'Legend')
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data), 'Data')
-    XLSX.writeFile(wb, 'client-invoices.xlsx')
-  }
   async function remind() {
     const sent = await api.sendDueReminders()
     showSuccess({ recordId: 'Reminders', operation: 'updated', message: sent ? `${sent} overdue reminder${sent === 1 ? '' : 's'} sent.` : 'No new overdue reminders to send.' })
-  }
-  async function accounting() {
-    const data = await accountingPack()
-    const csv = accountingCsv(data)
-    const json = JSON.stringify({ DATA_DICTIONARY: ACCOUNTING_DICTIONARY, rows: data }, null, 2)
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
-    a.download = 'client-invoices.csv'
-    a.click()
-    const b = document.createElement('a')
-    b.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
-    b.download = 'client-invoices.json'
-    b.click()
   }
   return (
     <div className={shell}>
@@ -613,8 +595,6 @@ export function InvoicesScreen({ projectId: projectIdProp }) {
         </select>
         <Link to={`${billingRoot(pathname)}/document`} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">Payment text</Link>
         <button type="button" onClick={remind} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">Send overdue reminders</button>
-        <button type="button" onClick={accounting} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">Accounting CSV and JSON</button>
-        <button type="button" onClick={accountingExcel} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">Accounting Excel</button>
       </div>
       <PlanningTable
         pageId="billing-invoices"
@@ -652,6 +632,7 @@ export function InvoiceDetailScreen() {
   const [reason, setReason] = useState('')
   const [manual, setManual] = useState({ description: '', quantity: 1, rate: '', tax: 0 })
   const [doc, setDoc] = useState({ payment_instructions: '', footer: '' })
+  const [ledger, setLedger] = useState(null)
   useEffect(() => { api.loadDocumentSettings().then((row) => row && setDoc(row)).catch(() => {}) }, [api])
   useEffect(() => {
     if (!invoice || isSim) { setMayIssue(true); return }
@@ -680,7 +661,9 @@ export function InvoiceDetailScreen() {
     showSuccess({ recordId: invoice.invoice_reference || 'Invoice', operation: 'updated', message: 'The invoice has been issued.' })
   }
   async function payment() {
-    await api.recordPayment(invoice.id, Number(pay.amount), pay.paid_on, pay.method, pay.reference)
+    try {
+      await api.recordPayment(invoice.id, Number(pay.amount), pay.paid_on, pay.method, pay.reference)
+    } catch (e) { setError(ledgerGuardText(e) || e.message); return }
     setInvoice(await api.loadInvoice(invoice.id))
     showSuccess({ recordId: invoice.invoice_reference || 'Invoice', operation: 'updated', message: 'The payment has been recorded.' })
   }
@@ -748,6 +731,7 @@ export function InvoiceDetailScreen() {
         {tab === 'details' && (
           <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 space-y-3">
             <p className="text-sm text-gray-700 dark:text-gray-200">Status: {shownStatus(invoice)} · {invoice.currency} {invoice.gross_amount}</p>
+            {locked && <InvoiceLedgerStatus invoiceId={invoice.id} refreshKey={invoice.status + invoice.amount_paid} onInfo={setLedger} />}
             <table className="min-w-full text-sm"><thead><tr><th className="text-left">Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Tax</th>{invoice.status === 'draft' && <th data-help="exempt"> </th>}</tr></thead>
               <tbody>{lines.map((l) => {
                 const edit = draftLine(l)
@@ -781,11 +765,15 @@ export function InvoiceDetailScreen() {
             {locked && (
               <div className="flex flex-col items-start gap-3 pt-2">
                 <button type="button" onClick={send} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">Email billing contacts</button>
-                <FieldLabelWithHelp helpKey={prefix('public.client_payments.amount')} htmlFor="pay-amount" isAmount>Amount received</FieldLabelWithHelp>
-                <SmartAmountInput id="pay-amount" value={pay.amount} onChange={(n) => setPay({ ...pay, amount: n ?? '' })} className={inputClass} />
-                <FieldLabelWithHelp helpKey={prefix('public.client_payments.paid_on')} htmlFor="pay-date">Date received</FieldLabelWithHelp>
-                <RegionalDateInput id="pay-date" value={pay.paid_on} onChange={(e) => setPay({ ...pay, paid_on: e.target.value })} className={inputClass} />
-                <button type="button" onClick={payment} className="px-3 py-2 rounded-lg bg-blue-600 text-white text-sm">Record payment</button>
+                {!ledger?.payments_from_ledger && (
+                  <>
+                    <FieldLabelWithHelp helpKey={prefix('public.client_payments.amount')} htmlFor="pay-amount" isAmount>Amount received</FieldLabelWithHelp>
+                    <SmartAmountInput id="pay-amount" value={pay.amount} onChange={(n) => setPay({ ...pay, amount: n ?? '' })} className={inputClass} />
+                    <FieldLabelWithHelp helpKey={prefix('public.client_payments.paid_on')} htmlFor="pay-date">Date received</FieldLabelWithHelp>
+                    <RegionalDateInput id="pay-date" value={pay.paid_on} onChange={(e) => setPay({ ...pay, paid_on: e.target.value })} className={inputClass} />
+                    <button type="button" onClick={payment} className="px-3 py-2 rounded-lg bg-blue-600 text-white text-sm">Record payment</button>
+                  </>
+                )}
                 <FieldLabelWithHelp helpKey={prefix('public.client_credit_notes.reason')} htmlFor="credit-reason">Credit note reason</FieldLabelWithHelp>
                 <textarea id="credit-reason" className={inputClass} value={reason} onChange={(e) => setReason(e.target.value)} />
                 <button type="button" onClick={credit} className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm">Credit these lines</button>
@@ -989,6 +977,8 @@ export function BillingRoutes() {
       <Route path="invoices/:invoiceKey" element={<InvoiceDetailScreen />} />
       <Route path="revenue" element={<RevenueScreen />} />
       <Route path="portal" element={<BillingPortalScreen />} />
+      <Route path="accounting" element={<AccountingPage />} />
+      <Route path="accounting/connected" element={<ConnectedPage />} />
     </Routes>
   )
 }

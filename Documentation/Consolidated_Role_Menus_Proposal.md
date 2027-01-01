@@ -119,6 +119,7 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Donor Report Templates (v1372, add-on module `donor_reporting`) | PMO Organisation zone, beside Client Portals | Copy the system Standard donor report; sections, frequency, days to submit. Simulator: link on Donor Reports |
 | Donor Reporting Overview (v1372, add-on module `donor_reporting`) | 9 Money & Resources (PMO oversight, programme, portfolio) | Due soon · Overdue · Waiting for sign-off · Approved this quarter; organisation settings for PMO admins. Not in the PM menu |
 | Training team (v1373, Simulator only, add-on module `sim_training_buyers`) | Simulator 1 Home, after Certificates (pm, team and the Donor Reports placement keys) | Tabs: Cohorts · Learners · Assignments · Seats and instructors · Certificates to confirm; My training for learners; buy / renew / add seats through Paynow; public certificate check /verify. Replaces the old Team Seats dashboard and Certificate Administration (hidden). Not on Platform |
+| Accounting (v1374, add-on module `accounting_export`) | 9 Money & Resources (pm, PMO oversight, programme, portfolio) | Tabs: Records (Waiting / Sent / Failed, Send again) · Files (organisation-wide line file with legend, past files) · Connections (Xero, Sage, File export; sign in, reconnect, default) · Mapping · Settings. Shown to Finance / Billing, Finance, PMO admin and account owner. Simulator: all roles, with a Practice ledger tab instead of Connections and Settings |
 
 ---
 
@@ -893,7 +894,8 @@ PMO ADMIN / ACCOUNT OWNER
 │   ├── 9. Money & Resources
 │   │   ├── Financial Oversight
 │   │   ├── Resource Capacity    (organisation-wide)
-│   │   └── Donor Reporting Overview (v1372 add-on: grants and donor reports due, overdue, waiting, approved)
+│   │   ├── Donor Reporting Overview (v1372 add-on: grants and donor reports due, overdue, waiting, approved)
+│   │   └── Accounting (v1374 add-on: ledger records, files, connections, mapping)
 │   └── Footer: Reports · Documents
 │
 └── ORGANISATION ZONE  (landing page: PMO Configuration)
