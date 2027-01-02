@@ -29,6 +29,12 @@ import * as accountingSend from './accounting.send.js'
 import * as accountingReadPayments from './accounting.read_payments.js'
 import * as accountingReadSpend from './accounting.read_spend.js'
 import * as accountingRefresh from './accounting.refresh.js'
+import * as trackerSend from './tracker.send.js'
+import * as trackerApply from './tracker.apply.js'
+import * as trackerCheck from './tracker.check.js'
+import * as trackerSyncNow from './tracker.sync_now.js'
+import * as trackerHook from './tracker.hook.js'
+import * as trackerRenewHooks from './tracker.renew_hooks.js'
 
 export const handlers = {
   'ai.embed': aiEmbed,
@@ -58,4 +64,10 @@ export const handlers = {
   'accounting.read_payments': accountingReadPayments,
   'accounting.read_spend': accountingReadSpend,
   'accounting.refresh': accountingRefresh,
+  'tracker.send': trackerSend,
+  'tracker.apply': trackerApply,
+  'tracker.check': trackerCheck,
+  'tracker.sync_now': trackerSyncNow,
+  'tracker.hook': trackerHook,
+  'tracker.renew_hooks': trackerRenewHooks,
 }

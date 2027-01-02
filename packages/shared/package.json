@@ -24,7 +24,8 @@
     "./portalEvidence/*": "./src/portalEvidence/*",
     "./donorReporting/*": "./src/donorReporting/*",
     "./simTraining/*": "./src/simTraining/*",
-    "./accounting/*": "./src/accounting/*"
+    "./accounting/*": "./src/accounting/*",
+    "./trackerSync/*": "./src/trackerSync/*"
   },
   "scripts": {
     "build": "node -e \"console.log('@nidus/shared: no build step')\"",

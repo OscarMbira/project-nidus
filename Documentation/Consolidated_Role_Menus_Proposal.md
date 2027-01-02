@@ -120,6 +120,7 @@ Sidebar depth rule: **Level 1 = section, Level 2 = page, Level 3 = (rare) sub-pa
 | Donor Reporting Overview (v1372, add-on module `donor_reporting`) | 9 Money & Resources (PMO oversight, programme, portfolio) | Due soon · Overdue · Waiting for sign-off · Approved this quarter; organisation settings for PMO admins. Not in the PM menu |
 | Training team (v1373, Simulator only, add-on module `sim_training_buyers`) | Simulator 1 Home, after Certificates (pm, team and the Donor Reports placement keys) | Tabs: Cohorts · Learners · Assignments · Seats and instructors · Certificates to confirm; My training for learners; buy / renew / add seats through Paynow; public certificate check /verify. Replaces the old Team Seats dashboard and Certificate Administration (hidden). Not on Platform |
 | Accounting (v1374, add-on module `accounting_export`) | 9 Money & Resources (pm, PMO oversight, programme, portfolio) | Tabs: Records (Waiting / Sent / Failed, Send again) · Files (organisation-wide line file with legend, past files) · Connections (Xero, Sage, File export; sign in, reconnect, default) · Mapping · Settings. Shown to Finance / Billing, Finance, PMO admin and account owner. Simulator: all roles, with a Practice ledger tab instead of Connections and Settings |
+| Tracker sync (v1375, add-on module `tracker_sync`) | 4 Plan & Schedule, after Quantitative analysis (pm, team, team_member) | Tabs: Link (one Jira or Azure DevOps project, status map, webhook state) · Send tasks · Sync log. Organisation connections sit on Integrations & Security › Tracker sync (2 Project Setup, PMO admin and account owner). Simulator: all roles, with a Practice board tab. Planner: Settings › Tracker sync and Schedule › Tracker sync |
 
 ---
 
@@ -244,6 +245,7 @@ PROJECT MANAGER
 │   ├── Schedule                tabs: Plan Sheet · Activity Register · Board · Network · Critical Path ·
 │   │                                 Look-Ahead · Variance · Workload · Risk analysis (v1355)
 │   ├── Quantitative analysis (v1355)
+│   ├── Tracker sync            (v1375 add-on: Jira / Azure DevOps link, send tasks, sync log)
 │   ├── Milestones
 │   ├── Dependencies            tabs: Register · Parties · Incoming · Outgoing · Escalated
 │   ├── Baselines
@@ -913,7 +915,7 @@ PMO ADMIN / ACCOUNT OWNER
     ├── Reminder Lead Times      (v1352 — days before a review / due date / sign-off that reminders start)
     ├── AI Settings
     ├── Data export              (v1358 — Account Owner: full copy of the organisation’s data, ZIP, 7 days)
-    ├── Integrations & Security  (v1356 — API keys · Webhooks · SCIM · SSO · API reference)
+    ├── Integrations & Security  (v1356 — API keys · Webhooks · SCIM · SSO · API reference · Tracker sync v1375)
     └── Account                  tabs: Organisation · Branding · Subscription & Billing (Account Owner)
 ```
 

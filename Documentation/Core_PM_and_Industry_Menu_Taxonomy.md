@@ -2167,3 +2167,24 @@ Simulator
 Admin
 └── System › Accounting Export (Admin v292) — /system/accounting-export (Health · Defaults · Audit)
 ```
+
+# 38. Tracker sync (v1375)
+
+Additive entries (PRD `projectprd/v1375_tracker_sync_PRD.md`). Add-on module `tracker_sync` (v1363): the menus show only when the organisation has the module (`menu_items.module_code`). Link, Send tasks, Sync log and the practice board are tabs of one Tracker sync page, not menu items. The task page's tracker chip, "Managed in tracker" fields and Unlink button are sections of the existing task page. Government pack modules (module 10) were skipped by owner decision 2027-01-01.
+
+```text
+Platform
+├── Organisation › Integrations & Security › Tracker sync (v1375) → §2 Project Setup, after API keys (pm, pmo_oversight, pmo_organisation; PMO admin, account owner) — /platform/organisation/integrations/tracker-sync
+│   └── Jira sign-in return page — /platform/organisation/integrations/tracker-sync/connected
+└── Tracker sync (v1375) → §4 Plan & Schedule, after Quantitative analysis (pm, team, team_member) — /pm/tracker-sync
+    └── tabs: Link · Send tasks · Sync log (?projectId=, ?tab=)
+Simulator
+└── Tracker sync (v1375) → §4 Plan & Schedule (same placement keys; all Simulator roles) — /simulator/practice-tracker-sync
+    └── tabs: Link · Send tasks · Practice board · Sync log
+Planner
+├── Settings › Tracker sync (v1375) — /app/settings/integrations/tracker-sync
+└── Schedule › Tracker sync (v1375) — /app/schedule/tracker-sync
+
+Admin
+└── System › Tracker Sync (Admin v293) — /system/tracker-sync (Health · Defaults · Audit)
+```

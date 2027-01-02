@@ -20,3 +20,7 @@ export {
   SsoPanel,
   ApiDocsPanel,
 } from '@nidus/ui/integrations/IntegrationsPanels.jsx'
+
+// v1375 Tracker sync (module tracker_sync).
+export { default as TrackerConnectionsPanel } from '@nidus/ui/trackerSync/ConnectionsPanel.jsx'
+export { default as TrackerConnectedPage } from '@nidus/ui/trackerSync/ConnectedPage.jsx'

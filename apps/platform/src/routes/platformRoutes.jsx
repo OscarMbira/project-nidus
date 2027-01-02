@@ -29,6 +29,10 @@ const ApprovalsOnTheMovePmoPage = lazy(() => import('@nidus/ui/mobileApprovals/A
 const DonorReportsPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportsPage.jsx'))
 const DonorGrantSetupPage = lazy(() => import('@nidus/ui/donorReporting/GrantSetupPage.jsx'))
 const DonorReportPage = lazy(() => import('@nidus/ui/donorReporting/DonorReportPage.jsx'))
+// v1375 Tracker sync: organisation connections (Integrations & Security tab), Jira sign-in return, project page.
+const TrackerConnectionsPanel = lazy(() => import('@nidus/ui/trackerSync/ConnectionsPanel.jsx'))
+const TrackerConnectedPage = lazy(() => import('@nidus/ui/trackerSync/ConnectedPage.jsx'))
+const TrackerSyncPage = lazy(() => import('@nidus/ui/trackerSync/TrackerSyncPage.jsx'))
 const DonorTemplatesPage = lazy(() => import('@nidus/ui/donorReporting/TemplatesPage.jsx'))
 const DonorTemplatePage = lazy(() => import('@nidus/ui/donorReporting/TemplatePage.jsx'))
 const DonorReportingOverviewPage = lazy(() => import('@nidus/ui/donorReporting/OverviewPage.jsx'))
@@ -2761,6 +2765,8 @@ export function PlatformRouteElements() {
                                 <Route path="scim" element={<Suspense fallback={<LoadingFallback />}><ScimPanel /></Suspense>} />
                                 <Route path="sso" element={<Suspense fallback={<LoadingFallback />}><SsoPanel /></Suspense>} />
                                 <Route path="api-docs" element={<Suspense fallback={<LoadingFallback />}><ApiDocsPanel /></Suspense>} />
+                                <Route path="tracker-sync" element={<Suspense fallback={<LoadingFallback />}><TrackerConnectionsPanel /></Suspense>} />
+                                <Route path="tracker-sync/connected" element={<Suspense fallback={<LoadingFallback />}><TrackerConnectedPage /></Suspense>} />
                               </Route>
                               <Route path="pmo-admin/project-classifications" element={
                                 <Suspense fallback={<LoadingFallback />}>
@@ -5930,6 +5936,7 @@ export function PlatformRouteElements() {
                   <Route path="pm/reporting/checkpoint-reports" element={<PMReportingCheckpoint />} />
                   <Route path="pm/reporting/highlight-reports" element={<PMReportingHighlight />} />
                   <Route path="pm/reporting/status-updates" element={<StatusUpdatesPage />} />
+                  <Route path="pm/tracker-sync" element={<TrackerSyncPage />} />
                   <Route path="pm/reporting/donor-reports" element={<DonorReportsPage />} />
                   <Route path="pm/reporting/donor-reports/grants/new" element={<DonorGrantSetupPage mode="create" />} />
                   <Route path="pm/reporting/donor-reports/grants/:grantKey" element={<DonorGrantSetupPage mode="view" />} />

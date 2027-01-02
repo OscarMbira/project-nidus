@@ -15,6 +15,7 @@ import { useSuccessModal } from '@nidus/shared/hooks/useSuccessModal'
 import { DetailAuditTabList, AuditDetailsPanel, AuditCard, AuditField, AuditTimestampPair } from '@nidus/ui'
 import { getSessionPMOAdminStatus } from '../../../services/pmoAdminService'
 import { getCatalogEntry, createCatalogEntry, updateCatalogEntry } from '../services/integrationCatalogService'
+import { trackerCatalogueTarget } from '@nidus/shared/trackerSync/trackerSyncService.js'
 
 function IntegrationCatalogDetailPageBody({ basePath = '/pm/integrations', configBasePath = '/platform/integrations', forceEdit = false }) {
   const { id } = useParams()
@@ -134,7 +135,8 @@ function IntegrationCatalogDetailPageBody({ basePath = '/pm/integrations', confi
   }
 
   const handleConnect = () => {
-    navigate(`${configBasePath}/create?type=${encodeURIComponent(integrationCode)}`)
+    // v1375 T8: Jira and Azure DevOps connect through Tracker sync.
+    navigate(trackerCatalogueTarget(integrationCode) || `${configBasePath}/create?type=${encodeURIComponent(integrationCode)}`)
   }
 
   if (loading) {

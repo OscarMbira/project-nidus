@@ -63,6 +63,9 @@ export const DEFAULT_TABLES = [
   // v1374 accounting export: no client grants (ae_* functions only); ledger tokens and sign-in states are service-role only.
   'accounting_settings', 'ledger_connections', 'ledger_connection_tokens', 'ledger_connect_states', 'ledger_lists', 'ledger_mappings', 'project_ledger_settings', 'client_ledger_links', 'accounting_records', 'accounting_export_batches', 'accounting_export_batch_items',
   'sim.ledger_connections', 'sim.ledger_lists', 'sim.ledger_mappings', 'sim.project_ledger_settings', 'sim.client_ledger_links', 'sim.accounting_records', 'sim.accounting_export_batches', 'sim.accounting_export_batch_items', 'sim.ae_practice_contacts', 'sim.ae_practice_documents', 'sim.ae_practice_payments', 'sim.ae_practice_spend',
+  // v1375 tracker sync: no client grants (ts_* functions only); tokens and sign-in states are service-role only.
+  'tracker_settings', 'tracker_connections', 'tracker_connection_tokens', 'tracker_connect_states', 'tracker_targets', 'tracker_project_links', 'tracker_status_map', 'tracker_item_links', 'tracker_sync_log',
+  'sim.tracker_connections', 'sim.tracker_targets', 'sim.tracker_project_links', 'sim.tracker_status_map', 'sim.tracker_item_links', 'sim.tracker_sync_log', 'sim.tracker_practice_items',
 ]
 // Not listed: tables where the outsider legitimately sees shared system rows (e.g. form_templates — system
 // templates have no organisation), so a non-zero count there is expected, not a leak.
@@ -71,15 +74,20 @@ const OUTSIDER = 'learner'
 const INSIDERS = ['owner', 'pmo', 'pm', 'member']
 
 // Rows a person may always see about themselves are not a leak: leave them out of the count.
-const OWN_ROWS = { user_roles: (me) => `&user_id=neq.${me}` }
+// sim.practice_projects: a learner's own practice projects (e.g. the ones the gate scenarios create) — v1375.
+const OWN_ROWS = {
+  user_roles: (me) => `&user_id=neq.${me}`,
+  'sim.practice_projects': (me, authId) => `&user_id=not.in.(${[me, authId].filter(Boolean).join(',')})`,
+}
 
 /**
  * Rows visible to one session in schema.table (count only; -1 with the error when the read is refused).
- * `me` = the session's public.users id, used to leave out the person's own rows (OWN_ROWS).
+ * `me` = the session's public.users id (`authId` its sign-in id), used to leave out the person's own rows (OWN_ROWS).
  */
-export async function countRows(cfg, token, qualified, me = null) {
+export async function countRows(cfg, token, qualified, me = null, authId = null) {
   const [schema, table] = qualified.includes('.') ? qualified.split('.') : ['public', qualified]
-  const own = me && schema === 'public' && OWN_ROWS[table] ? OWN_ROWS[table](me) : ''
+  const ownRule = OWN_ROWS[schema === 'public' ? table : qualified]
+  const own = me && ownRule ? ownRule(me, authId) : ''
   const res = await fetch(`${cfg.url}/rest/v1/${table}?select=*${own}`, {
     headers: { apikey: cfg.anonKey, Authorization: `Bearer ${token}`, 'Accept-Profile': schema, Prefer: 'count=exact', Range: '0-0' },
   })
@@ -105,13 +113,13 @@ async function main() {
     const users = await fetch(`${cfg.url}/rest/v1/users?auth_user_id=eq.${s.authUserId}&select=id`, {
       headers: { apikey: cfg.anonKey, Authorization: `Bearer ${s.token}` },
     }).then((r) => r.json()).catch(() => [])
-    sessions[key] = { token: s.token, me: Array.isArray(users) && users[0] ? users[0].id : null }
+    sessions[key] = { token: s.token, authId: s.authUserId, me: Array.isArray(users) && users[0] ? users[0].id : null }
   }
   const rows = []
   for (const table of list) {
     const row = { table }
     for (const key of [OUTSIDER, ...INSIDERS]) {
-      const { count, error } = await countRows(cfg, sessions[key].token, table, sessions[key].me)
+      const { count, error } = await countRows(cfg, sessions[key].token, table, sessions[key].me, sessions[key].authId)
       row[key] = count
       if (error) row[`${key}_error`] = error
     }

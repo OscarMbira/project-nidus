@@ -15,6 +15,7 @@ export default function IntegrationsSecurityPage({ basePath = '/platform/organis
     { to: `${basePath}/scim`, label: 'SCIM' },
     { to: `${basePath}/sso`, label: 'SSO' },
     { to: `${basePath}/api-docs`, label: 'API reference' },
+    { to: `${basePath}/tracker-sync`, label: 'Tracker sync' },
   ]
 
   return (
@@ -29,7 +30,7 @@ export default function IntegrationsSecurityPage({ basePath = '/platform/organis
       </button>
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Integrations & Security</h1>
       <p className="text-sm text-gray-700 dark:text-gray-200 mb-6">
-        API keys, webhooks, SCIM provisioning and single sign-on for this organisation.
+        API keys, webhooks, SCIM provisioning, single sign-on and Jira / Azure DevOps tracker sync for this organisation.
       </p>
       <nav className="flex flex-wrap gap-2 mb-6" aria-label="Integrations sections">
         {tabs.map((tab) => {

@@ -45,6 +45,7 @@ export default defineConfig({
       'src/donorReporting/__tests__/**/*.test.{js,jsx}',
       'src/simTraining/__tests__/**/*.test.{js,jsx}',
       'src/accounting/__tests__/**/*.test.{js,jsx}',
+      'src/trackerSync/__tests__/**/*.test.{js,jsx}',
       'src/services/__tests__/pmTemplateCopyService.test.js',
       'src/services/__tests__/pmTemplateOverrideService.test.js',
       'src/services/__tests__/pmTemplateContentService.test.js',

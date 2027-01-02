@@ -48,6 +48,10 @@ const WebhooksPanel = lazy(() => import('./pages/app/IntegrationsPages.jsx').the
 const ScimPanel = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.ScimPanel })))
 const SsoPanel = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.SsoPanel })))
 const ApiDocsPanel = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.ApiDocsPanel })))
+// v1375 Tracker sync: connections tab, Jira sign-in return, project page.
+const TrackerConnectionsPanel = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.TrackerConnectionsPanel })))
+const TrackerConnectedPage = lazy(() => import('./pages/app/IntegrationsPages.jsx').then((m) => ({ default: m.TrackerConnectedPage })))
+const TrackerSyncPage = lazy(() => import('@nidus/ui/trackerSync/TrackerSyncPage.jsx'))
 const MembersPage = lazy(() => import('./pages/app/MembersPage.jsx'))
 const InviteAcceptPage = lazy(() => import('./pages/app/InviteAcceptPage.jsx'))
 const UpgradePage = lazy(() => import('./pages/app/UpgradePage.jsx'))
@@ -152,6 +156,7 @@ export function PlannerRoutes() {
           <Route index element={<HomePage />} />
           <Route path="projects" element={<ProjectsListPage />} />
           <Route path="projects/new" element={<ProjectCreatePage />} />
+          <Route path="schedule/tracker-sync" element={<TrackerSyncPage />} />
           <Route path="schedule/*" element={<ScheduleRoutes fallback={<Spinner />} />} />
           <Route path="levelling" element={<CrossProjectLevellingScreen />} />
           <Route path="client-billing/*" element={<ClientBillingRoutes />} />
@@ -169,6 +174,8 @@ export function PlannerRoutes() {
             <Route path="scim" element={<ScimPanel />} />
             <Route path="sso" element={<SsoPanel />} />
             <Route path="api-docs" element={<ApiDocsPanel />} />
+            <Route path="tracker-sync" element={<TrackerConnectionsPanel />} />
+            <Route path="tracker-sync/connected" element={<TrackerConnectedPage />} />
           </Route>
           <Route path="ask" element={<AskNidusWorkspace settingsPath="/app/settings/ai" />} />
           <Route path="billing" element={<BillingPage />} />

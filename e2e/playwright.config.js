@@ -222,7 +222,7 @@ export default defineConfig({
     {
       name: 'scenarios-chromium',
       dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
-      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b|EW-01|LR-01|BA-01|FC-01|MA-01|PE-01|DR-01|TB-01|AE-01).*/,
+      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b|EW-01|LR-01|BA-01|FC-01|MA-01|PE-01|DR-01|TB-01|AE-01|TS-01).*/,
       timeout: 30 * 60_000,
       use: {
         ...devices['Desktop Chrome'],
@@ -233,7 +233,7 @@ export default defineConfig({
     {
       name: 'scenarios-firefox',
       dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
-      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b|EW-01|LR-01|BA-01|FC-01|MA-01|PE-01|DR-01|TB-01|AE-01).*/,
+      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b|EW-01|LR-01|BA-01|FC-01|MA-01|PE-01|DR-01|TB-01|AE-01|TS-01).*/,
       timeout: 30 * 60_000,
       use: {
         ...devices['Desktop Firefox'],
@@ -244,7 +244,7 @@ export default defineConfig({
     {
       name: 'scenarios-edge',
       dependencies: ['setup-platform', 'setup-simulator', 'setup-approver'],
-      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b|EW-01|LR-01|BA-01|FC-01|MA-01|PE-01|DR-01|TB-01|AE-01).*/,
+      testMatch: /scenarios[\/\\](PS-0[1-5]|option-b|EW-01|LR-01|BA-01|FC-01|MA-01|PE-01|DR-01|TB-01|AE-01|TS-01).*/,
       timeout: 30 * 60_000,
       use: {
         ...EDGE,

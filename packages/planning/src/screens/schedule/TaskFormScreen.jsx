@@ -33,6 +33,7 @@ import { DEPENDENCY_TYPES, dependencyShort, ScheduleConflictError, expectedVersi
 import { predecessorChoices } from '../../services/planOutline.js'
 import FieldLabelWithHelp from '@nidus/ui/FieldLabelWithHelp'
 import RegionalDateInput from '@nidus/ui/RegionalDateInput'
+import TaskTrackerPanel, { MANAGED_HINT, useTaskTracker } from '@nidus/ui/trackerSync/TaskTrackerPanel.jsx'
 
 const EMPTY = {
   task_name: '', task_description: '', estimated_duration_days: 1, is_milestone: false,
@@ -202,6 +203,9 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
   const [me, setMe] = useState(null)
   const [onlyMine, setOnlyMine] = useState(false)
   const [newLink, setNewLink] = useState({ predecessorId: '', type: 'finish_to_start', lag: 0 })
+  // v1375: a task linked to a tracker takes status, % complete, actual dates and assignee from it (read-only here).
+  const tracker = useTaskTracker(isNew ? null : task?.id)
+  const managed = tracker.managed
 
   const load = async () => {
     if (!projectId) return
@@ -385,6 +389,7 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
         </p>
       )}
       {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {!isNew && task && <TaskTrackerPanel taskId={task.id} taskCode={task.task_code} tracker={tracker} onChanged={load} />}
       {isNew && draft && (
         <div className="rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/30 p-3 flex flex-wrap items-center justify-between gap-2 text-sm text-blue-900 dark:text-blue-100">
           <span>You kept a task for later: “{draft.task_name || 'Untitled'}”.</span>
@@ -410,7 +415,7 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
                 <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option>
               </select>
             </Field>
-            <Field label="Assigned to" helpKey="public.tasks.assigned_to_user_id" listOptions={false} hint={team.length ? undefined : 'Add people to the project team to assign them.'}>
+            <Field label="Assigned to" helpKey="public.tasks.assigned_to_user_id" listOptions={false} hint={managed ? MANAGED_HINT : team.length ? undefined : 'Add people to the project team to assign them.'}>
               <SelectField
                 options={team.map((m) => ({ value: m.id, label: m.name }))}
                 value={form.assigned_to_user_id || ''}
@@ -418,7 +423,7 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
                 placeholder="Nobody yet"
                 searchPlaceholder="Search team"
                 aria-label="Assigned to"
-                disabled={disabled}
+                disabled={disabled || managed}
               />
             </Field>
           </fieldset>
@@ -478,10 +483,10 @@ export function TaskForm({ taskKey = null, mode = 'view', parentKey = null, onCl
 
         {tab === 'progress' && (
           <fieldset disabled={disabled} className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="% done" helpKey="public.tasks.percentage_complete"><input type="number" min={0} max={100} className={input} value={form.percentage_complete} onChange={set('percentage_complete')} /></Field>
+            <Field label="% done" helpKey="public.tasks.percentage_complete" hint={managed ? MANAGED_HINT : undefined}><input type="number" min={0} max={100} className={input} value={form.percentage_complete} onChange={set('percentage_complete')} disabled={disabled || managed} /></Field>
             <Field label="Estimated hours" helpKey="public.tasks.estimated_hours"><input type="number" min={0} step="0.5" className={input} value={form.estimated_hours ?? ''} onChange={set('estimated_hours')} /></Field>
-            <Field label="Actual start" helpKey="public.tasks.actual_start_date"><RegionalDateInput eventStyle className={input} value={form.actual_start_date || ''} onChange={set('actual_start_date')} /></Field>
-            <Field label="Actual finish" helpKey="public.tasks.actual_end_date"><RegionalDateInput eventStyle className={input} value={form.actual_end_date || ''} onChange={set('actual_end_date')} /></Field>
+            <Field label="Actual start" helpKey="public.tasks.actual_start_date" hint={managed ? MANAGED_HINT : undefined}><RegionalDateInput eventStyle className={input} value={form.actual_start_date || ''} onChange={set('actual_start_date')} disabled={disabled || managed} /></Field>
+            <Field label="Actual finish" helpKey="public.tasks.actual_end_date" hint={managed ? MANAGED_HINT : undefined}><RegionalDateInput eventStyle className={input} value={form.actual_end_date || ''} onChange={set('actual_end_date')} disabled={disabled || managed} /></Field>
             {isEdit && dateWarnings(form).map((w) => (
               <p key={w} role="status" className="sm:col-span-2 text-xs text-amber-700 dark:text-amber-300">{w}</p>
             ))}

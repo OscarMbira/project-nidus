@@ -23,7 +23,7 @@ test.describe('Tenant isolation (v1362)', () => {
 
     const leaks = []
     for (const table of DEFAULT_TABLES) {
-      const { count, error } = await countRows(cfg, session.token, table, me)
+      const { count, error } = await countRows(cfg, session.token, table, me, session.authUserId)
       // A refused read (permission denied, no grant) is not a leak; a positive count is.
       if (count > 0) leaks.push(`${table}: ${count} row(s)`)
       if (error && !/42501|permission denied|PGRST/.test(error)) leaks.push(`${table}: unexpected error ${error}`)

@@ -183,6 +183,8 @@ const TrainingBuyPage = lazy(() => import('@nidus/ui/simTraining/BuyTeamSeatsPag
 const TrainingBulkInvitePage = lazy(() => import('@nidus/ui/simTraining/BulkInvitePage.jsx'))
 const TrainingInstructorAcceptPage = lazy(() => import('@nidus/ui/simTraining/InstructorAcceptPage.jsx'))
 const MyTrainingPage = lazy(() => import('@nidus/ui/simTraining/MyTrainingPage.jsx'))
+// v1375 Tracker sync: practice tracker (learner-driven board).
+const TrackerSyncPage = lazy(() => import('@nidus/ui/trackerSync/TrackerSyncPage.jsx'))
 const TrainingCertificatePage = lazy(() => import('@nidus/ui/simTraining/CertificatePage.jsx'))
 const VerifyCertificatePage = lazy(() => import('@nidus/ui/simTraining/VerifyCertificatePage.jsx'))
 
@@ -513,6 +515,7 @@ export function PmisGapRouteElements() {
       <Route path="simulator/practice-training-team/invite" element={wrapSimulator(<TrainingBulkInvitePage />)} />
       <Route path="simulator/practice-training-team/instructor" element={wrapSimulator(<TrainingInstructorAcceptPage />)} />
       <Route path="simulator/practice-training-team/my" element={wrapSimulator(<MyTrainingPage />)} />
+      <Route path="simulator/practice-tracker-sync" element={wrapSimulator(<TrackerSyncPage />)} />
       <Route path="simulator/practice-training-team/my/certificates/:number" element={wrapSimulatorBare(<TrainingCertificatePage />)} />
       <Route path="verify" element={wrapPublic(<VerifyCertificatePage />)} />
       <Route path="verify/:number" element={wrapPublic(<VerifyCertificatePage />)} />

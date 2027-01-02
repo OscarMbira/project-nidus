@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabaseClient'
 import { Plus, Plug, CheckCircle, XCircle, RefreshCw, Settings, Trash2, Play, Pause } from 'lucide-react'
 import DashboardStatCard from '@nidus/ui/DashboardStatCard'
+import { trackerCatalogueTarget } from '@nidus/shared/trackerSync/trackerSyncService.js'
 import { format } from 'date-fns'
 
 export default function Integrations() {
@@ -171,7 +172,8 @@ export default function Integrations() {
           return (
             <button
               key={type}
-              onClick={() => navigate(`/integrations/create?type=${type}`)}
+              /* v1375 T8: Jira now connects through Tracker sync. */
+              onClick={() => navigate(trackerCatalogueTarget(type) || `/integrations/create?type=${type}`)}
               className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow text-left"
             >
               <div className="flex items-center gap-3 mb-2">
